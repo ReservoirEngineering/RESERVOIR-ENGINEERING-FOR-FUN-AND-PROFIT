@@ -1,0 +1,202 @@
+<div class="shell">
+<aside class="rail" aria-label="Module navigation">
+  <p class="brand">Reservoir Fundamentals Lab</p>
+  <p class="brand-sub">Part 1 · independent study · field units</p>
+  <div class="bar" role="progressbar" aria-label="Checkpoint progress" aria-valuemin="0" aria-valuemax="100"><i id="pbar"></i></div>
+  <div class="bar-lbl"><span id="plabel">0 / 0 checkpoints</span><span id="ppct">0%</span></div>
+  <ul class="nav" id="nav"></ul>
+  <div class="tools">
+    <button class="btn" id="bStep">Step mode</button>
+    <button class="btn" id="bSheet">Formula sheet and glossary</button>
+    <button class="btn" id="bExport">Export my record</button>
+  </div>
+</aside>
+<main>
+<section class="hero" id="start" data-nav="Start here">
+  <p class="eyebrow">Independent study · Part 1</p>
+  <h1>Reservoir Fundamentals Lab</h1>
+  <p class="lede">The rock, the pressure and the fluids. This part starts with units and a 42-gallon barrel, then builds the properties every later calculation depends on: porosity, permeability and its directions, rock compressibility, pressure regimes and fluid contacts, phase behavior, gas and oil PVT, and the laboratory tests that measure them. Every correlation has a lab you can push until it breaks.</p>
+  <div class="chips"><span class="chip">12 modules · about 10 h self-paced</span><span class="chip" id="nChecks">checkpoints</span><span class="chip">17 live labs</span><span class="chip">9 worked examples</span><span class="chip">field units</span></div>
+  <div class="callout"><p><b>How to work through a module.</b> Read, then run the lab and change <i>one</i> thing at a time. Predict what will happen before you move a slider. Then answer the checkpoints. Wrong answers explain themselves. Boxes tagged <span class="tag s">Supplementary</span> go beyond the core material. Boxes tagged <span class="tag p">Worked example</span> hold nine problems: read the formula, try the numbers yourself, and ask for a hint only if you need one. The full solution unlocks after a correct answer, two tries, or all hints. The page opens in step mode, one idea at a time: use <b>Next</b> and <b>Back</b> at the bottom, or switch to the show-all view in the side panel.</p>
+  <p>This is Part 1. It comes before the Reservoir Fluid Flow Lab (Part 2), which assumes the vocabulary built here. The unconventional-reservoirs lab (Part 6) is a separate page and can be read in any order.</p></div>
+  <h3>What you will be able to do</h3>
+  <ol class="outcomes">
+    <li>Convert between oilfield and SI units with confidence, including API gravity, barrels, tonnes and gas specific gravity</li>
+    <li>Derive the porosity of ideal grain packings and interpret density, neutron, sonic and NMR porosity</li>
+    <li>Correct a gas permeability for slippage, explain Forchheimer inertia, and say what overburden does to a core result</li>
+    <li>Use the geometric-mean transformation to turn an anisotropic problem into an isotropic one</li>
+    <li>Estimate pore compressibility and effective stress and know when each correlation should not be trusted</li>
+    <li>Find free-water and free-oil levels from pressure gradients, and diagnose compartments, overpressure and depletion</li>
+    <li>Read a phase envelope and say which fluid type it describes and what happens on depletion</li>
+    <li>Compute gas z, density, Bg, compressibility and viscosity, and a gas-and-liquids revenue stream</li>
+    <li>Choose and compare oil correlations (Standing, Vasquez–Beggs, Glasø), then total compressibility</li>
+    <li>Plan and interpret CCE, DLE, CVD, separator, swell and slimtube tests, and convert differential data to stock-tank basis</li>
+  </ol>
+  <h3>Roadmap</h3>
+  <table class="t"><thead><tr><th>Block</th><th>Modules</th><th>Question it answers</th></tr></thead><tbody>
+   <tr><td>Foundations</td><td>1</td><td>What are we measuring, and in what units?</td></tr>
+   <tr><td>The rock</td><td>2 to 5</td><td>How much room is there, how easily does fluid move, in which direction, and how does the room change with pressure?</td></tr>
+   <tr><td>Pressure</td><td>6 and 7</td><td>What does the pressure profile say about fluids, contacts, compartments and history?</td></tr>
+   <tr><td>The fluids</td><td>8 to 11</td><td>What phases exist at reservoir and surface conditions, and what are their properties?</td></tr>
+   <tr><td>The laboratory</td><td>12</td><td>How are those properties measured, and how do we make the numbers usable?</td></tr>
+  </tbody></table>
+  <div class="hook">
+    <p class="eyebrow">Warm-up prediction</p>
+    <p>Imagine a pile of identical marbles, all stacked directly above one another in a cubic arrangement. Now re-pack them in the tightest possible way. The marbles are the same size. By how much does the void fraction (porosity) change?</p>
+    <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap"><select id="warm" aria-label="Your prediction"><option value="">Choose</option><option value="0">No change: porosity does not depend on packing</option><option value="1">It drops slightly, by under 5 percentage points</option><option value="2">It drops by about 20 percentage points</option><option value="3">It falls to about a tenth</option><option value="4">It drops by about 40 percentage points</option></select><button class="btn pri" id="warmBtn" type="button">Lock it in</button><span class="note" id="warmMsg" style="margin:0">Module 2 settles it.</span></div>
+  </div>
+</section>
+
+<!-- ================= M1 ================= -->
+<section class="mod" id="m1" data-nav="Units and tools of the trade">
+  <p class="mod-meta">Module 1 · about 50 min</p>
+  <h2>Units and tools of the trade</h2>
+  <p class="goal">Why reservoir engineers carry three unit systems at once, what a barrel is, how API gravity turns into density, and how to get from a barrel of oil to a mass of carbon dioxide.</p>
+  <div class="prose">
+    <h3>What reservoir engineering is for</h3>
+    <p>Reservoir engineering estimates how much oil, gas and water a rock contains, how fast it can be produced, and how to produce more of it for less money. It sits between geoscience, which describes the rock, and production and facilities engineering, which move the fluid to market. Its tools are material balance, flow equations, phase behavior and simulation. Its raw material is the three property families this part develops: rock properties, fluid properties and the pressure state that links them.</p>
+    <p>The same toolkit now serves the energy transition. Carbon storage in saline aquifers, hydrogen and compressed-air storage, geothermal heat and produced-water management all need porosity, permeability, compressibility, phase behavior and pressure. The vocabulary is identical, which is the reason to learn it carefully.</p>
+    <h3>Three unit systems, one engineer</h3>
+    <p>Papers and international work use SI. United States practice uses oilfield units. Much of the world uses an industry metric blend of both. You will meet all three in the same week. The practical defence is to carry every number with its unit and to convert once, at the start, rather than hoping that constants hide the problem.</p>
+    <p>Two lettering traps cause real errors. In SI, lower-case <i>m</i> means milli and upper-case <i>M</i> means mega. In the oilfield, <i>M</i> is the Roman numeral for one thousand and <i>MM</i> means million. So Mscf is a thousand standard cubic feet, MMscf is a million, and MBbl is a thousand barrels. Written in a spreadsheet without care, a factor of a thousand disappears.</p>
+    <h3>The barrel</h3>
+    <p>A barrel is 42 US gallons. That is 158.987 L, or 0.158987 m³, or 5.615 ft³. The abbreviation is <i>bbl</i> and there is no formal body that decreed the size. Independent producers meeting in Titusville in 1866 agreed on 42 gallons, because 42-gallon casks (tierces) were already in use for other cargo and a full one weighed about 300 lb, which one person could roll. The standard was formalized by 1872 and adopted by US government agencies in 1882. Oil is no longer shipped in barrels, but the barrel remains the unit of price and of reserves.</p>
+    <figure class="fig"><img src="{{IMG:bbl0}}" alt="A scanned 1764 shipping manifest listing barrels of goods" loading="lazy"><figcaption><b>Figure 1.</b> A 1764 shipping manifest. The abbreviation <i>bbl</i> predates the oil industry by a century.</figcaption></figure>
+    <figure class="fig sm"><img src="{{IMG:bbl9}}" alt="A page from Benedict Arnold's 1775 regimental memorandum book with barrel abbreviations" loading="lazy"><figcaption><b>Figure 2.</b> Notes from Benedict Arnold's 1775 regimental memorandum book.</figcaption></figure>
+    <h3>Tons and tonnes</h3>
+    <p>A <b>short ton</b> is 2,000 lbm and a <b>long ton</b> is 2,240 lbm. A <b>tonne</b> (metric ton, megagram) is 1,000 kg, or 2,204.6 lbm. Tonnes are masses. A barrel is a volume. Converting between them needs a density, so there is no single conversion factor for crude. BP and the IEA use 7.33 bbl per tonne, which corresponds to roughly 33.4 °API. The Norwegian Petroleum Directorate uses 7.49 bbl per tonne, about 37 °API. Both are defensible, and they differ by 2%, which is large next to a reserves tolerance.</p>
+    <h3>API gravity and specific gravity</h3>
+    <p>Specific gravity is the density divided by the density of a reference substance. For liquids the reference is water at 60 °F; for gases it is dry air, with a molecular weight of 28.97. The petroleum industry reports liquid gravity in degrees API:</p>
+    <div class="eq" data-sheet="API gravity"><span class="cap">API gravity and its inverse</span>⟪\gamma_o=\frac{141.5}{131.5+{}^\circ\mathrm{API}}\qquad {}^\circ\mathrm{API}=\frac{141.5}{\gamma_o}-131.5⟫</div>
+    <p>Memorize it. At 10 °API the specific gravity is exactly 1.0, the density of fresh water at 60 °F, so any crude above 10 °API floats on water and a few extra-heavy crudes below it sink. The scale is inverted on purpose: <i>higher API means lighter oil</i>. The Baumé hydrometer scale from the eighteenth century is the ancestor.</p>
+    <p>The units in the equation are not decoration. Specific gravity is dimensionless, but density needs the density of water: ⟦\rho_o=\gamma_o\rho_w⟧ with ⟦\rho_w=62.4⟧ lbm/ft³, 8.34 lbm/gal or 1.0 g/cm³. Then pounds per gallon (ppg) come from dividing by 7.4805 gal/ft³, and pounds per barrel (ppb) from multiplying ppg by 42.</p>
+  </div>
+  <div class="lab" id="lab1"></div>
+  <div data-worked="wAPI"></div>
+  <div class="prose">
+    <h3>From a barrel to a mass of CO₂</h3>
+    <p>Carbon accounting turns volumes into masses, which is exactly the barrel-to-tonne problem with a stoichiometry step on the end. Complete combustion of octane gives ⟦\mathrm{C_8H_{18}}+\tfrac{25}{2}\mathrm{O_2}\to 8\,\mathrm{CO_2}+9\,\mathrm{H_2O}⟧, so each mole of fuel makes eight moles of carbon dioxide. Because ⟦M_{CO_2}=44.01⟧ and ⟦M_{C_8H_{18}}=114.22⟧ g/mol, every kilogram of octane makes 3.08 kg of CO₂. Mass leaves the system as gas but is never lost: the carbon comes from the fuel and the oxygen from the air.</p>
+  </div>
+  <div data-worked="wCO2a"></div>
+  <div class="prose">
+    <p>Now run it in reverse for a gas. A carbon-capture project is sized in million tonnes per annum (MMTPA). One MMTPA is ⟦10^9⟧ kg/yr, or 2.74 million kg/day. Divide by 0.04401 kg/mol to get moles per day. Stoichiometry for methane, ⟦\mathrm{CH_4}+2\mathrm{O_2}\to \mathrm{CO_2}+2\mathrm{H_2O}⟧, is one-to-one, so the same number of moles of methane is burned. At standard conditions a mole of ideal gas occupies about 0.836 scf (379.3 scf per lbmol), and that gives the gas rate.</p>
+  </div>
+  <div data-worked="wCO2b"></div>
+  <div class="supp"><span class="tag s">Supplementary</span>The 379.3 scf/lbmol used above is the ideal-gas molar volume at 60 °F and 14.696 psia. Other bases exist (the contract base may be 14.73 psia, or 15 °C and 1 atm for metric reporting), and each changes the answer by about 1% to 2%. Always state the base. A "standard cubic foot" with no stated base is not a unit.</div>
+  <div data-check="m1q1 m1n1 m1q2 m1n2 m1q3 m1s" class="checks"></div>
+  <div data-review="m1"></div>
+</section>
+
+<!-- ================= M2 ================= -->
+<section class="mod" id="m2" data-nav="Porosity">
+  <p class="mod-meta">Module 2 · about 55 min</p>
+  <h2>Porosity</h2>
+  <p class="goal">What a porous medium is, why packing geometry sets porosity independent of grain size, and how cores, logs and other methods measure it.</p>
+  <div class="prose">
+    <p>A porous medium is a solid skeleton with a connected network of voids. <b>Porosity</b> is the void fraction of the bulk volume:</p>
+    <div class="eq" data-sheet="Porosity"><span class="cap">Porosity</span>⟪\phi=\frac{V_p}{V_b}=\frac{V_b-V_s}{V_b}⟫</div>
+    <p>In a reservoir the pore space holds oil, gas and water. Two refinements matter in practice. <b>Total porosity</b> counts every void. <b>Effective porosity</b> counts only the connected voids that fluid can actually move through. Isolated pores and the bound water in clay count toward the first and not the second, and the gap between them grows in shales and in tight rocks.</p>
+    <h3>Stacked spheres: porosity from geometry</h3>
+    <p>The simplest model of a granular rock is a stack of identical spheres. The key result is that porosity depends on <i>how</i> they are stacked and not on <i>how big</i> they are. Scale every length by a factor and both the void volume and the bulk volume scale by its cube, so the ratio cannot change.</p>
+    <p>For <b>cubic packing</b> the spheres sit at the corners of a cube of side ⟦2r⟧, one sphere per cell, and so</p>
+    <div class="eq">⟪\phi_{cubic}=1-\frac{\tfrac43\pi r^3}{(2r)^3}=1-\frac{\pi}{6}=0.476⟫</div>
+    <p>This is the loosest regular packing, and it never occurs in nature because it is mechanically unstable: tap the pile and it collapses toward something denser. Real sands start near 0.36 to 0.40 for random close packing, and compaction, cement and fine particles reduce that further.</p>
+    <p>The first example below asks you to derive the close-packed case, and the second asks for three spheres inside the smallest cylinder that contains them. Both come with hints first and a full solution after you answer.</p>
+  </div>
+  <div data-worked="wPor1"></div>
+  <div data-worked="wPor2"></div>
+  <div class="prose">
+    <p><b>What the examples teach.</b> The answer to the first is a pure number. To the second, it is also a pure number, even though a cylinder is not a rock. The point is the method: pick a repeating unit, count the solid volume inside it, find the bulk volume from geometry, and take the ratio. Real rock adds the complications that make porosity vary from 0.02 to 0.40: grain-size sorting, where small grains fill the gaps between large ones; cementation, where minerals precipitate in the pores; compaction; and dissolution, which creates new pore space.</p>
+    <h3>Measuring porosity</h3>
+    <p><b>Core analysis</b> is the direct measurement. Whole cores come in diameters of 1.75 to 5.25 in., while plugs are typically 1 to 1.5 in. across and up to 3 in. long. Cores are taken overbalanced, which flushes hydrocarbons from the near-wellbore region, so core saturations are not reservoir saturations. Poorly consolidated rock may not survive coring, and fractures can jam the barrel and bias the sample toward the intact rock. Logs are run on most conventional wells precisely to reduce that sampling bias.</p>
+    <p><b>Wireline logs</b> estimate porosity indirectly:</p>
+    <ul>
+      <li><b>Density</b> logs send gamma rays from a cesium-137 source and count the scattered ones. Scattering depends on electron density, which gives bulk density. With known matrix and fluid densities: ⟦\phi_D=(\rho_{ma}-\rho_b)/(\rho_{ma}-\rho_f)⟧.</li>
+      <li><b>Neutron</b> logs measure hydrogen content, which tracks fluid-filled porosity. Gas has less hydrogen per unit volume, so neutron porosity reads <i>low</i> in gas zones.</li>
+      <li><b>Sonic</b> logs measure interval transit time. More pore fluid and a more compliant frame raise the transit time.</li>
+      <li><b>NMR</b> logs excite hydrogen nuclei in the pore fluid and measure the relaxation response, which gives fluid-filled porosity independent of lithology. The decay times also encode pore size.</li>
+    </ul>
+    <p>Gas lowers the bulk density, so density porosity reads <i>high</i> in gas zones while neutron porosity reads <i>low</i>. The two curves open up with a gap between them, the density–neutron crossover, a classic gas indicator. Combining sonic, density and neutron also identifies lithology. With only two logs you must assume one.</p>
+    <p>Seismic inversion and pressure-transient data can inform porosity over much larger volumes, but they are neither accurate nor precise.</p>
+  </div>
+  <div class="lab" id="lab2"></div>
+  <div class="supp"><span class="tag s">Supplementary</span>The density-log formula above is the simplest form. A real tool needs mudcake and borehole corrections, and when shale is present the matrix density is not constant. Lab 2 is a teaching model: the point is the direction and size of the errors, not a log-analysis workflow.</div>
+  <div data-check="m2q1 m2n1 m2q2 m2n2 m2q3 m2s" class="checks"></div>
+  <div data-review="m2"></div>
+</section>
+
+<!-- ================= M3 ================= -->
+<section class="mod" id="m3" data-nav="Permeability and its corrections">
+  <p class="mod-meta">Module 3 · about 70 min</p>
+  <h2>Permeability and its corrections</h2>
+  <p class="goal">What permeability is, how a core measurement works, and the three corrections (gas slippage, inertia and overburden) that separate a lab number from a reservoir number.</p>
+  <div class="prose">
+    <p><b>Permeability</b>, ⟦k⟧, is the capacity of the connected pore network to transmit fluid. It depends on pore throat size, connectivity and tortuosity, and it is a directional, scale-dependent property. Henry Darcy found in 1856 that the flux through a sand filter is proportional to the pressure gradient:</p>
+    <div class="eq" data-sheet="Darcy's law"><span class="cap">Darcy's law (horizontal, gravity neglected)</span>⟪\mathbf u=-\frac{k}{\mu}\nabla p⟫</div>
+    <p>Here ⟦\mathbf u⟧ is the <i>superficial</i> (Darcy) velocity, flow rate divided by the total cross-section, not the speed of fluid in the pores. With gravity the gradient becomes a potential gradient: ⟦\mathbf u=-\tfrac{k}{\mu}(\nabla p+\rho g\nabla z)⟧ for elevation ⟦z⟧ positive up. If depth is used instead, the sign of the gravity term flips. Part 2 derives this law from the Navier–Stokes equation.</p>
+    <p>The SI unit is m². The practical unit is the <b>darcy</b>, 1 D ≈ ⟦9.869\times10^{-13}⟧ m² (and ⟦9.869\times10^{-16}⟧ m² per millidarcy). Reservoirs range from nanodarcies in shale to several darcies in loose sand. As a rule of thumb, rock above about 100 mD often produces without stimulation, and lower-permeability rock usually needs acidizing or fracturing.</p>
+    <h3>Measuring it in the laboratory</h3>
+    <p>Flow a fluid of known viscosity through a core of length ⟦L⟧ and area ⟦A⟧ and measure the rate and pressure drop:</p>
+    <div class="eq" data-sheet="Core permeability"><span class="cap">Laboratory permeability</span>⟪k=\frac{Q\mu L}{A\,\Delta p}⟫</div>
+    <p>A routine plug is 1.5 in. across and 2 in. long. Horizontal and vertical plugs give ⟦k_h⟧ and ⟦k_v⟧. Liquids are simple, but fresh water can swell clays and cut permeability, so the test fluid must be compatible with the rock. That is why gas is often used, and gas comes with its own physics.</p>
+    <h3>Gas slippage: the Klinkenberg effect</h3>
+    <p>Liquids stick to the pore wall (no slip). Gas molecules travel far between collisions, and at low pressure the mean free path becomes comparable to the pore throat. They then slip along the wall, which adds flow beyond the viscous prediction and makes a gas permeability read <i>high</i>. Klinkenberg measured gas permeability at several mean pressures and found that it is linear in ⟦1/p_m⟧:</p>
+    <div class="eq" data-sheet="Klinkenberg"><span class="cap">Klinkenberg relation</span>⟪k_g=k_L\left(1+\frac{b_K}{p_m}\right),\qquad p_m\approx\frac{p_{in}+p_{out}}{2}⟫</div>
+    <p>Extrapolating the straight line to ⟦1/p_m\to0⟧ (infinite pressure, no slip) gives ⟦k_L⟧, the equivalent liquid permeability. The slope divided by the intercept gives the slip factor ⟦b_K⟧, which depends on both the gas and the pore size. Lighter molecules, such as hydrogen, slip more than heavier ones, so the lines fan out but share one intercept.</p>
+    <figure class="fig sm"><img src="{{IMG:klink}}" alt="Klinkenberg plot of apparent gas permeability against reciprocal mean pressure for CO2, N2 and H2, with a dashed liquid line" loading="lazy"><figcaption><b>Figure 3.</b> A Klinkenberg plot: apparent permeability versus 1/p<sub>m</sub> for CO₂, N₂ and H₂ and a liquid (dashed). For one rock, every gas line extrapolates to the same ⟦k_L⟧, and lighter gases have steeper slopes. Illustrative figure.</figcaption></figure>
+  </div>
+  <div class="lab" id="lab3"></div>
+  <div class="prose">
+    <p>The lab data are a laboratory data set: three series (labelled A, B and C, six pressures each) of gas permeability in m² against 1/p<sub>m</sub> in 1/Pa. The straight-line fits are computed live in your browser. The intercepts are ⟦k_L=1.63,\;3.08\;\text{and}\;3.72\times10^{-20}⟧ m² (about 16.5, 31 and 38 nD) and the slip factors are 1.2 to 1.9 MPa, about 170 to 270 psi. The three series are three different cores, so they have different intercepts, and the lowest-permeability core has the largest slip factor, as theory predicts: narrower throats mean more slip. In tight rock ⟦b_K\gg p_m⟧ at low pressure, so the uncorrected gas result can exceed the liquid permeability several-fold. For shale, "Klinkenberg corrected" can be the difference between a good and a bad well.</p>
+    <figure class="fig sm"><img src="{{IMG:klj}}" alt="A Klinkenberg plot from the literature with several lines" loading="lazy"><figcaption><b>Figure 4.</b> A Klinkenberg plot from the literature.</figcaption></figure>
+    <h3>Non-Darcy flow: the Forchheimer equation</h3>
+    <p>At high velocity, inertial losses as the fluid accelerates through tortuous pores add a second term to the pressure gradient:</p>
+    <div class="eq" data-sheet="Forchheimer equation"><span class="cap">Forchheimer</span>⟪-\nabla p=\frac{\mu}{k}\,\mathbf u+\beta\rho\,|\mathbf u|\,\mathbf u⟫</div>
+    <p>Here ⟦\beta⟧ is the non-Darcy coefficient. The quadratic term matters in high-permeability rock, in fractures and in the near-wellbore region of high-rate gas wells. Defining an apparent permeability by ⟦-\nabla p=\mu\,u/k_{app}⟧ gives</p>
+    <div class="eq">⟪\frac1{k_{app}}=\frac1k+\beta\,\frac{\rho}{\mu}\,|u|⟫</div>
+    <p>A plot of ⟦1/k_{app}⟧ against ⟦\rho|u|/\mu⟧ is a straight line with intercept ⟦1/k⟧ and slope ⟦\beta⟧. Use it with multi-rate data to find both. Some data sets show ⟦\beta⟧ varying with flow regime, so treat the constant-⟦\beta⟧ line as a good first model and not as a law.</p>
+  </div>
+  <div class="lab" id="lab4"></div>
+  <div class="prose">
+    </div>
+  <div data-deriv="dForch"></div>
+  <div class="prose">
+    <h3>Overburden and clay</h3>
+    <p>A core removed from the ground loses its confining stress and expands. Re-imposing overburden pressure in the lab can reduce permeability by as much as 60% in unconsolidated or compressible rock. Surface-condition core permeabilities therefore tend to overestimate in-situ values, and empirical or direct stress corrections are needed. The reverse process, permeability loss as the pore pressure falls and the effective stress rises, is why Module 5 matters to production forecasts.</p>
+    <p>Clay-bearing rock presents a second hazard. Fresh water swells some clays and blocks pores, and the effect depends on salinity and is partly reversible by flushing with brine. Test with representative brine.</p>
+    <p><b>Error sources</b> to keep in your head: non-representative core, damage from cutting, cleaning or drying, residual fluid, flow regime (laminar, slip or turbulent) and incomplete stress correction. For high-confidence data use multi-rate tests and the Klinkenberg correction, especially for tight gas.</p>
+  </div>
+  <div data-check="m3q1 m3n1 m3q2 m3n2 m3q3 m3n3 m3q4 m3s" class="checks"></div>
+  <div data-review="m3"></div>
+</section>
+
+<!-- ================= M4 ================= -->
+<section class="mod" id="m4" data-nav="Permeability anisotropy">
+  <p class="mod-meta">Module 4 · about 50 min</p>
+  <h2>Permeability anisotropy and drainage geometry</h2>
+  <p class="goal">How directional permeability reshapes the drainage area, and how one coordinate transformation turns an anisotropic problem into an isotropic one.</p>
+  <div class="prose">
+    <p>Layering, aligned natural fractures, stress history and diagenesis make permeability directional. If the principal axes line up with the coordinate axes, the 2D permeability tensor is diagonal:</p>
+    <div class="eq">⟪\mathbf K=\begin{bmatrix}k_x&0\\0&k_y\end{bmatrix}⟫</div>
+    <p>The flow equation in an anisotropic medium has different coefficients on the two second derivatives, and that kills the symmetry that makes the radial solutions possible. The cure is to stretch the coordinates until the medium looks isotropic. Define the <b>geometric-mean permeability</b> ⟦\bar k=\sqrt{k_xk_y}⟧ and rescale:</p>
+    <div class="eq" data-sheet="Anisotropy transformation"><span class="cap">Coordinate transformation</span>⟪x'=x\left(\frac{\bar k}{k_x}\right)^{1/2}=x\left(\frac{k_y}{k_x}\right)^{1/4},\qquad y'=y\left(\frac{\bar k}{k_y}\right)^{1/2}=y\left(\frac{k_x}{k_y}\right)^{1/4}⟫</div>
+    <p>In the primed coordinates every direction has permeability ⟦\bar k⟧, so a well that produced an elliptical drainage area in real space produces a circle in transformed space. The stretching is physical: the high-permeability direction is <i>shortened</i> by the transformation. (In the lab, a flow that moves easily along ⟦x⟧ needs fewer transformed units to cover the same real distance.) The area is preserved, since ⟦x'y'=xy⟧.</p>
+    </div>
+  <div data-deriv="dAniso"></div>
+  <div class="prose">
+    <h3>The effective wellbore radius</h3>
+    <p>A circular well in real space becomes an ellipse in transformed space. Treating it as a circle needs an effective radius:</p>
+    <div class="eq" data-sheet="Effective wellbore radius"><span class="cap">Effective wellbore radius</span>⟪r_w'=r_w\cdot\frac12\left[\left(\frac{k_x}{k_y}\right)^{1/4}+\left(\frac{k_y}{k_x}\right)^{1/4}\right]⟫</div>
+    <p>The bracket is never smaller than 1 (it equals 1 only for ⟦k_x=k_y⟧), so anisotropy always <i>raises</i> the effective radius used in isotropic solutions. For ⟦k_x/k_y=100⟧ the factor is only about 1.7, so the correction matters less than most people expect.</p>
+    <h3>Three dimensions</h3>
+    <p>With a vertical permeability the same trick works with a cube root, ⟦\bar k=(k_xk_yk_z)^{1/3}⟧, and each coordinate is scaled by ⟦(\bar k/k_i)^{1/2}⟧: for example, ⟦x'=x\,(k_yk_z/k_x^2)^{1/6}⟧. It turns ellipsoids into spheres, which is helpful for vertical wells, hydraulic fractures and pressure transients in layered rock.</p>
+    <h3>What it means for a horizontal well</h3>
+    <p>A horizontal well of physical length ⟦L⟧ lying along direction ⟦i⟧ behaves like a well of effective length</p>
+    <div class="eq" data-sheet="Effective well length"><span class="cap">Effective horizontal-well length</span>⟪L_i'=L\left(\frac{\bar k}{k_i}\right)^{1/2}⟫</div>
+    <p>Example: natural fractures open along ⟦x⟧, with ⟦k_x=10⟧ and ⟦k_y=0.1⟧ mD, so ⟦\bar k=1⟧ mD. A 5,000 ft well drilled <i>parallel</i> to the fractures (along ⟦x⟧) has ⟦L'=5000/\sqrt{10}=1{,}581⟧ ft. The same well drilled <i>normal</i> to them (along ⟦y⟧) has ⟦L'=5000\sqrt{10}=15{,}811⟧ ft. A well that crosses the fractures sees ten times more effective length. That is why horizontal wells in fractured or stress-aligned reservoirs are drilled perpendicular to the dominant permeability direction. The same logic applies to hydraulic fractures: fractures that run in the low-permeability direction need more half-length to achieve the same productivity.</p>
+  </div>
+  <div class="lab" id="lab5"></div>
+  <div class="supp"><span class="tag s">Supplementary</span>These formulas assume the permeability axes are aligned with the coordinates and that the medium is homogeneous. Rotating axes need the full tensor, and heterogeneous media need numerical simulation. The transformation shows why <i>ratios</i> of permeability, not absolute values, control the shape of the drainage area, and why the geometric mean is the right "average" for a rescaled isotropic problem.</div>
+  <div data-check="m4q1 m4n1 m4n2 m4q2 m4n3 m4s" class="checks"></div>
+  <div data-review="m4"></div>
+</section>

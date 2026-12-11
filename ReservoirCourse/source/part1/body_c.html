@@ -1,0 +1,204 @@
+
+<!-- ================= M9 ================= -->
+<section class="mod" id="m9" data-nav="Natural gas PVT properties">
+  <p class="mod-meta">Module 9 · about 90 min</p>
+  <h2>Natural gas: real-gas behavior and PVT properties</h2>
+  <p class="goal">From the ideal-gas law to the z-factor, and then every gas property you need: pseudocritical constants, density, formation volume factor, compressibility and viscosity.</p>
+  <div class="prose">
+    <p>Oil and water are nearly incompressible, so flow models can often treat their compressibility as small. Gas is not: its volume changes by a factor of a hundred or more between reservoir and surface, and at high rates inertial (non-Darcy) effects matter too. So gas needs careful treatment.</p>
+    <h3>From ideal to real</h3>
+    <p>The ideal-gas law ⟦pV=nRT⟧ treats molecules as points with no interaction. It works at low pressure. It fails at reservoir pressure, and van der Waals' equation was an early attempt to fix it:</p>
+    <div class="eq" data-sheet="van der Waals"><span class="cap">van der Waals equation (molar volume ⟦v⟧)</span>⟪p=\frac{RT}{v-b}-\frac{a}{v^2}⟫</div>
+    <p>The ⟦b⟧ term is the volume the molecules themselves occupy (repulsion at short range), and the ⟦a/v^2⟧ term is the intermolecular attraction. It predicts behavior near the critical point surprisingly well, and it is the ancestor of every cubic EOS in Module 8. The lab below uses a data table (pressures calculated from the ideal and van der Waals equations at ⟦T=624.7⟧ °R) and refits ⟦a⟧ and ⟦b⟧ so that you can see what each term does: at moderate pressure attraction wins (⟦z<1⟧, so the gas is more compressible than ideal), and at high pressure the finite molecular size wins (⟦z>1⟧, so it is harder to compress).</p>
+    <p>Reservoir engineers instead keep the simple form and put all the non-ideality into one number, the <b>z-factor</b> (also called the real-gas deviation factor, and sometimes "supercompressibility", a name best avoided because another quantity is named that):</p>
+    <div class="eq" data-sheet="Real-gas law"><span class="cap">Real-gas equation of state</span>⟪pV=z\,nRT,\qquad R=10.7316\ \frac{\text{psia·ft}^3}{\text{lbmol·°R}}⟫</div>
+  </div>
+  <div class="lab" id="lab10"></div>
+  <div class="prose">
+    <h3>Gas specific gravity and pseudocritical properties</h3>
+    <p>The gas specific gravity is ⟦\gamma_g=\bar M/28.97⟧. Gas z-factors follow the <b>law of corresponding states</b>: gases at the same reduced pressure and temperature, ⟦p_r=p/p_{pc}⟧ and ⟦T_r=T/T_{pc}⟧, have the same z. So all you need is the pseudocritical pressure and temperature of the mixture. There are three routes:</p>
+    <ol>
+      <li><b>From gas gravity</b> (least accurate): Standing, ⟦p_{pc}=706-51.7\gamma_g-11.1\gamma_g^2⟧ psia and ⟦T_{pc}=187+330\gamma_g-71.5\gamma_g^2⟧ °R; Sutton and Elsharkawy are widely used alternatives.</li>
+      <li><b>From composition with a mixing rule</b>. Kay's rule is a mole-fraction average: ⟦T_{pc}=\sum y_iT_{ci}⟧, ⟦p_{pc}=\sum y_ip_{ci}⟧. The Stewart–Burkhardt–Voo (SBV) rule is more accurate for gases with heavier or dissimilar components. With ⟦J=\tfrac13\sum y_i(T_c/p_c)_i+\tfrac23\left[\sum y_i(T_c/p_c)_i^{1/2}\right]^2⟧ and ⟦K=\sum y_iT_{ci}/p_{ci}^{1/2}⟧, you obtain ⟦T_{pc}=K^2/J⟧ and ⟦p_{pc}=T_{pc}/J⟧.</li>
+      <li><b>Adjustments</b> for acid gases and nitrogen: Wichert–Aziz shifts the pseudocriticals for CO₂ and H₂S by ⟦\epsilon=120(A^{0.9}-A^{1.6})+15(B^{0.5}-B^4)⟧, where ⟦A=y_{CO_2}+y_{H_2S}⟧ and ⟦B=y_{H_2S}⟧. Carr–Kobayashi–Burrows uses linear corrections: ⟦\Delta T_{pc}=-80y_{CO_2}+130y_{H_2S}-250y_{N_2}⟧ and ⟦\Delta p_{pc}=+440y_{CO_2}+600y_{H_2S}-170y_{N_2}⟧.</li>
+    </ol>
+    <p>If the gas contains heptanes-plus, characterize the plus fraction and use Matthews–Roland–Katz-type corrections for its critical properties. Whatever you choose, <i>document it</i>: z-factors from different pseudocritical sets can differ by several percent.</p>
+  </div>
+  <div class="lab" id="lab11"></div>
+  <div class="prose">
+    <h3>The z-factor</h3>
+    <p>Given ⟦p_r⟧ and ⟦T_r⟧, z comes from the Standing–Katz chart or, in code, from a correlation. The two most used are <b>Hall–Yarborough</b> (an implicit equation solved by Newton's method, which is what the labs use) and <b>Dranchuk–Abou-Kassem</b> (an 11-coefficient Benedict–Webb–Rubin-style equation). Others (for example Kareem, Iwalewa and Al-Marhoun) give linearized alternatives. Typical shape at fixed reduced temperature: z falls from 1 at low pressure to a minimum near ⟦p_r=1\text{ to }3⟧ and then rises above 1 at high pressure.</p>
+    <h3>Density, formation volume factor, compressibility, viscosity</h3>
+    <p><b>Density</b> follows from the real-gas law with ⟦M=28.97\gamma_g⟧:</p>
+    <div class="eq" data-sheet="Gas density"><span class="cap">Gas density</span>⟪\rho_g=\frac{pM}{zRT}=\frac{28.97\,\gamma_g\,p}{z\,R\,T}⟫</div>
+    <p>The <b>formation volume factor</b> is reservoir volume divided by standard volume, ⟦B_g=V_{res}/V_{sc}⟧. In field units, with ⟦T⟧ in °R and ⟦p⟧ in psia (standard conditions 14.7 psia and 60 °F):</p>
+    <div class="eq" data-sheet="Gas formation volume factor"><span class="cap">Gas formation volume factor</span>⟪B_g=0.02829\,\frac{zT}{p}\ \frac{\text{ft}^3}{\text{scf}}=0.00504\,\frac{zT}{p}\ \frac{\text{RB}}{\text{scf}}⟫</div>
+    </div>
+  <div data-deriv="dBg"></div>
+  <div class="prose">
+    <p>The <b>isothermal compressibility</b> of a real gas is</p>
+    <div class="eq" data-sheet="Gas compressibility"><span class="cap">Gas compressibility</span>⟪c_g=\frac1p-\frac1z\left(\frac{\partial z}{\partial p}\right)_T⟫</div>
+    <p>At low pressure ⟦z\approx1⟧ and ⟦\partial z/\partial p\approx0⟧, so ⟦c_g\approx1/p⟧: a gas at 1,000 psia has ⟦c_g\approx10^{-3}⟧ psi⁻¹, about a hundred times a liquid. At high pressure, where z rises with p, the second term makes ⟦c_g⟧ <i>smaller</i> than ⟦1/p⟧.</p>
+    <p><b>Viscosity</b> comes from Lee, Gonzalez and Eakin, ⟦\mu_g=10^{-4}K\exp(X\rho^Y)⟧ with ρ in g/cm³, ⟦K=(9.4+0.02M)T^{1.5}/(209+19M+T)⟧, ⟦X=3.5+986/T+0.01M⟧ and ⟦Y=2.4-0.2X⟧. Gas viscosity <i>rises</i> with temperature at low pressure (more molecular collisions transfer momentum) and with pressure at high pressure (liquid-like). That is the opposite of the trend for liquids, which is why gas lacks a single "viscosity rule of thumb".</p>
+    <p>The gas gradient and density example of Module 6 used the same machinery. Here is the pair of calculations for one gas condition:</p>
+  </div>
+  <div class="lab" id="lab12"></div>
+  <div data-check="m9q1 m9n1 m9q2 m9n2 m9q3 m9q4 m9n3 m9s" class="checks"></div>
+  <div data-review="m9"></div>
+  <div class="supp"><span class="tag s">Supplementary</span>The labs use the Hall–Yarborough z-factor with Sutton pseudocriticals for the gas-gravity route, and the published Standing, Elsharkawy, Wichert–Aziz and Carr–Kobayashi–Burrows forms exactly as written above.</div>
+</section>
+
+<!-- ================= M10 ================= -->
+<section class="mod" id="m10" data-nav="Heating values, wet gas, gas and liquids">
+  <p class="mod-meta">Module 10 · about 70 min</p>
+  <h2>Heating values, wet gas and a gas-and-liquids stream</h2>
+  <p class="goal">What a Btu really is, why wet gas needs reconstruction from separator data, and how composition becomes revenue.</p>
+  <div class="prose">
+    <h3>Heating values</h3>
+    <p>The <b>higher heating value</b> (HHV, gross calorific value) is the heat released by complete combustion with the product water condensed to liquid. The <b>lower heating value</b> (LHV, net) leaves the water as vapor, so it is smaller by the latent heat: ⟦\mathrm{LHV}=\mathrm{HHV}-n_{H_2O}\Delta h_{vap}⟧. For natural gas, HHV/LHV is about 1.10 to 1.11 (methane about 10%, hydrogen about 15%), and the gap shrinks as the hydrogen-to-carbon ratio falls.</p>
+    <p>Which one is used depends on the market. North American pipelines bill on HHV, with a therm equal to 100,000 Btu and a dekatherm (Dth) equal to 10 therms, which is 1 MMBtu. European trading uses €/MWh with either gross or net values defined in the network code, and emission inventories often use LHV. The conversion matters: a 95% HHV boiler efficiency is about 105% on an LHV basis, which looks impossible until you notice the different basis.</p>
+    <p>For a gas mixture, the heating value per unit volume is the mole-fraction-weighted sum of component values, much like Kay's rule. A related quantity, the <b>Wobbe index</b> ⟦W=\text{CV}/\sqrt{\gamma_g}⟧ (calorific value per volume divided by the square root of relative density), governs whether two gases are interchangeable in a burner at fixed pressure drop. Diluting with CO₂ or N₂ lowers both CV and W. Blending hydrogen widens the HHV–LHV gap and shifts W.</p>
+    <p>A contract that does not say <i>HHV or LHV, reference temperature, dry or wet, base pressure, and the determination method</i> is incomplete. Small differences in any one propagate directly into settlement energy.</p>
+    <h3>Wet gas</h3>
+    <p>A <b>wet gas</b> stays single-phase in the reservoir (no retrograde condensation), yet its composition is rich enough to condense liquid at the surface. A <b>gas condensate</b>, by contrast, crosses the dew point <i>in the reservoir</i>. The engineering challenge with wet gas is that surface separator gas is leaner than the reservoir gas, because the heavy ends dropped into the liquid. Using separator-gas gravity alone would underestimate the richness of the reservoir gas, and with it the pseudocriticals, the z-factor, and the gas in place.</p>
+    <p><b>Gold's correlation</b> reconstructs the reservoir-gas gravity by adding back the gas equivalent of the liquids:</p>
+    <div class="eq" data-sheet="Gold: reservoir gas gravity"><span class="cap">Reservoir gas gravity from separator data</span>⟪\gamma_{gR}=\frac{R_{SP1}\gamma_1+4602\,\gamma_o+G_{pa}}{R_{SP1}+V_{eq}}⟫</div>
+    <p>Here ⟦R_{SP1}⟧ is the primary-separator GOR (scf/STB), ⟦\gamma_1⟧ the separator gas gravity, ⟦\gamma_o⟧ the stock-tank oil gravity, ⟦G_{pa}⟧ the extra gas from the downstream stages and ⟦V_{eq}⟧ the equivalent gas volume of the liquids. Both ⟦V_{eq}⟧ and ⟦G_{pa}⟧ are power-law functions of the separator pressure, ⟦\gamma_1⟧, the stock-tank gravity in °API and the separator temperatures, with one more temperature for three stages than for two. The wet-gas formation volume factor is the reservoir volume needed per stock-tank barrel:</p>
+    <div class="eq" data-sheet="Wet-gas formation volume factor"><span class="cap">Wet-gas formation volume factor (RB/STB)</span>⟪B_{wg}=\frac{0.00502\,z\,(R_{SP1}+V_{eq})\,T}{p}⟫</div>
+    <p>It agrees with laboratory values to within about 6% for wet gases with low non-hydrocarbon content. The lab does not evaluate Gold's equation numerically; it shows the structure and the sensitivity to ⟦V_{eq}⟧ in the formation volume factor, which is the part you can compute from the equations above.</p>
+    <h3>The gas-and-liquids problem</h3>
+    <p>A natural gas stream is produced from a well, treated at a production facility where heptanes-plus (C₇₊) is removed as lease condensate, gathered to a plant (with a 1.25% loss in the gathering system), stripped of its propane-through-hexane liquids and its non-hydrocarbon gases, and sold as methane and ethane. The feed composition, component data and prices are listed in the tables above. The plant recovers 100% of C₃ to C₆, to remove 100% of CO₂ and N₂, and to have no fuel loss. The prices are $3.19/MMBtu for gas, $32.55/bbl for propane, $40.51/bbl for butanes, $41.55/bbl for pentanes plus and $44/bbl for C₇₊, all on a per-MMscf-of-produced-gas basis. The lab lets you change the gathering loss, the gas price and the NGL price multiplier before you reveal the worked solution.</p>
+  </div>
+  <div class="lab" id="lab13"></div>
+  <div data-worked="wGL"></div>
+  <div data-check="m10q1 m10n1 m10q2 m10n2 m10q3 m10q4 m10s" class="checks"></div>
+  <div data-review="m10"></div>
+</section>
+
+<!-- ================= M11 ================= -->
+<section class="mod" id="m11" data-nav="Oil and water properties">
+  <p class="mod-meta">Module 11 · about 90 min</p>
+  <h2>Crude oil and water: PVT properties and total compressibility</h2>
+  <p class="goal">Dissolved gas, bubble point, formation volume factor, compressibility, viscosity and density of oil, the same for water, and then the total compressibility that ties every material-balance and well-test calculation together.</p>
+  <div class="prose">
+    <h3>What crude oil is</h3>
+    <p>Crude oil is a mixture of hundreds of hydrocarbons: <b>paraffins</b> (saturated chains, low density), <b>naphthenes</b> (saturated rings), <b>aromatics</b> (benzene-ring compounds, higher density) and the heavy polar <b>resins and asphaltenes</b>. Asphalt (bitumen) is the heavy residue. Composition sets density, viscosity, gas content and also refinery value: light, sweet crude is worth more than heavy, sour crude because it gives more of the high-value products. Geochemical fingerprints (biomarkers) identify the source rock and help show whether two oils share a source.</p>
+    <h3>Dissolved gas and the bubble point</h3>
+    <p>The <b>solution gas–oil ratio</b> ⟦R_s⟧ (scf/STB) is the gas dissolved in the oil at a given pressure and temperature. It rises with pressure until the <b>bubble point</b> ⟦p_b⟧, where the first bubble of gas forms, and above ⟦p_b⟧ it is constant at its initial value ⟦R_{si}⟧. The bubble point is then the pressure at which ⟦R_s(p)=R_{si}⟧. Because the pressure at which the oil <i>starts</i> to release gas is where production behavior changes (a rising GOR, falling oil mobility), ⟦p_b⟧ is one of the most important numbers in a PVT report.</p>
+    <h3>Formation volume factor</h3>
+    <p>⟦B_o=V_{res,oil}/V_{STB}⟧ is the volume of oil (with its dissolved gas) at reservoir conditions per barrel of stock-tank oil after the gas is flashed off. It is always greater than 1. It rises with pressure up to ⟦p_b⟧ because more gas dissolves and swells the oil, then falls above ⟦p_b⟧ as the oil is compressed.</p>
+    <figure class="fig sm"><img src="{{IMG:rs}}" alt="Three correlations for solution gas-oil ratio versus pressure" loading="lazy"><figcaption><b>Figure 8.</b> Solution GOR versus pressure from three correlations for the example crude (32 °API, T = 237 °F, initial R<sub>s</sub> = 355 scf/STB).</figcaption></figure>
+    <figure class="fig sm"><img src="{{IMG:fvf}}" alt="Three correlations for oil formation volume factor versus pressure" loading="lazy"><figcaption><b>Figure 9.</b> Oil formation volume factor for the same crude from the same three correlations.</figcaption></figure>
+    <h3>Correlations in field units</h3>
+    <p>Dozens exist. Three are used here, all with ⟦p,p_b⟧ in psia, ⟦T⟧ in °F, ⟦R_s⟧ in scf/STB and ⟦\gamma_g⟧ the specific gravity of the dissolved gas. It is observed that <b>Glasø tends to underestimate and Standing to overestimate</b> ⟦R_s⟧ and ⟦B_o⟧. Standing (California oils):</p>
+    <div class="eq" data-sheet="Standing correlations"><span class="cap">Standing</span>⟪R_s=\gamma_g\left[\left(\frac{p}{18.2}+1.4\right)10^{\,0.0125\,\mathrm{API}-0.00091\,T}\right]^{1/0.83},\qquad B_o=0.9759+0.000120\left[R_s\sqrt{\gamma_g/\gamma_o}+1.25\,T\right]^{1.2}⟫</div>
+    <p>Vasquez–Beggs uses different coefficients above and below 30 °API: ⟦R_s=C_1\gamma_gp^{C_2}\exp\!\left[C_3\,\mathrm{API}/(T+459.67)\right]⟧ and ⟦B_o=1+C_4R_s+(T-60)(\mathrm{API}/\gamma_g)(C_5+C_6R_s)⟧. Glasø's relations work from a log-polynomial in a correlating number ⟦R_s^{*}=(R_s/\gamma_g)^{0.816}T^{0.172}/\mathrm{API}^{0.989}⟧ for ⟦p_b⟧ and ⟦B_o=1+10^{A}⟧ for the volume factor. Document whether ⟦\gamma_g⟧ is the solution-gas or the separator-gas gravity, because Vasquez–Beggs was built on the second and the difference is significant.</p>
+    <p><b>Inputs.</b> The lab uses the standard published coefficients. The example crude is 32.0 °API at 237 °F with an initial R<sub>s</sub> of 355 scf/STB and a gas gravity of 0.895. The curves are illustrative.</p>
+  </div>
+  <div class="lab" id="lab14"></div>
+  <div class="prose">
+    <h3>Oil compressibility</h3>
+    <p>⟦c_o=-\tfrac1{V}\left(\partial V/\partial p\right)_{T,N}=-\tfrac1{B_o}\left(\partial B_o/\partial p\right)_{T,N}⟧. If ⟦c_o⟧ is constant above ⟦p_b⟧, integrating gives</p>
+    <div class="eq" data-sheet="Undersaturated oil Bo"><span class="cap">Undersaturated oil (⟦p>p_b⟧)</span>⟪B_o(p)=B_{ob}\exp\left[-c_o\,(p-p_b)\right]⟫</div>
+    <p>Typical values above the bubble point are 10⁻⁵ to 10⁻⁴ psi⁻¹. The compressibility is not constant: it is lowest far above ⟦p_b⟧ and climbs sharply as pressure approaches it. Below ⟦p_b⟧, the compressibility of the liquid plus the shrinkage as gas leaves must be counted. Vasquez and Beggs give, for ⟦p>p_b⟧:</p>
+    <div class="eq" data-sheet="Vasquez–Beggs oil compressibility"><span class="cap">Undersaturated oil compressibility</span>⟪c_o=\frac{-1433+5R_s+17.2\,T-1180\,\gamma_{gs}+12.61\,\mathrm{API}}{10^{5}\,p}⟫</div>
+    <div data-deriv="dCo"></div>
+    <h3>Oil viscosity</h3>
+    <p>Viscosity goes through three stages. <b>Dead oil</b> (no dissolved gas) is the Beggs–Robinson ⟦\mu_{od}=10^X-1⟧ with ⟦X=T^{-1.163}\exp(13.108-6.591/\gamma_o)⟧, falling steeply with temperature. <b>Saturated oil</b> at ⟦p\le p_b⟧ has dissolved gas that thins it: ⟦\mu_{ob}=10.715\,(R_s+100)^{-0.515}\mu_{od}^{\,5.44(R_s+150)^{-0.338}}⟧. <b>Undersaturated oil</b> at ⟦p>p_b⟧ keeps its dissolved gas, and thickens modestly with pressure as compression packs the molecules closer: ⟦\mu_o=\mu_{ob}(p/p_b)^m⟧ with ⟦m⟧ often 0.2 to 0.3 for light oils. So the viscosity has a <b>minimum at the bubble point</b>.</p>
+    <h3>Oil density</h3>
+    <p>At reservoir conditions the density is the mass of oil plus the gas dissolved in it, over its volume:</p>
+    <div class="eq" data-sheet="Reservoir oil density"><span class="cap">In-situ oil density (lbm/ft³)</span>⟪\rho_o=\frac{350.44\,\gamma_o+0.0764\,R_s\,\gamma_g}{5.615\,B_o}⟫</div>
+    <p>The 350.44 is the mass of a stock-tank barrel of water (5.615 ft³ × 62.4 lbm/ft³) and 0.0764 is the mass of one scf of air. Despite more dissolved gas, the density of oil <i>falls</i> as pressure rises toward ⟦p_b⟧ (swelling beats added mass), and it rises above ⟦p_b⟧ as the oil compresses.</p>
+    <h3>Water</h3>
+    <p>Reservoir brine is nearly incompressible, but its compressibility is significant for material balance in aquifers. It increases with dissolved gas, falls with salinity, and rises with temperature. The Osif correlation (for brine with dissolved salt, ⟦C⟧ in g/L NaCl) is ⟦c_w=1/(7.033p+541.5C-537T+403.3\times10^3)⟧ psi⁻¹, and the Meehan correlations add a dissolved-gas correction of the form ⟦c_w=c_{w,0}(1+8.9\times10^{-3}R_{sw})⟧. The formation volume factor ⟦B_w⟧ is close to 1 (typically 1.0 to 1.05) and depends on pressure, temperature and salinity. The water viscosity from the Meehan correlations decreases with temperature and rises with salinity and a little with pressure. The lab shows trends for ⟦B_w⟧ and ⟦\mu_w⟧ with a simple model and uses full correlations only for compressibility.</p>
+    <h3>Total compressibility</h3>
+    <p>When several phases share the pore space, the effective compressibility of the system, including the rock, is the saturation-weighted sum:</p>
+    <div class="eq" data-sheet="Total compressibility"><span class="cap">Total compressibility</span>⟪c_t=c_r+S_oc_o+S_gc_g+S_wc_w⟫</div>
+    <p>It sets how much fluid is expelled per psi of pressure drop, so it controls well-test diffusivity ⟦\eta=k/(\phi\mu c_t)⟧ and material-balance drive. With free gas present ⟦S_gc_g⟧ usually dominates by an order of magnitude. When the gas is dissolved (oil above ⟦p_b⟧), ⟦c_t⟧ is a few ⟦10^{-5}⟧ psi⁻¹ and the rock and water are of similar importance to the oil. Below ⟦p_b⟧, "oil compressibility" must include the gas coming out of solution, as in the Martin–Ramey form, which is why a naive ⟦c_o⟧ understates ⟦c_t⟧ in the two-phase region.</p>
+  </div>
+  <div class="lab" id="lab15"></div>
+  <div data-check="m11q1 m11n1 m11q2 m11n2 m11q3 m11n3 m11q4 m11q5 m11s" class="checks"></div>
+  <div data-review="m11"></div>
+</section>
+
+<!-- ================= M12 ================= -->
+<section class="mod" id="m12" data-nav="PVT laboratory measurements">
+  <p class="mod-meta">Module 12 · about 75 min</p>
+  <h2>PVT measurements for oil and gas reservoirs</h2>
+  <p class="goal">What each PVT test measures, how to turn differential-liberation data into the stock-tank basis, how miscibility is tested, and how to get a sample that deserves analysis.</p>
+  <div class="prose">
+    <p>A PVT laboratory program serves three purposes: to characterize phase behavior during depletion, to quantify fluid volumes and properties at surface separation conditions, and to evaluate fluid interactions with injection gases. A report opens with a cover sheet (formation, well, sampling depth and conditions, handling), because the interpretation depends on those details, especially if separator samples were recombined.</p>
+    <table class="t"><thead><tr><th>Fluid</th><th>Standard program</th></tr></thead><tbody>
+     <tr><td>Black oil</td><td>Recombined composition to C₇₊, CCE, DLE, multistage separation</td></tr>
+     <tr><td>Gas condensate</td><td>Recombined composition to C₇₊, CCE, CVD (with optional separator tests and TBP distillation)</td></tr>
+    </tbody></table>
+    <h3>Constant composition expansion (CCE)</h3>
+    <p>A known mass of fluid at reservoir temperature sits in a PVT cell (visual or blind) and is first pressurized above reservoir pressure to ensure one phase. Pressure is then reduced in steps with no fluid removed, so composition is constant, and the total volume is recorded at each step. The cell is agitated at each step. Without it the fluid can stay single-phase below its true bubble point (supersaturation), under-reading ⟦p_b⟧ by 50 to 100 psi. Results are the bubble point (or dew point), the bubble-point density, the undersaturated compressibility ⟦c_o⟧ and the <b>relative volume</b> ⟦V_{rt}=V_t/V_{ob}⟧. Above ⟦p_b⟧, ⟦c_o=-\tfrac1{V_{rt}}\partial V_{rt}/\partial p⟧ comes from a quadratic fit. Below, the two-phase volumes are smoothed with the <b>Y-function</b>:</p>
+    <div class="eq" data-sheet="Y-function"><span class="cap">Y-function (below ⟦p_b⟧)</span>⟪Y=\frac{p_b-p}{p\,(V_{rt}-1)}⟫</div>
+    <p>Y is expected to be linear in pressure, so a straight-line fit through the middle points identifies and smooths inconsistent data at low pressure.</p>
+    <h3>Differential liberation expansion (DLE)</h3>
+    <p>Here gas is <i>removed</i> at each pressure step. The oil starts at ⟦p_b⟧ in a blind cell, pressure is lowered in 10 to 15 steps down to atmospheric, and at each stage the cell is agitated, the evolved gas is expelled at constant pressure (and its volume, moles and gravity recorded), and the remaining oil volume is measured. The last step gives the residual oil volume ⟦V_{or}⟧ and gravity ⟦\gamma_{or}⟧, which are the reference for everything else:</p>
+    <div class="eq" data-sheet="DLE properties">⟪R_{sd}^{(k)}=\frac{\sum_{j>k}379.5\,\Delta n_{g,j}}{V_{or}},\qquad B_{od}^{(k)}=\frac{V_{o,k}}{V_{or}},\qquad z_k=\frac{p_kV_{g,k}}{n_{g,k}RT}⟫</div>
+    <div class="eq">⟪\rho_o^{(k)}=\frac{350.44\,\gamma_{or}+0.0764\sum_{j>k}\Delta R_{sd}^{(j)}\gamma_{g,j}}{5.615\,B_{od}^{(k)}}⟫</div>
+    <p>The values are <i>differential</i>, referenced to the residual oil at atmospheric pressure and 60 °F. A real reservoir oil goes through separators, so the engineering ⟦R_s⟧ and ⟦B_o⟧ must be referred to the <b>stock-tank oil</b>. The conversion uses the bubble-point values from the separator test (⟦R_{sb}⟧ and ⟦B_{ob}⟧) and the differential values at ⟦p_b⟧:</p>
+    <div class="eq" data-sheet="DLE to stock-tank basis"><span class="cap">Differential to stock-tank conversion</span>⟪R_s=R_{sb}-\left(R_{sd,b}-R_{sd}\right)\frac{B_{ob}}{B_{odb}},\qquad B_o=B_{od}\,\frac{B_{ob}}{B_{odb}}⟫</div>
+    <p>These are approximations. The rigorous alternative (Dodson) flashes each equilibrium oil stage through a multistage separator, which is accurate and costly. Be careful with how residual oil is reported, because the residual oil density has a large impact on ⟦B_{od}⟧.</p>
+  </div>
+  <div class="lab" id="lab16"></div>
+  <div class="prose">
+    <h3>Constant volume depletion (CVD)</h3>
+    <p>For gas condensates and volatile oils. A fixed volume of fluid at its dew point is depressurized in steps, and after each step enough gas is removed to return the cell to the original volume, so the retained volume is constant. CVD gives the dew point, the <b>retrograde liquid dropout curve</b>, z-factors and the changing composition of the produced gas, which gets leaner (more methane and less heavy components), and so condensate and NGL yield fall as the reservoir depletes. The data calibrate an EOS model for compositional simulation and for predicting revaporization.</p>
+    <h3>Separation experiments</h3>
+    <p>A multistage separator (MSS) test passes the fluid through two or three stages at falling pressure <i>and</i> temperature, ending at stock-tank conditions, and measures gas volume, composition and gravity at each stage. It differs from DLE in that both pressure and temperature are set to match the real separators. The ratio of total gas to stock-tank oil gives the GOR and shrinkage. Several tests can search for the separator conditions that maximize stock-tank oil.</p>
+    <h3>Miscibility tests</h3>
+    <p>The <b>swell test</b> adds a measured amount of injection gas (CH₄, N₂ or CO₂) to the oil, mixes it, and measures the saturation pressure and swollen volume. The independent variable is the <b>relative moles injected</b>, ⟦\mathrm{RMI}=F_{inj}/(1-F_{inj})=n_{inj}/n_{orig}⟧, with ⟦F_{inj}=n_{inj}/(n_{inj}+n_{orig})⟧. Plotting saturation pressure against RMI shows how the gas raises the saturation pressure and the swelling, and slope changes or an inflection suggest a change in the type of phase transition. The <b>slimtube test</b> estimates the <b>minimum miscibility pressure</b> (MMP). A 40 to 80 ft coil, 1/4 in. across, packed with 100-mesh sand, is filled with oil above its bubble point and gas is injected at a constant rate against a back-pressure regulator. The test is run at four to six pressures. Recovery rises with pressure and then <b>flattens at about 90% or more at 1.2 pore volumes injected (PVI)</b>, and the MMP is read where it flattens. In EOS simulation of slimtubes, the grid must be refined enough to avoid numerical dispersion.</p>
+  </div>
+  <div class="lab" id="lab17"></div>
+  <div class="prose">
+    <h3>Getting a sample worth analyzing</h3>
+    <p>A <b>representative sample</b> reflects the fluid in the drained volume. The ideal is a single-phase sample at pressures above saturation, so that near-wellbore compositional change is avoided. Methods: <b>bottomhole sampling</b> (undersaturated oils, with a flowing bottomhole pressure above the bubble point), <b>wellhead sampling</b> (single-phase high-pressure wells), <b>separator sampling</b> (saturated oils and gas condensates, with the recombination ratio from the measured rates), <b>isokinetic sampling</b> (to measure liquid carryover in lean condensates) and <b>RFT sampling</b> (small samples at discrete depths for compositional gradients, but subject to mud-filtrate contamination). Clean up the well, then choke back to a low, stable rate. A steady GOR tells you the flow is stable. It does not prove that the sample is representative.</p>
+    <p>Quality checks on arrival: the bubble or dew point should agree with the wellsite value within about 1 to 4%, the separator oil bubble point should match the separator pressure within 1 to 2%, and the gas bottle pressure should match expectation with thermodynamic correction. <b>Gas chromatography</b> (FID for hydrocarbons, TCD for permanent gases, with ethane as the bridge between the two) gives mole fractions. <b>Simulated distillation</b> and <b>true boiling point (TBP)</b> distillation characterize the heavy end for EOS fluid models. A report lists separator conditions, GOR and shrinkage, container and handling, molecular weights and gravities, compositions and chromatograms, and the TBP or SIMDIS data.</p>
+  </div>
+  <div data-check="m12q1 m12n1 m12q2 m12n2 m12q3 m12q4 m12q5 m12s" class="checks"></div>
+  <div data-review="m12"></div>
+</section>
+
+<!-- ================= CUMULATIVE REVIEW ================= -->
+<section class="mod" id="rev" data-nav="Cumulative review">
+  <p class="mod-meta">Review · about 15 min</p>
+  <h2>Cumulative review</h2>
+  <p class="goal">Problems that mix units, porosity, permeability, stress, pressure and fluids, so each idea has to be recalled instead of read.</p>
+  <div data-check="rev1 rev2 rev3 rev4 rev5 rev6 rev7 rev8" class="checks"></div>
+  <div data-review="rev"></div>
+</section>
+
+<!-- ================= WRAP ================= -->
+<section class="mod" id="wrap" data-nav="Wrap-up">
+  <p class="mod-meta">Finish</p>
+  <h2>Wrap-up</h2>
+  <div class="prose"><p>Rate yourself honestly. A "5" means you could teach it to a classmate at a whiteboard. Anything below 3 tells you which module to reopen.</p></div>
+  <h3>Self-assessment</h3>
+  <div class="rating" id="rating"></div>
+  <h3>Warm-up revisited</h3>
+  <div id="warmRevisit" class="callout"><p>Lock a prediction at the top of the page first.</p></div>
+  <h3>Your suggestions</h3>
+  <p class="note">Anything confusing, missing, or wrong? Write it here. It is included in the exported record, which you can paste into an email or an LMS box.</p>
+  <textarea class="exp" id="fbText" style="min-height:120px" aria-label="Suggestions for improving this module"></textarea>
+  <div class="foot">Boxes marked Supplementary go beyond the core material. The labs use illustrative parameters and the correlations named in each module.</div>
+</section>
+</main>
+</div>
+<aside class="drawer" id="drawer" hidden aria-label="Formula sheet and glossary">
+  <div class="dh"><b style="font:700 20px var(--f-head)">Formula sheet and glossary</b><button class="btn" id="dClose">Close</button></div>
+  <h3>Formulas</h3><div id="sheet"></div>
+  <h3>Glossary</h3>
+  <input type="text" id="gq" placeholder="Filter terms" aria-label="Filter glossary" style="width:100%">
+  <dl id="gloss"></dl>
+</aside>
+<aside class="drawer" id="exportBox" hidden aria-label="Export my record">
+  <div class="dh"><b style="font:700 20px var(--f-head)">My record</b><button class="btn" id="eClose">Close</button></div>
+  <p class="note">Copy this text into an email or your LMS. It reflects this browser only.</p>
+  <textarea class="exp" id="expText" readonly aria-label="Exported record"></textarea>
+  <div style="display:flex;gap:8px;margin-top:8px"><button class="btn pri" id="eCopy">Copy to clipboard</button></div>
+  <p class="note" id="eMsg"></p>
+</aside>
