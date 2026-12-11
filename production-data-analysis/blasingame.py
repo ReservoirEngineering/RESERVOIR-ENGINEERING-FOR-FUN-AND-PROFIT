@@ -162,7 +162,14 @@ def build_blasingame(df, rate_col, pwf_col, p_res, phase='liquid',
                      gas_mu_z=1.0, pseudo=True,
                      use_cum=False, cum_col=None):
     """
-    Computes t_mb, normalized rate, and Blasingame F1/F2/F3 functions + derivative.
+    Computes material-balance time t_mb = Np/q and three normalized-rate diagnostics:
+      F1 = q/dp           normalized rate (q/dm for gas)
+      F2 = q*t_mb/dp      = Np/dp, normalized cumulative production
+      F3 = q*sqrt(t_mb)/dp  flat while flow is linear (q/dp proportional to t^-1/2)
+    and the log derivative d ln(F1)/d ln(t_mb), which is about -1/2 in linear flow
+    and tends to -1 in boundary-dominated flow.
+    These are plotted against t_mb as on a Blasingame plot, but they are not the
+    Blasingame rate-integral or rate-integral-derivative functions.
     """
     t_mb = compute_material_balance_time(df, rate_col=rate_col, use_cum=use_cum, cum_col=cum_col)
     df_local = df.copy()
@@ -212,17 +219,17 @@ def plot_blasingame(actual_df, calc_df, outdir, phase, tag):
     # F1
     xa1, ya1 = _clean(actual_df, 'F1')
     xc1, yc1 = (None, None) if calc_df is None else _clean(calc_df, 'F1')
-    _plot(axs[0], xa1, ya1, xc1, yc1, ylabel='F1 = q / Δp' if phase == 'liquid' else 'F1 = q / Δm')
+    _plot(axs[0], xa1, ya1, xc1, yc1, ylabel='Normalized rate, q/Δp' if phase == 'liquid' else 'Normalized rate, q/Δm')
 
     # F2
     xa2, ya2 = _clean(actual_df, 'F2')
     xc2, yc2 = (None, None) if calc_df is None else _clean(calc_df, 'F2')
-    _plot(axs[1], xa2, ya2, xc2, yc2, ylabel='F2 = q·t_mb / Δp' if phase == 'liquid' else 'F2 = q·t_mb / Δm')
+    _plot(axs[1], xa2, ya2, xc2, yc2, ylabel='Normalized cumulative, Np/Δp = q·t_mb/Δp' if phase == 'liquid' else 'Normalized cumulative, Gp/Δm = q·t_mb/Δm')
 
     # F3
     xa3, ya3 = _clean(actual_df, 'F3')
     xc3, yc3 = (None, None) if calc_df is None else _clean(calc_df, 'F3')
-    _plot(axs[2], xa3, ya3, xc3, yc3, ylabel='F3 = q·sqrt(t_mb) / Δp' if phase == 'liquid' else 'F3 = q·sqrt(t_mb) / Δm')
+    _plot(axs[2], xa3, ya3, xc3, yc3, ylabel='q·√t_mb/Δp (flat in linear flow)' if phase == 'liquid' else 'q·√t_mb/Δm (flat in linear flow)')
 
     # Derivative
     m_d = (actual_df['t_mb'] > 0) & np.isfinite(actual_df['t_mb']) & np.isfinite(actual_df['dlnF1_dlnT'])
@@ -233,11 +240,15 @@ def plot_blasingame(actual_df, calc_df, outdir, phase, tag):
         axs[3].semilogx(calc_df.loc[m_dc, 't_mb'], calc_df.loc[m_dc, 'dlnF1_dlnT'],
                         '.', ms=3, alpha=0.6, label='Calculated')
     axs[3].set_xlabel('Material balance time, t_mb (days)')
-    axs[3].set_ylabel('d ln(F1) / d ln(t_mb)')
+    axs[3].set_ylabel('d ln(q/Δp) / d ln(t_mb)  (−1/2 linear, −1 boundary-dominated)')
+    # point-to-point derivatives of daily data are noisy; show the useful range
+    axs[3].axhline(-0.5, color='k', ls='--', lw=0.8)
+    axs[3].axhline(-1.0, color='k', ls=':', lw=0.8)
+    axs[3].set_ylim(-2.0, 1.0)
     axs[3].grid(True, which='both', ls=':')
     axs[3].legend()
 
-    fig.suptitle(f'Blasingame Plots ({phase} phase) {tag}')
+    fig.suptitle(f'Normalized-rate diagnostics vs material-balance time ({phase} phase) {tag}')
     fig.tight_layout(rect=[0, 0.03, 1, 0.97])
     png_path = os.path.join(outdir, f'blasingame_{phase}_{tag}.png')
     fig.savefig(png_path, dpi=200)
