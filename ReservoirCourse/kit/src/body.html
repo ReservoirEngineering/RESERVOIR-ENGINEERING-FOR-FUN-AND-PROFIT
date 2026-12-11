@@ -1,0 +1,336 @@
+
+<div class="shell">
+<aside class="rail" aria-label="Module navigation">
+  <p class="brand">Unconventional Reservoir Lab</p>
+  <p class="brand-sub">independent study · field units</p>
+  <div class="bar" role="progressbar" aria-label="Checkpoint progress" aria-valuemin="0" aria-valuemax="100"><i id="pbar"></i></div>
+  <div class="bar-lbl"><span id="plabel">0 / 0 checkpoints</span><span id="ppct">0%</span></div>
+  <ul class="nav" id="nav"></ul>
+  <div class="tools">
+    <button class="btn" id="bStep">Step mode</button>
+    <button class="btn" id="bSheet">Formula sheet and glossary</button>
+    <button class="btn" id="bExport">Export my record</button>
+  </div>
+</aside>
+
+<main>
+<!-- ================= START ================= -->
+<section class="hero" id="start" data-nav="Start here">
+  <p class="eyebrow">Independent study module</p>
+  <h1>Unconventional Reservoir Lab</h1>
+  <p class="lede">Shale gas, tight oil and coalbed methane seen through the reservoir engineer's toolkit: flow, transport, geomechanics, rate-transient analysis and forecasting. Every lab runs its equations live, and every module ends with checkpoints that explain your mistakes and a short review of the key points.</p>
+  <div class="chips"><span class="chip">about 4 h self-paced</span><span class="chip">9 modules and a review</span><span class="chip" id="nChecks">checkpoints</span><span class="chip">field units</span><span class="chip">progress saves in this browser</span></div>
+
+  <h3>What you will be able to do</h3>
+  <ol class="outcomes">
+    <li>Explain why ultralow mobility stretches time scales and makes linear flow the working regime.</li>
+    <li>Classify gas transport from the Knudsen number and pick a corrected or non-continuum model.</li>
+    <li>Compute adsorbed and desorbed gas with the Langmuir isotherm, including basis corrections.</li>
+    <li>Predict how stress and slip compete to set apparent permeability as pressure falls.</li>
+    <li>Use the square-root-of-time diagnostic and state exactly what it can and cannot determine.</li>
+    <li>Judge decline-curve models by their physics, not by their R², and bracket EUR honestly.</li>
+    <li>Read Blasingame diagnostics and choose a forecasting model that matches the flow regime.</li>
+  </ol>
+
+  <div class="prose">
+    <p><span class="tag p">Predict first</span>Each module opens with a question to answer before you touch the lab. Being wrong and then seeing why is the point. Boxes tagged <span class="tag s">Model note</span> say what a lab assumes.</p>
+  </div>
+
+  <div class="hook" id="hook">
+    <p class="eyebrow">The opening puzzle</p>
+    <p style="margin:0 0 6px;font-weight:500">Shale wells are famous for steep early decline, yet they keep producing for decades. By month 12, what percent of its month-1 rate does a typical shale gas well still make?</p>
+    <div class="big" id="hookVal">50%</div>
+    <div class="sl"><input type="range" id="hookIn" min="1" max="100" step="1" value="50" aria-label="Predicted percent of month-1 rate remaining at month 12"></div>
+    <div class="row" style="display:flex;gap:12px;align-items:center;margin-top:10px;flex-wrap:wrap">
+      <button class="btn pri" id="hookBtn">Lock my prediction</button>
+      <span class="note" id="hookMsg" style="margin:0">Module 7 will test this against a physically motivated decline model.</span>
+    </div>
+  </div>
+</section>
+
+<!-- ================= M1 ================= -->
+<section class="mod" id="m1" data-nav="Mobility and the stretched clock" data-min="20">
+  <p class="mod-meta">Module 1 · about 20 min</p>
+  <h2>Mobility and the stretched clock</h2>
+  <p class="goal">Why nanodarcy rock changes how you think about time, and why that matters before any equation is written.</p>
+  <div class="prose">
+    <p>Hydrocarbons form in source rocks, then either stay or migrate until a seal traps them in a conventional accumulation. Many unconventional reservoirs are the source rocks themselves, or sit close to them, so oil and gas largely stayed in place. Others, such as tight sandstones and some carbonates, hold migrated hydrocarbons but have permeability so low that stimulation is required.</p>
+    <p>Shale gas and tight liquids sit in organic-rich, fine-grained rock: fissile shales, mudstones, siltstones, carbonates and fine sandstones interlaminated with mudstone. Total organic carbon runs from a few percent to more than 20 percent in the richer intervals. Permeability is typically microdarcy to nanodarcy. The big in-place volumes were known for decades. What blocked production was very low effective permeability and high cost. Horizontal wells with multi-stage hydraulic fracturing changed the economics by raising well-to-formation contact area by orders of magnitude.</p>
+    <h3>Flow regimes and the stretched clock</h3>
+    <p>In a conventional reservoir, wellbore effects dominate early, infinite-acting radial flow appears within hours to days, and boundaries or interference come later. In ultralow-permeability rock every time scale stretches by orders of magnitude. Linear flow normal to the hydraulic fractures can last months to years. Classical radial flow may never appear within an economic life. Even flow inside the stimulated reservoir volume is transient in a strict sense. Production and pressure data rarely reach a clean boundary-dominated regime in early and mid life, so parameter estimation depends on transient diagnostics.</p>
+  </div>
+  <div class="supp"><span class="tag s">Model note</span>A quick way to put a number on "how long until the rock feels its neighbor" is the radius of investigation, the distance a pressure disturbance has traveled after time <i>t</i>. The lab below uses it. It is an order-of-magnitude estimate, not a rigorous boundary-detection time.
+    <div class="eq" data-sheet="Radius of investigation (supplementary)" style="margin-bottom:0"><span class="cap">Radius of investigation, t in hours, k in mD, r in ft</span>
+    <math display="block"><mrow><msub><mi>r</mi><mtext>inv</mtext></msub><mo>=</mo><msqrt><mfrac><mrow><mi>k</mi><mi>t</mi></mrow><mrow><mn>948</mn><mi>ϕ</mi><mi>μ</mi><msub><mi>c</mi><mi>t</mi></msub></mrow></mfrac></msqrt></mrow></math></div></div>
+
+  <div data-check="m1p"></div>
+  <div class="lab" id="lab1"></div>
+  <div data-check="m1q1 m1q2 m1n1 m1n2" class="checks"></div>
+  <div data-review="m1"></div>
+</section>
+
+<!-- ================= M2 ================= -->
+<section class="mod" id="m2" data-nav="Equations and gas properties" data-min="25">
+  <p class="mod-meta">Module 2 · about 25 min</p>
+  <h2>Equations and gas properties</h2>
+  <p class="goal">Mass conservation still holds. What changes is how much of the diffusion equation you can treat as constant.</p>
+  <div class="prose">
+    <p>The diffusion equation combines a pressure-velocity relation, conservation of mass and fluid PVT. Conventional analysis assumes constant properties and simple initial and boundary conditions. In unconventional rock the mass balance is unchanged, but the transport description and the relevant scales need more care. Permeability and porosity depend on stress and pressure. Confinement at nanometer scales can alter PVT. After stimulation the initial pressure and saturation are not uniform, and the fracture network sets the drainage geometry. For slightly compressible single-phase flow, neglecting gravity and sources:</p>
+    <div class="eq" data-sheet="Pressure diffusion"><span class="cap">Pressure diffusion</span>
+    <math display="block"><mrow><mo>∇</mo><mo>⋅</mo><mrow><mo>(</mo><mfrac><mrow><mi>k</mi><mo>(</mo><msubsup><mi>σ</mi><mi>e</mi><mo>′</mo></msubsup><mo>,</mo><mi>p</mi><mo>)</mo></mrow><mrow><mi>μ</mi><mo>(</mo><mi>p</mi><mo>)</mo></mrow></mfrac><mo>∇</mo><mi>p</mi><mo>)</mo></mrow><mo>=</mo><mi>ϕ</mi><mo>(</mo><msubsup><mi>σ</mi><mi>e</mi><mo>′</mo></msubsup><mo>,</mo><mi>p</mi><mo>)</mo><msub><mi>c</mi><mi>t</mi></msub><mo>(</mo><mi>p</mi><mo>)</mo><mfrac><mrow><mo>∂</mo><mi>p</mi></mrow><mrow><mo>∂</mo><mi>t</mi></mrow></mfrac></mrow></math></div>
+    <p>If <i>k</i>, <i>ϕ</i>, <i>μ</i> and <i>c<sub>t</sub></i> are constants this is the familiar linear diffusivity equation. Here σ′<sub>e</sub> is effective stress. The symbol σ is also used for interfacial tension and total stress, so check which one a paper means.</p>
+    <h3>Pseudofunctions</h3>
+    <p>Gas viscosity and the deviation factor vary strongly with pressure, so gas analysis uses the real-gas pseudopressure. Only differences matter, so the reference pressure is arbitrary. When viscosity and total compressibility also change a lot, pseudotime is added.</p>
+    <div class="eq" data-sheet="Real-gas pseudopressure"><span class="cap">Real-gas pseudopressure</span>
+    <math display="block"><mrow><mi>m</mi><mo>(</mo><mi>p</mi><mo>)</mo><mo>=</mo><msubsup><mo>∫</mo><msub><mi>p</mi><mtext>ref</mtext></msub><mi>p</mi></msubsup><mfrac><mrow><mn>2</mn><msup><mi>p</mi><mo>′</mo></msup></mrow><mrow><msub><mi>μ</mi><mi>g</mi></msub><mo>(</mo><msup><mi>p</mi><mo>′</mo></msup><mo>)</mo><mi>z</mi><mo>(</mo><msup><mi>p</mi><mo>′</mo></msup><mo>)</mo></mrow></mfrac><mi>d</mi><msup><mi>p</mi><mo>′</mo></msup></mrow></math></div>
+    <div class="eq" data-sheet="Pseudotime"><span class="cap">Pseudotime</span>
+    <math display="block"><mrow><msub><mi>t</mi><mi>a</mi></msub><mo>=</mo><msubsup><mo>∫</mo><mn>0</mn><mi>t</mi></msubsup><mfrac><msub><mrow><mo>(</mo><mi>μ</mi><msub><mi>c</mi><mi>t</mi></msub><mo>)</mo></mrow><mi>i</mi></msub><mrow><mi>μ</mi><mo>(</mo><mi>p</mi><mo>(</mo><msup><mi>t</mi><mo>′</mo></msup><mo>)</mo><mo>)</mo><msub><mi>c</mi><mi>t</mi></msub><mo>(</mo><mi>p</mi><mo>(</mo><msup><mi>t</mi><mo>′</mo></msup><mo>)</mo><mo>)</mo></mrow></mfrac><mi>d</mi><msup><mi>t</mi><mo>′</mo></msup></mrow></math></div>
+  </div>
+  <div class="supp"><span class="tag s">Model note</span>The lab below builds <i>m</i>(<i>p</i>) for methane with the Hall-Yarborough z-factor and Lee-Gonzalez-Eakin viscosity correlations. These are standard engineering correlations, adequate for learning, not for a reserves report.</div>
+  <div class="lab" id="lab2"></div>
+  <div data-check="m2q1 m2q2 m2q3 m2s" class="checks"></div>
+  <div data-review="m2"></div>
+</section>
+
+<!-- ================= M3 ================= -->
+<section class="mod" id="m3" data-nav="Storage: adsorbed and free gas" data-min="30">
+  <p class="mod-meta">Module 3 · about 30 min</p>
+  <h2>Storage: adsorbed and free gas</h2>
+  <p class="goal">Count the gas correctly, then decide how much of it can actually leave the rock.</p>
+  <div class="prose">
+    <p>A practical engineering model uses three scales: adsorption and storage in micropores, transfer through the organic-inorganic matrix, and flow through natural and hydraulic fractures to the well. At each scale, storage can be dissolved, adsorbed or free, and transport can be molecular diffusion, slip-modified Darcy flow or inertial flow.</p>
+    <p>In coals and organic-rich shales, gas sits free in pores and fractures and adsorbed on internal surfaces, mainly in organic matter and coal micropores. The standard model is the Langmuir isotherm. The amount that desorbs as pressure falls from <i>p</i><sub>1</sub> to <i>p</i><sub>2</sub> is <i>V</i><sub>ads</sub>(<i>p</i><sub>1</sub>) minus <i>V</i><sub>ads</sub>(<i>p</i><sub>2</sub>).</p>
+    <div class="eq" data-sheet="Langmuir isotherm"><span class="cap">Langmuir isotherm</span>
+    <math display="block"><mrow><msub><mi>V</mi><mtext>ads</mtext></msub><mo>(</mo><mi>p</mi><mo>)</mo><mo>=</mo><msub><mi>V</mi><mi>L</mi></msub><mfrac><mi>p</mi><mrow><msub><mi>p</mi><mi>L</mi></msub><mo>+</mo><mi>p</mi></mrow></mfrac></mrow></math></div>
+    <p><i>V</i><sub>L</sub> is the capacity as <i>p</i> goes to infinity, and <i>p</i><sub>L</sub> is the pressure at which half of it is filled. Content is on a mass basis, for example scf/ton.</p>
+    <h3>Coalbed methane and the critical desorption pressure</h3>
+    <p>In CBM most methane is adsorbed on the coal matrix while water fills the cleats and controls early gas permeability. Desorption-driven production generally begins after dewatering lowers pressure below the critical desorption pressure <i>p</i><sub>crit</sub>. The adsorbed gas available once desorption starts is the isotherm at <i>p</i><sub>crit</sub> minus the isotherm at the current pressure. Finding <i>p</i><sub>crit</sub> takes laboratory isotherms, pressure-production behavior or well tests.</p>
+    <h3>Check the basis before you compute</h3>
+    <p>Lab isotherms may be reported as received, dry, dry ash-free or mineral-matter-free. Ash and moisture do not adsorb gas the way organic matter does, so the basis must be converted before estimating gas in place.</p>
+    <div class="eq" data-sheet="In-situ basis correction"><span class="cap">Dry-ash-free capacity to in-situ basis</span>
+    <math display="block"><mrow><msub><mi>V</mi><mrow><mtext>ads,in situ</mtext></mrow></msub><mo>(</mo><mi>p</mi><mo>)</mo><mo>=</mo><msub><mi>V</mi><mrow><mi>L</mi><mo>,</mo><mtext>DAF</mtext></mrow></msub><mo>(</mo><mn>1</mn><mo>−</mo><msub><mi>f</mi><mtext>a,in situ</mtext></msub><mo>−</mo><msub><mi>f</mi><mtext>m,in situ</mtext></msub><mo>)</mo><mi>θ</mi><mo>(</mo><mi>p</mi><mo>)</mo><mo>,</mo><mspace width="1em"/><mi>θ</mi><mo>=</mo><mfrac><mi>p</mi><mrow><msub><mi>p</mi><mi>L</mi></msub><mo>+</mo><mi>p</mi></mrow></mfrac></mrow></math></div>
+    <p>From an as-received lab value, first divide by one minus the lab ash and moisture fractions to reach dry-ash-free, then multiply by one minus the in-situ fractions.</p>
+    <h3>Mixtures and the limits of Langmuir</h3>
+    <p>Field gas is a mixture. Langmuir strictly describes a single component, ideally as a function of fugacity. In mixtures the driving force for each component is its partial pressure or fugacity, and components compete for sites. Ideal Adsorbed Solution Theory (IAST) treats the adsorbed phase as an ideal two-dimensional solution, finds a common spreading pressure from pure-component isotherms and solves iteratively. It is a first-order fix before heavier nonideal models. Reported <i>V</i><sub>L</sub> and <i>p</i><sub>L</sub> therefore depend on composition and temperature. Kerogen type matters too: Type II kerogen differs from Type I or III in capacity, depending on maturity and structure.</p>
+    <p>Molecules leave organic matter by diffusion, often modeled as Fickian with an effective micropore coefficient that can be orders of magnitude below that of macroporous media. Slow diffusion can limit production even when the isotherm promises a lot of gas.</p>
+    <p>A robust reserve workflow for shale and CBM has five steps:</p>
+    <ol><li>Measure adsorption isotherms on representative samples.</li><li>Convert lab data to in-situ volumes with the basis correction.</li><li>Calibrate <i>p</i><sub>crit</sub> and desorption rates in the field.</li><li>Simulate adsorption, diffusion and flow together.</li><li>Run sensitivities across kerogen types, pore sizes and compositions.</li></ol>
+  </div>
+  <div data-check="m3p"></div>
+  <div class="lab" id="lab3"></div>
+  <div data-worked="wDAF"></div>
+  <div data-check="m3q1 m3q2 m3q3 m3s" class="checks"></div>
+  <div data-review="m3"></div>
+</section>
+
+<!-- ================= M4 ================= -->
+<section class="mod" id="m4" data-nav="Transport at the nanoscale" data-min="30">
+  <p class="mod-meta">Module 4 · about 30 min</p>
+  <h2>Transport at the nanoscale</h2>
+  <p class="goal">Use one dimensionless number to decide whether Darcy's law is still allowed.</p>
+  <div class="prose">
+    <p>In nanoporous shale the pore size can be comparable to or smaller than the mean free path of gas molecules, so molecule-wall collisions become as frequent as molecule-molecule collisions. Darcy flow without corrections then fails, and slippage, rarefaction and molecular diffusion appear. The Knudsen number compares the two length scales.</p>
+    <div class="eq" data-sheet="Knudsen number"><span class="cap">Knudsen number</span>
+    <math display="block"><mrow><msub><mi>K</mi><mi>n</mi></msub><mo>=</mo><mfrac><mi>λ</mi><msub><mi>d</mi><mi>p</mi></msub></mfrac></mrow></math></div>
+    <p>λ is the mean free path and <i>d</i><sub>p</sub> is an effective throat or hydraulic diameter (for a channel, 4<i>A</i>/<i>P</i>), inferred from imaging, mercury injection or transport correlations. Use one consistent <i>d</i><sub>p</sub> when classifying regimes.</p>
+    <table class="t"><thead><tr><th>Regime</th><th>K<sub>n</sub></th><th>What governs</th><th>Working model</th></tr></thead><tbody>
+      <tr><td>Continuum</td><td>&lt; 0.01</td><td>Molecule-molecule collisions; no-slip wall</td><td>Darcy's law</td></tr>
+      <tr><td>Slip</td><td>0.01 to 0.1</td><td>Some slip at the wall</td><td>Darcy with slip correction (Klinkenberg)</td></tr>
+      <tr><td>Transition</td><td>0.1 to 10</td><td>Both kinds of collision matter</td><td>Kinetic-theory based or combined models</td></tr>
+      <tr><td>Free molecular</td><td>&gt; 10</td><td>Wall collisions; Knudsen diffusion</td><td>Kinetic theory, dusty gas, lattice Boltzmann, DSMC</td></tr></tbody></table>
+    <h3>Apparent permeability</h3>
+    <p>Klinkenberg wrote the slip effect in terms of mean absolute pressure. Because <i>k</i><sub>app</sub> depends on pressure and gas, matching data with a Darcy model that ignores slip gives an effective property, not a rock constant. Slippage is strongest at low flowing pressure. Measure <i>k</i><sub>∞</sub> at sufficiently high mean pressure and correct with the fitted slippage factor.</p>
+    <div class="eq" data-sheet="Klinkenberg relation"><span class="cap">Klinkenberg relation</span>
+    <math display="block"><mrow><msub><mi>k</mi><mtext>app</mtext></msub><mo>(</mo><mi>p</mi><mo>)</mo><mo>=</mo><msub><mi>k</mi><mo>∞</mo></msub><mrow><mo>(</mo><mn>1</mn><mo>+</mo><mfrac><msub><mi>b</mi><mi>K</mi></msub><mi>p</mi></mfrac><mo>)</mo></mrow><mo>,</mo><mspace width="1.5em"/><msub><mi>k</mi><mtext>app</mtext></msub><mo>≈</mo><msub><mi>k</mi><mo>∞</mo></msub><mo>(</mo><mn>1</mn><mo>+</mo><mi>α</mi><msub><mi>K</mi><mi>n</mi></msub><mo>)</mo></mrow></math></div>
+    <p>The second form is a first-order slip-regime relation. The rarefaction coefficient α depends on pore geometry, gas and slip model. Beyond the slip regime you need transition-flow or Knudsen-diffusion models.</p>
+    <h3>Fractures and inertia</h3>
+    <p>At high velocity inside fractures, inertial losses appear. The Forchheimer correction adds a term that scales with the square of velocity and with density. The coefficient β depends on fracture roughness and proppant-pack structure and is usually measured. In pressure transient analysis this often shows up as a rate-dependent skin. Hydraulic fractures must be represented explicitly because they control connectivity and drainage geometry.</p>
+    <div class="eq" data-sheet="Forchheimer equation"><span class="cap">Forchheimer equation</span>
+    <math display="block"><mrow><mo>−</mo><mo>∇</mo><mi>p</mi><mo>=</mo><mfrac><mi>μ</mi><mi>k</mi></mfrac><mi mathvariant="bold">u</mi><mo>+</mo><mi>β</mi><mi>ρ</mi><mo>|</mo><mi mathvariant="bold">u</mi><mo>|</mo><mi mathvariant="bold">u</mi></mrow></math></div>
+  </div>
+  <div class="supp"><span class="tag s">Model note</span>The lab computes λ from the ideal-gas kinetic expression with a kinetic molecular diameter. Real gas at reservoir pressure is dense, so treat the high-pressure Knudsen numbers as indicative. The conclusion that matters survives: Kn rises steadily as pressure falls.</div>
+  <div data-check="m4p"></div>
+  <div class="lab" id="lab4"></div>
+  <div data-check="m4q1 m4q2 m4q3 m4q4 m4s" class="checks"></div>
+  <div data-review="m4"></div>
+</section>
+
+<!-- ================= M5 ================= -->
+<section class="mod" id="m5" data-nav="Stress, confinement, lumped properties" data-min="15">
+  <p class="mod-meta">Module 5 · about 15 min</p>
+  <h2>Stress, confinement and the lumped-property trap</h2>
+  <p class="goal">Two effects push permeability in opposite directions. Learn to predict which one wins.</p>
+  <div class="prose">
+    <p>Stimulation and production change the stress field, which feeds back on transport. During injection, hydraulic fractures open against the minimum principal stress, and pressurization lowers effective normal stress. During falloff and production effective stress rises. Unpropped fractures close and fissures narrow. Propped fractures stay open, but proppant conductivity can still degrade through embedment and crushing. Compaction also lowers matrix permeability and porosity. Models handle this by coupling flow and mechanics, or by using pressure-dependent properties such as cubic-law conductivity, Walsh-type laws for natural fractures and laboratory conductivity curves for proppant.</p>
+    <p>At nanometer pore sizes phase behavior can differ from bulk PVT. Capillary pressure and confinement can shift apparent bubble and dew points, change phase envelopes and redistribute hydrocarbons among free, adsorbed and dissolved states. Most workflows lump the whole rock-fluid response into apparent properties such as <i>k</i><sub>app</sub>(<i>p</i>) and <i>c</i><sub>t</sub>(<i>p</i>). That can match production data, but then you cannot separate rock, fracture, adsorption and fluid effects during history matching.</p>
+    <p>As pressure falls, Kn rises and slip raises apparent gas permeability, which can partly offset the conductivity lost to compaction. The lab shows how.</p>
+  </div>
+  <div class="supp"><span class="tag s">Model note</span>Pressure-dependent permeability has no single formula. The lab uses the common exponential permeability-modulus form, <i>k</i> = <i>k</i><sub>i</sub> exp[−γ(<i>p</i><sub>i</sub> − <i>p</i>)], combined with the Klinkenberg factor.
+    <div class="eq" data-sheet="Permeability modulus (supplementary)" style="margin-bottom:0"><span class="cap">Stress-sensitive permeability</span>
+    <math display="block"><mrow><mi>k</mi><mo>=</mo><msub><mi>k</mi><mi>i</mi></msub><mi>exp</mi><mo>[</mo><mo>−</mo><mi>γ</mi><mo>(</mo><msub><mi>p</mi><mi>i</mi></msub><mo>−</mo><mi>p</mi><mo>)</mo><mo>]</mo></mrow></math></div></div>
+  <div class="lab" id="lab5"></div>
+  <div data-check="m5q1 m5q2 m5q3 m5s" class="checks"></div>
+  <div data-review="m5"></div>
+</section>
+
+<!-- ================= M6 ================= -->
+<section class="mod" id="m6" data-nav="Rate-transient analysis" data-min="35">
+  <p class="mod-meta">Module 6 · about 35 min</p>
+  <h2>Rate-transient analysis and linear flow</h2>
+  <p class="goal">Extract what the straight line gives you, and be exact about what it does not.</p>
+  <div class="prose">
+    <p>Fractured horizontal wells commonly pass from early fracture linear flow, through formation linear or transitional flow, and only rarely to pseudo-radial or boundary-dominated flow within economic life. Rate-transient analysis (RTA) uses rates, flowing pressures, diagnostic plots and flow models to identify regimes and estimate formation and fracture parameters.</p>
+    <p>During linear flow the pressure-rate relation has a square-root-of-time form. For oil in field units (p in psi, q in STB/D, B in RB/STB, μ in cP, k in mD, h and x<sub>mf</sub> in ft, c<sub>t</sub> in 1/psi, t in hours):</p>
+    <div class="eq" data-sheet="Linear flow, oil"><span class="cap">Linear flow, oilfield units</span>
+    <math display="block"><mrow><mfrac><mrow><msub><mi>p</mi><mi>i</mi></msub><mo>−</mo><msub><mi>p</mi><mtext>wf</mtext></msub></mrow><mi>q</mi></mfrac><mo>=</mo><mfrac><mrow><mn>4.064</mn><mi>B</mi><mi>μ</mi></mrow><mrow><mi>k</mi><mi>h</mi></mrow></mfrac><msqrt><mfrac><mrow><mi>k</mi><mi>t</mi></mrow><mrow><mi>ϕ</mi><mi>μ</mi><msub><mi>c</mi><mi>t</mi></msub><msubsup><mi>x</mi><mtext>mf</mtext><mn>2</mn></msubsup></mrow></mfrac></msqrt></mrow></math></div>
+    <p>Plot (<i>p</i><sub>i</sub> − <i>p</i><sub>wf</sub>)/<i>q</i> against √<i>t</i>. During linear flow the points fall on a straight line. For gas, use pseudopressure and a slightly different constant. The slope depends on 1/(<i>x</i><sub>mf</sub>√<i>k</i>), so it fixes the composite <i>k x</i><sub>mf</sub>², not <i>k</i> and <i>x</i><sub>mf</sub> separately. For a multi-fractured horizontal well, <i>x</i><sub>mf</sub> acts as an effective aggregate contacted fracture length.</p>
+    <p>On log-log axes the sign of the slope depends on the variable. Rate-normalized pressure Δp/q rises with a slope of +1/2 in fracture linear flow. Normalized rate q/Δp falls with a slope of −1/2. Same physics, reciprocal variable.</p>
+    <h3>Workflow</h3>
+    <p>Start from well length and completion data. If late radial or boundary-dominated data exist, permeability can be estimated more directly. If you only have linear flow, permeability stays coupled to fracture length. Stimulated volume estimates can constrain <i>L x</i><sub>f</sub>. Refine with diagnostic plots and nonlinear regression until the match is satisfactory. Because matrix permeability and fracture geometry are so uncertain, many teams sample plausible ranges of <i>k</i>, <i>x</i><sub>f</sub> and fracture count with Monte Carlo to get probabilistic EUR, with permeability usually the dominant uncertainty.</p>
+  </div>
+  <div class="supp"><span class="tag s">Model note</span>The lab's "field data" are synthetic, generated from a closed-form matrix-slab solution with a known permeability and fracture length. You never see these in a real well, which is why the lab lets you reveal them after you commit to an interpretation.</div>
+  <div class="lab" id="lab6"></div>
+  <div data-worked="wRTA"></div>
+  <div data-check="m6q1 m6q2 m6q3" class="checks"></div>
+  <div data-review="m6"></div>
+</section>
+
+<!-- ================= M7 ================= -->
+<section class="mod" id="m7" data-nav="Decline curves: fit versus forecast" data-min="40">
+  <p class="mod-meta">Module 7 · about 40 min</p>
+  <h2>Decline curves: fit versus forecast</h2>
+  <p class="goal">A model that matches the past tells you little about the future. See it happen, with the answer key in hand.</p>
+  <div class="prose">
+    <p>Decline curve analysis (DCA) stays a primary tool for performance and reserves. But the Arps relations assume stable operating conditions, constant bottomhole pressure and boundary-dominated flow. In shale and tight reservoirs, transient and linear or bilinear flow can last for years, boundaries are delayed or absent, and operations and drainage geometry change.</p>
+    <p>Two errors recur. Hyperbolic decline is extrapolated with <i>b</i> greater than 1, which has no physical interpretation and badly overestimates EUR. And hyperbolic fits are applied across the whole history with no switch to exponential late-time behavior, so different analysts get different reserves. Coupling early hyperbolic behavior to an exponential tail helps but stays empirical.</p>
+    <div class="eq" data-sheet="Arps hyperbolic decline (standard form)"><span class="cap">Arps hyperbolic (standard form)</span>
+    <math display="block"><mrow><mi>q</mi><mo>(</mo><mi>t</mi><mo>)</mo><mo>=</mo><msub><mi>q</mi><mi>i</mi></msub><msup><mrow><mo>(</mo><mn>1</mn><mo>+</mo><mi>b</mi><msub><mi>D</mi><mi>i</mi></msub><mi>t</mi><mo>)</mo></mrow><mrow><mo>−</mo><mn>1</mn><mo>/</mo><mi>b</mi></mrow></msup></mrow></math></div>
+    <h3>Diagnostics first</h3>
+    <p>Inspect several plots together: semi-log rate against time, and log-log plots of the D-parameter, the b-parameter and rate over cumulative against time. Compute D and b by numerical differentiation with smoothing or Bourdet-type derivatives, because the data are noisy. Fit parameters only after you interpret the diagnostics, to avoid non-uniqueness and overfitting a single rate-time plot.</p>
+    <div class="eq" data-sheet="Decline and loss-ratio definitions"><span class="cap">Decline parameter, loss ratio, b</span>
+    <math display="block"><mrow><mi>D</mi><mo>≡</mo><mo>−</mo><mfrac><mn>1</mn><mi>q</mi></mfrac><mfrac><mrow><mi>d</mi><mi>q</mi></mrow><mrow><mi>d</mi><mi>t</mi></mrow></mfrac><mo>,</mo><mspace width="1.5em"/><mi>b</mi><mo>≡</mo><mfrac><mi>d</mi><mrow><mi>d</mi><mi>t</mi></mrow></mfrac><mfrac><mn>1</mn><mi>D</mi></mfrac></mrow></math></div>
+    <h3>Alternative empirical models</h3>
+    <ul>
+      <li><b>Power-law exponential:</b> q = q̂<sub>i</sub> exp(−D̂<sub>i</sub> t<sup>n</sup> − D̂<sub>∞</sub> t). The D̂<sub>∞</sub> term is often dropped when no late boundary is visible.</li>
+      <li><b>Stretched exponential:</b> q = q<sub>0</sub> exp[−(t/τ)<sup>n</sup>], borrowed from relaxation in heterogeneous systems.</li>
+      <li><b>Logistic growth:</b> cumulative G<sub>p</sub> = K t<sup>n</sup>/(a + t<sup>n</sup>), with K an upper bound on recovery.</li>
+      <li><b>Duong:</b> built for fracture-dominated wells; developed below.</li>
+    </ul>
+    <p>None is universally right. Each works for some plays and fails for others.</p>
+    <h3>The Duong model</h3>
+    <p>Duong rests on one empirical observation: for fracture-dominated wells, log(q/G<sub>p</sub>) against log(t) is a straight line. Time is in days. The slope magnitude is m and the value at t = 1 is a. Integrating gives the complete model for m ≠ 1, where q<sub>1</sub> is the rate at t = 1 and only scales the curve.</p>
+    <div class="eq" data-sheet="Duong model"><span class="cap">Duong diagnostic, rate and decline</span>
+    <math display="block"><mrow><mfrac><mi>q</mi><msub><mi>G</mi><mi>p</mi></msub></mfrac><mo>=</mo><mi>a</mi><msup><mi>t</mi><mrow><mo>−</mo><mi>m</mi></mrow></msup><mo>,</mo><mspace width="1.2em"/><mi>q</mi><mo>(</mo><mi>t</mi><mo>)</mo><mo>=</mo><msub><mi>q</mi><mn>1</mn></msub><msup><mi>t</mi><mrow><mo>−</mo><mi>m</mi></mrow></msup><mi>exp</mi><mrow><mo>[</mo><mfrac><mi>a</mi><mrow><mn>1</mn><mo>−</mo><mi>m</mi></mrow></mfrac><mo>(</mo><msup><mi>t</mi><mrow><mn>1</mn><mo>−</mo><mi>m</mi></mrow></msup><mo>−</mo><mn>1</mn><mo>)</mo><mo>]</mo></mrow><mo>,</mo><mspace width="1.2em"/><mi>D</mi><mo>(</mo><mi>t</mi><mo>)</mo><mo>=</mo><mfrac><mi>m</mi><mi>t</mi></mfrac><mo>−</mo><mi>a</mi><msup><mi>t</mi><mrow><mo>−</mo><mi>m</mi></mrow></msup></mrow></math></div>
+    <p>A physical decline needs D &gt; 0 over the forecast interval. Departures of the computed D and b from the model's expected behavior are an early warning that the fracture-dominated assumption is failing. Extrapolated without a terminal constraint, Duong can give optimistic EUR. It must be modified or replaced when SRV depletion, boundaries, interference or operations change the regime.</p>
+  </div>
+  <div data-check="m7p"></div>
+  <div class="lab" id="lab7a"></div>
+  <div class="prose">
+    <h3>Close fit, different futures</h3>
+    <p>Fit seven models to one data set and all but exponential reach R² above 0.93, the best five between 0.95 and 0.963, yet their forecasts still differ. The next lab does the same with one advantage you never have in the field: the true future is known. Fit different history lengths, change the noise and the rock heterogeneity, then press <b>Reveal truth</b>.</p>
+  </div>
+  <div class="supp"><span class="tag s">Model note</span>The hidden truth is a physically based synthetic: linear flow into a fracture face from a matrix slab, then exponential boundary-dominated decline, with an adjustable spread of drainage times to mimic uneven fracture spacing. It is a teaching model, not a calibrated shale.</div>
+  <div class="lab" id="lab7b"></div>
+  <div class="prose">
+    <p><b>Segmented and SRV-bounded DCA.</b> Real decline often proceeds in segments as operations, dynamics and interference change, and segmented power-law or hyperbolic fits can track that evolution. SRV-bounded formulations represent linear flow followed by a post-SRV transition, giving a robust initial model for analytic or numerical simulation. In every case a range of EUR estimates is more honest than one number. Empirical decline laws are not tied to the governing flow equations, so treat DCA as a pragmatic workflow with stated limits.</p>
+  </div>
+  <div data-check="m7q1 m7q2 m7q3 m7q4 m7s" class="checks"></div>
+  <div data-review="m7"></div>
+</section>
+
+<!-- ================= M8 ================= -->
+<section class="mod" id="m8" data-nav="Blasingame and material-balance time" data-min="25">
+  <p class="mod-meta">Module 8 · about 25 min</p>
+  <h2>Blasingame plots and material-balance time</h2>
+  <p class="goal">Turn messy variable-rate, variable-pressure history into diagnostics, then forecast with a model the diagnostics support.</p>
+  <div class="prose">
+    <p>Blasingame-type plots reorganize rate and pressure into variables that separate flow regimes. The time axis is material-balance time, cumulative production over current rate. The rate is normalized by drawdown: Δp for liquids, Δm in pseudopressure for gas.</p>
+    <div class="eq" data-sheet="Blasingame variables"><span class="cap">Material-balance time and normalized rate</span>
+    <math display="block"><mrow><msub><mi>t</mi><mtext>mb</mtext></msub><mo>=</mo><mfrac><mrow><mi>N</mi><mo>(</mo><mi>t</mi><mo>)</mo></mrow><mrow><mi>q</mi><mo>(</mo><mi>t</mi><mo>)</mo></mrow></mfrac><mo>,</mo><mspace width="1.2em"/><msub><mi>q</mi><mi>n</mi></msub><mo>=</mo><mfrac><mi>q</mi><mrow><msub><mi>p</mi><mtext>res</mtext></msub><mo>−</mo><msub><mi>p</mi><mtext>wf</mtext></msub></mrow></mfrac></mrow></math></div>
+    <div class="eq" data-sheet="Integral and derivative functions"><span class="cap">Integral and derivative functions</span>
+    <math display="block"><mrow><msub><mi>q</mi><mrow><mi>n</mi><mo>,</mo><mi>i</mi></mrow></msub><mo>=</mo><mfrac><mn>1</mn><msub><mi>t</mi><mtext>mb</mtext></msub></mfrac><msubsup><mo>∫</mo><mn>0</mn><msub><mi>t</mi><mtext>mb</mtext></msub></msubsup><msub><mi>q</mi><mi>n</mi></msub><mi>d</mi><mi>τ</mi><mo>,</mo><mspace width="1.2em"/><msub><mi>q</mi><mrow><mi>n</mi><mo>,</mo><mi>i</mi><mi>d</mi></mrow></msub><mo>=</mo><mo>−</mo><mfrac><mrow><mi>d</mi><msub><mi>q</mi><mrow><mi>n</mi><mo>,</mo><mi>i</mi></mrow></msub></mrow><mrow><mi>d</mi><mi>ln</mi><msub><mi>t</mi><mtext>mb</mtext></msub></mrow></mfrac></mrow></math></div>
+    <p>Call them F1 (normalized rate), F2 (its integral) and F3 (the derivative). The rate emphasizes early behavior, the integral smooths, and the derivative highlights regime changes. Plot all against t<sub>mb</sub> on log-log axes.</p>
+    <h3>Reading the plots</h3>
+    <ul>
+      <li><b>Wellbore and near-well effects:</b> early curvature in F1 with noisy or positive derivatives.</li>
+      <li><b>Linear, fracture-dominated flow:</b> near power-law segments with an approximately constant derivative over decades of t<sub>mb</sub>. F3 is especially sensitive.</li>
+      <li><b>Transition to boundary-dominated flow:</b> the slope of F1 and F2 steepens from about −1/2 toward −1 on log-log axes.</li>
+      <li><b>Boundaries and interference:</b> kinks or slope changes as drainage reaches limits.</li>
+    </ul>
+    <h3>From diagnostics to forecast</h3>
+    <ol>
+      <li>Pick the phase or phase group and the pressure normalization (Δp or Δm).</li>
+      <li>Identify the dominant regime from F1, F2 and F3.</li>
+      <li>Fit a rate model only over the interval where the diagnostics match that model.</li>
+      <li>If the well is still transient, avoid unconstrained Arps. Use a transient model, stretched exponential, power-law exponential, Duong or numerical simulation, with a physical terminal decline when justified.</li>
+      <li>If boundary-dominated flow is evident, fit Arps or exponential over that interval and forecast to the economic limit.</li>
+      <li>Bracket the forecast for uncertainty in pressure, late-time slope, operations and terminal decline.</li>
+    </ol>
+    <p>The diagnostic plots choose the forecasting model. They are not decoration for a curve fit.</p>
+    <p>Practical guards: drop zero or near-zero rate points from F construction but keep them in context plots; check that Δp is positive and units are consistent, or q<sub>n</sub> blows up; smooth the derivative modestly. In the public Eagle Ford data (SPE Data Repository, Dataset 1, Well 3), a switch to gas lift near day 205 produces a visible break. For gas-lifted oil, liquid diagnostics with Δp are usually more stable than gas pseudopressure.</p>
+  </div>
+  <div class="supp"><span class="tag s">Model note</span>The lab simulates a synthetic well with the same kind of operational event, so the answers are known. The real Eagle Ford data are in the <a href="https://www.spe.org/datasets/dataset_1/spreadsheets/" target="_blank" rel="noopener">SPE data repository</a>.</div>
+  <div data-check="m8p"></div>
+  <div class="lab" id="lab8"></div>
+  <div data-check="m8q1 m8q2 m8q3 m8s" class="checks"></div>
+  <div data-review="m8"></div>
+</section>
+
+<!-- ================= REVIEW ================= -->
+<section class="mod" id="rev" data-nav="Cumulative review" data-min="25">
+  <p class="mod-meta">Review · about 25 min</p>
+  <h2>Cumulative review</h2>
+  <p class="goal">Multi-step problems that chain the earlier modules. The formula sheet in the side panel has every relation you need.</p>
+  <div data-check="rv1 rv2 rv3 rv4 rv5 rv6" class="checks"></div>
+  <div data-check="rv7 rv8 rv9" class="checks"></div>
+  <div data-review="rev"></div>
+</section>
+
+<!-- ================= M9 ================= -->
+<section class="mod" id="m9" data-nav="Capstone: calibrated forecasting" data-min="30">
+  <p class="mod-meta">Module 9 · about 30 min</p>
+  <h2>Capstone: calibrated forecasting</h2>
+  <p class="goal">Bring the whole module together. State a forecast range you would defend, then find out whether you were calibrated.</p>
+  <div class="prose">
+    <h3>From analysis to development decisions</h3>
+    <p>RTA gives fast diagnostics and parameter ranges. Numerical simulation tests whether those readings agree with geology, completion design, interference and operating limits. Numerical models can evaluate real-fluid PVT in each cell and handle stress-dependent properties, but they need fine grids near the sandface and in fractures. A practical calibration sequence: first match a slightly compressible case to an analytical reference for the same geometry, tune grid and transmissibilities until they overlay, then switch to real PVT on the calibrated grid. If pseudopressure and pseudotime solutions still match, they are adequate over that range. Otherwise the numerical model is the primary tool. Coarse grids near the well bias pressure drops and rates regardless of simulator correctness.</p>
+    <p>Dual-porosity models assume regular spacing and pseudo-steady matrix-fracture transfer, which often fails in hydraulically fractured horizontals. Discrete fracture networks are explicit but costly. Embedded discrete fracture models are the practical compromise. Coupled geomechanics matters when stress sensitivity, embedment or reactivation moves production, and compositional models matter for volatile oil, rich gas and condensate. Because transients are long, reliable late-time parameters arrive slowly, so spacing and sequencing programs should be adaptive and supported by DFIT, interference tests, tracers, fiber optics and surveillance.</p>
+  </div>
+
+  <div class="lab" id="lab9"></div>
+  <div data-review="m9"></div>
+
+  <h3>Revisit your opening prediction</h3>
+  <div id="hookRevisit" class="callout"><p>Lock a prediction at the top of the page first.</p></div>
+
+  <h3>Self-assessment</h3>
+  <div class="rating" id="rating"></div>
+  <p class="note">Ratings and your record can be exported with the button in the side panel, then pasted into an email or an LMS submission box.</p>
+
+  <h3>Where to go next</h3>
+  <div class="prose">
+    <ul>
+      <li>Apply the same Blasingame workflow to the real Eagle Ford well from the <a href="https://www.spe.org/datasets/dataset_1/spreadsheets/" target="_blank" rel="noopener">SPE Data Repository</a>.</li>
+      <li>Try variable-pressure RTA with the BEG <a href="https://starr.beg.utexas.edu/digital-tools/rrta-tool" target="_blank" rel="noopener">RRTA tool</a>.</li>
+      <li>Read about diagnostic fracture injection tests, parent-child interference and machine-learning screening, and check each against physics-based models.</li>
+    </ul>
+  </div>
+  <div class="foot">Synthetic wells are teaching tools with known answers. The correlations are for learning, not for a reserves report.</div>
+</section>
+</main>
+</div>
+
+<aside class="drawer" id="drawer" hidden aria-label="Formula sheet and glossary">
+  <div class="dh"><b style="font:700 20px var(--f-head)">Formula sheet and glossary</b><button class="btn" id="dClose">Close</button></div>
+  <h3>Formulas</h3><div id="sheet"></div>
+  <h3>Glossary</h3>
+  <input type="text" id="gq" placeholder="Filter terms" aria-label="Filter glossary" style="width:100%">
+  <dl id="gloss"></dl>
+</aside>
+<aside class="drawer" id="exportBox" hidden aria-label="Export my record">
+  <div class="dh"><b style="font:700 20px var(--f-head)">My record</b><button class="btn" id="eClose">Close</button></div>
+  <p class="note">Copy this text into an email or your LMS. It reflects this browser only.</p>
+  <textarea class="exp" id="expText" readonly aria-label="Exported record"></textarea>
+  <div style="display:flex;gap:8px;margin-top:8px"><button class="btn pri" id="eCopy">Copy to clipboard</button></div>
+  <p class="note" id="eMsg"></p>
+</aside>

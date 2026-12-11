@@ -1,0 +1,1680 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Unconventional Reservoir Lab</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Condensed:wght@500;600;700&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout concept: a well-log nav track on the left; each module is a formation top with reading, a live lab and checkpoints. */
+:root{
+  --bg:#eceff2;--surface:#f8fafb;--raised:#ffffff;--ink:#111c26;--ink2:#4b5b69;--line:#cfd8df;--tint:#e0e9ee;
+  --accent:#0e6a8c;--accent-ink:#ffffff;--gas:#b9700a;--oil:#3a7a3f;--warn:#b2381f;--ok:#23764a;
+  --f-head:'IBM Plex Sans Condensed','Arial Narrow',system-ui,sans-serif;
+  --f-body:'IBM Plex Sans',system-ui,-apple-system,'Segoe UI',sans-serif;
+  --f-mono:'IBM Plex Mono',ui-monospace,Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0c1319;--surface:#121b23;--raised:#172430;--ink:#e5edf3;--ink2:#9db0be;--line:#263644;--tint:#182731;
+  --accent:#4fb4d6;--accent-ink:#06202b;--gas:#e5a244;--oil:#6fbf73;--warn:#ff8a6b;--ok:#5cc48a;color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0c1319;--surface:#121b23;--raised:#172430;--ink:#e5edf3;--ink2:#9db0be;--line:#263644;--tint:#182731;
+  --accent:#4fb4d6;--accent-ink:#06202b;--gas:#e5a244;--oil:#6fbf73;--warn:#ff8a6b;--ok:#5cc48a;color-scheme:dark}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{background:var(--bg);color:var(--ink);font:400 16px/1.62 var(--f-body);margin:0}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:50}
+a{color:var(--accent)}
+.shell{display:grid;grid-template-columns:250px minmax(0,1fr);max-width:1360px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+/* ---- rail ---- */
+.rail{position:sticky;top:env(safe-area-inset-top,0px);align-self:start;height:calc(100vh - env(safe-area-inset-top,0px));overflow:auto;padding:22px 20px 22px 0}
+.brand{font:700 21px/1.1 var(--f-head);letter-spacing:.01em;margin:0 0 4px}
+.brand-sub{font:12px var(--f-mono);color:var(--ink2);margin:0 0 14px}
+.bar{height:6px;background:var(--line);border-radius:3px;overflow:hidden}
+.bar>i{display:block;height:100%;width:0;background:var(--accent);transition:width .4s}
+.bar-lbl{font:12px var(--f-mono);color:var(--ink2);margin:6px 0 16px;display:flex;justify-content:space-between}
+.nav{list-style:none;margin:0 0 18px;padding:0;position:relative}
+.nav::before{content:"";position:absolute;left:7px;top:8px;bottom:8px;width:2px;background:var(--line)}
+.nav a{position:relative;display:flex;gap:12px;align-items:baseline;padding:6px 0;color:var(--ink2);text-decoration:none;font-size:14px;line-height:1.3}
+.nav a:hover{color:var(--ink)}
+.node{flex:none;width:16px;height:16px;border-radius:50%;background:var(--bg);border:2px solid var(--line);align-self:center;z-index:1}
+.nav a.cur{color:var(--ink);font-weight:600}
+.nav a.cur .node{border-color:var(--accent)}
+.nav a.done .node{background:var(--accent);border-color:var(--accent)}
+.cnt{margin-left:auto;font:12px var(--f-mono);white-space:nowrap}
+.tools{display:flex;flex-direction:column;gap:8px}
+button,.btn{font:500 14px var(--f-body);cursor:pointer}
+.btn{border:1px solid var(--line);background:var(--surface);color:var(--ink);padding:8px 12px;border-radius:6px;text-align:left}
+.btn:hover{border-color:var(--accent)}
+.btn.pri{background:var(--accent);color:var(--accent-ink);border-color:var(--accent);text-align:center}
+.btn:disabled{opacity:.5;cursor:default}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+/* ---- main ---- */
+main{padding:22px 0 80px 8px;min-width:0}
+.hero{padding:30px 0 10px}
+.eyebrow{font:500 12px var(--f-mono);letter-spacing:.09em;text-transform:uppercase;color:var(--accent);margin:0 0 8px}
+h1{font:700 clamp(38px,6vw,68px)/.98 var(--f-head);letter-spacing:-.01em;margin:0 0 16px;text-wrap:balance}
+h2{font:700 clamp(28px,3.6vw,38px)/1.05 var(--f-head);margin:0 0 10px;text-wrap:balance}
+h3{font:600 20px/1.2 var(--f-head);margin:26px 0 8px;text-wrap:balance}
+.lede{font-size:18px;color:var(--ink2);max-width:62ch;margin:0 0 18px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 22px}
+.chip{font:12px var(--f-mono);border:1px solid var(--line);border-radius:999px;padding:4px 11px;color:var(--ink2);background:var(--surface)}
+.mod{padding:46px 0 12px;border-top:1px solid var(--line);margin-top:34px}
+.mod-meta{font:500 12px var(--f-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin:0 0 8px}
+.goal{font-size:17px;color:var(--ink2);max-width:62ch;margin:0 0 20px}
+.prose{max-width:68ch}
+.prose p{margin:0 0 14px}
+.prose ul,.prose ol{padding-left:22px;margin:0 0 14px}
+.prose li{margin:0 0 5px}
+.eq{overflow-x:auto;margin:10px 0 16px;padding:8px 14px;background:var(--surface);border:1px solid var(--line);border-radius:6px;max-width:68ch}
+.eq .cap{display:block;font:11px var(--f-mono);color:var(--ink2);letter-spacing:.05em;text-transform:uppercase;margin-bottom:2px}
+math{font-size:1.15em}
+table.t{border-collapse:collapse;width:100%;max-width:820px;font-size:14px;margin:6px 0 18px;display:block;overflow-x:auto}
+table.t th,table.t td{border-bottom:1px solid var(--line);padding:7px 10px;text-align:left;vertical-align:top}
+table.t th{font:600 12px var(--f-mono);letter-spacing:.04em;text-transform:uppercase;color:var(--ink2)}
+.callout{border-left:3px solid var(--accent);background:var(--tint);padding:12px 16px;border-radius:0 6px 6px 0;margin:16px 0;max-width:68ch}
+.callout p{margin:0 0 8px}.callout p:last-child{margin:0}
+.supp{border:1px dashed var(--gas);border-radius:8px;padding:12px 16px;margin:18px 0;max-width:68ch;background:transparent}
+.tag{display:inline-block;font:500 11px var(--f-mono);letter-spacing:.06em;text-transform:uppercase;border-radius:4px;padding:2px 7px;margin-right:8px;vertical-align:middle}
+.tag.s{background:var(--gas);color:var(--bg)}
+.tag.p{background:var(--accent);color:var(--accent-ink)}
+/* ---- hook ---- */
+.hook{background:var(--raised);border:1px solid var(--line);border-radius:10px;padding:20px;max-width:760px}
+.hook .big{font:700 46px/1 var(--f-head);color:var(--accent)}
+.outcomes{counter-reset:o;list-style:none;padding:0;margin:0 0 24px;display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:10px}
+.outcomes li{counter-increment:o;background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:12px 14px 12px 46px;position:relative;font-size:15px;line-height:1.45}
+.outcomes li::before{content:counter(o);position:absolute;left:14px;top:10px;font:700 22px var(--f-head);color:var(--accent)}
+/* ---- lab ---- */
+.lab{background:var(--surface);border:1px solid var(--line);border-radius:10px;margin:26px 0;overflow:hidden}
+.lab-h{display:flex;gap:12px;align-items:baseline;padding:11px 16px;background:var(--tint);border-bottom:1px solid var(--line)}
+.lab-h b{font:500 12px var(--f-mono);letter-spacing:.08em;color:var(--accent);text-transform:uppercase}
+.lab-h span{font:600 17px var(--f-head)}
+.lab-b{display:grid;grid-template-columns:minmax(220px,290px) minmax(0,1fr);gap:20px;padding:16px}
+.ctl{display:flex;flex-direction:column;gap:12px;min-width:0}
+.plots{display:grid;gap:14px;min-width:0}
+.plots.two{grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
+.sl label{display:flex;justify-content:space-between;gap:8px;font-size:13px;color:var(--ink2);margin-bottom:2px}
+.sl output{font:500 13px var(--f-mono);color:var(--ink)}
+input[type=range]{width:100%;accent-color:var(--accent);margin:2px 0}
+select,input[type=number],input[type=text]{font:14px var(--f-mono);background:var(--raised);color:var(--ink);border:1px solid var(--line);border-radius:6px;padding:6px 8px;max-width:100%}
+.presets{display:flex;flex-wrap:wrap;gap:6px}
+.presets button,.mini{border:1px solid var(--line);background:var(--raised);color:var(--ink);border-radius:6px;padding:5px 9px;font:12px var(--f-mono)}
+.presets button:hover,.mini:hover{border-color:var(--accent)}
+.out{font:13px/1.55 var(--f-mono);background:var(--raised);border:1px solid var(--line);border-radius:6px;padding:10px 12px;color:var(--ink)}
+.out b{color:var(--accent)}
+.out .w{color:var(--warn)}
+.plot{background:var(--raised);border:1px solid var(--line);border-radius:6px;padding:6px 6px 2px;min-width:0}
+.plot .pt{font:600 13px var(--f-head);letter-spacing:.02em;margin:2px 6px 0;color:var(--ink)}
+.plot svg{display:block;width:100%;height:auto}
+.plot .grid{stroke:var(--line);stroke-width:.6}
+.plot .axis{stroke:var(--ink2);stroke-width:1}
+.plot text{fill:var(--ink2);font:10.5px var(--f-mono)}
+.plot text.lbl{font-size:11.5px}
+.plot text.in{fill:var(--ink)}
+.chipset{display:flex;flex-wrap:wrap;gap:6px}
+.chipset label{display:inline-flex;gap:5px;align-items:center;border:1px solid var(--line);border-radius:999px;padding:3px 10px 3px 8px;font:12px var(--f-mono);background:var(--raised);cursor:pointer}
+.chipset i{width:10px;height:10px;border-radius:50%;display:inline-block}
+.note{font-size:13px;color:var(--ink2);max-width:68ch;margin:8px 0}
+.cmp{width:100%;border-collapse:collapse;font:12.5px var(--f-mono)}
+.cmp td,.cmp th{white-space:nowrap}
+.cmp th{font:600 11px var(--f-mono);letter-spacing:.05em;text-transform:uppercase;color:var(--ink2);text-align:left;border-bottom:1px solid var(--line);padding:4px 6px}
+.cmp td{padding:5px 6px;border-bottom:1px solid var(--line);vertical-align:middle}
+.cmp .barc{position:relative;min-width:120px;height:16px;background:var(--tint);border-radius:3px}
+.cmp .barc i{position:absolute;left:0;top:0;bottom:0;border-radius:3px;opacity:.85}
+.cmp .barc u{position:absolute;top:-3px;bottom:-3px;width:2px;background:var(--ink);text-decoration:none}
+.dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:6px}
+/* ---- checks ---- */
+.checks{display:grid;gap:14px;margin:22px 0;max-width:760px}
+.ck{background:var(--raised);border:1px solid var(--line);border-radius:8px;padding:14px 16px}
+.ck.ok{border-color:var(--ok)}
+.ck-h{display:flex;gap:10px;align-items:baseline}
+.ck-q{margin:4px 0 10px;font-weight:500}
+.ck label.o{display:flex;gap:9px;align-items:flex-start;padding:6px 8px;border-radius:6px;cursor:pointer;font-size:15px}
+.ck label.o:hover{background:var(--tint)}
+.ck .row{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:8px}
+.fb{margin-top:10px;font-size:14px;min-height:0}
+.fb.good{color:var(--ok)}.fb.bad{color:var(--warn)}
+.fb span{color:var(--ink)}
+.worked{background:var(--raised);border:1px solid var(--line);border-radius:8px;padding:14px 16px;max-width:760px;margin:20px 0}
+.step{display:none;margin:8px 0;padding:8px 12px;background:var(--tint);border-radius:6px;font-size:14px}
+.step.on{display:block}
+/* ---- drawer & modal ---- */
+.drawer{position:fixed;top:0;right:0;bottom:0;width:min(520px,100%);background:var(--surface);border-left:1px solid var(--line);z-index:60;overflow:auto;padding:calc(18px + env(safe-area-inset-top,0px)) max(18px,env(safe-area-inset-right,0px)) 40px 20px;box-shadow:-10px 0 30px rgba(0,0,0,.18)}
+.drawer h3{margin-top:22px}
+.drawer dt{font-weight:600;margin-top:10px}.drawer dd{margin:2px 0 0;color:var(--ink2);font-size:14px}
+.dh{display:flex;justify-content:space-between;align-items:center;gap:8px}
+textarea.exp{width:100%;min-height:260px;font:12px/1.5 var(--f-mono);background:var(--raised);color:var(--ink);border:1px solid var(--line);border-radius:6px;padding:10px}
+.rating{display:grid;grid-template-columns:1fr auto;gap:8px 12px;align-items:center;max-width:760px;font-size:15px}
+.foot{margin-top:60px;padding-top:20px;border-top:1px solid var(--line);color:var(--ink2);font-size:14px;max-width:68ch}
+@media (max-width:900px){
+  .shell{display:block}
+  .rail{position:sticky;top:env(safe-area-inset-top,0px);height:auto;z-index:40;background:var(--bg);padding:8px 0;border-bottom:1px solid var(--line);overflow:visible}
+  .brand-sub,.nav::before,.tools{display:none}
+  .brand{font-size:17px;margin:0}
+  .bar-lbl{margin:4px 0 6px}
+  .nav{display:flex;gap:6px;overflow-x:auto;margin:0;padding-bottom:2px}
+  .nav a{padding:4px 10px;border:1px solid var(--line);border-radius:999px;white-space:nowrap;background:var(--surface);font-size:13px}
+  .nav .node{display:none}.nav a.done{border-color:var(--accent)}.nav a.cur{border-color:var(--accent);background:var(--tint)}
+  .lab-b{grid-template-columns:minmax(0,1fr)}
+  main{padding-left:0}
+  html{scroll-padding-top:110px}
+}
+/* ---- module colors ---- */
+:root{--ml:36%}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--ml:64%}}
+:root[data-theme="dark"]{--ml:64%}
+#m1{--mc:hsl(199 62% var(--ml))}#m2{--mc:hsl(168 55% var(--ml))}#m3{--mc:hsl(36 80% var(--ml))}#m4{--mc:hsl(268 45% var(--ml))}#m5{--mc:hsl(2 58% var(--ml))}
+#m6{--mc:hsl(142 48% var(--ml))}#m7{--mc:hsl(222 62% var(--ml))}#m8{--mc:hsl(318 48% var(--ml))}#rev{--mc:hsl(24 72% var(--ml))}#m9{--mc:hsl(188 62% var(--ml))}
+.mod{border-top:3px solid var(--mc,var(--line))}
+.mod-meta,.lab-h b{color:var(--mc,var(--accent))}
+.review,.ck:not(.ok){--rc:var(--mc,var(--accent))}
+/* ---- typed values, cursor readout, pins ---- */
+.sl label .val{display:flex;gap:6px;align-items:center}
+.ni{width:7.4em;padding:2px 6px;font:13px var(--f-mono);text-align:right}
+.u{font:12px var(--f-mono);color:var(--ink2);white-space:nowrap}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.lh-r{margin-left:auto;display:flex;gap:6px;align-self:center}
+.lh-r .mini[hidden]{display:none}
+.rd{font:11.5px var(--f-mono);color:var(--ink2);padding:0 8px 4px;min-height:1.5em}
+.xh{stroke:var(--ink2);stroke-width:.8;stroke-dasharray:3 3;pointer-events:none}
+.plot svg{touch-action:pan-y}
+details.wn,details.calc{padding:8px 16px;background:var(--surface);border-bottom:1px solid var(--line)}
+details.calc{border-top:1px solid var(--line);border-bottom:0}
+details.wn summary,details.calc summary{cursor:pointer;font:600 13px var(--f-mono);letter-spacing:.05em;text-transform:uppercase;color:var(--mc,var(--accent))}
+details.wn ul{margin:8px 0 2px;padding-left:20px;font-size:14.5px;max-width:78ch}
+details.wn li{margin:0 0 5px}
+.calc-b{padding:8px 0 4px;max-width:760px}
+/* ---- checks ---- */
+.ck label.o.good{background:color-mix(in srgb,var(--ok) 14%,transparent)}
+.ck label.o.bad{background:color-mix(in srgb,var(--warn) 14%,transparent)}
+.ol{font-family:var(--f-mono);color:var(--ink2)}
+details.why{margin-top:8px;color:var(--ink)}
+details.why summary{cursor:pointer;color:var(--accent);font-size:13.5px}
+details.why ul{margin:6px 0 0;padding-left:20px}
+.step.sol{border-left:3px solid var(--ok)}
+.review{background:var(--raised);border:1px solid var(--line);border-left:4px solid var(--mc,var(--accent));border-radius:8px;padding:14px 18px;margin:26px 0;max-width:760px}
+.review .rv-h b{font:700 19px var(--f-head)}
+.review p{margin:6px 0}.review .rv-t{font:600 12px var(--f-mono);letter-spacing:.06em;text-transform:uppercase;color:var(--ink2);margin-top:12px}
+.review ul{margin:4px 0 0;padding-left:20px}.review li{margin:0 0 4px}
+/* ---- step mode ---- */
+.stp-bar{display:none}
+body.stepping main{display:flex;flex-direction:column;min-height:100vh}
+body.stepping main>section{display:none}
+body.stepping main>section.cur-mod{display:block;padding-bottom:24px}
+body.stepping .mod{margin-top:0;padding-top:26px}
+body.stepping .stp{display:none}
+body.stepping .stp.cur-stp{display:block}
+body.stepping .stp-bar{display:flex;gap:14px;align-items:center;position:sticky;bottom:0;z-index:30;background:var(--bg);border-top:1px solid var(--line);padding:10px 0 calc(10px + env(safe-area-inset-bottom,0px));margin-top:auto}
+.stp-m{flex:1;min-width:0;text-align:center}
+.stp-l{display:block;font:12.5px var(--f-mono);color:var(--ink2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.stp-d{display:flex;gap:5px;justify-content:center;margin-top:6px;flex-wrap:wrap}
+.stp-d i{width:9px;height:9px;border-radius:50%;border:1.5px solid var(--line);background:var(--bg)}
+.stp-d i.past{background:var(--line)}.stp-d i.on{background:var(--mc,var(--accent));border-color:var(--mc,var(--accent))}
+.stp-bar .btn{white-space:nowrap}
+@media (max-width:560px){.stp-bar .btn{padding:8px 10px}.stp-l{font-size:11px}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.bar>i{transition:none}}
+</style>
+
+<div class="shell">
+<aside class="rail" aria-label="Module navigation">
+  <p class="brand">Unconventional Reservoir Lab</p>
+  <p class="brand-sub">independent study · field units</p>
+  <div class="bar" role="progressbar" aria-label="Checkpoint progress" aria-valuemin="0" aria-valuemax="100"><i id="pbar"></i></div>
+  <div class="bar-lbl"><span id="plabel">0 / 0 checkpoints</span><span id="ppct">0%</span></div>
+  <ul class="nav" id="nav"></ul>
+  <div class="tools">
+    <button class="btn" id="bStep">Step mode</button>
+    <button class="btn" id="bSheet">Formula sheet and glossary</button>
+    <button class="btn" id="bExport">Export my record</button>
+  </div>
+</aside>
+
+<main>
+<!-- ================= START ================= -->
+<section class="hero" id="start" data-nav="Start here">
+  <p class="eyebrow">Independent study module</p>
+  <h1>Unconventional Reservoir Lab</h1>
+  <p class="lede">Shale gas, tight oil and coalbed methane seen through the reservoir engineer's toolkit: flow, transport, geomechanics, rate-transient analysis and forecasting. Every lab runs its equations live, and every module ends with checkpoints that explain your mistakes and a short review of the key points.</p>
+  <div class="chips"><span class="chip">about 4 h self-paced</span><span class="chip">9 modules and a review</span><span class="chip" id="nChecks">checkpoints</span><span class="chip">field units</span><span class="chip">progress saves in this browser</span></div>
+
+  <h3>What you will be able to do</h3>
+  <ol class="outcomes">
+    <li>Explain why ultralow mobility stretches time scales and makes linear flow the working regime.</li>
+    <li>Classify gas transport from the Knudsen number and pick a corrected or non-continuum model.</li>
+    <li>Compute adsorbed and desorbed gas with the Langmuir isotherm, including basis corrections.</li>
+    <li>Predict how stress and slip compete to set apparent permeability as pressure falls.</li>
+    <li>Use the square-root-of-time diagnostic and state exactly what it can and cannot determine.</li>
+    <li>Judge decline-curve models by their physics, not by their R², and bracket EUR honestly.</li>
+    <li>Read Blasingame diagnostics and choose a forecasting model that matches the flow regime.</li>
+  </ol>
+
+  <div class="prose">
+    <p><span class="tag p">Predict first</span>Each module opens with a question to answer before you touch the lab. Being wrong and then seeing why is the point. Boxes tagged <span class="tag s">Model note</span> say what a lab assumes.</p>
+  </div>
+
+  <div class="hook" id="hook">
+    <p class="eyebrow">The opening puzzle</p>
+    <p style="margin:0 0 6px;font-weight:500">Shale wells are famous for steep early decline, yet they keep producing for decades. By month 12, what percent of its month-1 rate does a typical shale gas well still make?</p>
+    <div class="big" id="hookVal">50%</div>
+    <div class="sl"><input type="range" id="hookIn" min="1" max="100" step="1" value="50" aria-label="Predicted percent of month-1 rate remaining at month 12"></div>
+    <div class="row" style="display:flex;gap:12px;align-items:center;margin-top:10px;flex-wrap:wrap">
+      <button class="btn pri" id="hookBtn">Lock my prediction</button>
+      <span class="note" id="hookMsg" style="margin:0">Module 7 will test this against a physically motivated decline model.</span>
+    </div>
+  </div>
+</section>
+
+<!-- ================= M1 ================= -->
+<section class="mod" id="m1" data-nav="Mobility and the stretched clock" data-min="20">
+  <p class="mod-meta">Module 1 · about 20 min</p>
+  <h2>Mobility and the stretched clock</h2>
+  <p class="goal">Why nanodarcy rock changes how you think about time, and why that matters before any equation is written.</p>
+  <div class="prose">
+    <p>Hydrocarbons form in source rocks, then either stay or migrate until a seal traps them in a conventional accumulation. Many unconventional reservoirs are the source rocks themselves, or sit close to them, so oil and gas largely stayed in place. Others, such as tight sandstones and some carbonates, hold migrated hydrocarbons but have permeability so low that stimulation is required.</p>
+    <p>Shale gas and tight liquids sit in organic-rich, fine-grained rock: fissile shales, mudstones, siltstones, carbonates and fine sandstones interlaminated with mudstone. Total organic carbon runs from a few percent to more than 20 percent in the richer intervals. Permeability is typically microdarcy to nanodarcy. The big in-place volumes were known for decades. What blocked production was very low effective permeability and high cost. Horizontal wells with multi-stage hydraulic fracturing changed the economics by raising well-to-formation contact area by orders of magnitude.</p>
+    <h3>Flow regimes and the stretched clock</h3>
+    <p>In a conventional reservoir, wellbore effects dominate early, infinite-acting radial flow appears within hours to days, and boundaries or interference come later. In ultralow-permeability rock every time scale stretches by orders of magnitude. Linear flow normal to the hydraulic fractures can last months to years. Classical radial flow may never appear within an economic life. Even flow inside the stimulated reservoir volume is transient in a strict sense. Production and pressure data rarely reach a clean boundary-dominated regime in early and mid life, so parameter estimation depends on transient diagnostics.</p>
+  </div>
+  <div class="supp"><span class="tag s">Model note</span>A quick way to put a number on "how long until the rock feels its neighbor" is the radius of investigation, the distance a pressure disturbance has traveled after time <i>t</i>. The lab below uses it. It is an order-of-magnitude estimate, not a rigorous boundary-detection time.
+    <div class="eq" data-sheet="Radius of investigation (supplementary)" style="margin-bottom:0"><span class="cap">Radius of investigation, t in hours, k in mD, r in ft</span>
+    <math display="block"><mrow><msub><mi>r</mi><mtext>inv</mtext></msub><mo>=</mo><msqrt><mfrac><mrow><mi>k</mi><mi>t</mi></mrow><mrow><mn>948</mn><mi>ϕ</mi><mi>μ</mi><msub><mi>c</mi><mi>t</mi></msub></mrow></mfrac></msqrt></mrow></math></div></div>
+
+  <div data-check="m1p"></div>
+  <div class="lab" id="lab1"></div>
+  <div data-check="m1q1 m1q2 m1n1 m1n2" class="checks"></div>
+  <div data-review="m1"></div>
+</section>
+
+<!-- ================= M2 ================= -->
+<section class="mod" id="m2" data-nav="Equations and gas properties" data-min="25">
+  <p class="mod-meta">Module 2 · about 25 min</p>
+  <h2>Equations and gas properties</h2>
+  <p class="goal">Mass conservation still holds. What changes is how much of the diffusion equation you can treat as constant.</p>
+  <div class="prose">
+    <p>The diffusion equation combines a pressure-velocity relation, conservation of mass and fluid PVT. Conventional analysis assumes constant properties and simple initial and boundary conditions. In unconventional rock the mass balance is unchanged, but the transport description and the relevant scales need more care. Permeability and porosity depend on stress and pressure. Confinement at nanometer scales can alter PVT. After stimulation the initial pressure and saturation are not uniform, and the fracture network sets the drainage geometry. For slightly compressible single-phase flow, neglecting gravity and sources:</p>
+    <div class="eq" data-sheet="Pressure diffusion"><span class="cap">Pressure diffusion</span>
+    <math display="block"><mrow><mo>∇</mo><mo>⋅</mo><mrow><mo>(</mo><mfrac><mrow><mi>k</mi><mo>(</mo><msubsup><mi>σ</mi><mi>e</mi><mo>′</mo></msubsup><mo>,</mo><mi>p</mi><mo>)</mo></mrow><mrow><mi>μ</mi><mo>(</mo><mi>p</mi><mo>)</mo></mrow></mfrac><mo>∇</mo><mi>p</mi><mo>)</mo></mrow><mo>=</mo><mi>ϕ</mi><mo>(</mo><msubsup><mi>σ</mi><mi>e</mi><mo>′</mo></msubsup><mo>,</mo><mi>p</mi><mo>)</mo><msub><mi>c</mi><mi>t</mi></msub><mo>(</mo><mi>p</mi><mo>)</mo><mfrac><mrow><mo>∂</mo><mi>p</mi></mrow><mrow><mo>∂</mo><mi>t</mi></mrow></mfrac></mrow></math></div>
+    <p>If <i>k</i>, <i>ϕ</i>, <i>μ</i> and <i>c<sub>t</sub></i> are constants this is the familiar linear diffusivity equation. Here σ′<sub>e</sub> is effective stress. The symbol σ is also used for interfacial tension and total stress, so check which one a paper means.</p>
+    <h3>Pseudofunctions</h3>
+    <p>Gas viscosity and the deviation factor vary strongly with pressure, so gas analysis uses the real-gas pseudopressure. Only differences matter, so the reference pressure is arbitrary. When viscosity and total compressibility also change a lot, pseudotime is added.</p>
+    <div class="eq" data-sheet="Real-gas pseudopressure"><span class="cap">Real-gas pseudopressure</span>
+    <math display="block"><mrow><mi>m</mi><mo>(</mo><mi>p</mi><mo>)</mo><mo>=</mo><msubsup><mo>∫</mo><msub><mi>p</mi><mtext>ref</mtext></msub><mi>p</mi></msubsup><mfrac><mrow><mn>2</mn><msup><mi>p</mi><mo>′</mo></msup></mrow><mrow><msub><mi>μ</mi><mi>g</mi></msub><mo>(</mo><msup><mi>p</mi><mo>′</mo></msup><mo>)</mo><mi>z</mi><mo>(</mo><msup><mi>p</mi><mo>′</mo></msup><mo>)</mo></mrow></mfrac><mi>d</mi><msup><mi>p</mi><mo>′</mo></msup></mrow></math></div>
+    <div class="eq" data-sheet="Pseudotime"><span class="cap">Pseudotime</span>
+    <math display="block"><mrow><msub><mi>t</mi><mi>a</mi></msub><mo>=</mo><msubsup><mo>∫</mo><mn>0</mn><mi>t</mi></msubsup><mfrac><msub><mrow><mo>(</mo><mi>μ</mi><msub><mi>c</mi><mi>t</mi></msub><mo>)</mo></mrow><mi>i</mi></msub><mrow><mi>μ</mi><mo>(</mo><mi>p</mi><mo>(</mo><msup><mi>t</mi><mo>′</mo></msup><mo>)</mo><mo>)</mo><msub><mi>c</mi><mi>t</mi></msub><mo>(</mo><mi>p</mi><mo>(</mo><msup><mi>t</mi><mo>′</mo></msup><mo>)</mo><mo>)</mo></mrow></mfrac><mi>d</mi><msup><mi>t</mi><mo>′</mo></msup></mrow></math></div>
+  </div>
+  <div class="supp"><span class="tag s">Model note</span>The lab below builds <i>m</i>(<i>p</i>) for methane with the Hall-Yarborough z-factor and Lee-Gonzalez-Eakin viscosity correlations. These are standard engineering correlations, adequate for learning, not for a reserves report.</div>
+  <div class="lab" id="lab2"></div>
+  <div data-check="m2q1 m2q2 m2q3 m2s" class="checks"></div>
+  <div data-review="m2"></div>
+</section>
+
+<!-- ================= M3 ================= -->
+<section class="mod" id="m3" data-nav="Storage: adsorbed and free gas" data-min="30">
+  <p class="mod-meta">Module 3 · about 30 min</p>
+  <h2>Storage: adsorbed and free gas</h2>
+  <p class="goal">Count the gas correctly, then decide how much of it can actually leave the rock.</p>
+  <div class="prose">
+    <p>A practical engineering model uses three scales: adsorption and storage in micropores, transfer through the organic-inorganic matrix, and flow through natural and hydraulic fractures to the well. At each scale, storage can be dissolved, adsorbed or free, and transport can be molecular diffusion, slip-modified Darcy flow or inertial flow.</p>
+    <p>In coals and organic-rich shales, gas sits free in pores and fractures and adsorbed on internal surfaces, mainly in organic matter and coal micropores. The standard model is the Langmuir isotherm. The amount that desorbs as pressure falls from <i>p</i><sub>1</sub> to <i>p</i><sub>2</sub> is <i>V</i><sub>ads</sub>(<i>p</i><sub>1</sub>) minus <i>V</i><sub>ads</sub>(<i>p</i><sub>2</sub>).</p>
+    <div class="eq" data-sheet="Langmuir isotherm"><span class="cap">Langmuir isotherm</span>
+    <math display="block"><mrow><msub><mi>V</mi><mtext>ads</mtext></msub><mo>(</mo><mi>p</mi><mo>)</mo><mo>=</mo><msub><mi>V</mi><mi>L</mi></msub><mfrac><mi>p</mi><mrow><msub><mi>p</mi><mi>L</mi></msub><mo>+</mo><mi>p</mi></mrow></mfrac></mrow></math></div>
+    <p><i>V</i><sub>L</sub> is the capacity as <i>p</i> goes to infinity, and <i>p</i><sub>L</sub> is the pressure at which half of it is filled. Content is on a mass basis, for example scf/ton.</p>
+    <h3>Coalbed methane and the critical desorption pressure</h3>
+    <p>In CBM most methane is adsorbed on the coal matrix while water fills the cleats and controls early gas permeability. Desorption-driven production generally begins after dewatering lowers pressure below the critical desorption pressure <i>p</i><sub>crit</sub>. The adsorbed gas available once desorption starts is the isotherm at <i>p</i><sub>crit</sub> minus the isotherm at the current pressure. Finding <i>p</i><sub>crit</sub> takes laboratory isotherms, pressure-production behavior or well tests.</p>
+    <h3>Check the basis before you compute</h3>
+    <p>Lab isotherms may be reported as received, dry, dry ash-free or mineral-matter-free. Ash and moisture do not adsorb gas the way organic matter does, so the basis must be converted before estimating gas in place.</p>
+    <div class="eq" data-sheet="In-situ basis correction"><span class="cap">Dry-ash-free capacity to in-situ basis</span>
+    <math display="block"><mrow><msub><mi>V</mi><mrow><mtext>ads,in situ</mtext></mrow></msub><mo>(</mo><mi>p</mi><mo>)</mo><mo>=</mo><msub><mi>V</mi><mrow><mi>L</mi><mo>,</mo><mtext>DAF</mtext></mrow></msub><mo>(</mo><mn>1</mn><mo>−</mo><msub><mi>f</mi><mtext>a,in situ</mtext></msub><mo>−</mo><msub><mi>f</mi><mtext>m,in situ</mtext></msub><mo>)</mo><mi>θ</mi><mo>(</mo><mi>p</mi><mo>)</mo><mo>,</mo><mspace width="1em"/><mi>θ</mi><mo>=</mo><mfrac><mi>p</mi><mrow><msub><mi>p</mi><mi>L</mi></msub><mo>+</mo><mi>p</mi></mrow></mfrac></mrow></math></div>
+    <p>From an as-received lab value, first divide by one minus the lab ash and moisture fractions to reach dry-ash-free, then multiply by one minus the in-situ fractions.</p>
+    <h3>Mixtures and the limits of Langmuir</h3>
+    <p>Field gas is a mixture. Langmuir strictly describes a single component, ideally as a function of fugacity. In mixtures the driving force for each component is its partial pressure or fugacity, and components compete for sites. Ideal Adsorbed Solution Theory (IAST) treats the adsorbed phase as an ideal two-dimensional solution, finds a common spreading pressure from pure-component isotherms and solves iteratively. It is a first-order fix before heavier nonideal models. Reported <i>V</i><sub>L</sub> and <i>p</i><sub>L</sub> therefore depend on composition and temperature. Kerogen type matters too: Type II kerogen differs from Type I or III in capacity, depending on maturity and structure.</p>
+    <p>Molecules leave organic matter by diffusion, often modeled as Fickian with an effective micropore coefficient that can be orders of magnitude below that of macroporous media. Slow diffusion can limit production even when the isotherm promises a lot of gas.</p>
+    <p>A robust reserve workflow for shale and CBM has five steps:</p>
+    <ol><li>Measure adsorption isotherms on representative samples.</li><li>Convert lab data to in-situ volumes with the basis correction.</li><li>Calibrate <i>p</i><sub>crit</sub> and desorption rates in the field.</li><li>Simulate adsorption, diffusion and flow together.</li><li>Run sensitivities across kerogen types, pore sizes and compositions.</li></ol>
+  </div>
+  <div data-check="m3p"></div>
+  <div class="lab" id="lab3"></div>
+  <div data-worked="wDAF"></div>
+  <div data-check="m3q1 m3q2 m3q3 m3s" class="checks"></div>
+  <div data-review="m3"></div>
+</section>
+
+<!-- ================= M4 ================= -->
+<section class="mod" id="m4" data-nav="Transport at the nanoscale" data-min="30">
+  <p class="mod-meta">Module 4 · about 30 min</p>
+  <h2>Transport at the nanoscale</h2>
+  <p class="goal">Use one dimensionless number to decide whether Darcy's law is still allowed.</p>
+  <div class="prose">
+    <p>In nanoporous shale the pore size can be comparable to or smaller than the mean free path of gas molecules, so molecule-wall collisions become as frequent as molecule-molecule collisions. Darcy flow without corrections then fails, and slippage, rarefaction and molecular diffusion appear. The Knudsen number compares the two length scales.</p>
+    <div class="eq" data-sheet="Knudsen number"><span class="cap">Knudsen number</span>
+    <math display="block"><mrow><msub><mi>K</mi><mi>n</mi></msub><mo>=</mo><mfrac><mi>λ</mi><msub><mi>d</mi><mi>p</mi></msub></mfrac></mrow></math></div>
+    <p>λ is the mean free path and <i>d</i><sub>p</sub> is an effective throat or hydraulic diameter (for a channel, 4<i>A</i>/<i>P</i>), inferred from imaging, mercury injection or transport correlations. Use one consistent <i>d</i><sub>p</sub> when classifying regimes.</p>
+    <table class="t"><thead><tr><th>Regime</th><th>K<sub>n</sub></th><th>What governs</th><th>Working model</th></tr></thead><tbody>
+      <tr><td>Continuum</td><td>&lt; 0.01</td><td>Molecule-molecule collisions; no-slip wall</td><td>Darcy's law</td></tr>
+      <tr><td>Slip</td><td>0.01 to 0.1</td><td>Some slip at the wall</td><td>Darcy with slip correction (Klinkenberg)</td></tr>
+      <tr><td>Transition</td><td>0.1 to 10</td><td>Both kinds of collision matter</td><td>Kinetic-theory based or combined models</td></tr>
+      <tr><td>Free molecular</td><td>&gt; 10</td><td>Wall collisions; Knudsen diffusion</td><td>Kinetic theory, dusty gas, lattice Boltzmann, DSMC</td></tr></tbody></table>
+    <h3>Apparent permeability</h3>
+    <p>Klinkenberg wrote the slip effect in terms of mean absolute pressure. Because <i>k</i><sub>app</sub> depends on pressure and gas, matching data with a Darcy model that ignores slip gives an effective property, not a rock constant. Slippage is strongest at low flowing pressure. Measure <i>k</i><sub>∞</sub> at sufficiently high mean pressure and correct with the fitted slippage factor.</p>
+    <div class="eq" data-sheet="Klinkenberg relation"><span class="cap">Klinkenberg relation</span>
+    <math display="block"><mrow><msub><mi>k</mi><mtext>app</mtext></msub><mo>(</mo><mi>p</mi><mo>)</mo><mo>=</mo><msub><mi>k</mi><mo>∞</mo></msub><mrow><mo>(</mo><mn>1</mn><mo>+</mo><mfrac><msub><mi>b</mi><mi>K</mi></msub><mi>p</mi></mfrac><mo>)</mo></mrow><mo>,</mo><mspace width="1.5em"/><msub><mi>k</mi><mtext>app</mtext></msub><mo>≈</mo><msub><mi>k</mi><mo>∞</mo></msub><mo>(</mo><mn>1</mn><mo>+</mo><mi>α</mi><msub><mi>K</mi><mi>n</mi></msub><mo>)</mo></mrow></math></div>
+    <p>The second form is a first-order slip-regime relation. The rarefaction coefficient α depends on pore geometry, gas and slip model. Beyond the slip regime you need transition-flow or Knudsen-diffusion models.</p>
+    <h3>Fractures and inertia</h3>
+    <p>At high velocity inside fractures, inertial losses appear. The Forchheimer correction adds a term that scales with the square of velocity and with density. The coefficient β depends on fracture roughness and proppant-pack structure and is usually measured. In pressure transient analysis this often shows up as a rate-dependent skin. Hydraulic fractures must be represented explicitly because they control connectivity and drainage geometry.</p>
+    <div class="eq" data-sheet="Forchheimer equation"><span class="cap">Forchheimer equation</span>
+    <math display="block"><mrow><mo>−</mo><mo>∇</mo><mi>p</mi><mo>=</mo><mfrac><mi>μ</mi><mi>k</mi></mfrac><mi mathvariant="bold">u</mi><mo>+</mo><mi>β</mi><mi>ρ</mi><mo>|</mo><mi mathvariant="bold">u</mi><mo>|</mo><mi mathvariant="bold">u</mi></mrow></math></div>
+  </div>
+  <div class="supp"><span class="tag s">Model note</span>The lab computes λ from the ideal-gas kinetic expression with a kinetic molecular diameter. Real gas at reservoir pressure is dense, so treat the high-pressure Knudsen numbers as indicative. The conclusion that matters survives: Kn rises steadily as pressure falls.</div>
+  <div data-check="m4p"></div>
+  <div class="lab" id="lab4"></div>
+  <div data-check="m4q1 m4q2 m4q3 m4q4 m4s" class="checks"></div>
+  <div data-review="m4"></div>
+</section>
+
+<!-- ================= M5 ================= -->
+<section class="mod" id="m5" data-nav="Stress, confinement, lumped properties" data-min="15">
+  <p class="mod-meta">Module 5 · about 15 min</p>
+  <h2>Stress, confinement and the lumped-property trap</h2>
+  <p class="goal">Two effects push permeability in opposite directions. Learn to predict which one wins.</p>
+  <div class="prose">
+    <p>Stimulation and production change the stress field, which feeds back on transport. During injection, hydraulic fractures open against the minimum principal stress, and pressurization lowers effective normal stress. During falloff and production effective stress rises. Unpropped fractures close and fissures narrow. Propped fractures stay open, but proppant conductivity can still degrade through embedment and crushing. Compaction also lowers matrix permeability and porosity. Models handle this by coupling flow and mechanics, or by using pressure-dependent properties such as cubic-law conductivity, Walsh-type laws for natural fractures and laboratory conductivity curves for proppant.</p>
+    <p>At nanometer pore sizes phase behavior can differ from bulk PVT. Capillary pressure and confinement can shift apparent bubble and dew points, change phase envelopes and redistribute hydrocarbons among free, adsorbed and dissolved states. Most workflows lump the whole rock-fluid response into apparent properties such as <i>k</i><sub>app</sub>(<i>p</i>) and <i>c</i><sub>t</sub>(<i>p</i>). That can match production data, but then you cannot separate rock, fracture, adsorption and fluid effects during history matching.</p>
+    <p>As pressure falls, Kn rises and slip raises apparent gas permeability, which can partly offset the conductivity lost to compaction. The lab shows how.</p>
+  </div>
+  <div class="supp"><span class="tag s">Model note</span>Pressure-dependent permeability has no single formula. The lab uses the common exponential permeability-modulus form, <i>k</i> = <i>k</i><sub>i</sub> exp[−γ(<i>p</i><sub>i</sub> − <i>p</i>)], combined with the Klinkenberg factor.
+    <div class="eq" data-sheet="Permeability modulus (supplementary)" style="margin-bottom:0"><span class="cap">Stress-sensitive permeability</span>
+    <math display="block"><mrow><mi>k</mi><mo>=</mo><msub><mi>k</mi><mi>i</mi></msub><mi>exp</mi><mo>[</mo><mo>−</mo><mi>γ</mi><mo>(</mo><msub><mi>p</mi><mi>i</mi></msub><mo>−</mo><mi>p</mi><mo>)</mo><mo>]</mo></mrow></math></div></div>
+  <div class="lab" id="lab5"></div>
+  <div data-check="m5q1 m5q2 m5q3 m5s" class="checks"></div>
+  <div data-review="m5"></div>
+</section>
+
+<!-- ================= M6 ================= -->
+<section class="mod" id="m6" data-nav="Rate-transient analysis" data-min="35">
+  <p class="mod-meta">Module 6 · about 35 min</p>
+  <h2>Rate-transient analysis and linear flow</h2>
+  <p class="goal">Extract what the straight line gives you, and be exact about what it does not.</p>
+  <div class="prose">
+    <p>Fractured horizontal wells commonly pass from early fracture linear flow, through formation linear or transitional flow, and only rarely to pseudo-radial or boundary-dominated flow within economic life. Rate-transient analysis (RTA) uses rates, flowing pressures, diagnostic plots and flow models to identify regimes and estimate formation and fracture parameters.</p>
+    <p>During linear flow the pressure-rate relation has a square-root-of-time form. For oil in field units (p in psi, q in STB/D, B in RB/STB, μ in cP, k in mD, h and x<sub>mf</sub> in ft, c<sub>t</sub> in 1/psi, t in hours):</p>
+    <div class="eq" data-sheet="Linear flow, oil"><span class="cap">Linear flow, oilfield units</span>
+    <math display="block"><mrow><mfrac><mrow><msub><mi>p</mi><mi>i</mi></msub><mo>−</mo><msub><mi>p</mi><mtext>wf</mtext></msub></mrow><mi>q</mi></mfrac><mo>=</mo><mfrac><mrow><mn>4.064</mn><mi>B</mi><mi>μ</mi></mrow><mrow><mi>k</mi><mi>h</mi></mrow></mfrac><msqrt><mfrac><mrow><mi>k</mi><mi>t</mi></mrow><mrow><mi>ϕ</mi><mi>μ</mi><msub><mi>c</mi><mi>t</mi></msub><msubsup><mi>x</mi><mtext>mf</mtext><mn>2</mn></msubsup></mrow></mfrac></msqrt></mrow></math></div>
+    <p>Plot (<i>p</i><sub>i</sub> − <i>p</i><sub>wf</sub>)/<i>q</i> against √<i>t</i>. During linear flow the points fall on a straight line. For gas, use pseudopressure and a slightly different constant. The slope depends on 1/(<i>x</i><sub>mf</sub>√<i>k</i>), so it fixes the composite <i>k x</i><sub>mf</sub>², not <i>k</i> and <i>x</i><sub>mf</sub> separately. For a multi-fractured horizontal well, <i>x</i><sub>mf</sub> acts as an effective aggregate contacted fracture length.</p>
+    <p>On log-log axes the sign of the slope depends on the variable. Rate-normalized pressure Δp/q rises with a slope of +1/2 in fracture linear flow. Normalized rate q/Δp falls with a slope of −1/2. Same physics, reciprocal variable.</p>
+    <h3>Workflow</h3>
+    <p>Start from well length and completion data. If late radial or boundary-dominated data exist, permeability can be estimated more directly. If you only have linear flow, permeability stays coupled to fracture length. Stimulated volume estimates can constrain <i>L x</i><sub>f</sub>. Refine with diagnostic plots and nonlinear regression until the match is satisfactory. Because matrix permeability and fracture geometry are so uncertain, many teams sample plausible ranges of <i>k</i>, <i>x</i><sub>f</sub> and fracture count with Monte Carlo to get probabilistic EUR, with permeability usually the dominant uncertainty.</p>
+  </div>
+  <div class="supp"><span class="tag s">Model note</span>The lab's "field data" are synthetic, generated from a closed-form matrix-slab solution with a known permeability and fracture length. You never see these in a real well, which is why the lab lets you reveal them after you commit to an interpretation.</div>
+  <div class="lab" id="lab6"></div>
+  <div data-worked="wRTA"></div>
+  <div data-check="m6q1 m6q2 m6q3" class="checks"></div>
+  <div data-review="m6"></div>
+</section>
+
+<!-- ================= M7 ================= -->
+<section class="mod" id="m7" data-nav="Decline curves: fit versus forecast" data-min="40">
+  <p class="mod-meta">Module 7 · about 40 min</p>
+  <h2>Decline curves: fit versus forecast</h2>
+  <p class="goal">A model that matches the past tells you little about the future. See it happen, with the answer key in hand.</p>
+  <div class="prose">
+    <p>Decline curve analysis (DCA) stays a primary tool for performance and reserves. But the Arps relations assume stable operating conditions, constant bottomhole pressure and boundary-dominated flow. In shale and tight reservoirs, transient and linear or bilinear flow can last for years, boundaries are delayed or absent, and operations and drainage geometry change.</p>
+    <p>Two errors recur. Hyperbolic decline is extrapolated with <i>b</i> greater than 1, which has no physical interpretation and badly overestimates EUR. And hyperbolic fits are applied across the whole history with no switch to exponential late-time behavior, so different analysts get different reserves. Coupling early hyperbolic behavior to an exponential tail helps but stays empirical.</p>
+    <div class="eq" data-sheet="Arps hyperbolic decline (standard form)"><span class="cap">Arps hyperbolic (standard form)</span>
+    <math display="block"><mrow><mi>q</mi><mo>(</mo><mi>t</mi><mo>)</mo><mo>=</mo><msub><mi>q</mi><mi>i</mi></msub><msup><mrow><mo>(</mo><mn>1</mn><mo>+</mo><mi>b</mi><msub><mi>D</mi><mi>i</mi></msub><mi>t</mi><mo>)</mo></mrow><mrow><mo>−</mo><mn>1</mn><mo>/</mo><mi>b</mi></mrow></msup></mrow></math></div>
+    <h3>Diagnostics first</h3>
+    <p>Inspect several plots together: semi-log rate against time, and log-log plots of the D-parameter, the b-parameter and rate over cumulative against time. Compute D and b by numerical differentiation with smoothing or Bourdet-type derivatives, because the data are noisy. Fit parameters only after you interpret the diagnostics, to avoid non-uniqueness and overfitting a single rate-time plot.</p>
+    <div class="eq" data-sheet="Decline and loss-ratio definitions"><span class="cap">Decline parameter, loss ratio, b</span>
+    <math display="block"><mrow><mi>D</mi><mo>≡</mo><mo>−</mo><mfrac><mn>1</mn><mi>q</mi></mfrac><mfrac><mrow><mi>d</mi><mi>q</mi></mrow><mrow><mi>d</mi><mi>t</mi></mrow></mfrac><mo>,</mo><mspace width="1.5em"/><mi>b</mi><mo>≡</mo><mfrac><mi>d</mi><mrow><mi>d</mi><mi>t</mi></mrow></mfrac><mfrac><mn>1</mn><mi>D</mi></mfrac></mrow></math></div>
+    <h3>Alternative empirical models</h3>
+    <ul>
+      <li><b>Power-law exponential:</b> q = q̂<sub>i</sub> exp(−D̂<sub>i</sub> t<sup>n</sup> − D̂<sub>∞</sub> t). The D̂<sub>∞</sub> term is often dropped when no late boundary is visible.</li>
+      <li><b>Stretched exponential:</b> q = q<sub>0</sub> exp[−(t/τ)<sup>n</sup>], borrowed from relaxation in heterogeneous systems.</li>
+      <li><b>Logistic growth:</b> cumulative G<sub>p</sub> = K t<sup>n</sup>/(a + t<sup>n</sup>), with K an upper bound on recovery.</li>
+      <li><b>Duong:</b> built for fracture-dominated wells; developed below.</li>
+    </ul>
+    <p>None is universally right. Each works for some plays and fails for others.</p>
+    <h3>The Duong model</h3>
+    <p>Duong rests on one empirical observation: for fracture-dominated wells, log(q/G<sub>p</sub>) against log(t) is a straight line. Time is in days. The slope magnitude is m and the value at t = 1 is a. Integrating gives the complete model for m ≠ 1, where q<sub>1</sub> is the rate at t = 1 and only scales the curve.</p>
+    <div class="eq" data-sheet="Duong model"><span class="cap">Duong diagnostic, rate and decline</span>
+    <math display="block"><mrow><mfrac><mi>q</mi><msub><mi>G</mi><mi>p</mi></msub></mfrac><mo>=</mo><mi>a</mi><msup><mi>t</mi><mrow><mo>−</mo><mi>m</mi></mrow></msup><mo>,</mo><mspace width="1.2em"/><mi>q</mi><mo>(</mo><mi>t</mi><mo>)</mo><mo>=</mo><msub><mi>q</mi><mn>1</mn></msub><msup><mi>t</mi><mrow><mo>−</mo><mi>m</mi></mrow></msup><mi>exp</mi><mrow><mo>[</mo><mfrac><mi>a</mi><mrow><mn>1</mn><mo>−</mo><mi>m</mi></mrow></mfrac><mo>(</mo><msup><mi>t</mi><mrow><mn>1</mn><mo>−</mo><mi>m</mi></mrow></msup><mo>−</mo><mn>1</mn><mo>)</mo><mo>]</mo></mrow><mo>,</mo><mspace width="1.2em"/><mi>D</mi><mo>(</mo><mi>t</mi><mo>)</mo><mo>=</mo><mfrac><mi>m</mi><mi>t</mi></mfrac><mo>−</mo><mi>a</mi><msup><mi>t</mi><mrow><mo>−</mo><mi>m</mi></mrow></msup></mrow></math></div>
+    <p>A physical decline needs D &gt; 0 over the forecast interval. Departures of the computed D and b from the model's expected behavior are an early warning that the fracture-dominated assumption is failing. Extrapolated without a terminal constraint, Duong can give optimistic EUR. It must be modified or replaced when SRV depletion, boundaries, interference or operations change the regime.</p>
+  </div>
+  <div data-check="m7p"></div>
+  <div class="lab" id="lab7a"></div>
+  <div class="prose">
+    <h3>Close fit, different futures</h3>
+    <p>Fit seven models to one data set and all but exponential reach R² above 0.93, the best five between 0.95 and 0.963, yet their forecasts still differ. The next lab does the same with one advantage you never have in the field: the true future is known. Fit different history lengths, change the noise and the rock heterogeneity, then press <b>Reveal truth</b>.</p>
+  </div>
+  <div class="supp"><span class="tag s">Model note</span>The hidden truth is a physically based synthetic: linear flow into a fracture face from a matrix slab, then exponential boundary-dominated decline, with an adjustable spread of drainage times to mimic uneven fracture spacing. It is a teaching model, not a calibrated shale.</div>
+  <div class="lab" id="lab7b"></div>
+  <div class="prose">
+    <p><b>Segmented and SRV-bounded DCA.</b> Real decline often proceeds in segments as operations, dynamics and interference change, and segmented power-law or hyperbolic fits can track that evolution. SRV-bounded formulations represent linear flow followed by a post-SRV transition, giving a robust initial model for analytic or numerical simulation. In every case a range of EUR estimates is more honest than one number. Empirical decline laws are not tied to the governing flow equations, so treat DCA as a pragmatic workflow with stated limits.</p>
+  </div>
+  <div data-check="m7q1 m7q2 m7q3 m7q4 m7s" class="checks"></div>
+  <div data-review="m7"></div>
+</section>
+
+<!-- ================= M8 ================= -->
+<section class="mod" id="m8" data-nav="Blasingame and material-balance time" data-min="25">
+  <p class="mod-meta">Module 8 · about 25 min</p>
+  <h2>Blasingame plots and material-balance time</h2>
+  <p class="goal">Turn messy variable-rate, variable-pressure history into diagnostics, then forecast with a model the diagnostics support.</p>
+  <div class="prose">
+    <p>Blasingame-type plots reorganize rate and pressure into variables that separate flow regimes. The time axis is material-balance time, cumulative production over current rate. The rate is normalized by drawdown: Δp for liquids, Δm in pseudopressure for gas.</p>
+    <div class="eq" data-sheet="Blasingame variables"><span class="cap">Material-balance time and normalized rate</span>
+    <math display="block"><mrow><msub><mi>t</mi><mtext>mb</mtext></msub><mo>=</mo><mfrac><mrow><mi>N</mi><mo>(</mo><mi>t</mi><mo>)</mo></mrow><mrow><mi>q</mi><mo>(</mo><mi>t</mi><mo>)</mo></mrow></mfrac><mo>,</mo><mspace width="1.2em"/><msub><mi>q</mi><mi>n</mi></msub><mo>=</mo><mfrac><mi>q</mi><mrow><msub><mi>p</mi><mtext>res</mtext></msub><mo>−</mo><msub><mi>p</mi><mtext>wf</mtext></msub></mrow></mfrac></mrow></math></div>
+    <div class="eq" data-sheet="Integral and derivative functions"><span class="cap">Integral and derivative functions</span>
+    <math display="block"><mrow><msub><mi>q</mi><mrow><mi>n</mi><mo>,</mo><mi>i</mi></mrow></msub><mo>=</mo><mfrac><mn>1</mn><msub><mi>t</mi><mtext>mb</mtext></msub></mfrac><msubsup><mo>∫</mo><mn>0</mn><msub><mi>t</mi><mtext>mb</mtext></msub></msubsup><msub><mi>q</mi><mi>n</mi></msub><mi>d</mi><mi>τ</mi><mo>,</mo><mspace width="1.2em"/><msub><mi>q</mi><mrow><mi>n</mi><mo>,</mo><mi>i</mi><mi>d</mi></mrow></msub><mo>=</mo><mo>−</mo><mfrac><mrow><mi>d</mi><msub><mi>q</mi><mrow><mi>n</mi><mo>,</mo><mi>i</mi></mrow></msub></mrow><mrow><mi>d</mi><mi>ln</mi><msub><mi>t</mi><mtext>mb</mtext></msub></mrow></mfrac></mrow></math></div>
+    <p>Call them F1 (normalized rate), F2 (its integral) and F3 (the derivative). The rate emphasizes early behavior, the integral smooths, and the derivative highlights regime changes. Plot all against t<sub>mb</sub> on log-log axes.</p>
+    <h3>Reading the plots</h3>
+    <ul>
+      <li><b>Wellbore and near-well effects:</b> early curvature in F1 with noisy or positive derivatives.</li>
+      <li><b>Linear, fracture-dominated flow:</b> near power-law segments with an approximately constant derivative over decades of t<sub>mb</sub>. F3 is especially sensitive.</li>
+      <li><b>Transition to boundary-dominated flow:</b> the slope of F1 and F2 steepens from about −1/2 toward −1 on log-log axes.</li>
+      <li><b>Boundaries and interference:</b> kinks or slope changes as drainage reaches limits.</li>
+    </ul>
+    <h3>From diagnostics to forecast</h3>
+    <ol>
+      <li>Pick the phase or phase group and the pressure normalization (Δp or Δm).</li>
+      <li>Identify the dominant regime from F1, F2 and F3.</li>
+      <li>Fit a rate model only over the interval where the diagnostics match that model.</li>
+      <li>If the well is still transient, avoid unconstrained Arps. Use a transient model, stretched exponential, power-law exponential, Duong or numerical simulation, with a physical terminal decline when justified.</li>
+      <li>If boundary-dominated flow is evident, fit Arps or exponential over that interval and forecast to the economic limit.</li>
+      <li>Bracket the forecast for uncertainty in pressure, late-time slope, operations and terminal decline.</li>
+    </ol>
+    <p>The diagnostic plots choose the forecasting model. They are not decoration for a curve fit.</p>
+    <p>Practical guards: drop zero or near-zero rate points from F construction but keep them in context plots; check that Δp is positive and units are consistent, or q<sub>n</sub> blows up; smooth the derivative modestly. In the public Eagle Ford data (SPE Data Repository, Dataset 1, Well 3), a switch to gas lift near day 205 produces a visible break. For gas-lifted oil, liquid diagnostics with Δp are usually more stable than gas pseudopressure.</p>
+  </div>
+  <div class="supp"><span class="tag s">Model note</span>The lab simulates a synthetic well with the same kind of operational event, so the answers are known. The real Eagle Ford data are in the <a href="https://www.spe.org/datasets/dataset_1/spreadsheets/" target="_blank" rel="noopener">SPE data repository</a>.</div>
+  <div data-check="m8p"></div>
+  <div class="lab" id="lab8"></div>
+  <div data-check="m8q1 m8q2 m8q3 m8s" class="checks"></div>
+  <div data-review="m8"></div>
+</section>
+
+<!-- ================= REVIEW ================= -->
+<section class="mod" id="rev" data-nav="Cumulative review" data-min="25">
+  <p class="mod-meta">Review · about 25 min</p>
+  <h2>Cumulative review</h2>
+  <p class="goal">Multi-step problems that chain the earlier modules. The formula sheet in the side panel has every relation you need.</p>
+  <div data-check="rv1 rv2 rv3 rv4 rv5 rv6" class="checks"></div>
+  <div data-check="rv7 rv8 rv9" class="checks"></div>
+  <div data-review="rev"></div>
+</section>
+
+<!-- ================= M9 ================= -->
+<section class="mod" id="m9" data-nav="Capstone: calibrated forecasting" data-min="30">
+  <p class="mod-meta">Module 9 · about 30 min</p>
+  <h2>Capstone: calibrated forecasting</h2>
+  <p class="goal">Bring the whole module together. State a forecast range you would defend, then find out whether you were calibrated.</p>
+  <div class="prose">
+    <h3>From analysis to development decisions</h3>
+    <p>RTA gives fast diagnostics and parameter ranges. Numerical simulation tests whether those readings agree with geology, completion design, interference and operating limits. Numerical models can evaluate real-fluid PVT in each cell and handle stress-dependent properties, but they need fine grids near the sandface and in fractures. A practical calibration sequence: first match a slightly compressible case to an analytical reference for the same geometry, tune grid and transmissibilities until they overlay, then switch to real PVT on the calibrated grid. If pseudopressure and pseudotime solutions still match, they are adequate over that range. Otherwise the numerical model is the primary tool. Coarse grids near the well bias pressure drops and rates regardless of simulator correctness.</p>
+    <p>Dual-porosity models assume regular spacing and pseudo-steady matrix-fracture transfer, which often fails in hydraulically fractured horizontals. Discrete fracture networks are explicit but costly. Embedded discrete fracture models are the practical compromise. Coupled geomechanics matters when stress sensitivity, embedment or reactivation moves production, and compositional models matter for volatile oil, rich gas and condensate. Because transients are long, reliable late-time parameters arrive slowly, so spacing and sequencing programs should be adaptive and supported by DFIT, interference tests, tracers, fiber optics and surveillance.</p>
+  </div>
+
+  <div class="lab" id="lab9"></div>
+  <div data-review="m9"></div>
+
+  <h3>Revisit your opening prediction</h3>
+  <div id="hookRevisit" class="callout"><p>Lock a prediction at the top of the page first.</p></div>
+
+  <h3>Self-assessment</h3>
+  <div class="rating" id="rating"></div>
+  <p class="note">Ratings and your record can be exported with the button in the side panel, then pasted into an email or an LMS submission box.</p>
+
+  <h3>Where to go next</h3>
+  <div class="prose">
+    <ul>
+      <li>Apply the same Blasingame workflow to the real Eagle Ford well from the <a href="https://www.spe.org/datasets/dataset_1/spreadsheets/" target="_blank" rel="noopener">SPE Data Repository</a>.</li>
+      <li>Try variable-pressure RTA with the BEG <a href="https://starr.beg.utexas.edu/digital-tools/rrta-tool" target="_blank" rel="noopener">RRTA tool</a>.</li>
+      <li>Read about diagnostic fracture injection tests, parent-child interference and machine-learning screening, and check each against physics-based models.</li>
+    </ul>
+  </div>
+  <div class="foot">Synthetic wells are teaching tools with known answers. The correlations are for learning, not for a reserves report.</div>
+</section>
+</main>
+</div>
+
+<aside class="drawer" id="drawer" hidden aria-label="Formula sheet and glossary">
+  <div class="dh"><b style="font:700 20px var(--f-head)">Formula sheet and glossary</b><button class="btn" id="dClose">Close</button></div>
+  <h3>Formulas</h3><div id="sheet"></div>
+  <h3>Glossary</h3>
+  <input type="text" id="gq" placeholder="Filter terms" aria-label="Filter glossary" style="width:100%">
+  <dl id="gloss"></dl>
+</aside>
+<aside class="drawer" id="exportBox" hidden aria-label="Export my record">
+  <div class="dh"><b style="font:700 20px var(--f-head)">My record</b><button class="btn" id="eClose">Close</button></div>
+  <p class="note">Copy this text into an email or your LMS. It reflects this browser only.</p>
+  <textarea class="exp" id="expText" readonly aria-label="Exported record"></textarea>
+  <div style="display:flex;gap:8px;margin-top:8px"><button class="btn pri" id="eCopy">Copy to clipboard</button></div>
+  <p class="note" id="eMsg"></p>
+</aside>
+<script>
+/* Module settings. Change the storage key for every new module so saved progress does not collide. */
+const MODULE={storageKey:'ucrl-v1'};
+/* ============ NUMERICS ENGINE (testable in Node) ============ */
+const clamp=(x,a,b)=>Math.min(b,Math.max(a,x));
+const sigm=x=>1/(1+Math.exp(-x));
+const logit=p=>Math.log(p/(1-p));
+function mulberry32(seed){let a=seed>>>0;return function(){a=(a+0x6D2B79F5)|0;let t=Math.imul(a^(a>>>15),1|a);t=(t+Math.imul(t^(t>>>7),61|t))^t;return((t^(t>>>14))>>>0)/4294967296}}
+function randn(r){let u=0;while(u===0)u=r();const v=r();return Math.sqrt(-2*Math.log(u))*Math.cos(2*Math.PI*v)}
+function logspace(a,b,n){const o=[];for(let i=0;i<n;i++)o.push(Math.exp(Math.log(a)+(Math.log(b)-Math.log(a))*i/(n-1)));return o}
+function linspace(a,b,n){const o=[];for(let i=0;i<n;i++)o.push(a+(b-a)*i/(n-1));return o}
+
+function nelderMead(f,x0,o={}){
+  const n=x0.length,maxIt=o.maxIt||700,step=o.step||0.5;
+  let P=[x0.slice()];
+  for(let i=0;i<n;i++){const x=x0.slice();x[i]+=step;P.push(x)}
+  let F=P.map(f);
+  for(let it=0;it<maxIt;it++){
+    const idx=F.map((_,i)=>i).sort((a,b)=>F[a]-F[b]);
+    P=idx.map(i=>P[i]);F=idx.map(i=>F[i]);
+    if(it>30&&Math.abs(F[n]-F[0])<1e-13)break;
+    const c=new Array(n).fill(0);
+    for(let i=0;i<n;i++)for(let j=0;j<n;j++)c[j]+=P[i][j]/n;
+    const w=P[n];
+    const xr=c.map((v,j)=>v+(v-w[j])),fr=f(xr);
+    if(fr<F[0]){
+      const xe=c.map((v,j)=>v+2*(v-w[j])),fe=f(xe);
+      if(fe<fr){P[n]=xe;F[n]=fe}else{P[n]=xr;F[n]=fr}
+    }else if(fr<F[n-1]){P[n]=xr;F[n]=fr}
+    else{
+      const xc=fr<F[n]?c.map((v,j)=>v+0.5*(xr[j]-v)):c.map((v,j)=>v+0.5*(w[j]-v)),fc=f(xc);
+      if(fc<Math.min(fr,F[n])){P[n]=xc;F[n]=fc}
+      else{for(let i=1;i<=n;i++){P[i]=P[i].map((v,j)=>P[0][j]+0.5*(v-P[0][j]));F[i]=f(P[i])}}
+    }
+  }
+  let b=0;for(let i=1;i<=n;i++)if(F[i]<F[b])b=i;
+  return{x:P[b],f:F[b]};
+}
+
+/* ---------- gas properties (methane; supplementary correlations) ---------- */
+const GAS={Tc:343.0,pc:667.0,M:16.043};
+function zFactor(p,T){const pr=p/GAS.pc,Tr=T/GAS.Tc,t=1/Tr; // Hall-Yarborough
+  const A=0.06125*t*Math.exp(-1.2*(1-t)*(1-t)),B=t*(14.76-9.76*t+4.58*t*t),C=t*(90.7-242.2*t+42.4*t*t),D=2.18+2.82*t;
+  const F=Y=>-A*pr+(Y+Y*Y+Y*Y*Y-Y*Y*Y*Y)/Math.pow(1-Y,3)-B*Y*Y+C*Math.pow(Y,D);
+  let lo=1e-12,hi=0.99;for(let i=0;i<70;i++){const mid=0.5*(lo+hi);if(F(mid)>0)hi=mid;else lo=mid}
+  return A*pr/(0.5*(lo+hi))}
+function muGas(p,T){ // Lee-Gonzalez-Eakin, cP
+  const z=zFactor(p,T),rho=1.4935e-3*p*GAS.M/(z*T),M=GAS.M;
+  const K=(9.4+0.02*M)*Math.pow(T,1.5)/(209+19*M+T),X=3.5+986/T+0.01*M,Y=2.4-0.2*X;
+  return 1e-4*K*Math.exp(X*Math.pow(rho,Y));
+}
+function mpTable(T,pmax,N=300){
+  const p=[],m=[];let acc=0,prev=0;
+  for(let i=0;i<=N;i++){
+    const pi=pmax*i/N,g=pi===0?0:2*pi/(muGas(pi,T)*zFactor(pi,T));
+    if(i>0)acc+=0.5*(g+prev)*(pmax/N);
+    p.push(pi);m.push(acc);prev=g;
+  }
+  return{p,m};
+}
+const Langmuir=(VL,pL,p)=>VL*p/(pL+p);
+const bgRcfScf=(p,T)=>0.02827*zFactor(p,T)*T/p;
+const TON_PER_FT3_PER_GCC=0.0312138; // short tons per ft3 of bulk rock per (g/cc)
+
+/* ---------- Knudsen / slip ---------- */
+const kB=1.380649e-23,PSI=6894.757;
+const GASD={CH4:0.38,N2:0.364,CO2:0.33,C2H6:0.44}; // nm, kinetic diameters
+function meanFreePath(pPsi,TK,dm_nm){const d=dm_nm*1e-9;return kB*TK/(Math.SQRT2*Math.PI*d*d*pPsi*PSI)} // m
+function knudsen(pPsi,TK,dm_nm,dp_nm){return meanFreePath(pPsi,TK,dm_nm)/(dp_nm*1e-9)}
+function knRegime(kn){return kn<0.01?'Continuum':kn<=0.1?'Slip':kn<=10?'Transition':'Free molecular'}
+
+/* ---------- 1-D slab (matrix block between fractures) ---------- */
+function erfcPos(x){const t=1/(1+0.3275911*x);return(((((1.061405429*t-1.453152027)*t)+1.421413741)*t-0.284496736)*t+0.254829592)*t*Math.exp(-x*x)}
+function ierfc(x){return Math.exp(-x*x)/Math.sqrt(Math.PI)-x*erfcPos(x)}
+function slabS(tau){ // constant-pressure rate shape; ->1/sqrt(pi tau) early, exponential late
+  if(tau<0.05){let s=1;for(let k=1;k<=4;k++)s+=2*(k%2?-1:1)*Math.exp(-k*k/tau);return s/Math.sqrt(Math.PI*tau)}
+  let s=0;for(let n=0;n<40;n++){const e=2*n+1;s+=Math.exp(-e*e*Math.PI*Math.PI*tau/4)}return 2*s;
+}
+function slabP(tau){ // constant-rate drawdown shape; ->2 sqrt(tau/pi) early, tau+1/3 late
+  if(tau<=0)return 0;
+  if(tau<0.2){const r=Math.sqrt(tau);let s=1/Math.sqrt(Math.PI);for(let n=1;n<=8;n++)s+=2*ierfc(n/r);return 2*r*s}
+  let s=0;for(let n=1;n<=40;n++)s+=Math.exp(-n*n*Math.PI*Math.PI*tau)/(n*n);
+  return tau+1/3-(2/(Math.PI*Math.PI))*s;
+}
+
+/* ---------- synthetic well generator ("ground truth" known) ---------- */
+const ZN=[-1.6,-1.0,-0.5,0,0.5,1.0,1.6];
+function truthShape(t,tc,het){let s=0;for(const z of ZN){const ti=tc*Math.exp(2*het*z);s+=Math.sqrt(Math.PI/ti)*slabS(t/ti)}return s/ZN.length}
+function makeTruth(tcYears,het,q30=8000){
+  const tc=tcYears*365.25,Qs=q30/truthShape(30,tc,het);
+  return t=>Qs*truthShape(t,tc,het);
+}
+const MONTH=30.4375, T30=30*365.25;
+function makeData(truth,seed,noise,months){
+  const r=mulberry32(seed),d=[];
+  for(let k=1;k<=months;k++){const t=(k-0.5)*MONTH;d.push({t,q:truth(t)*Math.exp(noise*randn(r))})}
+  return d;
+}
+function cumTo(fn,T,n=2500){ // trapezoid on log grid, start 1e-3 d
+  const g=logspace(1e-3,T,n);let s=fn(g[0])*g[0]*2,prev=fn(g[0]);
+  for(let i=1;i<n;i++){const v=fn(g[i]);s+=0.5*(v+prev)*(g[i]-g[i-1]);prev=v}return s;
+}
+
+/* ---------- decline models ---------- */
+function dataStats(d){
+  const f=d[0],l=d[d.length-1];let Gp=0;const G=d.map(p=>{Gp+=p.q*MONTH;return Gp-p.q*MONTH/2});
+  // regress ln(q/Gp) vs ln t
+  let sx=0,sy=0,sxx=0,sxy=0;const n=d.length;
+  d.forEach((p,i)=>{const x=Math.log(p.t),y=Math.log(p.q/G[i]);sx+=x;sy+=y;sxx+=x*x;sxy+=x*y});
+  const slope=(n*sxy-sx*sy)/(n*sxx-sx*sx),icpt=(sy-slope*sx)/n;
+  return{q0:f.q,t0:f.t,qN:l.q,tN:l.t,D0:Math.log(f.q/l.q)/(l.t-f.t),GpN:Gp,G,slope,icpt};
+}
+function duongQ(p,t){const e=p.a/(1-p.m)*(Math.pow(t,1-p.m)-1);return p.q1*Math.pow(t,-p.m)*Math.exp(e)}
+function duongGp(p,t){const e=p.a/(1-p.m)*(Math.pow(t,1-p.m)-1);return p.q1/p.a*Math.exp(e)}
+function duongQ1(q,t,a,m){return q/(Math.pow(t,-m)*Math.exp(a/(1-m)*(Math.pow(t,1-m)-1)))}
+const MODELS=[
+ {id:'exp',name:'Exponential',color:'#8a97a3',
+  dec:x=>({qi:Math.exp(x[0]),D:Math.exp(x[1])}),
+  q:(p,t)=>p.qi*Math.exp(-p.D*t),
+  starts:s=>[[Math.log(s.q0*1.1),Math.log(Math.max(s.D0,1e-5))],[Math.log(s.q0),Math.log(0.002)]],
+  note:p=>`D = ${(p.D*365.25).toFixed(2)} /yr`},
+ {id:'hyp',name:'Arps hyperbolic',color:'#d9534f',
+  dec:(x,o)=>({qi:Math.exp(x[0]),D:Math.exp(x[1]),b:(o.bmax||2)*sigm(x[2])}),
+  q:(p,t)=>p.qi*Math.pow(1+p.b*p.D*t,-1/p.b),
+  starts:(s,o)=>{const bm=o.bmax||2,L=[];for(const b of [0.3,0.9,1.5])for(const k of [0.3,1,4])L.push([Math.log(s.q0*1.5),Math.log(Math.max(s.D0,1e-5)*k),logit(Math.min(b,bm*0.9)/bm)]);return L},
+  note:p=>`b = ${p.b.toFixed(2)}${p.b>1?' (>1)':''}`},
+ {id:'harm',name:'Harmonic',color:'#c78f2a',
+  dec:x=>({qi:Math.exp(x[0]),D:Math.exp(x[1])}),
+  q:(p,t)=>p.qi/(1+p.D*t),
+  starts:s=>[[Math.log(s.q0*1.3),Math.log(0.01)],[Math.log(s.q0*2),Math.log(0.05)],[Math.log(s.q0*1.1),Math.log(0.002)]],
+  note:()=>'b = 1'},
+ {id:'ple',name:'Power-law exponential',color:'#4aa57a',
+  dec:x=>({qi:Math.exp(x[0]),Di:Math.exp(x[1]),n:sigm(x[2]),Dinf:Math.exp(x[3])}),
+  q:(p,t)=>p.qi*Math.exp(-p.Di*Math.pow(t,p.n)-p.Dinf*t),
+  starts:s=>{const L=[];for(const n of [0.25,0.5,0.75])for(const Di of [0.03,0.2,0.8])for(const Dinf of [1e-5,5e-4])L.push([Math.log(s.q0*1.5),Math.log(Di),logit(n),Math.log(Dinf)]);return L},
+  note:p=>`n = ${p.n.toFixed(2)}, D∞ = ${(p.Dinf*365.25).toFixed(3)} /yr`},
+ {id:'se',name:'Stretched exponential',color:'#3b8fd0',
+  dec:x=>({q0:Math.exp(x[0]),tau:Math.exp(x[1]),n:sigm(x[2])}),
+  q:(p,t)=>p.q0*Math.exp(-Math.pow(t/p.tau,p.n)),
+  starts:s=>{const L=[];for(const n of [0.3,0.5,0.8])for(const tau of [30,150,800])L.push([Math.log(s.q0*1.6),Math.log(tau),logit(n)]);return L},
+  note:p=>`n = ${p.n.toFixed(2)}, τ = ${p.tau.toFixed(0)} d`},
+ {id:'dng',name:'Duong',color:'#a35fc4',
+  dec:x=>({q1:Math.exp(x[0]),a:Math.exp(x[1]),m:1.005+1.0*sigm(x[2])}),
+  q:(p,t)=>duongQ(p,t),
+  starts:s=>{const L=[],m0=clamp(-s.slope,1.02,1.9),a0=Math.exp(s.icpt);
+    const mm=[m0,1.05,1.2,1.4],aa=[a0,0.8,1.5,2.5];
+    for(let i=0;i<mm.length;i++)for(let j=0;j<aa.length;j++){const m=mm[i],a=aa[j];L.push([Math.log(duongQ1(s.q0,s.t0,a,m)),Math.log(a),logit(clamp((m-1.005)/1.0,0.02,0.98))])}return L},
+  note:p=>`a = ${p.a.toFixed(2)}, m = ${p.m.toFixed(2)}`},
+ {id:'lgm',name:'Logistic growth',color:'#c9558c',
+  dec:x=>({K:Math.exp(x[0]),a:Math.exp(x[1]),n:0.05+1.1*sigm(x[2])}),
+  q:(p,t)=>p.K*p.n*p.a*Math.pow(t,p.n-1)/Math.pow(p.a+Math.pow(t,p.n),2),
+  starts:s=>{const L=[];for(const n of [0.35,0.6,0.9])for(const k of [1.5,4,12]){const K=s.GpN*k,tn=Math.pow(s.tN,n),a=tn*(K/s.GpN-1);L.push([Math.log(K),Math.log(a),logit(clamp((n-0.05)/1.1,0.02,0.98))])}return L},
+  note:p=>`K = ${(p.K/1e6).toFixed(2)} Bcf, n = ${p.n.toFixed(2)}`},
+];
+function fitModel(M,data,opt){
+  const st=dataStats(data),lq=data.map(p=>Math.log(p.q));
+  const obj=x=>{const p=M.dec(x,opt);let s=0;for(let i=0;i<data.length;i++){const v=M.q(p,data[i].t);if(!(v>0)||!isFinite(v))return 1e9;const e=Math.log(v)-lq[i];s+=e*e}return s};
+  let best=null;
+  for(const x0 of M.starts(st,opt)){const r=nelderMead(obj,x0,{maxIt:500,step:0.4});if(!best||r.f<best.f)best=r}
+  const r2=nelderMead(obj,best.x,{maxIt:900,step:0.15});if(r2.f<best.f)best=r2;
+  const p=M.dec(best.x,opt);
+  // R^2 on linear rate in fit window
+  const mean=data.reduce((a,d)=>a+d.q,0)/data.length;let sr=0,stt=0;
+  data.forEach(d=>{const v=M.q(p,d.t);sr+=(d.q-v)**2;stt+=(d.q-mean)**2});
+  const eur=M.id==='dng'?duongGp(p,T30):M.id==='lgm'?p.K*Math.pow(T30,p.n)/(p.a+Math.pow(T30,p.n)):cumTo(t=>M.q(p,t),T30);
+  return{M,p,sse:best.f,r2:1-sr/stt,eur};
+}
+function fitAll(data,opt={}){return MODELS.map(M=>fitModel(M,data,opt))}
+
+/* ---------- Blasingame-style well (variable pwf) ---------- */
+function simulateWell(pi,pwfFn,N,tc,Rc){
+  const Pt=new Float64Array(N+2);for(let k=0;k<=N+1;k++)Pt[k]=slabP(k/tc);
+  const q=new Float64Array(N+1),d1=Pt[1]-Pt[0];
+  for(let n=1;n<=N;n++){
+    let acc=0;for(let j=1;j<n;j++)acc+=q[j]*(Pt[n-j+1]-Pt[n-j]);
+    q[n]=((pi-pwfFn(n))/Rc-acc)/d1;
+  }
+  return q;
+}
+function blasingame(q,pi,pwfFn,N){
+  const out={t:[],tmb:[],qn:[],F2:[],F3:[],mono:true};let Gp=0;
+  for(let n=1;n<=N;n++){
+    Gp+=q[n];const dp=pi-pwfFn(n);
+    if(q[n]>0&&dp>0){out.t.push(n);out.tmb.push(Gp/q[n]);out.qn.push(q[n]/dp)}
+  }
+  const L=out.tmb.length;
+  for(let i=1;i<L;i++)if(out.tmb[i]<=out.tmb[i-1])out.mono=false;
+  if(out.mono){
+    let I=out.qn[0]*out.tmb[0];
+    out.F2.push(out.qn[0]);
+    for(let i=1;i<L;i++){I+=0.5*(out.qn[i]+out.qn[i-1])*(out.tmb[i]-out.tmb[i-1]);out.F2.push(I/out.tmb[i])}
+    const w=4;
+    for(let i=0;i<L;i++){const a=Math.max(0,i-w),b=Math.min(L-1,i+w);
+      out.F3.push(b>a?-(out.F2[b]-out.F2[a])/(Math.log(out.tmb[b])-Math.log(out.tmb[a])):NaN)}
+  }
+  return out;
+}
+if(typeof module!=='undefined')module.exports={clamp,mulberry32,randn,logspace,linspace,nelderMead,zFactor,muGas,mpTable,Langmuir,bgRcfScf,meanFreePath,knudsen,knRegime,slabS,slabP,makeTruth,makeData,cumTo,MODELS,fitAll,fitModel,duongQ,duongGp,simulateWell,blasingame,T30,MONTH,dataStats};
+/* ============ UI INFRASTRUCTURE ============ */
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+function h(tag,a={},...kids){const e=document.createElement(tag);for(const[k,v]of Object.entries(a)){if(k==='class')e.className=v;else if(k==='html')e.innerHTML=v;else if(k.startsWith('on'))e.addEventListener(k.slice(2),v);else if(v!==false&&v!=null)e.setAttribute(k,v)}for(const c of kids.flat())if(c!=null)e.append(c.nodeType?c:document.createTextNode(String(c)));return e}
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const ST={d:{},load(){try{this.d=JSON.parse(localStorage.getItem(MODULE.storageKey)||'{}')||{}}catch(e){this.d={}}},save(){try{localStorage.setItem(MODULE.storageKey,JSON.stringify(this.d))}catch(e){}}};
+ST.load();ST.d.ck=ST.d.ck||{};ST.d.rate=ST.d.rate||{};ST.d.game=ST.d.game||[];
+
+/* ---------- formatting ---------- */
+function fmtPerm(mD){if(mD<1e-3)return+(mD*1e6).toPrecision(3)+' nD';if(mD<1)return+(mD*1e3).toPrecision(3)+' µD';return+mD.toPrecision(3)+' mD'}
+function fmtDur(hr){const d=hr/24;if(hr<1)return(hr*60).toFixed(0)+' min';if(hr<48)return hr.toFixed(1)+' hours';if(d<60)return d.toFixed(1)+' days';if(d<730)return(d/30.44).toFixed(1)+' months';const y=d/365.25;return(y>=1000?Math.round(y).toLocaleString():y.toFixed(1))+' years'}
+function fmtTick(v){const a=Math.abs(v);if(a===0)return'0';if(a>=1e6)return+(v/1e6).toPrecision(3)+'M';if(a>=1e4)return+(v/1e3).toPrecision(3)+'k';if(a>=1)return String(+v.toPrecision(3));if(a>=0.001)return String(+v.toPrecision(2));return v.toExponential(0)}
+const sci=(v,d=2)=>v===0?'0':(Math.abs(v)>=1e4||Math.abs(v)<1e-2?v.toExponential(d):String(+v.toPrecision(4)));
+const col=c=>String(c).startsWith('#')?c:`var(--${c})`;
+
+/* ---------- charts ---------- */
+let _pid=0;
+function niceTicks(min,max,log){
+  if(log){const a=Math.floor(Math.log10(min)+1e-9),b=Math.ceil(Math.log10(max)-1e-9),M=[],m=[];
+    for(let e=a;e<=b;e++){M.push(Math.pow(10,e));for(let k=2;k<10;k++)m.push(k*Math.pow(10,e))}
+    return{major:M.filter(v=>v>=min*0.9999&&v<=max*1.0001),minor:m.filter(v=>v>min&&v<max)}}
+  const raw=(max-min)/6,mag=Math.pow(10,Math.floor(Math.log10(raw))),r=raw/mag,step=(r<1.5?1:r<3?2:r<7?5:10)*mag,o=[];
+  for(let v=Math.ceil(min/step-1e-9)*step;v<=max+1e-9;v+=step)o.push(+v.toPrecision(12));
+  return{major:o,minor:[]};
+}
+class Plot{
+  constructor(box,o){
+    this.o=Object.assign({w:640,h:330,l:58,r:14,t:12,b:44,xlog:0,ylog:0,xrev:0,xmin:0,xmax:1,ymin:0,ymax:1,xl:'',yl:'',xf:null,yf:null,noy:0,title:''},o);
+    this.wrap=h('div',{class:'plot'});if(this.o.title)this.wrap.append(h('div',{class:'pt'},this.o.title));
+    this.host=h('div');this.wrap.append(this.host);box.append(this.wrap);this.id='pc'+(++_pid);this.it=[];this.lg=[];this.last=0;this.drawn=false;this.pins=[];{const _l=box.closest&&box.closest('.lab');if(_l&&_l._pl)_l._pl.push(this)}
+    if(window.ResizeObserver)new ResizeObserver(()=>{const w=Math.round(this.host.getBoundingClientRect().width);if(this.drawn&&w>150&&Math.abs(w-this.last)>6)this.draw()}).observe(this.host);
+  }
+  set(o){Object.assign(this.o,o);return this}
+  reset(){this.it=[];this.lg=[];return this}
+  pin(){const ls=this.it.filter(i=>i.k==='line'&&!i.noPin).map(i=>({k:'line',pts:i.pts,c:i.c,w:1.4,op:.4,dash:'2 3'}));if(ls.length){this.pins.push(ls);if(this.pins.length>3)this.pins.shift();this.draw()}}
+  unpin(){this.pins=[];this.draw()}
+  hover(){
+    const o=this.o,svg=this.host.firstChild;if(!svg)return;
+    if(!this.rd){this.rd=h('div',{class:'rd','aria-hidden':'true'},'Hover or touch the plot to read values');this.wrap.append(this.rd)}
+    const ns='http://www.w3.org/2000/svg',mk=()=>{const l=document.createElementNS(ns,'line');l.setAttribute('class','xh');l.style.display='none';svg.append(l);return l},vx=mk(),hy=mk();
+    const inv=(f,a,b,lg)=>lg?Math.pow(10,Math.log10(a)+f*(Math.log10(b)-Math.log10(a))):a+f*(b-a);
+    const move=e=>{const r=svg.getBoundingClientRect(),px=(e.clientX-r.left)/r.width*o.w,py=(e.clientY-r.top)/r.height*o.h,L=o.l,R=o.w-o.r,T=o.t,B=o.h-o.b;
+      if(px<L||px>R||py<T||py>B){vx.style.display=hy.style.display='none';return}
+      let fx=(px-L)/(R-L);if(o.xrev)fx=1-fx;const x=inv(fx,o.xmin,o.xmax,o.xlog),y=inv((B-py)/(B-T),o.ymin,o.ymax,o.ylog);
+      vx.setAttribute('x1',px);vx.setAttribute('x2',px);vx.setAttribute('y1',T);vx.setAttribute('y2',B);
+      hy.setAttribute('x1',L);hy.setAttribute('x2',R);hy.setAttribute('y1',py);hy.setAttribute('y2',py);vx.style.display=hy.style.display='';
+      this.rd.textContent='x = '+sci(x,3)+(o.noy?'':'    y = '+sci(y,3))};
+    svg.addEventListener('pointermove',move);svg.addEventListener('pointerdown',move);
+    svg.addEventListener('pointerleave',()=>{vx.style.display=hy.style.display='none'});
+  }
+  fx(v){const o=this.o;let f=o.xlog?(Math.log10(v)-Math.log10(o.xmin))/(Math.log10(o.xmax)-Math.log10(o.xmin)):(v-o.xmin)/(o.xmax-o.xmin);if(o.xrev)f=1-f;return o.l+f*(o.w-o.l-o.r)}
+  fy(v){const o=this.o;const f=o.ylog?(Math.log10(v)-Math.log10(o.ymin))/(Math.log10(o.ymax)-Math.log10(o.ymin)):(v-o.ymin)/(o.ymax-o.ymin);return o.h-o.b-f*(o.h-o.t-o.b)}
+  ok(x,y){const o=this.o;return isFinite(x)&&isFinite(y)&&(!o.xlog||x>0)&&(!o.ylog||y>0)}
+  line(pts,s={}){this.it.push({k:'line',pts,...s});return this}
+  dots(pts,s={}){this.it.push({k:'dots',pts,...s});return this}
+  band(x0,x1,y0,y1,s={}){this.it.push({k:'band',x0,x1,y0,y1,...s});return this}
+  area(pts,y0,s={}){this.it.push({k:'area',pts,y0,...s});return this}
+  vline(x,s={}){this.it.push({k:'vline',x,...s});return this}
+  hline(y,s={}){this.it.push({k:'hline',y,...s});return this}
+  text(x,y,t,s={}){this.it.push({k:'text',x,y,t,...s});return this}
+  legend(l){this.lg=l;return this}
+  draw(){
+    const o=this.o,cw=Math.round(this.host.getBoundingClientRect().width);
+    if(cw>150){o.w=cw;o.h=Math.max(230,Math.round(cw*0.56));this.last=cw}
+    const L=o.l,R=o.w-o.r,T=o.t,B=o.h-o.b;
+    const xt=niceTicks(o.xmin,o.xmax,o.xlog),yt=niceTicks(o.ymin,o.ymax,o.ylog);
+    let s=`<svg viewBox="0 0 ${o.w} ${o.h}" role="img" aria-label="${esc(o.title||o.yl)}"><defs><clipPath id="${this.id}"><rect x="${L}" y="${T}" width="${R-L}" height="${B-T}"/></clipPath></defs>`;
+    xt.minor.forEach(v=>{const x=this.fx(v);s+=`<line class="grid" style="opacity:.35" x1="${x}" y1="${T}" x2="${x}" y2="${B}"/>`});
+    yt.minor.forEach(v=>{const y=this.fy(v);s+=`<line class="grid" style="opacity:.35" x1="${L}" y1="${y}" x2="${R}" y2="${y}"/>`});
+    xt.major.forEach(v=>{const x=this.fx(v);s+=`<line class="grid" x1="${x}" y1="${T}" x2="${x}" y2="${B}"/><text x="${x}" y="${B+15}" text-anchor="middle">${esc((o.xf||fmtTick)(v))}</text>`});
+    if(!o.noy)yt.major.forEach(v=>{const y=this.fy(v);s+=`<line class="grid" x1="${L}" y1="${y}" x2="${R}" y2="${y}"/><text x="${L-6}" y="${y+3.5}" text-anchor="end">${esc((o.yf||fmtTick)(v))}</text>`});
+    s+=`<g clip-path="url(#${this.id})">`;
+    for(const i of [...this.pins.flat(),...this.it]){
+      const c=col(i.c||'accent'),op=i.op==null?1:i.op;
+      if(i.k==='band'){const x0=i.x0==null?o.xmin:i.x0,x1=i.x1==null?o.xmax:i.x1,y0=i.y0==null?o.ymin:i.y0,y1=i.y1==null?o.ymax:i.y1;
+        const a=this.fx(x0),b=this.fx(x1),p=this.fy(y0),q=this.fy(y1);
+        s+=`<rect x="${Math.min(a,b)}" y="${Math.min(p,q)}" width="${Math.abs(b-a)}" height="${Math.abs(q-p)}" style="fill:${c};opacity:${op}"/>`}
+      else if(i.k==='area'){const P=i.pts.filter(p=>this.ok(p[0],p[1]));if(P.length>1){let d=P.map((p,j)=>(j?'L':'M')+this.fx(p[0]).toFixed(1)+','+this.fy(p[1]).toFixed(1)).join('');
+        d+=`L${this.fx(P[P.length-1][0]).toFixed(1)},${this.fy(i.y0)}L${this.fx(P[0][0]).toFixed(1)},${this.fy(i.y0)}Z`;s+=`<path d="${d}" style="fill:${c};opacity:${op}"/>`}}
+      else if(i.k==='line'){let d='',pen=false;for(const p of i.pts){if(this.ok(p[0],p[1])){d+=(pen?'L':'M')+this.fx(p[0]).toFixed(1)+','+this.fy(p[1]).toFixed(1);pen=true}else pen=false}
+        if(d)s+=`<path d="${d}" style="fill:none;stroke:${c};stroke-width:${i.w||2};opacity:${op};${i.dash?'stroke-dasharray:'+i.dash+';':''}stroke-linejoin:round"/>`}
+      else if(i.k==='dots'){for(const p of i.pts)if(this.ok(p[0],p[1]))s+=`<circle cx="${this.fx(p[0]).toFixed(1)}" cy="${this.fy(p[1]).toFixed(1)}" r="${i.r||3}" style="fill:${c};opacity:${op}"/>`}
+      else if(i.k==='vline'){const x=this.fx(i.x);s+=`<line x1="${x}" y1="${T}" x2="${x}" y2="${B}" style="stroke:${c};stroke-width:${i.w||1.4};opacity:${op};stroke-dasharray:${i.dash||'5 4'}"/>`;
+        if(i.label)s+=`<text x="${x+(i.anchor==='end'?-4:4)}" y="${i.bottom?B-6:T+(i.dy||12)}" text-anchor="${i.anchor||'start'}" style="fill:${c}">${esc(i.label)}</text>`}
+      else if(i.k==='hline'){const y=this.fy(i.y);s+=`<line x1="${L}" y1="${y}" x2="${R}" y2="${y}" style="stroke:${c};stroke-width:${i.w||1.4};opacity:${op};stroke-dasharray:${i.dash||'5 4'}"/>`;
+        if(i.label)s+=`<text x="${i.anchor==='end'?R-4:L+4}" y="${y-4}" text-anchor="${i.anchor||'start'}" style="fill:${c}">${esc(i.label)}</text>`}
+      else if(i.k==='text'){if(this.ok(i.x,i.y))s+=`<text x="${this.fx(i.x)}" y="${this.fy(i.y)}" text-anchor="${i.anchor||'start'}" style="fill:${c};font-size:${i.size||11}px">${esc(i.t)}</text>`}
+    }
+    s+='</g>';
+    s+=`<line class="axis" x1="${L}" y1="${B}" x2="${R}" y2="${B}"/>`;if(!o.noy)s+=`<line class="axis" x1="${L}" y1="${T}" x2="${L}" y2="${B}"/>`;
+    s+=`<text class="lbl" x="${(L+R)/2}" y="${o.h-6}" text-anchor="middle">${esc(o.xl)}</text>`;
+    if(o.yl&&!o.noy)s+=`<text class="lbl" transform="translate(13 ${(T+B)/2}) rotate(-90)" text-anchor="middle">${esc(o.yl)}</text>`;
+    const cols=o.w>560?3:o.w>400?2:1;
+    this.lg.forEach((g,j)=>{const x=L+10+(j%cols)*((R-L-20)/cols),y=T+12+Math.floor(j/cols)*14;
+      s+=`<line x1="${x}" y1="${y-3.5}" x2="${x+16}" y2="${y-3.5}" style="stroke:${col(g.c)};stroke-width:2.4;${g.dash?'stroke-dasharray:'+g.dash:''}"/><text class="in" x="${x+20}" y="${y}">${esc(g.l)}</text>`});
+    s+='</svg>';this.host.innerHTML=s;this.drawn=true;this.hover();return this;
+  }
+}
+
+/* ---------- controls ---------- */
+/* ---------- what to notice and calculation notes, per lab ---------- */
+const WN={
+ lab1:{notice:['Drag permeability from 100 mD down to 100 nD. The curve slides right by about six orders of magnitude in time.','With the default shale the midplane 100 ft away is reached in a few years, while the 1,000 ft boundary needs centuries.','The dotted curve is a 10 mD rock with the same fluid and porosity: the physics is identical, only the clock is stretched.'],
+  eq:'r<sub>inv</sub> = √(k t / (948 ϕ μ c<sub>t</sub>)), so the time to reach distance L is t = 948 ϕ μ c<sub>t</sub> L² / k (hours, mD, ft).'},
+ lab2:{notice:['At low pressure μz is nearly constant, so the integrand 2p/(μz) rises almost linearly. Above about 6,000 psia it flattens.','Try 1500 → 500 psia: the p² form is within about 1% and the pressure form is off by roughly 50%.','Try 8000 → 500 psia: even the p² form is off by about 14%. A window that wide needs the full pseudopressure.'],
+  eq:'m(p) = ∫ 2p′/(μ z) dp′.  p² form: Δm ≈ (p₁² − p₂²)/(μz at p̄).  Pressure form: Δm ≈ 2p₁(p₁ − p₂)/(μz at p₁).'},
+ lab3:{notice:['As pressure falls, free gas drops in proportion to pressure while the isotherm flattens at high pressure, so the adsorbed share of what is left rises.','Switch to the coal preset: nearly all of the gas in place is adsorbed, and desorption supplies most of the production.','Raise p_L and the rock holds more gas at low pressure. Lower it and the isotherm saturates early.'],
+  eq:'V<sub>ads</sub> = V<sub>L</sub> p / (p<sub>L</sub> + p).  Free gas = ϕ (1 − S<sub>w</sub>) / B<sub>g</sub>, with B<sub>g</sub> = 0.02827 z T / p (ft³/scf, T in °R).'},
+ lab4:{notice:['Kn rises as pressure falls or as the pore shrinks: λ = k<sub>B</sub>T / (√2 π d² p).','A 10 nm throat at 500 psia is in the transition range (Kn near 0.2), so the first-order slip line turns dashed there, beyond its validity.','At 5,000 psia the same throat is in the slip range, where a Klinkenberg-type correction is enough.'],
+  eq:'Kn = λ / d<sub>p</sub>;  k<sub>app</sub>/k<sub>∞</sub> = 1 + α Kn (first order);  b<sub>K</sub> = α Kn p.'},
+ lab5:{notice:['The combined curve falls, reaches a minimum, then rises: compaction dominates at high pressure and slip at low pressure.','The minimum sits at p* = [−b + √(b² + 4b/γ)]/2. It depends only on γ and b_K, not on the initial pressure.','Choose the stiff preset and set the initial pressure to 2,000 psia. Now p* lies above the start, so slip wins everywhere and there is no minimum.'],
+  eq:'k<sub>eff</sub>/k<sub>i</sub> = exp[−γ(p<sub>i</sub> − p)] × (1 + b<sub>K</sub>/p) / (1 + b<sub>K</sub>/p<sub>i</sub>).'},
+ lab6:{notice:['Move the fit window. The slope, and so k·x_mf², changes as linear flow fades. Only the early straight section is valid.','The slope fixes the product k·x_mf² only. The lower plot shows every (k, x_mf) pair that fits the same line.','Tick the independent constraint and the ambiguity narrows to a band.'],
+  eq:'slope m = 4.064 B μ / (h x<sub>mf</sub> √(k ϕ μ c<sub>t</sub>)), so k·x<sub>mf</sub>² = [4.064 B μ / (h m)]² / (ϕ μ c<sub>t</sub>).'},
+ lab7a:{notice:['Compare the day-365 over day-30 readout with the number you locked at the top of the page.','Raise a above m and read the warning: D is negative at first, so the model rate rises. Forecast only after D turns positive.','The q/G_p plot is a straight line of slope −m by construction. That is how a and m are read from data.'],
+  eq:'q = q<sub>1</sub> t<sup>−m</sup> exp[a/(1−m) (t<sup>1−m</sup> − 1)];  G<sub>p</sub> = (q<sub>1</sub>/a) exp[a/(1−m) (t<sup>1−m</sup> − 1)].'},
+ lab7b:{notice:['Several models match the history almost equally well, yet their 30-year EURs differ by a large factor.','Reveal the truth and compare the highest-R² model with the closest one. They are often different models.','Cut the history to 6 to 12 months and the spread widens. Restrict b to 1 or less and watch the hyperbolic EUR change.'],
+  eq:'Seven empirical models are fitted by least squares to log rate over the history window. EUR is cumulative production to 30 years.'},
+ lab8:{notice:['The default is a mild pressure ramp: normalized rate stays close to the constant-pressure curve, so F2 and F3 are available.','Switch to the step change. The rate jumps, t_mb stops increasing, and F2 and F3 cannot be built across the event.','On the q_n curve a slope near −1/2 early steepens toward −1 as boundary-dominated flow takes over.'],
+  eq:'q<sub>n</sub> = q/(p<sub>i</sub> − p<sub>wf</sub>);  t<sub>mb</sub> = G<sub>p</sub>/q;  F2 = (1/t<sub>mb</sub>) ∫ q<sub>n</sub> dt<sub>mb</sub>;  F3 = −dF2/d ln t<sub>mb</sub>.'},
+ lab9:{notice:['You see only 24 months. State a P90 and a P10 for the 30-year cumulative gas that you would defend.','A range that holds the truth four times in five is calibrated. A range wider than 10× is too wide to count as a hit.','Turn on the model fits only after you have committed to a first range.'],
+  eq:'P90 is the value with a 90% chance of being equaled or exceeded (the low case). P10 has a 10% chance (the high case).'}
+};
+function fillCalc(root){
+  const det=root._calc;if(!det||!det.open)return;const b=det.querySelector('.calc-b'),wn=WN[root.id]||{},o=root.querySelector('.out');
+  b.innerHTML=(wn.eq?'<p class="note" style="margin:0 0 8px">'+wn.eq+'</p>':'')+(root._in.length?'<table class="cmp">'+root._in.map(i=>'<tr><td>'+esc(i.label)+'</td><td><b>'+esc(i.fmt(i.S[i.key]))+'</b></td></tr>').join('')+'</table>':'')+(o?'<div class="out" style="margin-top:8px">'+o.innerHTML+'</div>':'');
+}
+function shell(root,label,title,opt={}){
+  const hd=h('div',{class:'lab-h'},h('b',{},label),h('span',{},title));
+  root._pl=[];root._in=[];
+  if(!opt.nopin){
+    const pin=h('button',{class:'mini',type:'button',title:'Keep the current curves as faint dotted lines so the next run can be compared'},'Pin this run'),clr=h('button',{class:'mini',type:'button'},'Clear pins');
+    const upd=()=>{const n=root._pl.length?root._pl[0].pins.length:0;pin.textContent=n?'Pin this run ('+n+')':'Pin this run';clr.hidden=!n};
+    pin.onclick=()=>{root._pl.forEach(p=>p.pin());upd()};clr.onclick=()=>{root._pl.forEach(p=>p.unpin());upd()};upd();
+    hd.append(h('span',{class:'lh-r'},pin,clr));
+  }
+  root.append(hd);
+  const wn=WN[root.id];
+  if(wn)root.append(h('details',{class:'wn',open:''},h('summary',{},'What to notice'),h('ul',{},wn.notice.map(t=>h('li',{},t)))));
+  const ctl=h('div',{class:'ctl',id:(root.id||'lab')+'-ctl'}),plots=h('div',{class:'plots'});
+  root.append(h('div',{class:'lab-b'},ctl,plots));
+  const det=h('details',{class:'calc'},h('summary',{},'Show the calculation'),h('div',{class:'calc-b'}));
+  det.addEventListener('toggle',()=>fillCalc(root));root._calc=det;root.append(det);
+  return{ctl,plots};
+}
+const UNITMUL={nd:1e-6,'µd':1e-3,ud:1e-3,md:1};
+function splitVal(t){const m=String(t).match(/^\s*([-+]?\d[\d,]*\.?\d*(?:e[-+]?\d+)?)\s*(.*)$/i);return m?{n:m[1].replace(/,/g,''),u:m[2].trim()}:null}
+function addSlider(box,S,key,o,cb){
+  const id=`s-${box.id||'x'}-${key}`,tp=v=>o.log?Math.log10(v):v,fp=p=>o.log?Math.pow(10,p):p,lab=box.closest('.lab');
+  const inp=h('input',{type:'range',id,min:tp(o.min),max:tp(o.max),step:o.log?0.01:(o.step||'any'),'aria-label':o.label});
+  const has=!!splitVal(o.fmt(S[key])),num=has?h('input',{type:'text',inputmode:'decimal',class:'ni',id:id+'-n','aria-label':o.label+', type a value'}):null,unit=h('span',{class:'u'}),out=h('output',{for:id,class:has?'sr':''});
+  const show=()=>{const s=splitVal(o.fmt(S[key]));if(num&&s){num.value=s.n;unit.textContent=s.u}out.textContent=o.fmt(S[key])};
+  const done=k=>{show();cb&&cb(k);if(lab)fillCalc(lab)};
+  inp.value=tp(S[key]);show();
+  inp.addEventListener('input',()=>{let v=fp(+inp.value);if(o.step&&!o.log)v=Math.round(v/o.step)*o.step;S[key]=v;done(key)});
+  if(num){
+    const apply=()=>{
+      const m=String(num.value).trim().match(/^([-+]?[\d,]*\.?\d+(?:e[-+]?\d+)?)\s*(.*)$/i);if(!m){show();return}
+      let n=parseFloat(m[1].replace(/,/g,'')),tu=m[2].trim().toLowerCase(),cu=(splitVal(o.fmt(S[key]))||{u:''}).u.toLowerCase(),v=n;
+      const ukey=tu||cu;
+      if(UNITMUL[ukey]!=null&&UNITMUL[cu]!=null)v=n*UNITMUL[ukey];
+      else if(cu==='%')v=n/100;
+      v=clamp(v,o.min,o.max);if(o.step&&!o.log)v=Math.round(v/o.step)*o.step;
+      S[key]=v;inp.value=tp(v);done(key)};
+    num.addEventListener('change',apply);num.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();apply()}});
+  }
+  box.append(h('div',{class:'sl'},h('label',{for:num?num.id:id},h('span',{},o.label),h('span',{class:'val'},num||'',unit,out)),inp));
+  if(lab)lab._in.push({label:o.label,S,key,fmt:o.fmt});
+  return{set(v){S[key]=v;inp.value=tp(v);show()}};
+}
+function addPresets(box,list,fn){
+  const w=h('div',{class:'presets'}),lab=box.closest('.lab');list.forEach(p=>w.append(h('button',{type:'button',onclick:()=>{fn(p);if(lab)fillCalc(lab)}},p.name)));box.append(w);
+}
+function addSelect(box,id,label,opts,val,fn){
+  const s=h('select',{id});opts.forEach(o=>s.append(h('option',{value:o[0]},o[1])));s.value=val;s.addEventListener('change',()=>fn(s.value));
+  box.append(h('div',{class:'sl'},h('label',{for:id},h('span',{},label)),s));return s;
+}
+function addCheck(box,id,label,val,fn){
+  const c=h('input',{type:'checkbox',id});c.checked=val;c.addEventListener('change',()=>fn(c.checked));
+  box.append(h('label',{for:id,style:'display:flex;gap:8px;align-items:center;font-size:14px;cursor:pointer'},c,label));return c;
+}
+const debounce=(f,ms)=>{let t;return(...a)=>{clearTimeout(t);t=setTimeout(()=>f(...a),ms)}};
+
+/* ---------- checkpoints ---------- */
+const MCQ=(mod,tag,q,opts,ans,why)=>({mod,tag,type:'mcq',q,opts,ans,why});
+const MS=(mod,q,opts,why)=>({mod,tag:'Select all',type:'multi',q,opts,why});
+const NUM=(mod,q,unit,ans,tol,hint,why)=>({mod,tag:'Check',type:'num',q,unit,ans,tol,hint,why});
+const pcrit=()=>400*(1200/1700)-400*(600/1100);
+const pstar=(b,g)=>(-b+Math.sqrt(b*b+4*b/g))/2;
+const dRatio=(a,m,t1,t2)=>duongQ({q1:1,a,m},t2)/duongQ({q1:1,a,m},t1)*100;
+const CK={
+ m1p:MCQ('m1','Predict','A shale has k = 100 nD and hydraulic fractures 200 ft apart. The rock farthest from any fracture is the midplane, 100 ft from each one. Roughly how long until the pressure disturbance from a fracture reaches the midplane?',
+  [['A few days','That is the answer for roughly 10 mD rock. Diffusion time scales as 1/k, and nanodarcy rock is about 100,000 times slower.'],['A few months','Closer, but still too fast. Set the lab to the default shale and read the interference time.'],['Two to three years','Correct. This is why linear flow dominates and boundaries are invisible early on.'],['More than three decades','Too slow for this spacing. That time scale belongs to a 1,000 ft boundary, which the lab also shows.']],2,
+  'Time to interference scales as L²/k. At 100 nD and 100 ft it is a couple of years, while a 1,000 ft boundary takes centuries.'),
+ m1q1:MCQ('m1','Check','What made commercial development of unconventional resources feasible?',
+  [['Discovery of large in-place volumes that had been unknown until then','The volumes were known for decades. Very low permeability and high cost held production back.'],['Horizontal wells with multi-stage hydraulic fracturing','Correct. Contact area between the well and the formation rose by orders of magnitude.'],['A rise in matrix permeability to millidarcy levels after stimulation','Fracturing creates conductive paths and contact area. The matrix itself stays nanodarcy.'],['Moving production from source rocks into conventional trap accumulations','Many unconventional resources are the source rocks themselves.']],1,
+  'The rock did not change. The contact area did.'),
+ m1q2:MCQ('m1','Check','In an ultralow-permeability reservoir, which flow regime commonly dominates the first months to years?',
+  [['Infinite-acting radial flow in the matrix','Radial flow may never appear within an economic life when the reservoir is treated as one equivalent medium.'],['Linear flow normal to the hydraulic fractures','Correct.'],['Boundary-dominated flow from the drainage edge','Boundaries are rarely sensed early. That is the whole problem with Arps assumptions.'],['Wellbore storage with a stabilized skin','Wellbore effects are short compared with the linear period.']],1,
+  'Pressure moves perpendicular to the fracture faces for a long time before neighboring fractures interfere.'),
+ m1n1:NUM('m1','Everything else is unchanged and the fracture spacing is halved. By what factor does the time to reach the midplane change? (Enter 1 for no change, 0.5 for half, and so on.)','×',0.25,0.02,'Look at the formula for r_inv. Time depends on the square of distance.','Time scales with L², so halving L gives one quarter of the time.'),
+ m1n2:NUM('m1','Compare a 10 mD conventional rock with a 100 nD shale, same porosity, viscosity, compressibility and distance. How many times longer does the shale take?','×',1e5,0.05,'The ratio of permeabilities is 10 mD / 100 nD. Convert units first: 100 nD = 1e-4 mD.','Time is inversely proportional to k, and 10 / 1e-4 = 100,000.'),
+ m2q1:MCQ('m2','Check','Which statement about the pressure-diffusion equation is correct?',
+  [['Mass conservation fails in nanopores, so a different balance law is required','Mass conservation still holds. The transport description and the scales need more care.'],['Mass conservation holds, but k, ϕ, μ and c_t depend on stress and pressure','Correct.'],['It reduces to the linear diffusivity equation only when viscosity is zero','It reduces to the linear form when k, ϕ, μ and c_t are constant.'],['It applies only to oil, since gas needs a different conservation statement','It is written for slightly compressible single-phase flow. Gas uses pseudofunctions.']],1,
+  'The balance law is the same. The coefficients are no longer constants.'),
+ m2q2:MCQ('m2','Check','Why can the reference pressure in the pseudopressure integral be chosen freely?',
+  [['Viscosity cancels in the integrand','Viscosity does not cancel. It is inside the integrand.'],['Only pseudopressure differences are used','Correct.'],['z equals 1 at the reference pressure','No such condition is required.'],['The integral converges for any reference value','The integral is finite for any reference. The point is that a constant offset cancels in differences.']],1,
+  'An additive constant disappears in m(p₁) − m(p₂).'),
+ m2q3:MCQ('m2','Predict, then test','Which statement about the p² and pressure approximations of the pseudopressure difference is correct?',
+  [['The pressure form fails at low pressure, where p/(μz) is far from constant, while the p² form holds there','Correct. Try 1500 → 500 psia: the p² form is within about 1% and the pressure form is off by roughly 50%.'],['The p² form fails at low pressure, where μz varies most, while the pressure form holds there','Reversed. At low pressure μz is nearly constant, which is exactly what the p² form assumes.'],['Both are exact at every pressure because the integrand is a smooth function','Compare the error readouts in the lab. They are not exact.'],['Both fail everywhere and only numerical integration of m(p) is ever valid','Each works in its own range. Try 5000 → 4000 and 1500 → 500 psia and compare the errors.']],0,
+  'A window as wide as 8000 → 500 psia defeats both, so use the full pseudopressure there.'),
+ m2s:MS('m2','Which of these are true of the real-gas pseudopressure m(p)?',
+  [['The reference pressure drops out of any difference m(p₁) − m(p₂)',1,'True. Only differences enter the equations.'],['Its integrand 2p/(μz) uses viscosity and z at each pressure',1,'True. That is how the pressure dependence is absorbed.'],['It lets gas diffusion take almost the same form as liquid diffusion',1,'True. Pseudotime is added when μc_t also varies strongly.'],['It is valid only below 2,000 psia',0,'False. It is the general form. The p² shortcut is the one with a limited range.'],['It removes the need for a z-factor correlation',0,'False. z(p) is inside the integrand.']],
+  'Pseudopressure is the safe general form. The p² and p shortcuts are limited-range simplifications of it.'),
+ m3p:MCQ('m3','Predict','As reservoir pressure falls during production, what happens to the share of total gas in place that is stored in the adsorbed state?',
+  [['It falls, because adsorbed gas leaves the rock first','Free gas expands and leaves first. Adsorbed gas is released more slowly because the isotherm is flat at high pressure.'],['It rises, since free gas thins out faster than the adsorbed layer','Correct. Free gas density drops in proportion to pressure, but the isotherm flattens at high pressure, so adsorbed gas holds more of what remains.'],['It stays constant because both stores change together','Both stores change with pressure at different rates.'],['It depends only on porosity and nothing else','Porosity affects free gas only, but the share depends on pressure, isotherm and porosity together.']],1,
+  'Test it in Lab 3: watch the adsorbed share at the initial pressure versus a low pressure.'),
+ m3q2:NUM('m3','A coal has V_L = 400 scf/ton and p_L = 500 psia. Dewatering has lowered pressure to the critical desorption pressure of 1200 psia, and pressure is now 600 psia. How much adsorbed gas has been released since desorption began, in scf/ton?','scf/ton',pcrit(),0.02,'Evaluate the Langmuir isotherm at 1200 psia and at 600 psia, then subtract.','V(1200) = 400×1200/1700 = 282.4 and V(600) = 400×600/1100 = 218.2, so the difference is 64.2 scf/ton.'),
+ m3q1:MCQ('m3','Check','A lab reports a Langmuir capacity for pure methane. The field gas contains 15% CO₂. What is the right conclusion?',
+  [['The pure-methane isotherm applies unchanged to the mixture as measured','Components compete for sites, so single-component values do not carry over.'],['Use competitive adsorption (extended Langmuir or IAST) with partial pressures','Correct.'],['Use bulk pressure as the driving force for every component alike','The driving force is component partial pressure or fugacity.'],['Ignore the CO₂ because it does not adsorb in organic-rich rock','CO₂ typically adsorbs strongly and can displace methane.']],1,
+  'Reported V_L and p_L depend on composition and temperature.'),
+ m3q3:MCQ('m3','Check','In coalbed methane, when does desorption-driven gas production generally begin?',
+  [['As soon as the well is drilled and the cleats are connected to it','Water usually fills the cleats and limits early gas permeability.'],['After dewatering drops pressure below the critical desorption pressure','Correct. Free gas already present may flow earlier if gas relative permeability exists.'],['Only after proppant has been placed in the cleat system of the coal','Proppant is not the trigger.'],['When pressure reaches the Langmuir pressure p_L of the isotherm','p_L is a property of the isotherm. p_crit is where the coal sits on its isotherm at saturation.']],1,
+  'Available gas after desorption starts is V(p_crit) minus V(p).'),
+ m3s:MS('m3','To compute in-situ adsorbed gas from a laboratory Langmuir capacity, which inputs do you need?',
+  [['The lab ash and moisture contents',1,'Needed to convert the lab value to a dry, ash-free basis.'],['The in-situ ash and moisture contents',1,'Needed to convert from the dry, ash-free basis to the reservoir rock.'],['The Langmuir pressure and the reservoir pressure',1,'Needed to evaluate the isotherm V = V_L p/(p_L + p).'],['The matrix permeability',0,'Permeability controls how fast gas moves, not how much is stored.'],['The Knudsen number of the pore throats',0,'Kn describes transport regime, not storage.']],
+  'Convert the basis first, then apply the isotherm.'),
+ m4p:MCQ('m4','Predict','Methane at 500 psia and 350 K flows in a 10 nm pore throat. Which regime applies? (The mean free path under these conditions is a little over 2 nm.)',
+  [['Continuum','Kn would have to be below 0.01. Compute λ/d_p.'],['Slip','Kn is above the slip range here. Compute λ/d_p and compare with the thresholds.'],['Transition','Correct. Kn is about 0.22, so both molecule-molecule and molecule-wall collisions matter.'],['Free molecular','That needs Kn above 10, meaning a pore much smaller than the mean free path.']],2,
+  'Kn ≈ 2.2 nm / 10 nm ≈ 0.22. Use the lab to see how the same pore changes regime as pressure falls.'),
+ m4q1:MCQ('m4','Check','A throat gives Kn = 0.05. What is the appropriate description?',
+  [['Darcy flow with no correction needed at this Kn','Kn above 0.01 means slip becomes noticeable.'],['Darcy flow with a slip (Klinkenberg-type) correction','Correct.'],['Dusty-gas or Knudsen diffusion with no Darcy term','Reserve those for the transition and free-molecular ranges.'],['Only direct simulation Monte Carlo (DSMC) is valid here','DSMC is for high Kn. Slip flow does not need it.']],1,
+  'The slip range is 0.01 to 0.1. Corrected permeability is usually enough there.'),
+ m4q2:MCQ('m4','Check','As mean pore pressure falls in a gas reservoir with slip, apparent gas permeability…',
+  [['decreases, because the molecules move more slowly','Slip increases as pressure falls.'],['increases, most noticeably at low flowing pressure','Correct.'],['stays at the intrinsic value until the gas condenses','It equals k_∞ only in the no-slip limit.'],['becomes independent of gas type once slip begins','The slippage factor depends on gas and rock.']],1,
+  'k_app = k_∞(1 + b_K/p), which rises as p falls.'),
+ m4q3:MCQ('m4','Check','In a propped fracture the rate doubles with the same fluid state. How does the ratio of the Forchheimer inertial term to the viscous term change?',
+  [['It stays the same','The inertial term depends on velocity squared, the viscous term on velocity.'],['It doubles','Correct. Inertial over viscous is βρ|u|k/μ, which is proportional to velocity.'],['It quadruples','The inertial term quadruples but the viscous term doubles, so the ratio doubles.'],['It halves','Both terms increase with velocity, and the inertial term increases faster.']],1,
+  'This is why inertial effects show up as a rate-dependent skin at high gas rates.'),
+ m4q4:MCQ('m4','Check','You want the intrinsic permeability k_∞ from a gas-flow core test. What is the sound procedure?',
+  [['Measure at the lowest pressure the equipment allows, where flow is fastest','Low pressure maximizes slip, which is the effect you are trying to remove.'],['Measure at high mean pressure and correct with the fitted slippage factor','Correct.'],['Report the apparent value, since slippage is part of the rock','That gives an effective property, not a rock constant.'],['Use liquid viscosity in place of gas viscosity in Darcy’s law','The issue is the gas slip, not the viscosity.']],1,
+  'High mean pressure suppresses slip, and the fitted b_K handles the rest.'),
+ m4s:MS('m4','Which changes raise the Knudsen number of a given gas in a given pore throat?',
+  [['Lowering the pressure',1,'True. The mean free path grows as 1/p.'],['Using a smaller throat diameter',1,'True. Kn = λ/d_p, so a smaller d_p raises it.'],['Raising the temperature at the same pressure',1,'True. λ is proportional to T/p.'],['Raising the pressure',0,'False. That shortens λ and lowers Kn.'],['Choosing a larger throat diameter',0,'False. That lowers Kn.']],
+  'Kn rises as pressure falls and as pores shrink, which is why late-life shale gas moves toward the slip and transition regimes.'),
+ m5q1:NUM('m5','With b_K = 100 psi and γ = 1×10⁻⁴ per psi, at what pressure (psia) does the combined permeability reach its minimum as pressure falls? Use the lab to find it, or set dk/dp = 0.','psia',pstar(100,1e-4),0.03,'Set the derivative of ln k with respect to p to zero: γ = b/(p(p + b)). Solve the quadratic.','The minimum is at p = [−b + √(b² + 4b/γ)]/2, about 951 psia. Above it compaction wins. Below it slip wins.'),
+ m5q2:MCQ('m5','Check','A history match uses lumped apparent properties k_app(p) and c_t(p) and fits production well. What is the main limitation?',
+  [['A good match is impossible, because lumped apparent properties cannot reproduce rate decline','Lumped properties can match well.'],['Different mechanisms can produce the same match, so it cannot identify them','Correct. Rock, fracture, adsorption and fluid effects are mixed together.'],['Mass conservation is violated once k and c_t are lumped into apparent functions','Mass is still conserved.'],['The method works only for oil because gas properties cannot be lumped this way','The approach is general.']],1,
+  'A good match with lumped properties is not evidence for any individual mechanism.'),
+ m5q3:MCQ('m5','Check','During production, effective stress rises. What happens to unpropped and propped fractures?',
+  [['Both stay unchanged, because fractures are stiff compared with the matrix','Effective stress changes feed back on conductivity.'],['Unpropped fractures close; propped ones stay open but can lose conductivity','Correct. Proppant embedment and crushing degrade conductivity over time.'],['Propped fractures close first, since proppant is weaker than the rock','Proppant holds fractures open, though it can embed or crush.'],['Only matrix permeability changes while all fractures keep their conductivity','Matrix and fractures both respond.']],1,
+  'This is why stress-dependent conductivity curves are used.'),
+ m5s:MS('m5','Which statements about the competition between slip and compaction are correct?',
+  [['Slip raises apparent permeability as pressure falls',1,'True for gas. The slip factor (1 + b_K/p) grows as p falls.'],['Compaction lowers permeability as pressure falls',1,'True. Effective stress rises, so k = k_i exp[−γ(p_i − p)] falls.'],['The pressure of the minimum depends only on γ and b_K',1,'True. p* = [−b + √(b² + 4b/γ)]/2 contains no initial pressure.'],['Slip also raises the permeability of a liquid-filled pore system',0,'False. Slip applies to gas, where the mean free path is comparable to the pore size.'],['The minimum moves to higher pressure when the initial pressure is raised',0,'False. Only γ and b_K set it.']],
+  'If p* lies above the starting pressure there is no minimum in the range: slip wins from the start.'),
+ m6q1:MCQ('m6','Check','During confirmed linear flow, a straight line on Δp/q versus √t determines…',
+  [['permeability alone, independent of fracture geometry','The slope couples permeability and fracture length.'],['fracture half-length alone, independent of permeability','Same problem. It cannot be separated by the slope alone.'],['the composite k·x_mf², and not k and x_mf separately','Correct.'],['skin only, from the intercept with no other information','Skin shows up in the intercept, not in the slope.']],2,
+  'Independent information such as SRV estimates or late-time radial or boundary data is needed to split them.'),
+ m6q2:MCQ('m6','Check','In fracture linear flow, what slope appears on a log-log plot of the rate-normalized pressure Δp/q versus time, and what for q/Δp?',
+  [['+1/2 for Δp/q and −1/2 for q/Δp','Correct. The same physics, reciprocal variable.'],['−1/2 for both, since they describe the same flow','Δp/q and q/Δp are reciprocals, so their slopes have opposite signs.'],['+1 for Δp/q and −1 for q/Δp, as in unit-slope flow','Unit slopes belong to other regimes such as wellbore storage or boundary-dominated behavior.'],['0 for both, a flat line','A flat line would indicate a different regime.']],0,
+  'Check the √t scale: Δp/q grows like t^½.'),
+ m6q3:MCQ('m6','Check','Which of these can help split k from x_mf when you only have linear-flow data?',
+  [['Collecting more points along the same straight line, even over longer times','More linear points do not break the coupling between k and x_mf.'],['An independent constraint such as SRV size, tracers or late-time radial data','Correct.'],['Switching the analysis from oil to gas to change the fluid properties','The coupling remains.'],['Refining the grid used to display the data on the plot','Grid size does not resolve a physical ambiguity.']],1,
+  'k and x_mf appear together as k·x_mf² in the slope.'),
+ m7p:MCQ('m7','Predict','Month-12 rate as a share of the month-1 rate for a fracture-dominated shale well modeled with Duong parameters a = 1.2 and m = 1.15: which is closest?',
+  [['About 75%','That would be a gentle decline. Check the lab output.'],['About 50%','That is a common guess. Check the lab.'],['About 25%','Correct for these parameters. The Duong model compresses most of the loss into the first year.'],['Under 5%','Too steep for these parameters.']],2,
+  'Run Lab 7A to see the computed value, and compare it with the percent you locked in at the top of the page.'),
+ m7q1:NUM('m7','With q₁ = 1000 Mscf/d, a = 1.1 and m = 1.2 (t in days), what is the Duong rate at t = 100 days, in Mscf/d?','Mscf/d',L_duong100(),0.02,'q = q₁ t^(−m) exp[a/(1−m) (t^(1−m) − 1)]. Compute the exponent bracket first: 100^(−0.2) = 0.398.','The bracket is −0.602, the prefactor a/(1−m) is −5.5, so the exponential is e^3.31 = 27.4. The power term is 100^−1.2 = 0.00398. The product is about 109 Mscf/d.'),
+ m7q2:MCQ('m7','Check','Why is extrapolating an Arps hyperbolic with b > 1 a problem for unconventional wells?',
+  [['It underestimates EUR because the decline rate it implies is too steep','It does the opposite.'],['It has no physical basis for long extrapolation and can overstate EUR','Correct.'],['It works only for oil wells and fails for any gas well','Not the issue.'],['It is the exact analytical solution for linear flow, so there is no problem','Hyperbolic declines are empirical and not an exact linear-flow solution.']],1,
+  'A b above 1 usually reflects transient flow being fitted by a boundary-dominated model.'),
+ m7q3:MCQ('m7','Check','Five models fit the history with R² between 0.95 and 0.963, and their 30-year forecasts differ widely. What is the right response?',
+  [['Pick the model with the highest R² and report its EUR as the answer','Fit quality in the history window does not constrain extrapolation.'],['Use diagnostics to identify the regime, run several models and report a range','Correct.'],['Average all the models equally and report one mean EUR','Averaging hides the flow-regime question and mixes physically wrong models in.'],['Use whichever model has the most fitted parameters','More parameters are more correlated, not more reliable.']],1,
+  'A close match does not guarantee a reliable forecast.'),
+ m7q4:MCQ('m7','Check','On Duong\'s diagnostic plot, log(q/G_p) versus log(t) is a straight line. What do its slope and intercept give?',
+  [['Slope = −m; value at t = 1 day = a','Correct.'],['Slope = a; value at t = 1 day = m','Reversed.'],['Slope = −1 always, whatever the well','The slope is model-specific and is not a universal unit slope.'],['Slope = b; intercept = D, as in Arps','Those are Arps parameters.']],0,
+  'Then q₁ scales the curve so q matches the rate history.'),
+ m7s:MS('m7','Which are valid reasons to distrust a 30-year extrapolation of a hyperbolic fit with b > 1?',
+  [['Without a terminal decline the cumulative volume has no physical limit',1,'True. With b ≥ 1 the forecast volume grows without a finite bound until an economic limit is imposed.'],['The fitted b usually reflects transient flow being fitted by a boundary-dominated model',1,'True. The b above 1 is a sign of the flow regime, not a reservoir constant.'],['Other models fit the same history as well but forecast very different EUR',1,'True. That is the non-uniqueness problem.'],['The hyperbolic model cannot match the early history at all',0,'False. It often matches the history well, which is what makes it misleading.'],['The fit has an R² below 0.5',0,'False. The fits in question have high R².']],
+  'A good history match is not a license to extrapolate.'),
+ m8p:MCQ('m8','Predict','On day 205 the operator lowers flowing pressure and the rate jumps up. A decline fit to rate versus time alone will most likely…',
+  [['treat it as a change in decline behavior and misforecast','Correct. The fit cannot tell operations from reservoir.'],['ignore the jump, since a single event cannot move a fit','The fit is forced to explain it somehow.'],['underestimate the reserves, because the rate jump is real','It is more likely to overestimate after a rate bump is read as reservoir behavior.'],['be unaffected as long as the R² stays high','High R² says nothing about the cause.']],0,
+  'Normalizing by drawdown and using material-balance time separates operations from reservoir response.'),
+ m8q1:MCQ('m8','Check','What is material-balance time for?',
+  [['It converts calendar time into time since the fracture treatment began','It is cumulative production divided by current rate.'],['It maps variable rate and pressure onto an equivalent constant-condition response','Correct. Regimes can then be read from one curve.'],['It removes noise from the rate data by smoothing it in time','Smoothing and robust derivatives do that.'],['It corrects wrong or missing bottomhole pressure data','It cannot repair bad pressure data.']],1,
+  'N(t)/q(t) acts as an equivalent time for diagnostics.'),
+ m8q2:MCQ('m8','Check','On a log-log plot of normalized rate against material-balance time, what signals the move toward boundary-dominated flow?',
+  [['The slope steepens from about −1/2 toward −1','Correct. Linear flow gives a slope near −1/2, and boundary-dominated decline approaches −1.'],['The curve flattens toward a horizontal line','A flat normalized rate would mean no decline at all.'],['The curve climbs with a steep positive slope','Normalized rate does not rise in an unperturbed decline.'],['The points scatter randomly around one fixed value','Scatter around a constant is noise, not a regime change.']],0,
+  'Boundaries and interference show up as a steepening slope or a kink in the trend.'),
+ m8q3:MCQ('m8','Check','Diagnostics show a well still in long transient flow. Which forecasting choice is sound?',
+  [['An unconstrained Arps hyperbolic fit with b free, using the whole history','That is the error that produces overstated reserves.'],['A transient-aware model with a terminal decline, plus an honest range','Correct. Stretched exponential, power-law exponential, Duong or simulation all qualify.'],['A single exponential decline fitted through the most recent points','Exponential assumes boundary-dominated flow.'],['No forecast at all until boundary-dominated flow is clearly established','Reserves decisions cannot wait. Forecast with the right model and an honest range.']],1,
+  'The diagnostics choose the model.'),
+ m8s:MS('m8','Which statements about material-balance time t_mb = G_p/q are true?',
+  [['It equals cumulative production divided by the current rate',1,'True. That is the definition.'],['It can stop increasing after an abrupt rate increase',1,'True. When q jumps, G_p/q can fall, so t_mb is no longer monotonic.'],['With normalized rate q/Δp it lets variable-condition data be compared with a constant-pressure response',1,'True. That is its purpose.'],['It corrects errors in measured flowing pressure',0,'False. Bad pressure data stay bad.'],['It is the time since the fracture treatment',0,'False. It is a derived equivalent time, not a clock time.']],
+  'Check monotonicity before building the integral and derivative functions.'),
+ rv1:NUM('rev','Spacing is 160 ft, so the midplane is 80 ft from each fracture. For k = 200 nD, ϕ = 0.06, μ = 0.02 cP and c_t = 2×10⁻⁴ per psi, how many years until the disturbance reaches the midplane? Use t = 948ϕμc_t L²/k with t in hours.','years',948*0.06*0.02*2e-4*80*80/2e-4/8766,0.03,'Convert k to mD (200 nD = 2e-4 mD), compute t in hours, then divide by 8766 hours per year.','t = 948 × 0.06 × 0.02 × 2×10⁻⁴ × 80² / 2×10⁻⁴ ≈ 7,280 hours, about 0.83 years.'),
+ rv2:NUM('rev','Methane (kinetic diameter 0.38 nm) at 400 psia and 300 K sits in an 8 nm pore throat. What is the Knudsen number? Use λ = k_BT / (√2 π d² p) with k_B = 1.38×10⁻²³ J/K and 1 psi = 6895 Pa.','Kn',knudsen(400,300,0.38,8),0.05,'Convert p to Pa and d to m, compute λ, then divide by the throat diameter.','λ ≈ 2.3 nm, so Kn ≈ 0.29, which is in the transition range.'),
+ rv3:NUM('rev','A coal lab reports V_L = 280 scf/ton as received (ash 10%, moisture 5%). In situ the coal has ash 16% and moisture 3%, with p_L = 350 psia. How much gas desorbs, in scf/ton, as pressure falls from 900 to 400 psia?','scf/ton',280/(1-0.10-0.05)*(1-0.16-0.03)*(900/1250-400/750),0.03,'Two steps: convert the basis first, then take the difference of the isotherm at the two pressures.','V_L,DAF = 280/0.85 = 329.4; in situ = 329.4 × 0.81 = 266.8. Isotherm difference: 266.8 × (900/1250 − 400/750) = 49.9 scf/ton.'),
+ rv4:NUM('rev','With γ = 2×10⁻⁴ per psi, b_K = 60 psi and initial pressure 4000 psia, what is k_eff/k_i at 300 psia? Use k_eff/k_i = exp[−γ(p_i − p)] × (1 + b_K/p)/(1 + b_K/p_i).','ratio',Math.exp(-2e-4*(4000-300))*(1+60/300)/(1+60/4000),0.03,'Compute the compaction factor and the slip factor separately, then multiply.','Compaction: e^(−0.74) = 0.477. Slip: 1.2/1.015 = 1.182. Product: 0.564.'),
+ rv5:NUM('rev','An oil well (B = 1.2, μ = 0.5 cP, h = 60 ft, ϕ = 0.08, c_t = 2×10⁻⁵ per psi) has a linear-flow slope of 0.5 psi/(STB/D)/√hr on Δp/q versus √t. If x_mf = 8,000 ft, what is the permeability in nD?','nD',Math.pow(4.064*1.2*0.5/(60*0.5),2)/(0.08*0.5*2e-5)/(8000*8000)*1e6,0.03,'First k·x_mf² = [4.064Bμ/(h m)]²/(ϕμc_t), then divide by x_mf² and convert mD to nD.','The bracket is 0.0813, squared 0.00661; divided by ϕμc_t = 8×10⁻⁷ gives 8,262 mD·ft². Dividing by 6.4×10⁷ gives 1.29×10⁻⁴ mD, about 129 nD.'),
+ rv6:NUM('rev','For a Duong well with a = 1.0 and m = 1.1, what percent of the day-30 rate remains at day 365?','%',dRatio(1.0,1.1,30,365),0.03,'Divide q(365) by q(30). The q₁ factor cancels, so only t^(−m) and the exponential matter.','The ratio is about 31%.'),
+ rv7:MCQ('rev','Check','A report states: “P90 EUR is 0.8 Bcf.” Which reading is correct?',
+  [['There is a 90% chance the well recovers at least 0.8 Bcf','Correct. P90 is the low case: 90% of outcomes equal or exceed it.'],['There is a 90% chance the well recovers no more than 0.8 Bcf','That is the reading for a P10 high case in some other fields, and the reverse of the reserves convention.'],['The true EUR lies within 0.8 Bcf of the estimate with 90% probability','A single percentile is not an interval about the estimate.'],['The well will produce 0.8 Bcf in 90% of its producing days','P90 describes the distribution of outcomes, not time.']],0,
+  'Reserves practice names percentiles by the chance of being exceeded.'),
+ rv8:MS('rev','A decline analysis is ready for reporting. Which practices make the EUR range defensible?',
+  [['Use diagnostics to identify the flow regime before choosing a model',1,'Yes. The diagnostics choose the model.'],['Apply a terminal decline to long extrapolations',1,'Yes. It keeps b > 1 from running forever.'],['Check how often comparable wells land inside similar ranges',1,'Yes. That is calibration.'],['Report only the model with the highest R²',0,'No. History fit does not constrain the forecast.'],['Narrow the range until it contains the value the team prefers',0,'No. Ranges set after the answer carry no information.']],
+  'Defensible ranges come from physics, several models and a back-test.'),
+ rv9:MCQ('rev','Check','A gas-lift event on day 205 makes the rate jump. You want to look for boundary effects on a Blasingame plot. What is the best first step?',
+  [['Normalize by drawdown and analyze the segments before and after the event separately','Correct. A rate jump can make t_mb non-monotonic, so the segments are treated on their own.'],['Fit one Arps hyperbolic curve through the whole history and read the fitted b','The event would be absorbed into b and mislead the forecast.'],['Delete everything after day 205 and extrapolate the early trend forward','That discards information and still hides the cause.'],['Smooth the whole rate series until the jump disappears from the plot','Smoothing hides the event without removing its effect on the diagnostics.']],0,
+  'Operations and reservoir response must be separated before any diagnostics are read.')
+};
+function L_duong100(){return duongQ({q1:1000,a:1.1,m:1.2},100)}
+const WK={
+ wDAF:{mod:'m3',title:'Worked example: convert the lab basis, then compute adsorbed gas',
+  given:'A lab reports V_L = 340 scf/ton on an as-received basis, with lab ash 12% and moisture 6%. In situ the coal has ash 18% and moisture 4%. The Langmuir pressure is 450 psia.',
+  formula:'V_DAF = V_as-received / (1 − ash_lab − moisture_lab)<br>V_in situ = V_DAF × (1 − ash_in situ − moisture_in situ)<br>V_ads = V_L,in situ × p / (p_L + p)',
+  inputs:[{l:'In-situ Langmuir capacity (scf/ton)',ans:340/(1-0.12-0.06)*(1-0.18-0.04),tol:0.01},{l:'Adsorbed content at 800 psia (scf/ton)',ans:340/(1-0.12-0.06)*(1-0.18-0.04)*800/1250,tol:0.01}],
+  steps:['Divide the lab value by one minus the lab ash and lab moisture fractions to reach the dry, ash-free basis.','Multiply by one minus the in-situ ash and in-situ moisture fractions to reach the reservoir basis.','Put the in-situ capacity into the Langmuir isotherm at the stated pressure.'],
+  sol:'V_DAF = 340 / 0.82 = 414.6 scf/ton. V_in situ = 414.6 × 0.78 = 323.4 scf/ton. At 800 psia, θ = 800/1250 = 0.64, so V_ads = 323.4 × 0.64 = 207.0 scf/ton.',
+  tip:'The common mistake is skipping the dry, ash-free step and multiplying the as-received value by an in-situ factor.'},
+ wRTA:{mod:'m6',title:'Worked example: from slope to composite k·x²',
+  given:'Oil well: B = 1.3 RB/STB, μ = 0.6 cP, h = 80 ft, ϕ = 0.07, c_t = 1.8×10⁻⁵ psi⁻¹. The linear-flow line on Δp/q versus √t (t in hours) has a slope of 0.35 psi/(STB/D)/√hr.',
+  formula:'m = 4.064 B μ / (h x_mf √(k ϕ μ c_t))<br>so k·x_mf² = [4.064 B μ / (h m)]² / (ϕ μ c_t)',
+  inputs:[{l:'Composite k·x_mf² (mD·ft²)',ans:Math.pow(4.064*1.3*0.6/(80*0.35),2)/(0.07*0.6*1.8e-5),tol:0.02},{l:'Permeability if x_mf = 10,000 ft (nD)',ans:Math.pow(4.064*1.3*0.6/(80*0.35),2)/(0.07*0.6*1.8e-5)/1e8*1e6,tol:0.03}],
+  steps:['Form the group 4.064 B μ / (h m) from the given values, then square it.','Divide that by ϕ μ c_t to get k·x_mf² in mD·ft².','Divide by x_mf² to get k in mD, then convert to nD (1 mD = 10⁶ nD).'],
+  sol:'Numerator 4.064 × 1.3 × 0.6 = 3.170; h·m = 80 × 0.35 = 28; ratio 0.1132, squared 0.01282. ϕμc_t = 7.56×10⁻⁷, so k·x_mf² ≈ 16,950 mD·ft². With x_mf = 10,000 ft, k = 16,950 / 10⁸ = 1.70×10⁻⁴ mD = 170 nD. A different x_mf gives a different k from the same line.',
+  tip:'This is why independent constraints on fracture geometry matter.'}
+};
+const ALLIDS=[...Object.keys(CK),...Object.keys(WK)];
+const modOf=id=>(CK[id]||WK[id]).mod;
+
+function shuffle(a){const r=[...a];for(let i=r.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[r[i],r[j]]=[r[j],r[i]]}return r}
+function markDone(id,first){
+  const r=ST.d.ck[id]||(ST.d.ck[id]={tries:0});
+  if(!r.done){r.done=true;r.first=first}
+  ST.save();refreshProgress();
+}
+const LET='ABCDE';
+function renderCheck(id,box){
+  const c=CK[id],card=h('div',{class:'ck'+(ST.d.ck[id]&&ST.d.ck[id].done?' ok':''),id:'ck-'+id});
+  card.append(h('div',{class:'ck-h'},h('span',{class:'tag p'},c.tag),c.type==='multi'?h('span',{class:'note',style:'margin:0'},'Choose every correct statement.'):null));
+  card.append(h('p',{class:'ck-q'},c.q));
+  const fb=h('div',{class:'fb','aria-live':'polite'});
+  const rec=()=>ST.d.ck[id]||(ST.d.ck[id]={tries:0});
+  if(c.type==='mcq'){
+    const items=shuffle(c.opts.map((o,i)=>({t:o[0],e:o[1],ok:i===c.ans})));
+    const labs=items.map((o,i)=>{const l=h('label',{class:'o'},h('input',{type:'radio',name:id,value:i}),h('span',{},h('b',{class:'ol'},LET[i]+'. '),o.t));card.append(l);return l});
+    const btn=h('button',{class:'btn pri',type:'button',onclick:()=>{
+      const sel=card.querySelector('input:checked');if(!sel){fb.className='fb';fb.textContent='Pick an answer first.';return}
+      const i=+sel.value,r=rec();r.tries++;ST.save();labs.forEach(l=>l.classList.remove('bad'));
+      if(items[i].ok){
+        fb.className='fb good';
+        const why=items.map((o,k)=>o.ok?null:'<li><b>'+LET[k]+'.</b> '+esc(o.e)+'</li>').filter(Boolean).join('');
+        fb.innerHTML='<b>Correct.</b> <span>'+esc(items[i].e.replace(/^Correct\.\s*/,''))+' '+esc(c.why)+'</span><details class="why"><summary>Why the other options are wrong</summary><ul>'+why+'</ul></details>';
+        labs[i].classList.add('good');card.classList.add('ok');markDone(id,r.tries===1)}
+      else{labs[i].classList.add('bad');fb.className='fb bad';fb.innerHTML='<b>Not quite.</b> <span>'+esc(items[i].e)+'</span>'}}},'Check answer');
+    card.append(h('div',{class:'row'},btn));
+  }else if(c.type==='multi'){
+    const items=shuffle(c.opts.map(o=>({t:o[0],ok:!!o[1],e:o[2]})));
+    const labs=items.map((o,i)=>{const l=h('label',{class:'o'},h('input',{type:'checkbox',value:i}),h('span',{},o.t));card.append(l);return l});
+    const btn=h('button',{class:'btn pri',type:'button',onclick:()=>{
+      const picks=items.map((o,i)=>card.querySelectorAll('input')[i].checked);
+      if(!picks.some(Boolean)){fb.className='fb';fb.textContent='Select at least one statement.';return}
+      const r=rec();r.tries++;ST.save();
+      const wrongPick=items.filter((o,i)=>picks[i]&&!o.ok),missed=items.filter((o,i)=>!picks[i]&&o.ok);
+      labs.forEach(l=>l.classList.remove('bad','good'));
+      if(!wrongPick.length&&!missed.length){
+        fb.className='fb good';
+        fb.innerHTML='<b>Correct.</b> <span>'+esc(c.why)+'</span><details class="why" open><summary>Why each statement is true or false</summary><ul>'+items.map(o=>'<li><b>'+(o.ok?'True':'False')+'.</b> '+esc(o.t)+' '+esc(o.e)+'</li>').join('')+'</ul></details>';
+        labs.forEach((l,i)=>{if(items[i].ok)l.classList.add('good')});card.classList.add('ok');markDone(id,r.tries===1)}
+      else{
+        labs.forEach((l,i)=>{if(picks[i]&&!items[i].ok)l.classList.add('bad')});
+        fb.className='fb bad';
+        fb.innerHTML='<b>Not yet.</b> <span>'+(wrongPick.length?'You selected '+wrongPick.length+' statement'+(wrongPick.length>1?'s':'')+' that '+(wrongPick.length>1?'are':'is')+' false. '+wrongPick.map(o=>esc(o.e)).join(' '):'')+(missed.length?' You also missed '+missed.length+' true statement'+(missed.length>1?'s':'')+'.':'')+(r.tries>=3?' True statements: '+items.filter(o=>o.ok).map(o=>'“'+esc(o.t)+'”').join('; ')+'.':'')+'</span>'}
+    }},'Check answers');
+    card.append(h('div',{class:'row'},btn));
+  }else{
+    const inp=h('input',{type:'text',inputmode:'decimal',size:12,'aria-label':'Your answer'});
+    const btn=h('button',{class:'btn pri',type:'button',onclick:()=>{
+      const v=Number(String(inp.value).replace(/[, ]/g,'').replace('×','e').replace(/^\s*$/,'NaN')),r=rec();
+      if(!isFinite(v)){fb.className='fb';fb.textContent='Enter a number (for example 0.25 or 1e5).';return}
+      r.tries++;ST.save();
+      const ok=Math.abs(v-c.ans)<=c.tol*Math.abs(c.ans);
+      if(ok){fb.className='fb good';fb.innerHTML='<b>Correct.</b> <span>'+esc(c.why)+'</span>';card.classList.add('ok');markDone(id,r.tries===1)}
+      else{fb.className='fb bad';fb.innerHTML='<b>Not yet.</b> <span>'+esc(c.hint)+(r.tries>=3?' The answer is about '+esc(sci(c.ans,3))+' '+esc(c.unit)+'.':'')+'</span>'}}},'Check answer');
+    card.append(h('div',{class:'row'},inp,h('span',{class:'note',style:'margin:0'},c.unit),btn));
+  }
+  card.append(fb);
+  if(ST.d.ck[id]&&ST.d.ck[id].done){fb.className='fb good';fb.innerHTML='<b>Completed earlier.</b> You can try again any time.'}
+  box.append(card);
+}
+function renderWorked(id,box){
+  const w=WK[id],card=h('div',{class:'worked',id:'ck-'+id});
+  card.append(h('span',{class:'tag p'},'Worked'),h('b',{style:'font:600 18px var(--f-head)'},w.title));
+  card.append(h('p',{style:'margin:8px 0'},w.given));
+  card.append(h('div',{class:'eq',style:'max-width:none'},h('span',{class:'cap'},'Relations to use'),h('div',{style:'font:14px/1.6 var(--f-mono)'},w.formula)));
+  const ins=w.inputs.map(i=>h('input',{type:'text',inputmode:'decimal',size:10,'aria-label':i.l}));
+  const rows=h('div',{style:'display:grid;gap:8px;margin:8px 0'});
+  w.inputs.forEach((i,k)=>rows.append(h('label',{style:'display:flex;gap:10px;align-items:center;flex-wrap:wrap;font-size:14px'},ins[k],h('span',{},i.l))));
+  card.append(rows);
+  const fb=h('div',{class:'fb','aria-live':'polite'}),hints=w.steps.map(s=>h('div',{class:'step'},s)),sol=h('div',{class:'step sol'},h('b',{},'Worked solution. '),w.sol);
+  let shown=0,bad=0;
+  const solBtn=h('button',{class:'btn',type:'button',disabled:'',onclick:()=>{sol.classList.add('on');solBtn.disabled=true}},'Show worked solution');
+  const unlock=()=>{if(bad>=2||shown>=hints.length)solBtn.disabled=false};
+  const check=h('button',{class:'btn pri',type:'button',onclick:()=>{
+    const res=w.inputs.map((i,k)=>{const v=Number(String(ins[k].value).replace(/[, ]/g,''));return isFinite(v)&&ins[k].value!==''&&Math.abs(v-i.ans)<=i.tol*Math.abs(i.ans)});
+    const r=ST.d.ck[id]||(ST.d.ck[id]={tries:0});r.tries++;ST.save();
+    if(res.every(Boolean)){fb.className='fb good';fb.innerHTML='<b>Both correct.</b> <span>'+esc(w.tip)+'</span>';markDone(id,r.tries===1);hints.forEach(s=>s.classList.add('on'));sol.classList.add('on');solBtn.disabled=true}
+    else{bad++;unlock();fb.className='fb bad';fb.innerHTML='<b>'+res.map((x,k)=>'Part '+(k+1)+': '+(x?'correct':'check again')).join(' · ')+'</b> <span>Reveal a hint if you are stuck. The full solution unlocks after two tries or all hints.</span>'}}},'Check my answers');
+  const rev=h('button',{class:'btn',type:'button',onclick:()=>{if(shown<hints.length){hints[shown++].classList.add('on');if(shown===hints.length)rev.disabled=true;unlock()}}},'Reveal next hint');
+  card.append(h('div',{class:'row',style:'display:flex;gap:8px;flex-wrap:wrap'},check,rev,solBtn),fb,...hints,sol);
+  box.append(card);
+}
+const MODSUM={
+ m1:['Time scales stretch as 1/k: 100 nD rock is about 100,000 times slower than 10 mD rock.','Linear flow normal to the fractures dominates the first months to years, so boundaries stay hidden.','Fracturing raised contact area. The matrix itself is still nanodarcy.'],
+ m2:['Mass conservation holds. What changes is that k, ϕ, μ and c_t depend on pressure and stress.','Real-gas pseudopressure absorbs μ(p) and z(p), and only differences matter.','The p² and pressure forms are limited-range shortcuts. A wide window needs the full integral.'],
+ m3:['Gas in place is free plus adsorbed. Langmuir: V = V_L p/(p_L + p).','The adsorbed share of what remains rises as pressure falls.','Convert the laboratory basis to in-situ first, and expect competition in gas mixtures.'],
+ m4:['Kn = λ/d_p sets the regime: continuum below 0.01, slip to 0.1, transition to 10, free molecular beyond.','Slip raises apparent permeability as pressure falls: k_app = k_∞(1 + b_K/p).','Measure k_∞ at high mean pressure, and expect rate-dependent inertia in propped fractures.'],
+ m5:['Compaction lowers permeability as pressure falls and slip raises it, so k_eff has a minimum at p* = [−b + √(b² + 4b/γ)]/2.','If p* lies above the starting pressure, slip wins from the start.','Lumped apparent properties match data without identifying mechanisms.'],
+ m6:['In fracture linear flow Δp/q is a straight line against √t.','The slope fixes k·x_mf² only, never k and x_mf separately.','An independent constraint on fracture size is needed to split them.'],
+ m7:['A good fit to the history does not constrain the forecast.','Hyperbolic b above 1 reflects transient flow and overstates EUR without a terminal decline.','Use diagnostics, several defensible models, and report a range.'],
+ m8:['Operating changes look like reservoir changes on a rate-versus-time plot.','Normalizing by drawdown and plotting against material-balance time separates them.','A step in rate can make t_mb non-monotonic, so analyze the segments separately.'],
+ rev:['Multi-step problems chain the same relations: time scale, regime, storage, stress, and diagnostics.','A percentile names the chance of being exceeded, so P90 is the low case.','Defensible forecasts come from diagnostics, a terminal decline and a back-tested range.'],
+ m9:['A P90 to P10 range is judged by how often the truth falls inside it. The target is four in five.','Ranges that are too narrow miss the truth. Ranges that are too wide are not useful.','Calibration improves when ranges come from several models and an honest read of the diagnostics.']
+};
+function renderReview(mod,box){
+  const ids=ALLIDS.filter(i=>modOf(i)===mod),rs=ids.map(i=>ST.d.ck[i]||{}),done=rs.filter(r=>r.done).length,first=rs.filter(r=>r.done&&r.first).length;
+  const redo=ids.filter(i=>!(ST.d.ck[i]&&ST.d.ck[i].done&&ST.d.ck[i].first));
+  box.className='review';box.innerHTML='';
+  box.append(h('div',{class:'rv-h'},h('b',{},'Module review')));
+  if(ids.length){
+    box.append(h('p',{class:'rv-s'},`Checkpoints complete: ${done} of ${ids.length}. Correct on the first try: ${first}.`));
+    if(done===ids.length&&!redo.length)box.append(h('p',{class:'rv-s'},'Everything first time. Take the key points below and move on.'));
+    else if(redo.length)box.append(h('p',{class:'rv-s',html:'To revisit: '+redo.map(i=>`<a href="#ck-${i}" data-ck="${i}">${(CK[i]||WK[i]).tag?esc((CK[i]||WK[i]).tag)+' ':'Worked '}${ids.indexOf(i)+1}</a>`).join(', ')}));
+  }
+  box.append(h('p',{class:'rv-t'},'Key points'),h('ul',{},(MODSUM[mod]||[]).map(t=>h('li',{},t))));
+}
+function initChecks(){
+  $$('[data-check]').forEach(b=>{b.dataset.check.split(/\s+/).forEach(id=>CK[id]&&renderCheck(id,b))});
+  $$('[data-worked]').forEach(b=>renderWorked(b.dataset.worked,b));
+}
+function gameDone(){return ST.d.game.filter(Boolean).length>=5}
+function refreshProgress(){
+  const done=ALLIDS.filter(i=>ST.d.ck[i]&&ST.d.ck[i].done).length,tot=ALLIDS.length;
+  $('#pbar').style.width=(100*done/tot)+'%';$('#plabel').textContent=done+' / '+tot+' checkpoints';$('#ppct').textContent=Math.round(100*done/tot)+'%';
+  $('.bar').setAttribute('aria-valuenow',Math.round(100*done/tot));
+  $$('#nav a[data-mod]').forEach(a=>{const m=a.dataset.mod,ids=ALLIDS.filter(i=>modOf(i)===m),d=ids.filter(i=>ST.d.ck[i]&&ST.d.ck[i].done).length;
+    let cnt=ids.length?d+'/'+ids.length:'',fin=ids.length>0&&d===ids.length;
+    if(m==='start'){fin=ST.d.hook!=null;cnt=fin?'locked':''}
+    if(m==='m9'){const g=ST.d.game.filter(Boolean).length;fin=g>=5;cnt=g+'/5 wells'}
+    a.querySelector('.cnt').textContent=cnt;a.classList.toggle('done',fin)});
+  $$('[data-review]').forEach(b=>renderReview(b.dataset.review,b));
+  if(window.refreshStep)window.refreshStep();
+}
+/* ============ LABS ============ */
+const ols=(xs,ys)=>{const n=xs.length;let sx=0,sy=0,sxx=0,sxy=0;for(let i=0;i<n;i++){sx+=xs[i];sy+=ys[i];sxx+=xs[i]*xs[i];sxy+=xs[i]*ys[i]}const m=(n*sxy-sx*sy)/(n*sxx-sx*sx);return{m,c:(sy-m*sx)/n}};
+const fR=T=>T+459.67;
+const ranges=(arr,pos)=>{let lo=Infinity,hi=-Infinity;arr.forEach(v=>{if(isFinite(v)&&(!pos||v>0)){lo=Math.min(lo,v);hi=Math.max(hi,v)}});return[lo,hi]};
+const dec10=(lo,hi)=>[Math.pow(10,Math.floor(Math.log10(lo))),Math.pow(10,Math.ceil(Math.log10(hi)))];
+
+/* ---------- Lab 1: time scales ---------- */
+function lab1(root){
+  const{ctl,plots}=shell(root,'Lab 1','How long until the rock notices its neighbor?');
+  const S={k:1e-4,L:100,phi:0.06,mu:0.02,ct:2e-4},C={},out=h('div',{class:'out'});
+  const P=new Plot(plots,{title:'Radius of investigation versus time',xmin:1,xmax:1e6,ymin:1,ymax:1e4,xlog:1,ylog:1,xl:'time since start of production (hours)',yl:'distance (ft)',
+    xf:v=>({1:'1 h',10:'10 h',100:'100 h',1000:'1,000 h',1e4:'10k h',1e5:'100k h',1e6:'1M h'}[v]||fmtTick(v))});
+  plots.append(out);
+  const draw=()=>{
+    const r=(k,t)=>Math.sqrt(k*t/(948*S.phi*S.mu*S.ct)),ts=logspace(1,1e6,120),f=948*S.phi*S.mu*S.ct;
+    P.reset().line(ts.map(t=>[t,r(10,t)]),{c:'ink2',w:1.6,dash:'2 3'}).line(ts.map(t=>[t,r(S.k,t)]),{c:'accent',w:2.8})
+     .hline(S.L,{c:'warn',label:'midplane between fractures'}).hline(1000,{c:'gas',label:'1,000 ft boundary',anchor:'end'});
+    [[24,'1 day'],[730,'1 month'],[8766,'1 year'],[87660,'10 yr']].forEach(([t,l])=>P.vline(t,{c:'ink2',op:.5,dash:'2 4',label:l,bottom:1}));
+    P.legend([{c:'accent',l:'this rock'},{c:'ink2',l:'same, 10 mD',dash:'2 3'}]).draw();
+    const tL=f*S.L*S.L/S.k,tB=f*1e6/S.k,tC=f*S.L*S.L/10;
+    out.innerHTML=`Interference at ${S.L} ft: <b>${fmtDur(tL)}</b><br>Reaching a 1,000 ft boundary: <b>${fmtDur(tB)}</b><br>Same spacing in a 10 mD rock: <b>${fmtDur(tC)}</b><br>Slowdown versus 10 mD: <b>${sci(10/S.k,2)}×</b>`+(tL>8766*3?`<br><span class="w">Linear flow can last most of the economic life.</span>`:'');
+  };
+  C.k=addSlider(ctl,S,'k',{label:'Permeability',min:1e-5,max:1e2,log:1,fmt:fmtPerm},draw);
+  C.L=addSlider(ctl,S,'L',{label:'Distance to neighbor (half spacing)',min:10,max:500,step:5,fmt:v=>v+' ft'},draw);
+  C.phi=addSlider(ctl,S,'phi',{label:'Porosity',min:0.02,max:0.15,step:0.005,fmt:v=>v.toFixed(3)},draw);
+  C.mu=addSlider(ctl,S,'mu',{label:'Viscosity',min:0.01,max:2,log:1,fmt:v=>v.toPrecision(2)+' cP'},draw);
+  C.ct=addSlider(ctl,S,'ct',{label:'Total compressibility',min:1e-6,max:1e-3,log:1,fmt:v=>v.toExponential(1)+' /psi'},draw);
+  addPresets(ctl,[{name:'Shale gas',v:{k:1e-4,L:100,phi:.06,mu:.02,ct:2e-4}},{name:'Tight oil',v:{k:5e-4,L:100,phi:.07,mu:.5,ct:1.5e-5}},{name:'Conventional oil',v:{k:10,L:1000,phi:.15,mu:.5,ct:1e-5}}],p=>{for(const k in p.v)C[k].set(p.v[k]);draw()});
+  draw();
+}
+
+/* ---------- Lab 2: pseudopressure ---------- */
+function lab2(root){
+  const{ctl,plots}=shell(root,'Lab 2','Why gas needs pseudopressure');
+  const S={Tf:200,p1:5000,p2:4000},C={},out=h('div',{class:'out'});let tb=null,tbT=null;
+  const g2=h('div',{class:'plots two'});plots.append(g2);
+  const A=new Plot(g2,{title:'Integrand 2p/(μz)',xmin:0,xmax:1e4,ymin:0,ymax:1,xl:'pressure (psia)',yl:'psia / cP'});
+  const B=new Plot(g2,{title:'Viscosity × z-factor',xmin:0,xmax:1e4,ymin:0,ymax:1,xl:'pressure (psia)',yl:'μz (cP)'});
+  plots.append(out);
+  const draw=()=>{
+    const T=fR(S.Tf);if(tbT!==S.Tf){tb=mpTable(T,1e4,400);tbT=S.Tf}
+    const ps=linspace(100,1e4,100),f=ps.map(p=>2*p/(muGas(p,T)*zFactor(p,T))),mz=ps.map(p=>muGas(p,T)*zFactor(p,T));
+    A.set({ymax:Math.max(...f)*1.1}).reset().band(S.p2,S.p1,null,null,{c:'gas',op:.18}).line(ps.map((p,i)=>[p,f[i]]),{c:'accent',w:2.6})
+     .text(1500,f[14]*0.55,'low p: μz nearly constant, f ∝ p → use p²',{c:'ink2',size:10.5}).text(9800,Math.max(...f)*0.5,'high p: f nearly flat → use p',{c:'ink2',anchor:'end',size:10.5}).draw();
+    B.set({ymin:Math.min(...mz)*0.8,ymax:Math.max(...mz)*1.1}).reset().band(S.p2,S.p1,null,null,{c:'gas',op:.18}).line(ps.map((p,i)=>[p,mz[i]]),{c:'oil',w:2.6}).draw();
+    const mv=p=>{const dp=tb.p[1]-tb.p[0],i=Math.min(tb.p.length-2,Math.floor(p/dp)),fr=(p-tb.p[i])/dp;return tb.m[i]+fr*(tb.m[i+1]-tb.m[i])};
+    const exact=mv(S.p1)-mv(S.p2),pb=(S.p1+S.p2)/2,mzb=muGas(pb,T)*zFactor(pb,T),a2=(S.p1*S.p1-S.p2*S.p2)/mzb,a1=2*S.p1*(S.p1-S.p2)/(muGas(S.p1,T)*zFactor(S.p1,T));
+    const e=v=>((v/exact-1)*100);
+    out.innerHTML=`Exact Δm: <b>${(exact/1e6).toFixed(1)}×10⁶</b> psia²/cP<br>p² form: ${(a2/1e6).toFixed(1)}×10⁶ → <b class="${Math.abs(e(a2))>5?'w':''}">${e(a2)>=0?'+':''}${e(a2).toFixed(1)}%</b><br>pressure form: ${(a1/1e6).toFixed(1)}×10⁶ → <b class="${Math.abs(e(a1))>5?'w':''}">${e(a1)>=0?'+':''}${e(a1).toFixed(1)}%</b><br>μz at p̄ = ${(pb).toFixed(0)} psia: ${mzb.toFixed(4)} cP (z = ${zFactor(pb,T).toFixed(3)}, μ = ${muGas(pb,T).toFixed(4)} cP)`;
+  };
+  C.T=addSlider(ctl,S,'Tf',{label:'Reservoir temperature',min:100,max:350,step:5,fmt:v=>v+' °F'},draw);
+  C.p1=addSlider(ctl,S,'p1',{label:'Initial pressure p₁',min:500,max:10000,step:100,fmt:v=>v+' psia'},()=>{if(S.p2>=S.p1)C.p2.set(S.p1-100);draw()});
+  C.p2=addSlider(ctl,S,'p2',{label:'Flowing pressure p₂',min:100,max:9900,step:100,fmt:v=>v+' psia'},()=>{if(S.p2>=S.p1)C.p1.set(S.p2+100);draw()});
+  addPresets(ctl,[{name:'5000 → 4000',a:5000,b:4000},{name:'1500 → 500',a:1500,b:500},{name:'3500 → 1500',a:3500,b:1500},{name:'8000 → 500',a:8000,b:500}],p=>{C.p1.set(p.a);C.p2.set(p.b);draw()});
+  ctl.append(h('p',{class:'note'},'Methane. The shaded band is your pressure window. Compare the two approximations with the exact pseudopressure difference. The p² form uses μz at the mean pressure. The pressure form uses 2p/(μz) at the starting pressure p₁.'));
+  draw();
+}
+
+/* ---------- Lab 3: Langmuir and storage ---------- */
+function lab3(root){
+  const{ctl,plots}=shell(root,'Lab 3','Isotherm, desorption and where the gas sits');
+  const S={VL:100,pL:650,pi:5000,p:1500,phi:0.06,Sw:0.3,rho:2.5,Tf:200},C={},out=h('div',{class:'out'});
+  const g2=h('div',{class:'plots two'});plots.append(g2);
+  const A=new Plot(g2,{title:'Langmuir isotherm',xmin:0,xmax:5000,ymin:0,ymax:1,xl:'pressure (psia)',yl:'adsorbed gas (scf/ton)'});
+  const B=new Plot(g2,{title:'Gas in place by storage mode',xmin:0,xmax:5000,ymin:0,ymax:1,xl:'pressure (psia)',yl:'scf per ft³ of rock'});
+  plots.append(out);
+  const draw=()=>{
+    const T=fR(S.Tf),free=p=>S.phi*(1-S.Sw)/bgRcfScf(p,T),ads=p=>Langmuir(S.VL,S.pL,p)*S.rho*TON_PER_FT3_PER_GCC;
+    const ps=linspace(50,S.pi,120),Vi=Langmuir(S.VL,S.pL,S.pi),Vp=Langmuir(S.VL,S.pL,S.p);
+    A.set({xmax:S.pi,ymax:S.VL*1.14}).reset().hline(S.VL,{c:'ink2',dash:'2 4',label:'V_L',anchor:'end'}).band(S.p,S.pi,Vp,Vi,{c:'gas',op:.3})
+      .line([[0,0],...ps.map(p=>[p,Langmuir(S.VL,S.pL,p)])],{c:'accent',w:2.8}).vline(S.pL,{c:'ink2',dash:'2 4',label:'p_L',dy:26}).vline(S.p,{c:'warn',label:'current'}).text((S.p+S.pi)/2,(Vp+Vi)/2,'desorbed',{c:'ink',anchor:'middle'}).draw();
+    const fr=ps.map(p=>[p,free(p)]),ad=ps.map(p=>[p,ads(p)]),tot=ps.map(p=>[p,free(p)+ads(p)]);
+    B.set({xmax:S.pi,ymax:Math.max(...tot.map(t=>t[1]))*1.08}).reset().line(fr,{c:'accent',w:2.4}).line(ad,{c:'gas',w:2.4}).line(tot,{c:'ink',w:2,dash:'5 3'}).vline(S.p,{c:'warn'})
+      .legend([{c:'accent',l:'free'},{c:'gas',l:'adsorbed'},{c:'ink',l:'total',dash:'5 3'}]).draw();
+    const Gi=free(S.pi)+ads(S.pi),Gp=free(S.p)+ads(S.p);
+    out.innerHTML=`V_ads at ${S.pi} psia: <b>${Vi.toFixed(1)}</b> scf/ton, at ${S.p} psia: <b>${Vp.toFixed(1)}</b><br>Desorbed: <b>${(Vi-Vp).toFixed(1)} scf/ton</b> (${(100*(Vi-Vp)/Vi).toFixed(0)}% of initial adsorbed)<br>Adsorbed share of gas in place: <b>${(100*ads(S.pi)/Gi).toFixed(0)}%</b> at initial, <b>${(100*ads(S.p)/Gp).toFixed(0)}%</b> at current<br>Gas released, free expansion only: <b>${(100*(free(S.pi)-free(S.p))/Gi).toFixed(0)}%</b> of GIP<br>Gas released, with desorption: <b>${(100*(Gi-Gp)/Gi).toFixed(0)}%</b> of GIP`;
+  };
+  const upd=()=>{if(S.p>S.pi)C.p.set(S.pi);draw()};
+  C.VL=addSlider(ctl,S,'VL',{label:'Langmuir capacity V_L',min:20,max:800,step:5,fmt:v=>v+' scf/ton'},draw);
+  C.pL=addSlider(ctl,S,'pL',{label:'Langmuir pressure p_L',min:50,max:2000,step:10,fmt:v=>v+' psia'},draw);
+  C.pi=addSlider(ctl,S,'pi',{label:'Initial pressure',min:1000,max:8000,step:100,fmt:v=>v+' psia'},upd);
+  C.p=addSlider(ctl,S,'p',{label:'Current (or abandonment) pressure',min:100,max:8000,step:50,fmt:v=>v+' psia'},upd);
+  C.phi=addSlider(ctl,S,'phi',{label:'Porosity (free gas)',min:0.005,max:0.15,step:0.005,fmt:v=>v.toFixed(3)},draw);
+  C.Sw=addSlider(ctl,S,'Sw',{label:'Water saturation',min:0,max:0.95,step:0.05,fmt:v=>v.toFixed(2)},draw);
+  C.rho=addSlider(ctl,S,'rho',{label:'Bulk density',min:1.2,max:2.9,step:0.05,fmt:v=>v.toFixed(2)+' g/cc'},draw);
+  C.Tf=addSlider(ctl,S,'Tf',{label:'Temperature',min:90,max:350,step:5,fmt:v=>v+' °F'},draw);
+  addPresets(ctl,[{name:'Shale gas',v:{VL:100,pL:650,pi:5000,p:1500,phi:.06,Sw:.3,rho:2.5,Tf:200}},{name:'Coal seam',v:{VL:500,pL:400,pi:1500,p:300,phi:.01,Sw:.8,rho:1.4,Tf:110}}],p=>{for(const k in p.v)C[k].set(p.v[k]);draw()});
+  ctl.append(h('p',{class:'note'},'scf/ft³ uses a short ton and the Hall-Yarborough z-factor. Capacity is in scf/ton.'));
+  draw();
+}
+
+/* ---------- Lab 4: Knudsen ---------- */
+function lab4(root){
+  const{ctl,plots}=shell(root,'Lab 4','Knudsen number and apparent permeability');
+  const S={p:500,dp:10,T:350,alpha:1,gas:'CH4'},C={},out=h('div',{class:'out'});
+  const g2=h('div',{class:'plots two'});plots.append(g2);
+  const A=new Plot(g2,{title:'Knudsen number versus pressure',xmin:10,xmax:1e4,ymin:1e-4,ymax:1e3,xlog:1,ylog:1,xl:'pressure (psia)',yl:'Kn = λ / d_p'});
+  const B=new Plot(g2,{title:'Apparent permeability, k_app / k_∞',xmin:10,xmax:1e4,ymin:1,ymax:200,xlog:1,ylog:1,xl:'pressure (psia)',yl:'k_app / k_∞'});
+  plots.append(out);
+  const draw=()=>{
+    const dm=GASD[S.gas],kn=(p,d)=>knudsen(p,S.T,dm,d),ps=logspace(10,1e4,100);
+    A.reset().band(null,null,1e-4,0.01,{c:'accent',op:.07}).band(null,null,0.01,0.1,{c:'oil',op:.12}).band(null,null,0.1,10,{c:'gas',op:.13}).band(null,null,10,1e3,{c:'warn',op:.1})
+     .text(9500,0.0006,'Continuum',{c:'ink2',anchor:'end'}).text(9500,0.025,'Slip',{c:'ink2',anchor:'end'}).text(9500,0.9,'Transition',{c:'ink2',anchor:'end'}).text(9500,60,'Free molecular',{c:'ink2',anchor:'end'});
+    [2,10,50,300].forEach(d=>{A.line(ps.map(p=>[p,kn(p,d)]),{c:'ink2',w:1.1,op:.55,dash:'3 3'});A.text(12,kn(12,d)*1.15,d+' nm',{c:'ink2',size:9.5})});
+    A.line(ps.map(p=>[p,kn(p,S.dp)]),{c:'accent',w:2.8}).dots([[S.p,kn(S.p,S.dp)]],{c:'warn',r:6}).draw();
+    const solid=[],dash=[];ps.forEach(p=>{const k=kn(p,S.dp),r=1+S.alpha*k;(k<=0.1?solid:dash).push([p,r])});
+    if(solid.length&&dash.length)dash.push(solid[0]);
+    const kc=kn(S.p,S.dp);
+    B.reset().hline(1,{c:'ink2',dash:'2 3'}).line(solid,{c:'accent',w:2.8}).line(dash,{c:'warn',w:2.2,dash:'6 4'}).dots([[S.p,1+S.alpha*kc]],{c:'warn',r:6})
+     .legend([{c:'accent',l:'slip-valid (Kn ≤ 0.1)'},{c:'warn',l:'beyond validity',dash:'6 4'}]).draw();
+    const lam=meanFreePath(S.p,S.T,dm)*1e9;
+    out.innerHTML=`Mean free path λ: <b>${lam.toPrecision(3)} nm</b> (ideal gas)<br>Kn = <b>${kc.toPrecision(3)}</b> → <b>${knRegime(kc)}</b><br>Slippage factor b_K = α·Kn·p = <b>${(S.alpha*kc*S.p).toFixed(0)} psi</b><br>k_app/k_∞ (first-order): <b>${(1+S.alpha*kc).toFixed(2)}</b>${kc>0.1?`<br><span class="w">Outside the slip range. Use a transition or Knudsen-diffusion model.</span>`:''}`;
+  };
+  C.p=addSlider(ctl,S,'p',{label:'Pressure',min:10,max:1e4,log:1,fmt:v=>Math.round(v)+' psia'},draw);
+  C.dp=addSlider(ctl,S,'dp',{label:'Pore-throat diameter d_p',min:1,max:1000,log:1,fmt:v=>v.toPrecision(3)+' nm'},draw);
+  C.T=addSlider(ctl,S,'T',{label:'Temperature',min:300,max:420,step:5,fmt:v=>v+' K'},draw);
+  C.alpha=addSlider(ctl,S,'alpha',{label:'Rarefaction coefficient α',min:0.5,max:2,step:0.05,fmt:v=>v.toFixed(2)},draw);
+  addSelect(ctl,'l4gas','Gas (kinetic diameter)',[['CH4','Methane 0.38 nm'],['N2','Nitrogen 0.364 nm'],['CO2','CO₂ 0.33 nm'],['C2H6','Ethane 0.44 nm']],'CH4',v=>{S.gas=v;draw()});
+  addPresets(ctl,[{name:'10 nm, 500 psia',p:500,d:10},{name:'10 nm, 5000 psia',p:5000,d:10},{name:'2 nm, 500 psia',p:500,d:2},{name:'100 nm, 500 psia',p:500,d:100}],q=>{C.p.set(q.p);C.dp.set(q.d);draw()});
+  draw();
+}
+
+/* ---------- Lab 5: slip versus compaction ---------- */
+function lab5(root){
+  const{ctl,plots}=shell(root,'Lab 5','Slip versus compaction');
+  const S={g:1e-4,b:100,pi:5000},C={},out=h('div',{class:'out'});
+  const P=new Plot(plots,{title:'Effective permeability relative to initial, k_eff / k_i',xmin:0,xmax:5000,ymin:0,ymax:2,ylog:0,xrev:1,xl:'pressure (psia), falling to the right',yl:'k_eff / k_i'});
+  plots.append(out);
+  const draw=()=>{
+    const comp=p=>Math.exp(-S.g*(S.pi-p)),slip=p=>(1+S.b/p)/(1+S.b/S.pi),ps=linspace(S.pi,40,160);
+    const comb=ps.map(p=>comp(p)*slip(p)),mx=Math.max(...comb,...ps.map(slip));
+    const ps_=(-S.b+Math.sqrt(S.b*S.b+4*S.b/S.g))/2;
+    P.set({xmax:S.pi,ymin:0,ymax:Math.min(6,Math.max(1.5,mx*1.08))}).reset().hline(1,{c:'ink2',dash:'2 3'})
+     .line(ps.map(p=>[p,comp(p)]),{c:'ink2',w:1.8,dash:'6 4'}).line(ps.map(p=>[p,slip(p)]),{c:'gas',w:1.8,dash:'6 4'}).line(ps.map((p,i)=>[p,comb[i]]),{c:'accent',w:3});
+    if(ps_<S.pi)P.vline(ps_,{c:'warn',label:'minimum',dy:70,anchor:'end'});
+    P.legend([{c:'ink2',l:'compaction only',dash:'6 4'},{c:'gas',l:'slip only',dash:'6 4'},{c:'accent',l:'combined'}]).draw();
+    const kmin=ps_<S.pi?comp(ps_)*slip(ps_):null;
+    out.innerHTML=ps_<S.pi?`Minimum at <b>${ps_.toFixed(0)} psia</b>, k_eff/k_i = <b>${kmin.toFixed(2)}</b><br>Above it compaction wins, below it slip wins.<br>At 100 psia: <b>${(comp(100)*slip(100)).toFixed(2)}</b>`:`p* = ${ps_.toFixed(0)} psia lies above the initial pressure, so there is no minimum in this range. Slip wins from the start and k_eff/k_i rises as pressure falls.<br>At 100 psia: <b>${(comp(100)*slip(100)).toFixed(2)}</b>`;
+  };
+  C.g=addSlider(ctl,S,'g',{label:'Stress sensitivity γ',min:1e-5,max:5e-4,log:1,fmt:v=>v.toExponential(1)+' /psi'},draw);
+  C.b=addSlider(ctl,S,'b',{label:'Slippage factor b_K',min:10,max:2000,log:1,fmt:v=>Math.round(v)+' psi'},draw);
+  C.pi=addSlider(ctl,S,'pi',{label:'Initial pressure',min:2000,max:8000,step:100,fmt:v=>v+' psia'},draw);
+  addPresets(ctl,[{name:'Stiff, high slip',g:2e-5,b:300},{name:'Typical shale',g:1e-4,b:100},{name:'Soft, low slip',g:3e-4,b:30}],q=>{C.g.set(q.g);C.b.set(q.b);draw()});
+  draw();
+}
+
+/* ---------- Lab 6: sqrt(t) diagnostic ---------- */
+function lab6(root){
+  const{ctl,plots}=shell(root,'Lab 6','What the square-root-of-time line can and cannot tell you');
+  const B=1.3,mu=0.6,hh=80,phi=0.07,ct=1.8e-5,C1=4.064*B*mu/hh,K_T=2e-4,X_T=7500,TC=1500,C0=0.8;
+  const slopeOf=(k,x)=>C1/(x*Math.sqrt(k*phi*mu*ct)),kx2Of=m=>Math.pow(C1/m,2)/(phi*mu*ct);
+  const rng=mulberry32(11),data=[];
+  for(let t=20;t<=4000;t+=40){const tau=t/TC,g=slabP(tau)/(2*Math.sqrt(tau/Math.PI));data.push({t,y:(C0+slopeOf(K_T,X_T)*Math.sqrt(t)*g)*Math.exp(0.015*randn(rng))})}
+  const S={t0:100,t1:600,x:12000,reveal:false,constr:false},C={},out=h('div',{class:'out'});
+  const g2=h('div',{class:'plots two'});plots.append(g2);
+  const A=new Plot(g2,{title:'Δp/q versus √t',xmin:0,xmax:64,ymin:0,ymax:1,xl:'√t  (√hours)',yl:'Δp/q  (psi per STB/D)'});
+  const Lg=new Plot(g2,{title:'Same data, log-log',xmin:10,xmax:5000,ymin:1,ymax:100,xlog:1,ylog:1,xl:'t (hours)',yl:'Δp/q'});
+  const K=new Plot(plots,{title:'All pairs (k, x_mf) that produce your fitted line',xmin:1000,xmax:5e4,ymin:1,ymax:3e4,xlog:1,ylog:1,xl:'effective fracture length x_mf (ft)',yl:'permeability (nD)'});
+  plots.append(out);
+  const draw=()=>{
+    const w=data.filter(d=>d.t>=S.t0&&d.t<=S.t1);
+    if(w.length<4){out.innerHTML='Widen the window.';return}
+    const f=ols(w.map(d=>Math.sqrt(d.t)),w.map(d=>d.y)),kx2=kx2Of(f.m),kx=S.x,kimp=kx2/(kx*kx);
+    const ymax=Math.max(...data.map(d=>d.y))*1.05;
+    A.set({ymax}).reset().band(Math.sqrt(S.t0),Math.sqrt(S.t1),null,null,{c:'accent',op:.1}).dots(data.map(d=>[Math.sqrt(d.t),d.y]),{c:'ink',r:2.6,op:.8})
+     .line([[0,f.c],[64,f.c+f.m*64]],{c:'accent',w:2.4});
+    if(S.reveal)A.line([[0,C0],[64,C0+slopeOf(K_T,X_T)*64]],{c:'oil',w:2,dash:'6 4'});
+    A.legend([{c:'accent',l:'fit in window'}].concat(S.reveal?[{c:'oil',l:'true linear-flow line',dash:'6 4'}]:[])).draw();
+    const tm=Math.sqrt(S.t0*S.t1),ym=f.c+f.m*Math.sqrt(tm);
+    Lg.set({ymin:Math.pow(10,Math.floor(Math.log10(Math.min(...data.map(d=>d.y))))),ymax:Math.pow(10,Math.ceil(Math.log10(ymax)))}).reset().band(S.t0,S.t1,null,null,{c:'accent',op:.1})
+     .dots(data.map(d=>[d.t,d.y]),{c:'ink',r:2.6,op:.8}).line(logspace(20,4000,40).map(t=>[t,ym*Math.pow(t/tm,0.5)]),{c:'warn',w:1.8,dash:'6 4'}).legend([{c:'warn',l:'slope +1/2',dash:'6 4'}]).draw();
+    const xs=logspace(1000,5e4,40);
+    K.reset();
+    if(S.constr)K.band(5000,10000,null,null,{c:'gas',op:.16}).text(5200,2.2,'independent constraint',{c:'ink2',size:10});
+    K.line(xs.map(x=>[x,kx2/(x*x)*1e6]),{c:'accent',w:2.8}).dots([[kx,kimp*1e6]],{c:'warn',r:6});
+    if(S.reveal)K.dots([[X_T,K_T*1e6]],{c:'oil',r:7});
+    K.legend([{c:'accent',l:'k·x_mf² from your slope'},{c:'warn',l:'your chosen x_mf'}].concat(S.reveal?[{c:'oil',l:'truth'}]:[])).draw();
+    const alt=[2500,5000,10000,20000].map(x=>`${x.toLocaleString()} ft → ${(kx2/(x*x)*1e6).toFixed(0)} nD`).join('<br>');
+    out.innerHTML=`Fitted slope: <b>${f.m.toFixed(4)}</b> psi/(STB/D)/√hr, intercept ${f.c.toFixed(2)}<br>Composite k·x_mf²: <b>${Math.round(kx2).toLocaleString()} mD·ft²</b>${S.reveal?` (true ${Math.round(K_T*X_T*X_T).toLocaleString()}, ${((kx2/(K_T*X_T*X_T)-1)*100>=0?'+':'')}${((kx2/(K_T*X_T*X_T)-1)*100).toFixed(0)}%)`:''}<br>At x_mf = ${Math.round(kx).toLocaleString()} ft: <b>k = ${(kimp*1e6).toFixed(0)} nD</b>${S.constr?`<br>With x_mf between 5,000 and 10,000 ft: <b>${(kx2/1e8*1e6).toFixed(0)} to ${(kx2/2.5e7*1e6).toFixed(0)} nD</b>`:''}<br>Other pairs on the same line:<br>${alt}`;
+  };
+  C.t0=addSlider(ctl,S,'t0',{label:'Fit window starts',min:20,max:1500,step:20,fmt:v=>v+' h'},()=>{if(S.t1<S.t0+200)C.t1.set(S.t0+200);draw()});
+  C.t1=addSlider(ctl,S,'t1',{label:'Fit window ends',min:300,max:4000,step:50,fmt:v=>v+' h'},()=>{if(S.t1<S.t0+200)C.t0.set(Math.max(20,S.t1-200));draw()});
+  C.x=addSlider(ctl,S,'x',{label:'Assumed x_mf (N_f × x_f)',min:1000,max:5e4,log:1,fmt:v=>Math.round(v).toLocaleString()+' ft'},draw);
+  addCheck(ctl,'l6c','Add an independent constraint on x_mf',false,v=>{S.constr=v;draw()});
+  addCheck(ctl,'l6r','Reveal the true values',false,v=>{S.reveal=v;draw()});
+  ctl.append(h('p',{class:'note'},'Try this: slide the window end out to 4000 h and watch the slope and k·x² drift as linear flow ends. Then ask what x_mf you would need to believe.'));
+  draw();
+}
+
+/* ---------- Lab 7A: Duong explorer ---------- */
+function lab7a(root){
+  const{ctl,plots}=shell(root,'Lab 7A','Duong model and its diagnostics');
+  const S={q1:30000,a:1.2,m:1.15},C={},out=h('div',{class:'out'});
+  const g2=h('div',{class:'plots two'});plots.append(g2);
+  const ax={xmin:1,xmax:11000,xlog:1,ylog:1,xl:'time (days)'};
+  const PA=new Plot(g2,{...ax,title:'Rate (Mscf/d) and cumulative (Mscf)',ymin:1,ymax:1e8,yl:'Mscf/d or Mscf'});
+  const PD=new Plot(g2,{...ax,title:'D(t) = m/t − a t^(−m)',ymin:1e-5,ymax:1,yl:'D (1/day)'});
+  const PB=new Plot(g2,{...ax,title:'b(t) = d(1/D)/dt',ymin:-1,ymax:3,ylog:0,yl:'b'});
+  const PQ=new Plot(g2,{...ax,title:'q / G_p  (slope = −m)',ymin:1e-6,ymax:10,yl:'q/G_p (1/day)'});
+  plots.append(out);
+  const draw=()=>{
+    const ts=logspace(1,T30,140),q=t=>duongQ(S,t),G=t=>duongGp(S,t),D=t=>S.m/t-S.a*Math.pow(t,-S.m),bb=t=>{const u=Math.pow(t,1-S.m);return S.m*(1-S.a*u)/Math.pow(S.m-S.a*u,2)};
+    const qs=ts.map(q),Gs=ts.map(G),[lo,hi]=dec10(...ranges([...qs,...Gs],1));
+    PA.set({ymin:lo,ymax:hi}).reset().line(ts.map((t,i)=>[t,qs[i]]),{c:'accent',w:2.6}).line(ts.map((t,i)=>[t,Gs[i]]),{c:'gas',w:2.6}).legend([{c:'accent',l:'rate'},{c:'gas',l:'cumulative'}]).draw();
+    const Ds=ts.map(D),[dl,dh]=dec10(...ranges(Ds,1));
+    PD.set({ymin:dl,ymax:dh}).reset().line(ts.map((t,i)=>[t,Ds[i]]),{c:'warn',w:2.6}).draw();
+    PB.reset().hline(1,{c:'ink2',label:'b = 1',dash:'4 4'}).hline(0,{c:'ink2',op:.5,dash:'2 3'}).line(ts.map(t=>[t,bb(t)]),{c:'oil',w:2.6}).draw();
+    const rs=ts.map((t,i)=>qs[i]/Gs[i]),[rl,rh]=dec10(...ranges(rs,1));
+    PQ.set({ymin:rl,ymax:rh}).reset().line(ts.map((t,i)=>[t,rs[i]]),{c:'accent',w:2.6}).text(30,rs[Math.floor(ts.length*0.12)]*2.2,'slope = −'+S.m.toFixed(2),{c:'ink'}).draw();
+    const r=q(365)/q(30)*100,eur=G(T30)/1e6,pred=ST.d.hook;
+    out.innerHTML=`Rate at day 365 ÷ rate at day 30: <b>${r.toFixed(0)}%</b>${pred!=null?`<br>Your opening prediction: <b>${pred}%</b> (${Math.abs(pred-r)<=8?'close':pred>r?'too optimistic':'too pessimistic'})`:'<br>Lock a prediction at the top of the page to compare.'}<br>30-year cumulative: <b>${eur.toFixed(2)} Bcf</b>${S.a>S.m?`<br><span class="w">a &gt; m: D is negative until day ${Math.pow(S.a/S.m,1/(S.m-1)).toFixed(1)}, so the model rate still rises. Forecast only after D turns positive.</span>`:''}`;
+    updateHookRevisit();
+  };
+  C.q1=addSlider(ctl,S,'q1',{label:'q₁ (rate at t = 1 day)',min:1000,max:100000,log:1,fmt:v=>Math.round(v).toLocaleString()+' Mscf/d'},draw);
+  C.a=addSlider(ctl,S,'a',{label:'a (q/G_p at t = 1)',min:0.3,max:3,step:0.05,fmt:v=>v.toFixed(2)},draw);
+  C.m=addSlider(ctl,S,'m',{label:'m (slope magnitude)',min:1.01,max:1.8,step:0.01,fmt:v=>v.toFixed(2)},draw);
+  addPresets(ctl,[{name:'Opening example',q1:30000,a:1.2,m:1.15},{name:'Gentler',q1:30000,a:0.9,m:1.05},{name:'Steeper',q1:30000,a:1.8,m:1.3}],p=>{C.q1.set(p.q1);C.a.set(p.a);C.m.set(p.m);draw()});
+  draw();root._redraw=draw;
+}
+
+/* ---------- Lab 7B: fit versus forecast ---------- */
+function lab7b(root){
+  const{ctl,plots}=shell(root,'Lab 7B','Fit the past, forecast the future');
+  const S={months:24,noise:0.04,het:0.4,tc:3,seed:7,restrict:false,reveal:false},C={},show={};
+  MODELS.forEach(m=>show[m.id]=m.id!=='exp');
+  let cache={key:''};
+  const out=h('div',{class:'out'}),tbl=h('div',{class:'plot',style:'overflow-x:auto'});
+  const P=new Plot(plots,{title:'Rate history, model fits and forecasts',xmin:10,xmax:11000,ymin:1,ymax:3e4,xlog:1,ylog:1,xl:'time (days, log scale)',yl:'gas rate (Mscf/d)'});
+  plots.append(tbl,out);
+  const chips=h('div',{class:'chipset'});
+  MODELS.forEach(m=>{const c=h('input',{type:'checkbox',id:'l7m-'+m.id});c.checked=show[m.id];c.addEventListener('change',()=>{show[m.id]=c.checked;draw()});chips.append(h('label',{for:'l7m-'+m.id},c,h('i',{style:'background:'+m.color}),m.name))});
+  const render=()=>{
+    const{truth,full,win,fits,teur}=cache,ts=logspace(10,T30,120),tEnd=win[win.length-1].t;
+    P.reset().band(0.1,tEnd+15,null,null,{c:'accent',op:.08}).vline(tEnd+15,{c:'ink2',label:'history ends',dy:14,anchor:'end'});
+    fits.forEach(f=>{if(show[f.M.id])P.line(ts.map(t=>[t,f.M.q(f.p,t)]),{c:f.M.color,w:1.9})});
+    if(S.reveal){P.line(ts.map(t=>[t,truth(t)]),{c:'ink',w:3,dash:'7 4'});P.dots(full.slice(win.length).map(d=>[d.t,d.q]),{c:'ink',r:2.4,op:.35})}
+    P.dots(win.map(d=>[d.t,d.q]),{c:'ink',r:3.2});
+    P.legend(S.reveal?[{c:'ink',l:'truth',dash:'7 4'}]:[]).draw();
+    const mx=Math.max(...fits.map(f=>f.eur),S.reveal?teur:0)*1.08;
+    let rows=fits.map(f=>{const bad=f.M.id==='hyp'&&f.p.b>1;return `<tr><td><span class="dot" style="background:${f.M.color}"></span>${f.M.name}</td><td>${f.r2.toFixed(3)}</td><td class="${bad?'w':''}">${esc(f.M.note(f.p))}</td><td>${(f.eur/1e6).toFixed(2)}</td><td style="width:34%"><div class="barc"><i style="width:${100*f.eur/mx}%;background:${f.M.color}"></i>${S.reveal?`<u style="left:${100*teur/mx}%"></u>`:''}</div></td></tr>`}).join('');
+    tbl.innerHTML=`<table class="cmp"><thead><tr><th>Model</th><th>R² (history)</th><th>Shape</th><th>30-yr EUR, Bcf</th><th></th></tr></thead><tbody>${rows}</tbody></table>`;
+    const pool=fits.filter(f=>f.M.id!=='exp'),vals=pool.map(f=>f.eur),spread=Math.max(...vals)/Math.min(...vals),best=Math.max(...pool.map(f=>f.r2));
+    const good=pool.filter(f=>f.r2>=best-0.02);
+    let txt=`${good.length} non-exponential models fit within 0.02 of the best R² (${best.toFixed(3)}). Their EURs span <b>${(Math.min(...good.map(f=>f.eur))/1e6).toFixed(2)} to ${(Math.max(...good.map(f=>f.eur))/1e6).toFixed(2)} Bcf</b>, a factor of <b>${(Math.max(...good.map(f=>f.eur))/Math.min(...good.map(f=>f.eur))).toFixed(2)}</b>.`;
+    if(S.reveal){const near=pool.slice().sort((a,b)=>Math.abs(a.eur-teur)-Math.abs(b.eur-teur))[0];txt+=`<br>True 30-year EUR: <b>${(teur/1e6).toFixed(2)} Bcf</b>. Closest model: ${near.M.name} (${((near.eur/teur-1)*100>=0?'+':'')}${((near.eur/teur-1)*100).toFixed(0)}%). Highest R² model: ${pool.slice().sort((a,b)=>b.r2-a.r2)[0].M.name} (${((pool.slice().sort((a,b)=>b.r2-a.r2)[0].eur/teur-1)*100>=0?'+':'')}${((pool.slice().sort((a,b)=>b.r2-a.r2)[0].eur/teur-1)*100).toFixed(0)}%).`}
+    else txt+=`<br>Which one do you believe? Commit to a range, then reveal the truth.`;
+    out.innerHTML=txt;
+  };
+  const compute=()=>{
+    const key=[S.months,S.noise,S.het,S.tc,S.seed,S.restrict].join('|');
+    if(key!==cache.key){const truth=makeTruth(S.tc,S.het),full=makeData(truth,S.seed,S.noise,72),win=full.slice(0,S.months);
+      cache={key,truth,full,win,fits:fitAll(win,{bmax:S.restrict?1:2}),teur:cumTo(truth,T30)}}
+    render();
+  };
+  const draw=()=>{if(cache.key)render()};
+  const sched=debounce(compute,220),go=()=>{out.textContent='Fitting seven models…';sched()};
+  C.months=addSlider(ctl,S,'months',{label:'Months of history used',min:6,max:72,step:1,fmt:v=>v+' months'},go);
+  C.noise=addSlider(ctl,S,'noise',{label:'Measurement noise',min:0,max:0.15,step:0.005,fmt:v=>(v*100).toFixed(1)+'%'},go);
+  C.het=addSlider(ctl,S,'het',{label:'Spacing heterogeneity',min:0,max:1.2,step:0.05,fmt:v=>v.toFixed(2)},go);
+  C.tc=addSlider(ctl,S,'tc',{label:'True interference time',min:0.5,max:8,step:0.25,fmt:v=>v.toFixed(2)+' yr'},go);
+  addCheck(ctl,'l7r','Restrict hyperbolic b to 1 or less',false,v=>{S.restrict=v;go()});
+  ctl.append(h('div',{class:'note',style:'margin:0'},'Show models:'),chips);
+  const row=h('div',{class:'presets'});
+  row.append(h('button',{type:'button',onclick:()=>{S.seed++;go()}},'New well'));
+  addCheck(ctl,'l7t','Reveal truth',false,v=>{S.reveal=v;draw()});
+  ctl.append(row);
+  compute();root._ready=true;
+}
+
+/* ---------- Lab 8: Blasingame ---------- */
+function lab8(root){
+  const{ctl,plots}=shell(root,'Lab 8','Operating changes in rate space and in material-balance space');
+  const N=1000,PI=5000,RC=30,S={scen:'ramp',pw0:2500,pw1:2300,day:205,ramp:400,tc:600},C={},out=h('div',{class:'out'});
+  const g2=h('div',{class:'plots two'});plots.append(g2);
+  const R=new Plot(g2,{title:'Rate versus time',xmin:0,xmax:N,ymin:1,ymax:1e4,ylog:1,xl:'time (days)',yl:'rate (STB/D)'});
+  const W=new Plot(g2,{title:'Flowing pressure versus time',xmin:0,xmax:N,ymin:0,ymax:PI,xl:'time (days)',yl:'p_wf (psi)'});
+  const F=new Plot(plots,{title:'Blasingame functions versus material-balance time',xmin:1,xmax:2000,ymin:1e-4,ymax:1,xlog:1,ylog:1,xl:'t_mb (days)',yl:'q_n, q_n,i, q_n,id'});
+  plots.append(out);
+  const pwf=()=>S.scen==='constant'?(()=>S.pw0):S.scen==='step'?(n=>n<S.day?S.pw0:S.pw1):(n=>n<S.day?S.pw0:S.pw0+(S.pw1-S.pw0)*Math.min(1,(n-S.day)/S.ramp));
+  const draw=()=>{
+    const pw=pwf(),q=simulateWell(PI,pw,N,S.tc,RC),b=blasingame(q,PI,pw,N),qr=simulateWell(PI,()=>S.pw0,N,S.tc,RC),br=blasingame(qr,PI,()=>S.pw0,N);
+    const ts=Array.from({length:N},(_,i)=>i+1);
+    const [lo,hi]=dec10(...ranges(Array.from(q).slice(1),1));
+    R.set({ymin:Math.max(1,lo),ymax:hi}).reset().line(ts.map(n=>[n,q[n]]),{c:'accent',w:2.4});if(S.scen!=='constant')R.vline(S.day,{c:'warn',label:'change',dy:14});R.draw();
+    W.reset().line(ts.map(n=>[n,pw(n)]),{c:'gas',w:2.4}).draw();
+    const f1=[b.tmb.map((x,i)=>[x,b.qn[i]])],ref=br.tmb.map((x,i)=>[x,br.qn[i]]);
+    const allv=[...b.qn,...br.qn],[fl,fh]=dec10(...ranges(allv,1));
+    F.set({ymin:1e-5,ymax:10}).reset().line(ref,{c:'ink2',w:1.8,dash:'6 4'}).line(f1[0],{c:'accent',w:2.8});
+    if(b.mono){F.line(b.tmb.map((x,i)=>[x,b.F2[i]]),{c:'gas',w:1.8}).line(b.tmb.map((x,i)=>[x,b.F3[i]]),{c:'warn',w:1.8})}else{F.line(br.tmb.map((x,i)=>[x,br.F2[i]]),{c:'gas',w:1.4,dash:'2 3',op:.7}).line(br.tmb.map((x,i)=>[x,br.F3[i]]),{c:'warn',w:1.4,dash:'2 3',op:.7})}
+    F.legend([{c:'accent',l:'F1 = q_n (this well)'},{c:'ink2',l:'F1, constant p_wf reference',dash:'6 4'}].concat(b.mono?[{c:'gas',l:'F2 (integral)'},{c:'warn',l:'F3 (derivative)'}]:[{c:'gas',l:'F2, reference only',dash:'2 3'},{c:'warn',l:'F3, reference only',dash:'2 3'}])).draw();
+    let peak=0,late=0;const interp=x=>{for(let i=1;i<br.tmb.length;i++)if(br.tmb[i]>=x&&br.tmb[i-1]<=x)return br.qn[i-1]+(br.qn[i]-br.qn[i-1])*(x-br.tmb[i-1])/(br.tmb[i]-br.tmb[i-1]);return NaN};
+    b.tmb.forEach((x,i)=>{const r=interp(x);if(!isFinite(r))return;const g=Math.abs(b.qn[i]/r-1);if(x>20)peak=Math.max(peak,g);if(b.t[i]>=Math.max(700,S.day+400))late=Math.max(late,g)});
+    const jump=S.scen!=='constant'?q[Math.min(N,S.day+1)]/q[S.day-1]:1;
+    out.innerHTML=(S.scen!=='constant'?`Rate change across day ${S.day}: <b>×${jump.toFixed(2)}</b><br>`:'')+`Peak excursion of F1 from the constant-pressure curve: <b>${(peak*100).toFixed(0)}%</b><br>Gap after the event has faded (late days): <b>${(late*100).toFixed(1)}%</b><br>`+(b.mono?'t_mb increases monotonically, so F2 and F3 are shown.':'<span class="w">The rate rise makes t_mb non-monotonic, so F2 and F3 cannot be built for this history. The dotted F2 and F3 belong to the constant-pressure reference. Analyze the segments before and after the event separately.</span>');
+  };
+  const sel8=addSelect(ctl,'l8s','Operating scenario',[['constant','Constant flowing pressure'],['step','Step change (choke or lift switch)'],['ramp','Gradual pressure ramp']],'ramp',v=>{S.scen=v;draw()});
+  C.pw0=addSlider(ctl,S,'pw0',{label:'Initial p_wf',min:500,max:4500,step:100,fmt:v=>v+' psi'},draw);
+  C.pw1=addSlider(ctl,S,'pw1',{label:'p_wf after the change',min:200,max:4500,step:100,fmt:v=>v+' psi'},draw);
+  C.day=addSlider(ctl,S,'day',{label:'Day of the change',min:50,max:600,step:5,fmt:v=>v+' d'},draw);
+  C.ramp=addSlider(ctl,S,'ramp',{label:'Ramp length',min:30,max:400,step:10,fmt:v=>v+' d'},draw);
+  C.tc=addSlider(ctl,S,'tc',{label:'Interference time scale',min:200,max:1500,step:50,fmt:v=>v+' d'},draw);
+  addPresets(ctl,[{name:'Mild ramp (F2, F3 shown)',s:'ramp',pw1:2300,ramp:400},{name:'Choke change as a step',s:'step',pw1:1000,ramp:200}],p=>{S.scen=p.s;sel8.value=p.s;C.pw1.set(p.pw1);C.ramp.set(p.ramp);draw()});
+  ctl.append(h('p',{class:'note'},'Rates come from a single-phase matrix-slab model with the rate history built by superposition. A step makes a short-lived excursion in normalized rate that fades back to the constant-pressure trend. A gradual ramp barely disturbs it. Do not read flow regimes from the excursion.'));
+  draw();
+}
+
+/* ---------- Capstone: calibration game ---------- */
+function lab9(root){
+  const{ctl,plots}=shell(root,'Capstone lab','State a range you would defend',{nopin:1});
+  const SEEDS=[101,202,303,404,505],mk=i=>{const r=mulberry32(SEEDS[i]*7+3),tc=1+5*r(),het=0.15+0.85*r(),truth=makeTruth(tc,het),full=makeData(truth,SEEDS[i],0.05,72);return{truth,full,win:full.slice(0,24),teur:cumTo(truth,T30)/1e6,fits:null}};
+  const G={i:Math.min(ST.d.game.length,4),lo:1,hi:6,locked:false,help:false,w:null},C={},out=h('div',{class:'out'}),sum=h('div',{class:'out'});
+  const P=new Plot(plots,{title:'',xmin:10,xmax:11000,ymin:1,ymax:3e4,xlog:1,ylog:1,xl:'time (days)',yl:'gas rate (Mscf/d)'});
+  plots.append(out,sum);
+  const info=h('div',{class:'out'}),btnLock=h('button',{class:'btn pri',type:'button'},'Lock my range'),btnNext=h('button',{class:'btn',type:'button'},'Next well'),btnReset=h('button',{class:'btn',type:'button'},'Restart the game');
+  const setWell=()=>{G.w=mk(G.i);G.locked=false;draw()};
+  const draw=()=>{
+    const w=G.w,ts=logspace(10,T30,100);
+    info.innerHTML=`Well <b>${G.i+1} of 5</b>. You see 24 months. Give a 10th and 90th percentile for 30-year cumulative gas. A well-calibrated 80% interval should hold the truth about 4 times in 5.`;
+    P.reset().dots(w.win.map(d=>[d.t,d.q]),{c:'ink',r:3.2});
+    if(G.help){if(!w.fits)w.fits=fitAll(w.win,{bmax:2});w.fits.forEach(f=>{if(f.M.id!=='exp')P.line(ts.map(t=>[t,f.M.q(f.p,t)]),{c:f.M.color,w:1.4,op:.85})})}
+    if(G.locked){P.line(ts.map(t=>[t,w.truth(t)]),{c:'ink',w:3,dash:'7 4'});P.dots(w.full.slice(24).map(d=>[d.t,d.q]),{c:'ink',r:2.4,op:.35})}
+    P.draw();
+    btnLock.disabled=G.locked;btnNext.disabled=!G.locked||G.i>=4&&ST.d.game.length>=5;btnNext.style.display=G.i>=4?'none':'';
+    if(G.locked){const inside=G.lo<=w.teur&&w.teur<=G.hi,wide=G.hi/G.lo>10,hit=inside&&!wide;out.innerHTML=`True 30-year EUR: <b>${w.teur.toFixed(2)} Bcf</b>. Your range: ${G.lo.toFixed(2)} to ${G.hi.toFixed(2)}. <b class="${hit?'':'w'}">${wide?(inside?'Inside, but the range spans more than 10× and does not count.':'Outside, and the range was wider than 10× anyway.'):inside?'Inside.':'Outside: truth was '+(w.teur>G.hi?(w.teur/G.hi).toFixed(2)+'× above your high.':(G.lo/w.teur).toFixed(2)+'× below your low.')}</b>`}
+    else out.innerHTML=`Your range spans a factor of <b>${(G.hi/G.lo).toFixed(1)}</b>.`+(G.hi/G.lo>10?' <span class="w">Wider than 10×: it will not count as a hit.</span>':'');
+    const gm=ST.d.game;
+    if(gm.length){const hits=gm.filter(r=>r.hit).length,gm2=Math.exp(gm.reduce((a,r)=>a+Math.log(r.hi/r.lo),0)/gm.length);
+      sum.innerHTML=`Results so far: <b>${hits} of ${gm.length}</b> inside your range; typical width factor ${gm2.toFixed(1)}.`+(gm.length>=5?`<br>${hits>=4&&gm2<8?'Well calibrated and still useful.':hits<4?'Overconfident. Real wells sit outside narrow ranges more often than analysts expect. Widen the interval or study the diagnostics for each miss.':'Right on target but very wide. A range that wide may be too cautious to be useful.'}`:'');
+    }else sum.innerHTML='No wells scored yet.';
+  };
+  C.lo=addSlider(ctl,G,'lo',{label:'Low case (P90)',min:0.1,max:30,log:1,fmt:v=>v.toFixed(2)+' Bcf'},()=>{if(G.lo>G.hi/1.05)C.lo.set(Math.max(0.1,G.hi/1.05));draw()});
+  C.hi=addSlider(ctl,G,'hi',{label:'High case (P10)',min:0.1,max:30,log:1,fmt:v=>v.toFixed(2)+' Bcf'},()=>{if(G.hi<G.lo*1.05)C.hi.set(Math.min(30,G.lo*1.05));draw()});
+  addCheck(ctl,'l9h','Show the seven model fits as a hint',false,v=>{G.help=v;draw()});
+  btnLock.addEventListener('click',()=>{if(G.locked)return;G.locked=true;const w=G.w,wide=G.hi/G.lo>10,hit=G.lo<=w.teur&&w.teur<=G.hi&&!wide;ST.d.game[G.i]={hit,wide,lo:G.lo,hi:G.hi,eur:+w.teur.toFixed(3)};ST.d.game.length=Math.max(ST.d.game.length,G.i+1);ST.save();draw();refreshProgress()});
+  btnNext.addEventListener('click',()=>{if(G.i<4){G.i++;setWell()}});
+  btnReset.addEventListener('click',()=>{ST.d.game=[];ST.save();G.i=0;setWell();refreshProgress()});
+  ctl.append(btnLock,btnNext,btnReset,info);
+  if(ST.d.game.length>=5)G.i=4;
+  setWell();
+  if(ST.d.game[G.i]){G.locked=true;G.lo=ST.d.game[G.i].lo;G.hi=ST.d.game[G.i].hi;C.lo.set(G.lo);C.hi.set(G.hi);draw()}
+}
+/* ============ PAGE WIRING ============ */
+const GLOSS=[
+ ['Adsorbed gas','Gas held on internal surfaces of organic matter or coal micropores, as opposed to free gas in pore space.'],
+ ['Apparent permeability','Effective gas permeability that includes slip and other non-continuum effects, k_app. It depends on pressure and gas, so it is not a rock constant.'],
+ ['Bilinear flow','Simultaneous linear flow in the fracture and from the formation into the fracture, seen as a quarter-slope early on a log-log diagnostic.'],
+ ['Boundary-dominated flow','Flow regime after pressure disturbances reach the drainage boundaries. The Arps relations assume it.'],
+ ['Bourdet derivative','A smoothed log-derivative that reduces noise by using points a set distance apart.'],
+ ['Critical desorption pressure','Pressure at which a coal begins to release gas as dewatering lowers pressure below it.'],
+ ['DFIT','Diagnostic fracture injection test. A small injection and falloff used to estimate closure stress, leakoff and transmissibility.'],
+ ['Discrete fracture network (DFN)','Model that represents individual fractures explicitly.'],
+ ['Effective stress','Total stress minus pore pressure. It rises during production and closes unpropped fractures.'],
+ ['EUR','Estimated ultimate recovery. In decline forecasts it depends on the model and on the economic limit or time horizon chosen.'],
+ ['Forchheimer correction','Inertial term added to Darcy\'s law that scales with velocity squared and density.'],
+ ['Free gas','Compressed gas in pores and fractures.'],
+ ['Knudsen number','Ratio of the gas mean free path to the pore size. It sorts flow into continuum, slip, transition and free-molecular regimes.'],
+ ['Langmuir isotherm','Single-site adsorption model with capacity V_L and half-capacity pressure p_L.'],
+ ['Linear flow','Flow normal to fracture faces, giving a straight line against the square root of time.'],
+ ['Material-balance time','Cumulative production divided by current rate. Used as the time axis in Blasingame plots.'],
+ ['Mean free path','Average distance a gas molecule travels between collisions.'],
+ ['Power-law exponential','Empirical decline relation with a stretched early term and an exponential tail.'],
+ ['Pseudopressure','Integral transform that handles pressure-dependent gas viscosity and z-factor in the diffusion equation.'],
+ ['Pseudotime','Time transform that handles pressure-dependent viscosity and total compressibility.'],
+ ['RTA','Rate-transient analysis. Production-data diagnostics based on flow physics.'],
+ ['SRV','Stimulated reservoir volume. A conceptual region of enhanced conductivity and storage around the fractures.'],
+ ['Stretched exponential','Kohlrausch-type decline, q = q₀ exp[−(t/τ)^n].'],
+ ['TOC','Total organic carbon. A first-order indicator of organic richness and adsorption potential.']
+];
+function initNav(){
+  const nav=$('#nav');
+  $$('[data-nav]').forEach(s=>{const id=s.id;nav.append(h('li',{},h('a',{href:'#'+id,'data-mod':id},h('span',{class:'node'}),h('span',{},s.dataset.nav),h('span',{class:'cnt'}))))});
+  const secs=$$('[data-nav]'),links=$$('#nav a');
+  const upd=()=>{if(document.body.classList.contains('stepping'))return;let cur=secs[0];secs.forEach(s=>{if(s.getBoundingClientRect().top<=140)cur=s});links.forEach(a=>a.classList.toggle('cur',a.dataset.mod===cur.id))};
+  let tk=false;window.addEventListener('scroll',()=>{if(!tk){tk=true;requestAnimationFrame(()=>{tk=false;upd()})}},{passive:true});upd();
+}
+function initDrawer(){
+  const dr=$('#drawer'),sh=$('#sheet');
+  $$('.eq[data-sheet]').forEach(e=>{const m=e.querySelector('math');if(m)sh.append(h('div',{class:'eq',style:'max-width:none'},h('span',{class:'cap'},e.dataset.sheet),m.cloneNode(true)))});
+  const gl=$('#gloss');GLOSS.forEach(g=>gl.append(h('dt',{},g[0]),h('dd',{},g[1])));
+  $('#gq').addEventListener('input',e=>{const q=e.target.value.toLowerCase();const dts=$$('dt',gl);dts.forEach(dt=>{const dd=dt.nextElementSibling,ok=!q||(dt.textContent+dd.textContent).toLowerCase().includes(q);dt.hidden=dd.hidden=!ok})});
+  $('#bSheet').addEventListener('click',()=>{dr.hidden=false;$('#exportBox').hidden=true});
+  $('#dClose').addEventListener('click',()=>dr.hidden=true);
+  document.addEventListener('keydown',e=>{if(e.key==='Escape'){dr.hidden=true;$('#exportBox').hidden=true}});
+}
+const HOOK_RATIO=()=>duongQ({q1:1,a:1.2,m:1.15},365)/duongQ({q1:1,a:1.2,m:1.15},30)*100;
+function updateHookRevisit(){
+  const box=$('#hookRevisit');if(!box)return;const p=ST.d.hook,r=HOOK_RATIO();
+  box.innerHTML=p==null?'<p>Lock a prediction at the top of the page first, then come back to compare.</p>':`<p>You predicted <b>${p}%</b>. The representative fracture-dominated Duong well in Module 7 (a = 1.2, m = 1.15) keeps <b>${r.toFixed(0)}%</b> of its day-30 rate at day 365.</p><p>${Math.abs(p-r)<=8?'You were close.':p>r?'Most people expect a gentler fall. The steep early decline reflects transient linear flow that slows as the fracture faces deplete.':'You expected a steeper fall than this example.'} Real plays vary, so use the range, not the single number. What matters for EUR is how you extrapolate the long tail.</p>`;
+}
+function initHook(){
+  const inp=$('#hookIn'),val=$('#hookVal'),btn=$('#hookBtn'),msg=$('#hookMsg');
+  if(ST.d.hook!=null){inp.value=ST.d.hook;val.textContent=ST.d.hook+'%';msg.textContent='Locked at '+ST.d.hook+'%. Module 7 will test it.';btn.textContent='Update my prediction'}
+  inp.addEventListener('input',()=>val.textContent=inp.value+'%');
+  btn.addEventListener('click',()=>{ST.d.hook=+inp.value;ST.save();refreshProgress();msg.textContent='Locked at '+inp.value+'%. Module 7 will test it.';btn.textContent='Update my prediction';updateHookRevisit();const l=$('#lab7a');if(l&&l._redraw)l._redraw()});
+  updateHookRevisit();
+}
+const OUTCOMES=['Explain why ultralow mobility stretches time scales','Classify gas transport from the Knudsen number','Compute adsorbed and desorbed gas with Langmuir','Predict the stress versus slip competition','Use the √t diagnostic and state its limits','Judge decline models by physics, not R²','Read Blasingame diagnostics and choose a forecast model'];
+function initRating(){
+  const box=$('#rating');
+  OUTCOMES.forEach((o,i)=>{const id='rt'+i,s=h('select',{id,'aria-label':o});[['','Not rated'],['1','1 · Not yet'],['2','2'],['3','3 · Getting there'],['4','4'],['5','5 · Could teach it']].forEach(x=>s.append(h('option',{value:x[0]},x[1])));
+    s.value=ST.d.rate[i]||'';s.addEventListener('change',()=>{ST.d.rate[i]=s.value;ST.save()});box.append(h('label',{for:id},o),s)});
+}
+function exportText(){
+  const lines=['UNCONVENTIONAL RESERVOIR LAB: study record','Date: '+new Date().toISOString().slice(0,10),''];
+  const done=ALLIDS.filter(i=>ST.d.ck[i]&&ST.d.ck[i].done),first=done.filter(i=>ST.d.ck[i].first);
+  lines.push(`Checkpoints complete: ${done.length} of ${ALLIDS.length}; correct on first try: ${first.length}`);
+  $$('#nav a[data-mod]').forEach(a=>{const m=a.dataset.mod,ids=ALLIDS.filter(i=>modOf(i)===m);if(ids.length)lines.push(`  ${a.textContent.replace(/\d+\/\d+$/,'').trim()}: ${ids.filter(i=>ST.d.ck[i]&&ST.d.ck[i].done).length}/${ids.length}`)});
+  lines.push('',`Opening prediction (month-12 rate as % of month-1): ${ST.d.hook!=null?ST.d.hook+'%':'not locked'}; representative Duong example: ${HOOK_RATIO().toFixed(0)}%`);
+  const gm=ST.d.game;lines.push('',`Calibration game: ${gm.filter(r=>r&&r.hit).length} of ${gm.filter(Boolean).length} ranges contained the truth`);
+  gm.forEach((r,i)=>{if(r)lines.push(`  Well ${i+1}: range ${r.lo.toFixed(2)} to ${r.hi.toFixed(2)} Bcf, truth ${r.eur} Bcf, ${r.hit?'inside':r.wide?'wider than 10×, not counted':'outside'}`)});
+  lines.push('','Self-assessment (1 to 5):');OUTCOMES.forEach((o,i)=>lines.push(`  ${o}: ${ST.d.rate[i]||'not rated'}`));
+  return lines.join('\n');
+}
+function initExport(){
+  const box=$('#exportBox'),ta=$('#expText');
+  $('#bExport').addEventListener('click',()=>{ta.value=exportText();box.hidden=false;$('#drawer').hidden=true;$('#eMsg').textContent=''});
+  $('#eClose').addEventListener('click',()=>box.hidden=true);
+  $('#eCopy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(ta.value);$('#eMsg').textContent='Copied.'}catch(e){ta.select();$('#eMsg').textContent='Press Ctrl+C or Cmd+C to copy the selected text.'}});
+}
+/* ---------- step-through mode (one idea per page) ---------- */
+function initStepper(){
+  const secs=$$('main > section[data-nav]'),S={};
+  secs.forEach(sec=>{
+    const split=p=>{const k=[...p.children].findIndex((el,i)=>i>0&&el.tagName==='H3');if(k<0)return;const np=h('div',{class:'prose'});[...p.children].slice(k).forEach(x=>np.append(x));p.after(np);split(np)};
+    $$('.prose',sec).forEach(p=>{if(p.parentElement===sec)split(p)});
+    const act=el=>el.matches('.lab,[data-check],[data-worked],[data-review],.hook');
+    const groups=[];let cur=null;
+    [...sec.children].forEach(el=>{
+      if(!cur){cur={els:[el],act:act(el)};groups.push(cur);return}
+      if(act(el)){cur={els:[el],act:true};groups.push(cur)}
+      else if(cur.act||el.tagName==='H3'||(el.classList.contains('prose')&&el.firstElementChild&&el.firstElementChild.tagName==='H3')){cur={els:[el],act:false};groups.push(cur)}
+      else cur.els.push(el);
+    });
+    S[sec.id]=groups.map((g,i)=>{const w=h('div',{class:'stp','data-i':i});g.els[0].before(w);g.els.forEach(e=>w.append(e));return w});
+  });
+  const ids=secs.map(s=>s.id),bar=h('div',{class:'stp-bar',role:'navigation','aria-label':'Step controls'});
+  const back=h('button',{class:'btn',type:'button'},'◀ Back'),next=h('button',{class:'btn pri',type:'button'},'Next ▶'),lbl=h('span',{class:'stp-l'}),dots=h('span',{class:'stp-d'});
+  bar.append(back,h('div',{class:'stp-m'},lbl,dots),next);$('main').append(bar);
+  const st=()=>ST.d.step||(ST.d.step={m:'start',i:0});
+  const on=()=>document.body.classList.contains('stepping');
+  function go(m,i,noscroll){
+    const n=S[m].length;i=Math.max(0,Math.min(n-1,i));ST.d.step={m,i};ST.save();
+    secs.forEach(s=>s.classList.toggle('cur-mod',s.id===m));
+    S[m].forEach((w,k)=>w.classList.toggle('cur-stp',k===i));
+    $$('#nav a').forEach(a=>a.classList.toggle('cur',a.dataset.mod===m));
+    refreshBar();const ca=$('#nav a.cur');if(window.innerWidth<=900&&ca&&ca.scrollIntoView)ca.scrollIntoView({block:'nearest',inline:'center'});if(!noscroll)window.scrollTo({top:0,behavior:'instant'});
+    window.dispatchEvent(new Event('resize'));
+  }
+  function refreshBar(){
+    const{m,i}=st(),n=S[m].length,mi=ids.indexOf(m),last=i===n-1,nm=ids[mi+1];
+    lbl.textContent=secs[mi].dataset.nav+' · step '+(i+1)+' of '+n;
+    dots.innerHTML='';S[m].forEach((w,k)=>dots.append(h('i',{class:k===i?'on':k<i?'past':''})));
+    back.disabled=mi===0&&i===0;
+    next.textContent=last?(nm?'Next module ▶':'End'):'Next ▶';next.disabled=last&&!nm;
+  }
+  window.refreshStep=()=>{if(on())refreshBar()};
+  window.stepGo=go;
+  back.addEventListener('click',()=>{const{m,i}=st();if(i>0)go(m,i-1);else{const mi=ids.indexOf(m);if(mi>0)go(ids[mi-1],S[ids[mi-1]].length-1)}});
+  next.addEventListener('click',()=>{const{m,i}=st();if(i<S[m].length-1)go(m,i+1);else{const mi=ids.indexOf(m);if(ids[mi+1])go(ids[mi+1],0)}});
+  document.addEventListener('keydown',e=>{if(!on()||e.target.closest('input,textarea,select,button,[contenteditable]'))return;if(e.key==='ArrowRight')next.click();if(e.key==='ArrowLeft')back.click()});
+  $('#nav').addEventListener('click',e=>{const a=e.target.closest('a[data-mod]');if(a&&on()){e.preventDefault();go(a.dataset.mod,0)}});
+  document.addEventListener('click',e=>{const a=e.target.closest('a[data-ck]');if(!a||!on())return;const el=document.getElementById('ck-'+a.dataset.ck);if(!el)return;e.preventDefault();
+    const w=el.closest('.stp'),sec=el.closest('section');if(w&&sec)go(sec.id,+w.dataset.i,true),el.scrollIntoView({block:'center'})});
+  const btn=$('#bStep');
+  const set=v=>{ST.d.stepmode=v;ST.save();document.body.classList.toggle('stepping',v);btn.textContent=v?'Switch to show-all view':'Switch to step-by-step view';if(v){const s=st();go(s.m,s.i)}else{secs.forEach(s=>s.classList.remove('cur-mod'));}};
+  btn.addEventListener('click',()=>set(!on()));
+  const start=ST.d.stepmode!==false;set(start);
+}
+function boot(){
+  initNav();initChecks();
+  const labs={lab1,lab2,lab3,lab4,lab5,lab6,lab7a,lab7b,lab8,lab9};
+  for(const[id,fn]of Object.entries(labs)){const el=document.getElementById(id);if(el){try{fn(el)}catch(err){el.append(h('p',{class:'note'},'This lab could not start: '+err.message))}}}
+  initHook();initRating();initDrawer();initExport();initStepper();
+  $('#nChecks').textContent=ALLIDS.length+' checkpoints';
+  refreshProgress();
+}
+boot();
+</script>
+
+</body></html>
