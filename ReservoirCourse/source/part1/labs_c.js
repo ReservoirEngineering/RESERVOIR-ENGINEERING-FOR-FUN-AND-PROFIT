@@ -79,7 +79,7 @@ function lab13(root){
   upd();
 }
 function lab14(root){
-  const{ctl,plots}=shell(root,'Lab 14','Oil correlations: Standing, Vasquez–Beggs and Glasø');plots.classList.add('two');
+  const{ctl,plots}=shell(root,'Lab 16','Oil correlations: Standing, Vasquez–Beggs and Glasø');plots.classList.add('two');
   const S={api:32.04,gam:0.8946,T:236.6,Rsi:355,pmax:3000};const out=h('div',{class:'out'});
   const pA=new Plot(plots,{title:'Solution GOR versus pressure',xmin:0,xmax:3000,ymin:0,ymax:400,xl:'pressure (psia)',yl:'R_s (scf/STB)'});
   const pB=new Plot(plots,{title:'Oil formation volume factor versus pressure',xmin:0,xmax:3000,ymin:1,ymax:1.4,xl:'pressure (psia)',yl:'B_o (RB/STB)'});
@@ -107,7 +107,7 @@ function lab14(root){
   upd();
 }
 function lab15(root){
-  const{ctl,plots}=shell(root,'Lab 15','Oil viscosity, density and total compressibility');plots.classList.add('two');
+  const{ctl,plots}=shell(root,'Lab 17','Oil viscosity, density and total compressibility');plots.classList.add('two');
   const S={api:32,gam:0.8946,T:237,Rsi:355,m:0.25,Sw:0.25,Sg:0.10,cr:5e-6,Csal:100,pmax:4000};const out=h('div',{class:'out'});
   const mk=(t,yl,o)=>new Plot(plots,Object.assign({title:t,xmin:0,xmax:4000,xl:'pressure (psia)',yl},o));
   const pm=mk('Oil viscosity','μ_o (cP)',{ymin:0,ymax:3}),pr=mk('In-situ oil density','ρ_o (lbm/ft³)',{ymin:35,ymax:55}),pt=mk('Total compressibility','c_t (10⁻⁶ psi⁻¹)',{ylog:1,ymin:5,ymax:5000}),pw=mk('Water compressibility','c_w (10⁻⁶ psi⁻¹)',{ymin:1,ymax:6});
@@ -145,7 +145,7 @@ function lab15(root){
   upd();
 }
 function lab16(root){
-  const{ctl,plots}=shell(root,'Lab 16','CCE Y-function and DLE conversion');plots.classList.add('two');
+  const{ctl,plots}=shell(root,'Lab 18','CCE Y-function and DLE conversion');plots.classList.add('two');
   const S={pb:2550,co:1.4e-5,a:0.9,b:1.2e-4,noise:1.0,Rsb:520,Bob:1.24};const out=h('div',{class:'out'});
   const pA=new Plot(plots,{title:'CCE: relative volume',xmin:500,xmax:4000,ymin:0.98,ymax:1.4,xl:'pressure (psia)',yl:'V_rt'});
   const pB=new Plot(plots,{title:'CCE: Y-function',xmin:500,xmax:4000,ymin:0,ymax:5,xl:'pressure (psia)',yl:'Y'});
@@ -176,7 +176,7 @@ function lab16(root){
   upd();
 }
 function lab17(root){
-  const{ctl,plots}=shell(root,'Lab 17','Slimtube MMP and the swell test');plots.classList.add('two');
+  const{ctl,plots}=shell(root,'Lab 19','Slimtube MMP and the swell test');plots.classList.add('two');
   const S={mmp:3000,plat:92,slope:3.2,noise:1.0,p0:1800,a:2200,b:900};let gas='CO2';const out=h('div',{class:'out'});
   const pA=new Plot(plots,{title:'Slimtube: recovery at 1.2 PVI',xmin:1500,xmax:4500,ymin:30,ymax:100,xl:'test pressure (psia)',yl:'oil recovery (%)'});
   const pB=new Plot(plots,{title:'Swell test: saturation pressure',xmin:0,xmax:1.5,ymin:1000,ymax:6000,xl:'relative moles injected (RMI)',yl:'saturation pressure (psia)'});

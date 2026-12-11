@@ -7,7 +7,7 @@ vm.createContext(sb);
 for(const f of ['engine2.js','engine3x.js','phdata.js']) vm.runInContext(fs.readFileSync(f,'utf8'),sb,{filename:f});
 // make top-level const visible: run again with var replacement not needed since checks call functions
 sb.CK=sb.CK||{};
-for(const f of ['checks_a.js','checks_b.js','checks_c.js','quiz_new.js']){ try{vm.runInContext(fs.readFileSync(f,'utf8'),sb,{filename:f})}catch(e){console.error(f,e.message)} }
+for(const f of ['checks_a.js','checks_b.js','checks_c.js','labs_d.js','checks_d.js','quiz_new.js']){ try{vm.runInContext(fs.readFileSync(f,'utf8'),sb,{filename:f})}catch(e){console.error(f,e.message)} }
 const CK=vm.runInContext('CK',sb);
 module.exports=CK;
 if(require.main===module){

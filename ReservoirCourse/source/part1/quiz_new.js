@@ -118,10 +118,10 @@ CK.m10q3=MCQ('m10','Check',`Which of these does NOT change the reported energy c
 CK.m10q4=MCQ('m10','Check',`Why is separator-gas gravity alone a poor estimate of reservoir-gas gravity for a wet gas?`,
  [[`Heavy ends go to the liquid, so surface gas is leaner`,C],[`Separators add heavy components, which makes the gas look richer`,`They remove them as liquid.`],[`The separator gas is hotter, which inflates its measured gravity`,`Temperature is not the issue.`],[`Gas gravity is not measured at the separator, only at the wellhead`,`It is measured at the separator.`]],0,
  `Gold's equation adds the equivalent gas volume ⟦V_{eq}⟧ and the extra gas ⟦G_{pa}⟧ of the liquid back into the numerator and denominator.`);
-// ---------- Module 11 ----------
+// ---------- Module 12 ----------
 CK.m11q1=MCQ('m11','Check',`Which statement about oil PVT correlations is correct?`,
  [[`They agree to within 1% when used inside their stated ranges`,`They commonly differ by 10% or more.`],[`The spread among them gives a first estimate of uncertainty`,C],[`They replace laboratory PVT data when sampling is expensive`,`Correlations are screening tools. The lab data win.`],[`A correlation fitted to one basin works unchanged in any other`,`Each correlation reflects the crudes and conditions in its data set.`]],1,
- `This is why a quick spread between the correlations in Lab 14 is a reasonable first uncertainty estimate.`);
+ `This is why a quick spread between the correlations in Lab 16 is a reasonable first uncertainty estimate.`);
 CK.m11q2=MCQ('m11','Check',`As reservoir pressure falls from far above the bubble point to far below it, what does ⟦B_o⟧ do?`,
  [[`It falls steadily the whole way as pressure drops`,`It rises as pressure drops toward ⟦p_b⟧ because the oil expands.`],[`It rises to ⟦p_b⟧, then falls once gas leaves solution`,C],[`It stays constant until the bubble point is reached, then drops`,`It changes with oil compressibility.`],[`It is unaffected by gas leaving the oil below ⟦p_b⟧`,`Gas leaving solution shrinks the oil.`]],1,
  `Maximum ⟦B_o⟧ is at the bubble point: the oil holds all its gas, and has expanded as much as it can.`);
@@ -134,7 +134,7 @@ CK.m11q4=MCQ('m11','Check',`With free gas present, which term usually dominates 
 CK.m11q5=MCQ('m11','Check',`Standing's correlation gives a bubble point of 1,550 psia for a crude whose measured bubble point is 1,680 psia. What is the most careful way to use it?`,
  [[`Use 1,550 psia, since it comes from a published method`,`A correlation is a screening estimate. A measured bubble point is data.`],[`Tune an input to match the measurement, then use the tuned model`,C],[`Discard the correlation and the measurement, then start over`,`The measurement is the best information you have and should not be thrown away.`],[`Average the two values and report the mean as the best estimate`,`Averaging a measurement with a model estimate hides which one is in error.`]],1,
  `A correlation calibrated to a measured point is far more useful than an uncalibrated one. Keep the calibration within the range of the data it was tuned to.`);
-// ---------- Module 12 ----------
+// ---------- Module 13 ----------
 CK.m12q1=MCQ('m12','Check',`What is the main purpose of a CCE test on a black oil?`,
  [[`The composition of the gas removed at each pressure stage`,`CCE has no gas removal. That is the DLE.`],[`Bubble point, compressibility and relative volume`,C],[`Solution GOR measured in stages as the oil is depleted`,`That is DLE.`],[`The miscibility pressure of the oil with an injection gas`,`That is the slimtube or swell test.`]],1,
  `No fluid leaves the cell in a CCE, so the composition is constant. Use the Y-function to smooth two-phase data.`);

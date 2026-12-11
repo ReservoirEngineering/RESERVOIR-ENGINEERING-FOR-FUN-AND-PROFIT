@@ -16,7 +16,7 @@ function conv(t,src,js){
 const parts=process.argv.slice(2);
 const css=rd('css.html');
 const body=['body_a.html','body_b.html','body_c.html'].map(f=>conv(rd(f),f)).join('\n');
-let js=['engine2.js','engine3x.js','phdata.js','infra.js','wn.js','ui_engine.js','checks_a.js','checks_b.js','checks_c.js','quiz_new.js','worked_rules.js','labs_a.js','labs_b.js','labs_c.js','stepper.js','wire.js'].filter(f=>fs.existsSync(f)).map(f=>'/* ---- '+f+' ---- */\n'+conv(rd(f),f,true)).join('\n');
+let js=['engine2.js','engine3x.js','phdata.js','infra.js','wn.js','ui_engine.js','checks_a.js','checks_b.js','checks_c.js','labs_d.js','checks_d.js','quiz_new.js','worked_rules.js','labs_a.js','labs_b.js','labs_c.js','stepper.js','wire.js'].filter(f=>fs.existsSync(f)).map(f=>'/* ---- '+f+' ---- */\n'+conv(rd(f),f,true)).join('\n');
 const head=rd('head.html');
 let html=head.replace('{{CSS}}',css)+'\n'+body.replace(/\{\{IMG:(\w+)\}\}/g,(m,n)=>'data:image/png;base64,'+imgs[n])+'\n<script>\n'+js+'\n</script>\n';
 html=html.replace(/\{\{IMG:(\w+)\}\}/g,(m,n)=>'data:image/png;base64,'+imgs[n]);
