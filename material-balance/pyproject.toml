@@ -1,0 +1,19 @@
+[build-system]
+requires = ["setuptools>=65"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "pete323-mbe"
+version = "0.1.0"
+description = "Independent, file-driven material balance engineering calculations for PETE 323"
+requires-python = ">=3.10"
+dependencies = []
+
+[project.optional-dependencies]
+plots = ["matplotlib>=3.5"]
+
+[project.scripts]
+reservoir-mbe = "reservoir_toolkit.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]

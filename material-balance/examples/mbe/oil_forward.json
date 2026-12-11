@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "mode": "oil_forward",
+  "case_name": "Validated solution-gas-drive reference",
+  "initial": {
+    "initial_pressure_psia": 3000.0,
+    "bubble_point_psia": 2422.394208,
+    "rsi_scf_per_stb": 561.0,
+    "api": 35.5,
+    "gas_specific_gravity": 0.66,
+    "temperature_f": 155.0,
+    "oil_compressibility_per_psi": 0.000015,
+    "area_acres": 1765.0,
+    "height_ft": 35.0,
+    "porosity": 0.125,
+    "water_saturation": 0.32,
+    "s_gc": 0.05,
+    "s_org": 0.05,
+    "n_og": 2.5,
+    "n_g": 2.5,
+    "kro_max": 0.8,
+    "krg_max": 0.6
+  },
+  "forecast": {
+    "minimum_pressure_psia": 400.0,
+    "pressure_step_psi": 50.0
+  }
+}

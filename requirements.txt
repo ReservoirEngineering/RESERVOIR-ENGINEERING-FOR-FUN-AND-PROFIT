@@ -1,0 +1,6 @@
+# Python 3.10 or newer
+numpy
+scipy>=1.15        # needed by economics-and-decision-analysis/OIPCALC.py
+matplotlib
+pandas             # used only by pvt-and-fluid-properties/HY.ipynb
+# economics-and-decision-analysis/farmout.py also needs tkinter, which ships with most Python installers

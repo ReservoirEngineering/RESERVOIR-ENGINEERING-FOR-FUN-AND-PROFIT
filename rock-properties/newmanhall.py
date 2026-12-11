@@ -1,67 +1,91 @@
+
 import numpy as np
 import matplotlib.pyplot as plt
 
-# Newman (1973) coefficients
-a_ls = 0.853531          # Limestone
-b_ls = 1.07538
-c_ls = 2.30304e6
-a_ss = 9.73e-5           # Sandstone
-b_ss = 0.7
-c_ss = 79.8181
+# Correlation parameters and valid porosity ranges
+correlations = {
+    "Newman Limestone": {
+        "method": "newman",
+        "a": 0.853531,
+        "b": 1.07538,
+        "c": 2.30304e6,
+        "range": (0.02, 0.33),
+        "style": "k-"
+    },
+    "Newman Sandstone": {
+        "method": "newman",
+        "a": 9.73e-5,
+        "b": 0.7,
+        "c": 79.8181,
+        "range": (0.02, 0.23),
+        "style": "k--"
+    },
+    "Hall (1953)": {
+        "method": "hall",
+        "range": (0.05, 0.30),
+        "style": "k-."
+    }
+}
 
-# Valid ranges
-phi_ls = np.linspace(0.02, 0.33, 200)
-phi_ss = np.linspace(0.02, 0.23, 200)
-phi_hall = np.linspace(0.05, 0.3, 200)
 
-# Compute Newman limestone and sandstone
-cf_ls = a_ls / ((1 + b_ls * c_ls * phi_ls) ** (1 / b_ls))
-cf_ss = a_ss / ((1 + b_ss * c_ss * phi_ss) ** (1 / b_ss))
+# Generalized compressibility calculation
+def calculate_compressibility(phi, parameters):
 
-# Compute Hall (1953) for comparable range
-cr = 1.87e-6 * phi_hall ** (-0.415)
+    if parameters["method"] == "newman":
+        a = parameters["a"]
+        b = parameters["b"]
+        c = parameters["c"]
 
-# Convert porosity to %
-phi_ls_percent = phi_ls * 100
-phi_ss_percent = phi_ss * 100
-phi_hall_percent = phi_hall * 100
+        return a / ((1 + b * c * phi) ** (1 / b))
 
-# Convert compressibility to units of 10^{-6} psi^{-1}
-cf_ls_plot = cf_ls / 1e-6
-cf_ss_plot = cf_ss / 1e-6
-cr_plot = cr / 1e-6
+    elif parameters["method"] == "hall":
+        return 1.87e-6 * phi ** (-0.415)
 
-plt.figure(figsize=(7, 5))
 
-# Limestone—solid line
-plt.plot(phi_ls_percent, cf_ls_plot, 'k-', label='Newman Limestone')
+# Generalized plotting function
+def plot_compressibility(correlations, points=200):
 
-# Sandstone—dashed line
-plt.plot(phi_ss_percent, cf_ss_plot, 'k--', label='Newman Sandstone')
+    plt.figure(figsize=(7, 5))
+    max_cf = 0
 
-# Hall—dash-dot
-plt.plot(phi_hall_percent, cr_plot, 'k-.', label='Hall (1953)')
+    for name, parameters in correlations.items():
 
-plt.xlabel('Porosity (%)')
-plt.ylabel('Rock Compressibility $(10^{-6}\\,\mathrm{psi}^{-1})$')
-plt.xlim(0,33)
-plt.ylim(0, max(cf_ls_plot.max(), cf_ss_plot.max(), cr_plot.max()) * 1.1)
-plt.grid(True, which='both', linestyle=':', linewidth=0.5)
+        # Generate porosity values
+        phi_min, phi_max = parameters["range"]
+        phi = np.linspace(phi_min, phi_max, points)
 
-# Add label box in top right of the axes, INSIDE the plot
-# Adjust box position as needed: 23, y = maximum * 0.72, box size
-label_text = (
-    '–––––––––  Newman Limestone\n'
-    '– – – – –  Newman Sandstone\n'
-    '–·–·–·–·–  Hall (1953)'
-)
+        # Calculate compressibility
+        cf = calculate_compressibility(phi, parameters)
 
-plt.text(
-    23, max(cf_ls_plot.max(), cf_ss_plot.max(), cr_plot.max()) * 0.72,
-    label_text,
-    fontsize=10, ha='left', va='top',
-    bbox=dict(facecolor='white', edgecolor='black', boxstyle='round,pad=0.5')
-)
+        # Convert units for plotting
+        phi_percent = phi * 100
+        cf_plot = cf / 1e-6
 
-plt.tight_layout()
-plt.show()
+        max_cf = max(max_cf, cf_plot.max())
+
+        # Plot each correlation
+        plt.plot(
+            phi_percent,
+            cf_plot,
+            parameters["style"],
+            label=name
+        )
+
+    # Graph formatting
+    plt.xlabel("Porosity (%)")
+    plt.ylabel(
+        r"Rock Compressibility ($10^{-6}\,\mathrm{psi}^{-1}$)"
+    )
+
+    plt.xlim(0, 33)
+    plt.ylim(0, max_cf * 1.1)
+
+    plt.grid(True, which="both", linestyle=":", linewidth=0.5)
+    plt.legend(loc="upper right")
+
+    plt.tight_layout()
+    plt.show()
+
+
+# Run program
+plot_compressibility(correlations)
