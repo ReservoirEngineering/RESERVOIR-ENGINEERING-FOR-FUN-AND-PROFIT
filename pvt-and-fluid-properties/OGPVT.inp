@@ -1,0 +1,46 @@
+# =============================================================================
+# OGPVT.inp  -  Input file for OGPVT.py (black-oil + gas PVT and OOIP)
+# =============================================================================
+# Format:  name = value   # comment
+#   - One parameter per line. Blank lines and text after '#' are ignored.
+#   - Names are not case sensitive. Order does not matter.
+#   - Oilfield units throughout.
+#
+# Default values are Example Problem 12.1, Table 12.1 (Reveille Field) in
+# Meehan, "Integrated Reservoir Engineering". The original OGPVT.py had
+# Pi = 3000, gamma_g = 0.66, Rsi = 561 hardwired; change them here if needed.
+# =============================================================================
+
+# ---- Pressures ---------------------------------------------------------------
+Pi        = 2854      # initial reservoir pressure, psia
+Pab       = 200       # abandonment pressure (low end of PVT table), psia
+dP        = 25        # pressure step for the PVT table, psi
+Pb_meas   =           # measured bubble point, psia (optional; blank = none)
+                      #   Used only for comparison. The model always uses
+                      #   the Standing Pb computed from Rsi so Rs is
+                      #   continuous at Pb.
+
+# ---- Fluid properties --------------------------------------------------------
+T         = 155       # reservoir temperature, deg F
+API       = 35.5      # stock-tank oil gravity, deg API
+gamma_g   = 0.65      # solution / separator gas specific gravity (air = 1)
+Rsi       = 560       # initial solution gas-oil ratio, scf/STB
+
+# ---- Optional override -------------------------------------------------------
+co_fixed  =           # oil compressibility above Pb, 1/psi (blank = use
+                      #   Vasquez-Beggs, which varies with pressure)
+
+# ---- Rock / volumetrics (for OOIP) -------------------------------------------
+phi       = 0.125     # porosity, fraction
+h         = 35        # net pay thickness, ft
+A         = 1765      # drainage / reservoir area, acres
+Swi       = 0.32      # initial water saturation, fraction
+
+# ---- Standard conditions -----------------------------------------------------
+psc       = 14.7      # standard pressure, psia
+Tsc       = 60        # standard temperature, deg F
+
+# ---- Output ------------------------------------------------------------------
+out_csv   = OGPVT_output.csv   # PVT table written here
+out_plot  = OGPVT_plots.png    # 2x3 plot of properties vs pressure
+show_plot = yes                # yes = open the plot window after running

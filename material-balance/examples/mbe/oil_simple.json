@@ -1,0 +1,11 @@
+{
+  "schema_version": 1,
+  "mode": "oil_simple",
+  "case_name": "Teaching example - undersaturated oil closed tank",
+  "initial": {"boi_rb_per_stb": 1.2, "rsi_scf_per_stb": 400},
+  "observations": [
+    {"pressure_psia": 3000, "np_stb": 0, "gp_scf": 0, "bo_rb_per_stb": 1.2, "rs_scf_per_stb": 400, "bg_rb_per_scf": 0.004},
+    {"pressure_psia": 2700, "np_stb": 163934.4262295082, "gp_scf": 65573770.49180328, "bo_rb_per_stb": 1.22, "rs_scf_per_stb": 400, "bg_rb_per_scf": 0.005},
+    {"pressure_psia": 2400, "np_stb": 322580.6451612903, "gp_scf": 129032258.06451613, "bo_rb_per_stb": 1.24, "rs_scf_per_stb": 400, "bg_rb_per_scf": 0.006}
+  ]
+}

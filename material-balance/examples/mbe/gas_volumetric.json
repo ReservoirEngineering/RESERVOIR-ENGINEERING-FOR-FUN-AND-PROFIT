@@ -1,0 +1,10 @@
+{
+  "schema_version": 1,
+  "mode": "gas_volumetric",
+  "case_name": "Teaching example - dry gas p/z",
+  "observations": [
+    {"pressure_psia": 4000, "z_factor": 1.0, "gp_mmscf": 0},
+    {"pressure_psia": 3500, "z_factor": 1.0, "gp_mmscf": 1500},
+    {"pressure_psia": 3000, "z_factor": 1.0, "gp_mmscf": 3000}
+  ]
+}
