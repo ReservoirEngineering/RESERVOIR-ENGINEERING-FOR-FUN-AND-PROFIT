@@ -28,6 +28,8 @@ tools/              checks (Node plus Playwright; see below)
 dist/unconventional.html   the built page
 ```
 
+Part 1 (Fundamentals) was converted to this format on 11 Dec 2026 and its source is in `../source/part1/`. Its engine renders math and markup in quiz text (the kit's engine escapes text), so use the Part 1 versions of `infra.js` and `ui_engine.js` when a module's questions contain equations. Worked examples there carry `formula`, hint `steps` and a full `sol`.
+
 ## Build a module
 
 ```
