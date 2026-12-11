@@ -32,6 +32,11 @@ Python 3.10 or newer. Install the packages once with `pip install -r requirement
 
 ## Adding updates
 
-1. Put the new version in place of the old one, with the same file name, and add any input files it needs next to it.
-2. Run it from its folder.
-3. Update its entry in `README.md` and add a row to this file: what changed and how it was checked.
+1. Put the new version in place of the old one, with the same file name, and add any input files it needs next to it. Keep the folder and file name the same where you can, since the book may link to them. Git keeps the old version, so don't save copies such as `_old` or `_v2`.
+2. Run it from its folder (and its tests, if it has any).
+3. Update its entry in `README.md` and in its folder's `README.md`, and add a row to this file saying what changed and how it was checked.
+4. If the update fixes something in `KNOWN_ISSUES.md`, delete that row and remove the ⚠ marks.
+
+## Adding a new file
+
+Put it in the topic folder it belongs to, list it in that folder's `README.md` and in the main `README.md`, and add it to the "Where each code is used in the book" table if the book refers to it. If running it creates output files that shouldn't be committed, add them to `.gitignore`.

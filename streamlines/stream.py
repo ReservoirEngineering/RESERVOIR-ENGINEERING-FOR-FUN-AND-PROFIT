@@ -2,9 +2,9 @@
 
 Install dependencies: python -m pip install numpy matplotlib
 Run normally for the console menu. Enter accepts a displayed default; q cancels.
-  python stream_generalized.py
-  python stream_generalized.py --book --no-show
-  python stream_generalized.py --settings path/to/settings.json --no-show
+  python stream.py
+  python stream.py --book --no-show
+  python stream.py --settings path/to/settings.json --no-show
 
 One injector and one producer have equal, opposite CONSTANT rates. The rock is
 uniform and isotropic, with 2-D, single-phase incompressible flow (book Eq. 13.144).

@@ -1,6 +1,6 @@
 """Correlated porosity and oil saturation samples via a Gaussian copula (realistic inputs).
 
-Same method as correlated_original.py, which reproduces the example in Meehan, Integrated
+Same method as correlated.py, which reproduces the example in Meehan, Integrated
 Reservoir Engineering (RESBOOK), Sec. 22.13.3, "Gaussian Copula: A Simple Example"
 (p. 378); only the inputs differ.
 

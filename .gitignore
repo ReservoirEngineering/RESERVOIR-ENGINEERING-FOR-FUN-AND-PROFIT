@@ -1,0 +1,38 @@
+# Files the book codes write when you run them.
+# Example results that belong in the repo (isochronal-gas-well-test/results/) are NOT listed here.
+
+# pvt-and-fluid-properties
+pvt-and-fluid-properties/OGPVT_output.csv
+pvt-and-fluid-properties/OGPVT_plots.png
+pvt-and-fluid-properties/HYout.csv
+pvt-and-fluid-properties/HYout.png
+
+# well-testing (STEHFEST.py writes into the folder it is run from)
+well-testing/pd_vs_td_bounded.csv
+well-testing/fig[1-5]_*.png
+well-testing/my_ramey.png
+
+# material-balance
+material-balance/outputs/
+material-balance/src/*.egg-info/
+
+# streamlines
+streamlines/stream_generalized_output/
+streamlines/streamline_results/
+
+# economics-and-decision-analysis
+economics-and-decision-analysis/oip_results/
+economics-and-decision-analysis/correlated.png
+economics-and-decision-analysis/correlated_original.png
+economics-and-decision-analysis/correlated_with_oip.png
+economics-and-decision-analysis/farmout_results.csv
+
+# Python and editors
+__pycache__/
+*.pyc
+.venv/
+venv/
+.ipynb_checkpoints/
+.DS_Store
+Thumbs.db
+~$*.xlsx

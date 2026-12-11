@@ -19,10 +19,26 @@ Several codes were replaced with improved versions in December 2026. `UPDATES.md
 | [`economics-and-decision-analysis/`](economics-and-decision-analysis) | Decision trees, Monte Carlo, value of information, payout and spacing economics |
 | [`utilities/`](utilities) | General helper code |
 
+`ReservoirCourse/` is a separate project (the interactive reservoir course) and is not part of the book files.
+
+Problems that are known but not yet fixed are listed in [`KNOWN_ISSUES.md`](KNOWN_ISSUES.md), and the affected files are marked ⚠ below.
+
+## Where each code is used in the book
+
+| Book reference | File |
+|---|---|
+| Chapter 12, Example Problem 12.1, Table 12.1 | `pvt-and-fluid-properties/OGPVT.py`, `OGPVT.inp` |
+| Chapter 13, Eqs. 13.35-13.133, Figs. 13.4, 13.6, 13.7 | `well-testing/STEHFEST.py` |
+| Chapter 13, Example 13.0 (pp. 209-211), Eq. 13.144 | `streamlines/stream.py` |
+| Chapter 22, Sec. 22.13.1 (pp. 376-377) | `economics-and-decision-analysis/OIPCALC.py` (printed in the book as `OIP.py`), `correlated_with_oip.py` |
+| Chapter 22, Sec. 22.13.3 (p. 378), Fig. 22.11 | `economics-and-decision-analysis/correlated.py`, `correlated_realistic.py` |
+
+Codes not in this table have no chapter reference in their source yet. Add a row as each one is tied to the manuscript.
+
 ### pvt-and-fluid-properties
 - `OGPVT.py` - oil and gas PVT properties versus pressure (DAK z-factor, Bg, Bo, Rs, gas and oil viscosity, compressibility). Reads its inputs from `OGPVT.inp` and writes `OGPVT_output.csv` and `OGPVT_plots.png`.
 - `OGPVT.inp` - inputs for `OGPVT.py`; the default values are those of Table 12.1.
-- `z-factor.py` - gas z-factor using Sutton pseudocriticals, the Wichert-Aziz sour-gas correction and the DAK correlation. Asks for pressure and gas properties when run.
+- ⚠ `z-factor.py` (gives wrong z, see KI-1 in `KNOWN_ISSUES.md`) - gas z-factor using Sutton pseudocriticals, the Wichert-Aziz sour-gas correction and the DAK correlation. Asks for pressure and gas properties when run.
 - `HY.ipynb` - gas z-factor using Sutton pseudocriticals, the Wichert-Aziz sour-gas correction and the Hall-Yarborough correlation, as a Jupyter/Colab notebook. Run all cells; it writes `HYout.png` and `HYout.csv`.
 - `muz.dat` - table of pressure, z-factor and gas viscosity. Read by `isochronal-gas-well-test/isochron.py`.
 - `VDW.xlsx` - ideal-gas pressure compared with van der Waals pressure at different volumes.
@@ -58,8 +74,8 @@ Several codes were replaced with improved versions in December 2026. `UPDATES.md
 - `emvlog.py` - Monte Carlo project NPV using lognormal inputs and exponential utility.
 - `BAYES.py` - Bayesian update after a test, value of the test (gross and net) and value of perfect information. Unit tests are in `tests/` (`python -m unittest discover tests`).
 - `DICE_CODE.py` - two-dice simulation compared with the exact probabilities, as a first Monte Carlo example.
-- `correlated.py` - correlated random variables from a Gaussian copula with lognormal and beta marginals.
-- `correlated_realistic.py` - the same method with realistic porosity and oil-saturation inputs.
+- ⚠ `correlated.py` (plot file name, see KI-2) - correlated random variables from a Gaussian copula with lognormal and beta marginals.
+- ⚠ `correlated_realistic.py` (plot file name, see KI-2) - the same method with realistic porosity and oil-saturation inputs.
 - `correlated_with_oip.py` - correlated inputs carried into an oil-in-place calculation.
 - `farmout.py` - expected value of a farmout with a carry, for the farmor, the farminee and the no-farmout case, in a small window with input checks. Needs tkinter.
 - `OIPCALC.py` - Monte Carlo oil-in-place volumetrics from distributions for area, thickness, porosity, saturation and Bo, with Sobol or Latin hypercube sampling and convergence and sensitivity checks. Writes `oip_results/` (including `report.html`). Needs SciPy 1.15 or newer.
@@ -98,3 +114,5 @@ The files used to sit together in the top folder. Where each one went:
 | `isochronal_output.dat`, `isochron.png`, `isochronAOF.png` | replaced by `isochronal-gas-well-test/results/` (output of the updated code) |
 | `stream.py`, `streamline.py` | `streamlines/` (same name) |
 | `weights.py` | `utilities/` (same name) |
+| `Unconventional Reservoirs.html` | `ReservoirCourse/drafts/unconventional-reservoirs-draft.html` (course material) |
+| `reservoir_lab_kit.zip` | removed (copy of `ReservoirCourse/kit/`) |

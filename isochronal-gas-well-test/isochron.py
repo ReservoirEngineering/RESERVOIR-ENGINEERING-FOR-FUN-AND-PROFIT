@@ -3,13 +3,13 @@
 
 The program extends the original isochron.py workflow while preserving its
 pressure-pseudopressure superposition equation and backpressure deliverability
-method. See README.md for the model assumptions and examples.
+method. See README.md in this folder for how to run it.
 
 Python >= 3.10; dependencies: numpy, scipy, matplotlib.
 
 Run:
-    python isochronal.py --config examples/example.json
-    python isochronal.py --legacy isochron.dat --pvt muz.dat
+    python isochron.py --legacy isochron.dat --pvt ../pvt-and-fluid-properties/muz.dat
+    python isochron.py --config my_case.json
 
 This is an educational radial-flow model, not a full well-test interpretation
 package or a substitute for a validated reservoir simulator.

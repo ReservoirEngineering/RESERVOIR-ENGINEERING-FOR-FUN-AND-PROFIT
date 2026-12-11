@@ -29,7 +29,7 @@ Correlations (oilfield units; T in deg F unless noted; p in psia)
     Gas z-factor ..................... Dranchuk and Abou-Kassem (1975)
     Gas viscosity .................... Lee, Gonzalez and Eakin (1966)
 
-The functions can also be imported by other scripts (e.g. MBE.py):
+The functions can also be imported by other scripts (e.g. the material-balance package):
     from OGPVT import z_dak, standing_rs, ...
 """
 
