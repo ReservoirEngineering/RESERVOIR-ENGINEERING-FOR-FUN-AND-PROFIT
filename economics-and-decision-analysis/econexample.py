@@ -25,15 +25,16 @@ b = 0.62  # dimensionless (Excel B19)
 max_life = 480  # months (Excel B20)
 min_exp_decline_rate = 0.08  # 1/year (Excel B21)
 
-# EXACT Excel calculated parameters
-exp_rate_ln = 0.08338160893905101  # Excel B29: =-LN(1-0.08)
-switch_time_years = 18.2312857503132  # Excel B30: =-(1/b)*(1/Di -1/B29)
-switch_time_months = 219  # Excel B31: =ROUND(12*B30,0)
-cumulative_at_switch = 493025.35927291104  # Excel B33
+# Switch from hyperbolic to exponential decline, calculated from the inputs above
+# (same formulas as the spreadsheet, so changing an input updates the switch point)
+exp_rate_ln = -np.log(1 - min_exp_decline_rate)                 # Excel B29: =-LN(1-B21), nominal 1/yr
+switch_time_years = -(1 / b) * (1 / di - 1 / exp_rate_ln)        # Excel B30: decline rate = B29 here
+switch_time_months = int(round(12 * switch_time_years))          # Excel B31: =ROUND(12*B30,0)
+_q_sw = initial_oil_rate * (1 + b * di * switch_time_months / 12) ** (-1 / b)
+cumulative_at_switch = 365.25 * (initial_oil_rate**b) / (di * (1 - b)) * (initial_oil_rate**(1 - b) - _q_sw**(1 - b))   # Excel B33
 
-# Use EXACT Excel switch parameters (no calculation needed)
-t_switch = switch_time_years  # 18.23 years exactly
-t_switch_months = switch_time_months  # 219 months exactly
+t_switch = switch_time_years
+t_switch_months = switch_time_months
 rate_at_switch = initial_oil_rate / (1 + b * di * t_switch)**(1/b)
 
 print(f"Using exact Excel parameters:")
@@ -430,4 +431,4 @@ print("="*60)
 print(f"\nModel now matches Excel with perfect precision!")
 print(f"All files ready for import into Excel or other tools.")
 
-# %%
+# %%

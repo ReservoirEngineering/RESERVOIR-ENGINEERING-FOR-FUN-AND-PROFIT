@@ -68,10 +68,13 @@ def stretched_exponential(t, qi, tau, n):
     return qi * np.exp(-np.power(np.maximum(t, 0)/tau, n))
 
 def duong_model(t, q1, m, a):
-    """Duong model: q(t) = q1 * (t/t1)^(-m) * exp(-a * (t/t1 - 1))"""
-    t1 = 1.0  # Reference time (1 month)
-    t_safe = np.maximum(t, 0.1)  # Avoid zero time
-    return q1 * (t_safe/t1)**(-m) * np.exp(-a * (t_safe/t1 - 1))
+    """Duong (2011) model: q(t) = q1 * t^(-m) * exp[ a/(1-m) * (t^(1-m) - 1) ]
+
+    t in months (q1 is the rate at t = 1 month); m > 1 for most shale wells.
+    """
+    t_safe = np.maximum(t, 0.1)  # avoid zero time
+    m_safe = np.where(np.isclose(m, 1.0), 1.0 + 1e-9, m)
+    return q1 * t_safe**(-m_safe) * np.exp(a / (1.0 - m_safe) * (t_safe**(1.0 - m_safe) - 1.0))
 
 def logistic_growth_rate(t, K, n_lgm, a_lgm):
     """Logistic growth rate: q(t) = K * n_lgm * a_lgm * t^(n_lgm-1) / (a_lgm + t^n_lgm)^2"""
@@ -266,4 +269,4 @@ plt.legend(fontsize=9)
 plt.ylim(1, None)
 plt.xlim(0, max_time)
 plt.tight_layout()
-plt.show()
+plt.show()

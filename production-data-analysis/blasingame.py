@@ -104,16 +104,19 @@ def compute_material_balance_time(df, rate_col, use_cum=False, cum_col=None):
         t_mb = cum / q_clean
     return t_mb
 
-def pseudo_pressure_approx(p, mu_over_z=1.0):
+def pseudo_pressure_approx(p, mu_z=1.0):
     """
-    Approximate pseudo-pressure: m(p) ~ (mu/Z) * p^2
-    This is a practical scaling. For rigorous gas, replace with the integral of 2μ/Z(p) dp.
+    Approximate real-gas pseudopressure for constant mu*z:
+        m(p) = 2 * integral of p/(mu z) dp  ~=  p^2 / (mu z)
+    mu_z is the average product of gas viscosity (cp) and z-factor.
+    For a rigorous gas analysis, use the full integral (for example from
+    ../pvt-and-fluid-properties/REALGAS.xlsm).
     """
-    return mu_over_z * (p ** 2)
+    return p ** 2 / mu_z
 
 def compute_normalization(df, rate_col, pwf_col, p_res,
                           phase='liquid',
-                          gas_mu_over_z=1.0,
+                          gas_mu_z=1.0,
                           use_pseudo_pressure_for_gas=True):
     """
     Builds normalized rate q/Δp (liquid) or q/Δm (gas) for Blasingame.
@@ -126,8 +129,8 @@ def compute_normalization(df, rate_col, pwf_col, p_res,
         qn = q / dP
     elif phase == 'gas':
         if use_pseudo_pressure_for_gas:
-            m_pwf = pseudo_pressure_approx(pwf, mu_over_z=gas_mu_over_z)
-            m_pres = pseudo_pressure_approx(p_res, mu_over_z=gas_mu_over_z)
+            m_pwf = pseudo_pressure_approx(pwf, mu_z=gas_mu_z)
+            m_pres = pseudo_pressure_approx(p_res, mu_z=gas_mu_z)
             dM = m_pres - m_pwf
             dM = np.where(dM > 0, dM, np.nan)
             qn = q / dM
@@ -156,17 +159,24 @@ def log_derivative(x, y):
     return x, dly_dlx
 
 def build_blasingame(df, rate_col, pwf_col, p_res, phase='liquid',
-                     gas_mu_over_z=1.0, pseudo=True,
+                     gas_mu_z=1.0, pseudo=True,
                      use_cum=False, cum_col=None):
     """
-    Computes t_mb, normalized rate, and Blasingame F1/F2/F3 functions + derivative.
+    Computes material-balance time t_mb = Np/q and three normalized-rate diagnostics:
+      F1 = q/dp           normalized rate (q/dm for gas)
+      F2 = q*t_mb/dp      = Np/dp, normalized cumulative production
+      F3 = q*sqrt(t_mb)/dp  flat while flow is linear (q/dp proportional to t^-1/2)
+    and the log derivative d ln(F1)/d ln(t_mb), which is about -1/2 in linear flow
+    and tends to -1 in boundary-dominated flow.
+    These are plotted against t_mb as on a Blasingame plot, but they are not the
+    Blasingame rate-integral or rate-integral-derivative functions.
     """
     t_mb = compute_material_balance_time(df, rate_col=rate_col, use_cum=use_cum, cum_col=cum_col)
     df_local = df.copy()
     df_local['t_mb'] = t_mb
     qn = compute_normalization(df_local, rate_col, pwf_col, p_res,
                                phase=phase,
-                               gas_mu_over_z=gas_mu_over_z,
+                               gas_mu_z=gas_mu_z,
                                use_pseudo_pressure_for_gas=pseudo)
     df_local['qn'] = qn
     with np.errstate(invalid='ignore'):
@@ -209,17 +219,17 @@ def plot_blasingame(actual_df, calc_df, outdir, phase, tag):
     # F1
     xa1, ya1 = _clean(actual_df, 'F1')
     xc1, yc1 = (None, None) if calc_df is None else _clean(calc_df, 'F1')
-    _plot(axs[0], xa1, ya1, xc1, yc1, ylabel='F1 = q / Δp' if phase == 'liquid' else 'F1 = q / Δm')
+    _plot(axs[0], xa1, ya1, xc1, yc1, ylabel='Normalized rate, q/Δp' if phase == 'liquid' else 'Normalized rate, q/Δm')
 
     # F2
     xa2, ya2 = _clean(actual_df, 'F2')
     xc2, yc2 = (None, None) if calc_df is None else _clean(calc_df, 'F2')
-    _plot(axs[1], xa2, ya2, xc2, yc2, ylabel='F2 = q·t_mb / Δp' if phase == 'liquid' else 'F2 = q·t_mb / Δm')
+    _plot(axs[1], xa2, ya2, xc2, yc2, ylabel='Normalized cumulative, Np/Δp = q·t_mb/Δp' if phase == 'liquid' else 'Normalized cumulative, Gp/Δm = q·t_mb/Δm')
 
     # F3
     xa3, ya3 = _clean(actual_df, 'F3')
     xc3, yc3 = (None, None) if calc_df is None else _clean(calc_df, 'F3')
-    _plot(axs[2], xa3, ya3, xc3, yc3, ylabel='F3 = q·sqrt(t_mb) / Δp' if phase == 'liquid' else 'F3 = q·sqrt(t_mb) / Δm')
+    _plot(axs[2], xa3, ya3, xc3, yc3, ylabel='q·√t_mb/Δp (flat in linear flow)' if phase == 'liquid' else 'q·√t_mb/Δm (flat in linear flow)')
 
     # Derivative
     m_d = (actual_df['t_mb'] > 0) & np.isfinite(actual_df['t_mb']) & np.isfinite(actual_df['dlnF1_dlnT'])
@@ -230,11 +240,15 @@ def plot_blasingame(actual_df, calc_df, outdir, phase, tag):
         axs[3].semilogx(calc_df.loc[m_dc, 't_mb'], calc_df.loc[m_dc, 'dlnF1_dlnT'],
                         '.', ms=3, alpha=0.6, label='Calculated')
     axs[3].set_xlabel('Material balance time, t_mb (days)')
-    axs[3].set_ylabel('d ln(F1) / d ln(t_mb)')
+    axs[3].set_ylabel('d ln(q/Δp) / d ln(t_mb)  (−1/2 linear, −1 boundary-dominated)')
+    # point-to-point derivatives of daily data are noisy; show the useful range
+    axs[3].axhline(-0.5, color='k', ls='--', lw=0.8)
+    axs[3].axhline(-1.0, color='k', ls=':', lw=0.8)
+    axs[3].set_ylim(-2.0, 1.0)
     axs[3].grid(True, which='both', ls=':')
     axs[3].legend()
 
-    fig.suptitle(f'Blasingame Plots ({phase} phase) {tag}')
+    fig.suptitle(f'Normalized-rate diagnostics vs material-balance time ({phase} phase) {tag}')
     fig.tight_layout(rect=[0, 0.03, 1, 0.97])
     png_path = os.path.join(outdir, f'blasingame_{phase}_{tag}.png')
     fig.savefig(png_path, dpi=200)
@@ -257,8 +271,8 @@ def main():
                         help='Use cumulative column (Oil Production or Gas Production) for t_mb')
 
     parser.add_argument('--p-res', type=float, required=True, help='Reservoir/initial pressure (psi)')
-    parser.add_argument('--gas-mu-over-z', type=float, default=1.0,
-                        help='For gas pseudo-pressure approx: μ/Z scaling (constant)')
+    parser.add_argument('--gas-mu-z', type=float, default=1.0,
+                        help='For gas: average product of viscosity (cp) and z-factor; m(p) ~ p^2/(mu z)')
     parser.add_argument('--no-gas-pseudo', action='store_true',
                         help='For gas, use linear Δp instead of pseudo-pressure')
 
@@ -290,7 +304,7 @@ def main():
 
     df_a_b = build_blasingame(df_a, rate_col=rate_col, pwf_col='pwf',
                               p_res=args.p_res, phase=args.phase,
-                              gas_mu_over_z=args.gas_mu_over_z,
+                              gas_mu_z=args.gas_mu_z,
                               pseudo=(not args.no_gas_pseudo),
                               use_cum=args.use_cumulative, cum_col=cum_col)
     out_a_csv = os.path.join(args.outdir, 'actual_blasingame.csv')
@@ -308,7 +322,7 @@ def main():
 
         df_c_b = build_blasingame(df_c, rate_col=rate_col, pwf_col='pwf',
                                   p_res=args.p_res, phase=args.phase,
-                                  gas_mu_over_z=args.gas_mu_over_z,
+                                  gas_mu_z=args.gas_mu_z,
                                   pseudo=(not args.no_gas_pseudo),
                                   use_cum=args.use_cumulative, cum_col=cum_col_c)
         out_c_csv = os.path.join(args.outdir, 'calculated_blasingame.csv')
@@ -323,4 +337,4 @@ def main():
         print(f'Wrote CSV:  {out_c_csv}')
 
 if __name__ == '__main__':
-    main()
+    main()

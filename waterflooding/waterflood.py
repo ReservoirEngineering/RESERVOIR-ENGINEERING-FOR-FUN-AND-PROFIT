@@ -60,13 +60,15 @@ print(input_summary)
 # CALCULATE DERIVED QUANTITIES
 # ============================================================================
 PV_ft3 = L * A * phi
-PV_stb = PV_ft3 / 5.615
-oil_in_place_stb = (1.0 - Swi - Sor) * PV_stb
-q_inj_rb_day = qt * Bw
+PV_rb = PV_ft3 / 5.615                             # pore volume, reservoir bbl
+ooip_stb = (1.0 - Swi) * PV_rb / Bo                # original oil in place, STB
+movable_oil_stb = (1.0 - Swi - Sor) * PV_rb / Bo   # movable oil, STB
+q_inj_rb_day = qt * Bw                             # qt is the water injection rate, STB/day
 print(f"CALCULATED RESERVOIR PROPERTIES")
 print(f"{'='*100}")
-print(f"Pore volume, PV:                             = {PV_ft3:.1f} ft3 = {PV_stb:.1f} STB")
-print(f"Oil in place (recoverable):                  = {oil_in_place_stb:.1f} STB")
+print(f"Pore volume, PV:                             = {PV_ft3:.1f} ft3 = {PV_rb:.1f} RB")
+print(f"Original oil in place, OOIP:                 = {ooip_stb:.1f} STB")
+print(f"Movable oil:                                 = {movable_oil_stb:.1f} STB")
 print(f"Injection rate (in RB):                      = {q_inj_rb_day:.4f} RB/day")
 print()
 
@@ -148,16 +150,17 @@ print()
 # BREAKTHROUGH CALCULATIONS
 # ============================================================================
 Wi_d_bt = 1.0 / m_tangent
-Wi_bt_stb = Wi_d_bt * PV_stb
-t_bt_days = Wi_bt_stb / qt
-oil_recovered_bt_stb = ((Sw_f - Swi) / (1.0 - Swi)) * oil_in_place_stb
-WOR_bt = fw_f / (1.0 - fw_f) if fw_f < 1.0 else 1e6
+Wi_bt_stb = Wi_d_bt * PV_rb / Bw
+t_bt_days = Wi_d_bt * PV_rb / q_inj_rb_day
+# Welge: average water saturation behind the front at breakthrough
+oil_recovered_bt_stb = (Sw_fw_1 - Swi) * PV_rb / Bo
+WOR_bt = (fw_f / Bw) / ((1.0 - fw_f) / Bo) if fw_f < 1.0 else 1e6   # surface WOR
 print(f"BREAKTHROUGH ANALYSIS")
 print(f"{'='*100}")
 print(f"Dimensionless PV injected at BT:             = {Wi_d_bt:.4f}")
 print(f"Cumulative water injected at BT:             = {Wi_bt_stb:.1f} STB")
 print(f"Time to breakthrough:                        = {t_bt_days:.2f} days")
-print(f"Oil recovered at BT:                         = {oil_recovered_bt_stb:.1f} STB ({100*oil_recovered_bt_stb/oil_in_place_stb:.2f}% of OOIP)")
+print(f"Oil recovered at BT:                         = {oil_recovered_bt_stb:.1f} STB ({100*oil_recovered_bt_stb/ooip_stb:.2f}% of OOIP)")
 print(f"WOR at breakthrough:                         = {WOR_bt:.4f}")
 print()
 
@@ -169,16 +172,16 @@ t_pre_bt = np.linspace(0.1, t_bt_days * 0.999, n_pre_bt)
 Swe_pre_list = [Swi] * len(t_pre_bt)
 fw_e_pre_list = [fw_at_Swi] * len(t_pre_bt)
 Sw_avg_e_pre_list = [Swi] * len(t_pre_bt)
-Np_pre_list = [qt * t for t in t_pre_bt]
+Np_pre_list = [q_inj_rb_day / Bo * t for t in t_pre_bt]     # piston-like: oil out = water in (reservoir volumes)
 Wi_pre_list = [qt * t for t in t_pre_bt]
 WOR_pre_list = [0] * len(t_pre_bt)
-qo_pre_list = [qt] * len(t_pre_bt)
+qo_pre_list = [q_inj_rb_day / Bo] * len(t_pre_bt)
 qw_pre_list = [0] * len(t_pre_bt)
 print(f"PRE-BREAKTHROUGH PRODUCTION")
 print(f"{'='*100}")
 print(f"Number of pre-BT points: {len(t_pre_bt)}")
 print(f"Time range: {t_pre_bt[0]:.2f} to {t_pre_bt[-1]:.2f} days")
-print(f"Oil production rate: {qt:.1f} STB/day (constant)")
+print(f"Oil production rate: {q_inj_rb_day / Bo:.1f} STB/day (constant)")
 print(f"Oil cumulative at end of pre-BT: {Np_pre_list[-1]:.1f} STB")
 print()
 
@@ -209,15 +212,12 @@ while Swe < max_Swe:
     Sw_avg_e = np.clip(Sw_avg_e, Swi, 1.0 - Sor)
     Np_d_e = Sw_avg_e - Swi
     Wi_d_e = 1.0 / dfw_dSw_e
-    Np_e = Np_d_e * PV_stb
-    Wi_e = Wi_d_e * PV_stb
-    time_e = Wi_e / qt
-    if fw_e < 1.0:
-        WOR_e = fw_e / (1.0 - fw_e)
-    else:
-        WOR_e = 1e6
-    qw_e = fw_e * qt
-    qo_e = (1.0 - fw_e) * qt
+    Np_e = Np_d_e * PV_rb / Bo
+    Wi_e = Wi_d_e * PV_rb / Bw
+    time_e = Wi_d_e * PV_rb / q_inj_rb_day
+    qw_e = fw_e * q_inj_rb_day / Bw             # STB/day
+    qo_e = (1.0 - fw_e) * q_inj_rb_day / Bo     # STB/day
+    WOR_e = qw_e / qo_e if qo_e > 0 else 1e6    # surface water-oil ratio
     Swe_post_list.append(Swe)
     fw_e_post_list.append(fw_e)
     dfw_dSw_e_list.append(dfw_dSw_e)
@@ -272,8 +272,9 @@ with open('waterflood.out', 'w', encoding='utf-8') as f:
     f.write("\n")
     f.write(f"CALCULATED RESERVOIR PROPERTIES\n")
     f.write(f"{'='*100}\n")
-    f.write(f"Pore volume, PV:                             = {PV_ft3:.1f} ft3 = {PV_stb:.1f} STB\n")
-    f.write(f"Oil in place (recoverable):                  = {oil_in_place_stb:.1f} STB\n")
+    f.write(f"Pore volume, PV:                             = {PV_ft3:.1f} ft3 = {PV_rb:.1f} RB\n")
+    f.write(f"Original oil in place, OOIP:                 = {ooip_stb:.1f} STB\n")
+    f.write(f"Movable oil:                                 = {movable_oil_stb:.1f} STB\n")
     f.write(f"Injection rate (in RB):                      = {q_inj_rb_day:.4f} RB/day\n")
     f.write("\n")
     f.write(f"FRACTIONAL FLOW PROPERTIES\n")
@@ -304,7 +305,7 @@ with open('waterflood.out', 'w', encoding='utf-8') as f:
     f.write(f"Dimensionless PV injected at BT:             = {Wi_d_bt:.4f}\n")
     f.write(f"Cumulative water injected at BT:             = {Wi_bt_stb:.1f} STB\n")
     f.write(f"Time to breakthrough:                        = {t_bt_days:.2f} days\n")
-    f.write(f"Oil recovered at BT:                         = {oil_recovered_bt_stb:.1f} STB ({100*oil_recovered_bt_stb/oil_in_place_stb:.2f}% of OOIP)\n")
+    f.write(f"Oil recovered at BT:                         = {oil_recovered_bt_stb:.1f} STB ({100*oil_recovered_bt_stb/ooip_stb:.2f}% of OOIP)\n")
     f.write(f"WOR at breakthrough:                         = {WOR_bt:.4f}\n")
     f.write("\n")
     f.write(f"POST-BREAKTHROUGH PRODUCTION FORECAST\n")
@@ -509,4 +510,4 @@ print("  05_WOR.png")
 print("  06_flow_rates.png")
 print("  07_saturations.png")
 print("=" * 100)
-plt.show()
+plt.show()

@@ -63,7 +63,8 @@ Separate from the package, this folder also holds the forecast script used in th
 
 - `forc.py` - material-balance production forecast (Np, Gp and producing GOR versus pressure). Run it with `python forc.py`.
 - `RESDAT.txt` - reservoir and fluid inputs for `forc.py`, one name and value per line.
-- `PVT.txt` - PVT table for `forc.py` (columns P, Rs, Bo, mu_o, Z, Bg, mu_g).
+- `PVT.txt` - PVT table for `forc.py` (columns P, Rs, Bo, mu_o, Z, Bg, mu_g), built by `python make_pvt.py` from the package's PVT correlations.
+- `make_pvt.py` - rebuilds `PVT.txt` from the fluid data in `RESDAT.txt`.
 - `FORC.txt` - output of `forc.py` for these inputs. Running it also writes `NP_GP_vs_P.png` and `RP_vs_P.png`.
 
 ## Aquifer script

@@ -5,7 +5,7 @@ Decision trees, Monte Carlo, value of information, payout and spacing economics.
 ## Files
 
 - `EMV.py` - decision tree with expected monetary value and exponential utility (certainty equivalent).
-- `emvlog.py` - Monte Carlo project NPV using lognormal inputs and exponential utility.
+- `emvlog.py` - Monte Carlo project NPV using lognormal inputs and exponential utility. P90 is the low case and P10 the high case, for the inputs and the results.
 - `BAYES.py` - Bayesian update after a test, value of the test (gross and net) and value of perfect information. Unit tests are in `tests/` (`python -m unittest discover tests`).
 - `DICE_CODE.py` - two-dice simulation compared with the exact probabilities, as a first Monte Carlo example.
 - `correlated.py` - correlated random variables from a Gaussian copula with lognormal and beta marginals.

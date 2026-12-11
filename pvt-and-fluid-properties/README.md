@@ -6,7 +6,7 @@ Oil and gas fluid properties, gas z-factor, equation-of-state comparison.
 
 - `OGPVT.py` - oil and gas PVT properties versus pressure (DAK z-factor, Bg, Bo, Rs, gas and oil viscosity, compressibility). Reads its inputs from `OGPVT.inp` and writes `OGPVT_output.csv` and `OGPVT_plots.png`.
 - `OGPVT.inp` - inputs for `OGPVT.py`; the default values are those of Table 12.1.
-- `z-factor.py` - gas z-factor using Sutton pseudocriticals, the Wichert-Aziz sour-gas correction and the DAK correlation. Asks for pressure and gas properties when run.
+- `z-factor.py` - gas z-factor from the Dranchuk-Abou-Kassem (DAK) correlation, with Sutton pseudocriticals for the hydrocarbons, Kay's rule for N2, CO2 and H2S, and the Wichert-Aziz sour-gas correction. Asks for pressure, temperature, gas gravity and composition when run; `python z-factor.py --check` prints benchmark values.
 - `HY.ipynb` - gas z-factor using Sutton pseudocriticals, the Wichert-Aziz sour-gas correction and the Hall-Yarborough correlation, as a Jupyter/Colab notebook. Run all cells; it writes `HYout.png` and `HYout.csv`.
 - `muz.dat` - table of pressure, z-factor and gas viscosity. Read by `isochronal-gas-well-test/isochron.py`.
 - `VDW.xlsx` - ideal-gas pressure compared with van der Waals pressure at different volumes.
