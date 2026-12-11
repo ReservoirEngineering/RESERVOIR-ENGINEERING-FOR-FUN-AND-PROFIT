@@ -81,6 +81,7 @@ Codes not in this table have no chapter reference in their source yet. Add a row
 - `TYPE_CURVE_EXAMPLE_DD.txt` - drawdown data for the type-curve-matching example.
 - `EI.txt` - Excel VBA functions for the exponential integral.
 - `Laplace_theorems.pdf` - properties of Laplace transforms, with notes on their use in well testing, Stehfest inversion and the line-source solution.
+- `PE281.pdf` - one-page link to Rosalind Archer's PE281 lecture notes, Applied Mathematics in Reservoir Engineering (Stanford University, 2000), published at https://web.stanford.edu/class/energy281/ArcherLectureNotes
 - `EXP-INT.xlsm` - exponential-integral and line-source solution spreadsheet (contains macros).
 - `type_curve_match.xlsx` - spreadsheet showing type-curve matching for the data in `TYPE_CURVE_EXAMPLE_DD.txt`.
 
