@@ -56,3 +56,16 @@ ENGINEERING_SCOPE.md                # Equations, assumptions, limits
 ## Relation to the original `MBE.py`
 
 This package replaces the book's original `MBE.py`, which remains in the GitHub history. The `oil_forward` example is the same reservoir case. Above the bubble point both give the same `Np` and `Gp`. Below it they differ, because the original used `Bg = 0.0282793 zT/p` (ft³/scf) alongside `Bo` in RB/STB, while this package uses `Bg = 0.00504 zT/p` (RB/scf). See `ENGINEERING_SCOPE.md`.
+
+## Material-balance forecast script
+
+Separate from the package, this folder also holds the forecast script used in the book:
+
+- `forc.py` - material-balance production forecast (Np, Gp and producing GOR versus pressure). Run it with `python forc.py`.
+- `RESDAT.txt` - reservoir and fluid inputs for `forc.py`, one name and value per line.
+- `PVT.txt` - PVT table for `forc.py` (columns P, Rs, Bo, mu_o, Z, Bg, mu_g).
+- `FORC.txt` - output of `forc.py` for these inputs. Running it also writes `NP_GP_vs_P.png` and `RP_vs_P.png`.
+
+## Aquifer script
+
+- `pot.py` - pot-aquifer water influx for a linear pressure decline. Inputs are at the top of the script.

@@ -27,6 +27,10 @@ Known issue: `pvt-and-fluid-properties/z-factor.py` gives z = 1.005 at 2000 psia
 
 All codes were run from their own folders on 1 Dec 2026 with Python 3.13, NumPy 2.5, SciPy 1.18 and Matplotlib 3.11. `farmout.py` opens a tkinter window, so its calculation was checked separately, and `HY.ipynb` was run cell by cell. The material-balance package was added and run on 11 Dec 2026 with the same versions.
 
+## December 2026, second batch
+
+Added the book codes that were missing from the repository, with their input files, in their topic folders, including the two new folders `waterflooding/` and `production-data-analysis/`. Each was run from its folder. Two one-line fixes were needed: `valko.py` was missing `import numpy as np`, and `bourdet-example.py` opened `TP1.TXT`, which fails on Linux because the file is `TP1.txt`. `forc.py` reproduces the `FORC.txt` supplied with it exactly. `econexample.py` needs `numpy-financial`, now in `requirements.txt`. Later in the same batch the remaining inputs (`mofp.dat`, `data/klink.dat`, `waterflood.in`) and the codes `trueisochronal.py`, `basicplots.py`, `blasingame.py` and `pot.py` were added, with the EAGLE data (`actual.csv`, `calculated.csv`), the new `introduction/` folder and the book's spreadsheets. All of these codes run. Two more one-line fixes: `klink.py` now skips the header row of `data/klink.dat`, and `trueisochronal.py` reads `muz.dat` from `../pvt-and-fluid-properties/` instead of keeping a second copy. Known issue, to be fixed: `trueisochronal.py` still uses the drawdown term `0.5 ln(tD) + 0.80907 + s` that was corrected in `isochron.py` to `0.5 (ln tD + 0.80907) + s`.
+
 ## How to run
 
 Python 3.10 or newer. Install the packages once with `pip install -r requirements.txt`, then run each code from inside its folder, as described in `README.md`.

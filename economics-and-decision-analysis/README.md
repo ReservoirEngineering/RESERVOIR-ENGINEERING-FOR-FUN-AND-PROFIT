@@ -16,6 +16,11 @@ Decision trees, Monte Carlo, value of information, payout and spacing economics.
 - `real_option_deferral.py` - binomial-tree value of the option to defer a development.
 - `payout.xlsx` - decline-curve payout economics: rate, revenue after taxes and royalty, costs, cumulative cash flow and payout.
 - `rate_accel.xlsx` - gas spacing and rate-acceleration economics, with cumulative gas for 40 to 640 acre spacing and monthly cash flow. Large file (about 19 MB).
+- `econexample.py` - single-well economics example: monthly cash flow, NPV, IRR and payout. Inputs are at the top of the script; writes three `economic_forecast_*.csv` files. Needs `numpy-financial`.
+- `12thman.xlsm` - facilities-optimization model for the 12th Man Field (contains macros).
+- `econexample.xlsx` - spreadsheet version of the single-well economics example.
+- `ECON.xlsm` - single-well economics in Excel, with cash flow, summary and input sheets.
+- `COMPARE-A-B-C-D.xlsx` - cash flows for Projects A to D, with NPV, IRR and payout compared.
 
 ## Where it is used in the book
 

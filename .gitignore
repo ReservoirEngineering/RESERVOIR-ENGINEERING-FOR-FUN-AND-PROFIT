@@ -36,3 +36,19 @@ venv/
 .DS_Store
 Thumbs.db
 ~$*.xlsx
+
+# Files written by the codes added in the second batch
+pvt-and-fluid-properties/Standing_rs_bo_vs_pressure.csv
+pvt-and-fluid-properties/mofp_hermite_fit.png
+pvt-and-fluid-properties/mofp_hermite_equations.txt
+pvt-and-fluid-properties/mofp_excel_formula.txt
+rock-properties/klinkenberg_plot_bw.png
+material-balance/NP_GP_vs_P.png
+material-balance/RP_vs_P.png
+well-testing/bourdet_plot.png
+waterflooding/waterflood.out
+waterflooding/0[1-9]_*.png
+economics-and-decision-analysis/economic_forecast_*.csv
+isochronal-gas-well-test/isochron_results.csv
+production-data-analysis/figs/
+production-data-analysis/blasingame_output/

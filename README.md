@@ -9,13 +9,16 @@ Several codes were replaced with improved versions in December 2026. `UPDATES.md
 
 | Folder | What is in it |
 |---|---|
+| [`introduction/`](introduction) | Historical illustrations used in the introduction |
 | [`pvt-and-fluid-properties/`](pvt-and-fluid-properties) | Oil and gas fluid properties, gas z-factor, equation-of-state comparison |
 | [`rock-properties/`](rock-properties) | Rock compressibility correlations and sphere-packing illustrations |
 | [`material-balance/`](material-balance) | Material balance: oil forecast, and oil or gas in place from production history |
 | [`well-testing/`](well-testing) | Pressure-transient solutions and test data |
 | [`isochronal-gas-well-test/`](isochronal-gas-well-test) | Isochronal gas well test analysis, with its input, output and plots |
 | [`streamlines/`](streamlines) | Streamline plots for an injector and producer pair |
+| [`waterflooding/`](waterflooding) | Buckley-Leverett waterflood and Dykstra-Parsons heterogeneity |
 | [`flow-fundamentals/`](flow-fundamentals) | Reference figures and notes on flow geometry, vector calculus and drainage shape |
+| [`production-data-analysis/`](production-data-analysis) | Decline-curve analysis of production data |
 | [`economics-and-decision-analysis/`](economics-and-decision-analysis) | Decision trees, Monte Carlo, value of information, payout and spacing economics |
 | [`utilities/`](utilities) | General helper code |
 
@@ -33,6 +36,10 @@ Several codes were replaced with improved versions in December 2026. `UPDATES.md
 
 Codes not in this table have no chapter reference in their source yet. Add a row as each one is tied to the manuscript.
 
+### introduction
+- `shipping-manifest-1764.png` - color copy of a 1764 bill of lading (shipping manifest) listing cargo in barrels (bbl).
+- `punchedcard.jpg` - computer punched cards. Photo by José Antonio González Nieto, cropped by Eyesinthefire, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), from [Wikimedia Commons](https://commons.wikimedia.org/wiki/Special:Redirect/page/188996531).
+
 ### pvt-and-fluid-properties
 - `OGPVT.py` - oil and gas PVT properties versus pressure (DAK z-factor, Bg, Bo, Rs, gas and oil viscosity, compressibility). Reads its inputs from `OGPVT.inp` and writes `OGPVT_output.csv` and `OGPVT_plots.png`.
 - `OGPVT.inp` - inputs for `OGPVT.py`; the default values are those of Table 12.1.
@@ -41,22 +48,49 @@ Codes not in this table have no chapter reference in their source yet. Add a row
 - `muz.dat` - table of pressure, z-factor and gas viscosity. Read by `isochronal-gas-well-test/isochron.py`.
 - `VDW.xlsx` - ideal-gas pressure compared with van der Waals pressure at different volumes.
 - `phase-envelope-single-component.pdf` - pressure-temperature phase diagram for a single component.
+- `bors.py` - solution gas-oil ratio (Rs) and oil formation volume factor (Bo) versus pressure from Standing's correlations, with the bubble point solved from Rsi. Inputs are at the top of the script; writes `Standing_rs_bo_vs_pressure.csv`.
+- `valko.py` - bubble-point pressure from the Valkó-McCain correlation. Inputs are in the last lines of the script.
+- `tpcppc.py` - pseudocritical temperature and pressure versus gas gravity, comparing correlations.
+- `hermite.py` - PCHIP (Hermite) interpolation of real-gas pseudopressure m(p). Reads `mofp.dat` and writes the fitted equations, an Excel formula and a plot.
+- `spline.txt` - Excel VBA function for spline interpolation.
+- `mofp.dat` - pressure (psia) and real-gas pseudopressure m(p), input for `hermite.py`.
+- `data/realgas.dat` - real-gas pressure, z-factor, viscosity, density and pseudopressure table, exported from the Example sheet of `REALGAS.xlsm`.
+- `spline-example.xlsm` - example of spline interpolation for p from p/z, using the macro in `spline.txt` (contains macros).
+- `REALGAS.xlsm` - real-gas pseudopressure calculations (contains macros).
+- `HALL-Y_EXCEL_MACROS.txt` - Excel VBA for the Hall-Yarborough z-factor (with Sutton pseudocriticals and the Wichert-Aziz correction) and gas Bg, with instructions for use in a worksheet.
 
 ### rock-properties
 - `newmanhall.py` - rock (pore volume) compressibility versus porosity using Newman's correlations for limestone and sandstone, plotted with Hall's curve.
 - `sphere-packing-*.png` - illustrations of packed spheres (three spheres from above and in a cylinder, stacked spheres, and a unit cell), used to explain porosity.
+- `klink.py` - Klinkenberg correction of gas permeability. Reads `data/klink.dat` and writes `klinkenberg_plot_bw.png`.
+- `data/klink.dat` - input for `klink.py`: 1/mean pressure (X) and measured gas permeability for three samples (A, B, C), with a header row.
+- `pore_example_3_spheres.xlsx` - porosity calculation for the three-sphere packing example.
 
 ### material-balance
 - A small Python package (replaces `MBE.py`) with three cases, each a JSON file in `examples/mbe/`: `oil_forward` (cumulative oil, gas and producing GOR versus pressure; the old `MBE.py` case), `oil_simple` (oil in place from F versus Eo history) and `gas_volumetric` (gas in place from p/z versus Gp). From this folder, run `pip install -e .` once, then for example `python -m reservoir_toolkit.cli mbe run --case examples/mbe/oil_forward.json --out outputs/oil_forward`. Each run writes `summary.json`, `calculations.csv` and `diagnostic.png`. `python -m unittest discover -s tests` runs 13 tests. Equations and assumptions are in `ENGINEERING_SCOPE.md`.
+- `forc.py` - material-balance production forecast (Np, Gp and producing GOR versus pressure). Reads `RESDAT.txt` (reservoir and fluid inputs) and `PVT.txt` (PVT table), and writes `FORC.txt` and two plots. Run it from this folder with `python forc.py`.
+- `RESDAT.txt`, `PVT.txt` - inputs for `forc.py`. `FORC.txt` is the output for these inputs.
+- `pot.py` - pot-aquifer water influx for a linear pressure decline. Inputs are at the top of the script.
 
 ### well-testing
 - `STEHFEST.py` - Stehfest numerical inversion of the Chapter 13 Laplace-space solutions: finite-radius or line-source well, skin, wellbore storage, infinite, closed or constant-pressure outer boundary, dual porosity and the Bourdet derivative. Writes `pd_vs_td_bounded.csv` and five figures, including Figs. 13.4 and 13.6. `python STEHFEST.py --validate` runs 21 checks against Chapter 13 results.
 - `ptadata1.txt` - pressure-transient test data (time, flowing pressure, pressure change and test phase).
+- `bourdet-example.py` - Bourdet pressure derivative of the data in `TP1.txt` (time, pressure); writes `TP1.CSV` (time, pressure, derivative) and a plot.
+- `TP1.txt` - input for `bourdet-example.py`. `TP1.CSV` is its output.
+- `DDBUdata.txt` - drawdown and buildup test data (time in hours, flowing pressure).
+- `TYPE_CURVE_EXAMPLE_DD.txt` - drawdown data for the type-curve-matching example.
+- `EI.txt` - Excel VBA functions for the exponential integral.
+- `Laplace_theorems.pdf` - properties of Laplace transforms, with notes on their use in well testing, Stehfest inversion and the line-source solution.
+- `PE281.pdf` - one-page link to Rosalind Archer's PE281 lecture notes, Applied Mathematics in Reservoir Engineering (Stanford University, 2000), published at https://web.stanford.edu/class/energy281/ArcherLectureNotes
+- `EXP-INT.xlsm` - exponential-integral and line-source solution spreadsheet (contains macros).
+- `type_curve_match.xlsx` - spreadsheet showing type-curve matching for the data in `TYPE_CURVE_EXAMPLE_DD.txt`.
 
 ### isochronal-gas-well-test
 - `isochron.py` - isochronal gas well test analysis. Run it with `python isochron.py --legacy isochron.dat --pvt ../pvt-and-fluid-properties/muz.dat` (or `--config` with a JSON file). Writes its results to `results/`.
 - `isochron.dat` - input: reservoir and test parameters.
 - `results/` - example output from `isochron.py`: `summary.json` (C, n, AOF and fit), `time_history.csv`, `stage_endpoints.csv`, and the plots `deliverability.png` (with the AOF) and `pressure_and_rate.png`.
+- `trueisochronal.py` - true isochronal gas well test: simulates the test and finds C, n and the AOF. Reads `trueisochron.dat` and `../pvt-and-fluid-properties/muz.dat`; writes `isochron_results.csv`.
+- `trueisochron.dat` - input for `trueisochronal.py`, one value per line: initial pressure, k, h, porosity, Sw, temperature (F), skin, re, rw, rates q1 to q5 and times t1, t2.
 
 ### streamlines
 - `stream.py` - streamlines and fluid movement between an injector and a producer, using image wells for no-flow boundaries, with optional animation. `python stream.py --book --no-show` runs the book case; with no options it opens a menu for custom cases. Writes `stream_generalized_output/`.
@@ -66,6 +100,24 @@ Codes not in this table have no chapter reference in their source yet. Add a row
 - `linear-1d-flow-block.png` - linear flow geometry: cross-section A, length L, rate q.
 - `vector-calculus-operators.pdf` - gradient, divergence, curl and Laplacian, and how they appear in Darcy's law.
 - `drainage-shape-factors.pdf` - table of shape factors C_A for common drainage areas and the flow-rate equation that uses them.
+
+### waterflooding
+- `waterflood.py` - Buckley-Leverett fractional flow, Welge tangent construction, breakthrough and oil recovery. Reads `waterflood.in` and writes `waterflood.out` and five plots.
+- `dykstra.py` - Dykstra-Parsons permeability-variation coefficient and plot. Reads `PERMS.txt`.
+- `PERMS.txt` - core permeabilities (md), one per line, input for `dykstra.py`.
+- `waterflood.in` - input for `waterflood.py`, one value per line in the order the script reads them.
+
+### production-data-analysis
+- `compare.py` - fits seven decline-curve models (exponential, harmonic, hyperbolic, power-law exponential, stretched exponential, Duong, logistic growth) to monthly production data. The data are in the script.
+- `dcahw.py` - decline-curve analysis workflow (hyperbolic and hybrid declines, producing life). The data are in the script.
+- `DCAHW.xlsx` - decline-curve-analysis homework and solution.
+- `basicplots.py` - plots of the EAGLE production data: rates, cumulatives and pressures versus time. Run `python basicplots.py --actual actual.csv --calculated calculated.csv`; writes figures to `figs/`.
+- `blasingame.py` - Blasingame rate-transient diagnostic plots. Run `python blasingame.py --actual actual.csv --calculated calculated.csv --p-res <initial reservoir pressure, psia>`; writes `blasingame_output/`.
+- `actual.csv` - EAGLE well daily production and pressure data (tab-separated, with a units row).
+- `calculated.csv` - EAGLE well rates, calculated sandface pressures and cumulatives (tab-separated, with a units row).
+- `dataset_1_well_3.xlsx` - the original SPE workbook (well data, deviation survey, production and calculated data) that `actual.csv` and `calculated.csv` were taken from.
+
+The EAGLE data are from the SPE Data Repository, which asks that they be referenced as: SPE Data Repository: Data Set: 1, Well Number: 3. From URL: https://www.spe.org/en/industry/berg/
 
 ### economics-and-decision-analysis
 - `EMV.py` - decision tree with expected monetary value and exponential utility (certainty equivalent).
@@ -80,6 +132,11 @@ Codes not in this table have no chapter reference in their source yet. Add a row
 - `real_option_deferral.py` - binomial-tree value of the option to defer a development.
 - `payout.xlsx` - decline-curve payout economics: rate, revenue after taxes and royalty, costs, cumulative cash flow and payout.
 - `rate_accel.xlsx` - gas spacing and rate-acceleration economics, with cumulative gas for 40 to 640 acre spacing and monthly cash flow. Large file (about 19 MB).
+- `econexample.py` - single-well economics example: monthly cash flow, NPV, IRR and payout. Inputs are at the top of the script; writes three `economic_forecast_*.csv` files. Needs `numpy-financial`.
+- `12thman.xlsm` - facilities-optimization model for the 12th Man Field (contains macros).
+- `econexample.xlsx` - spreadsheet version of the single-well economics example.
+- `ECON.xlsm` - single-well economics in Excel, with cash flow, summary and input sheets.
+- `COMPARE-A-B-C-D.xlsx` - cash flows for Projects A to D, with NPV, IRR and payout compared.
 
 ### utilities
 - `weights.py` - mean-variance portfolio weights from expected values, standard deviations and a correlation matrix, for several risk-aversion levels.

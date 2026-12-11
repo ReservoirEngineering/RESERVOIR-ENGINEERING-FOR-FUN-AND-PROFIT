@@ -1,0 +1,95 @@
+Option Explicit
+
+Const EULER_GAMMA As Double = 0.5772156649015329
+
+'========== EI_EXACT ==========
+Public Function EI_EXACT(x As Double) As Double
+    If x <= 0 Then
+        EI_EXACT = CVErr(xlErrValue)
+        Exit Function
+    End If
+    
+    Dim result As Double
+    Dim term As Double
+    Dim n As Integer
+    Dim factorial As Double
+    Dim x_power As Double
+    
+    result = EULER_GAMMA + Log(x)
+    factorial = 1
+    x_power = x
+    
+    For n = 1 To 200
+        factorial = factorial * n
+        term = x_power / (n * factorial)
+        result = result + term
+        x_power = x_power * x
+        If Abs(term) < 1E-14 Then Exit For
+    Next n
+    
+    EI_EXACT = result
+End Function
+
+'========== EI_APPROX ==========
+Public Function EI_APPROX(x As Double) As Double
+    If x <= 0 Then
+        EI_APPROX = CVErr(xlErrValue)
+        Exit Function
+    End If
+    EI_APPROX = Log(x) + EULER_GAMMA
+End Function
+
+'========== E1 ==========
+Public Function E1(x As Double) As Double
+    If x <= 0 Then
+        E1 = CVErr(xlErrValue)
+        Exit Function
+    End If
+    
+    Dim result As Double
+    Dim term As Double
+    Dim n As Integer
+    Dim factorial As Double
+    Dim x_power As Double
+    
+    result = -EULER_GAMMA - Log(x)
+    factorial = 1
+    x_power = -x
+    
+    For n = 1 To 200
+        factorial = factorial * n
+        term = x_power / (n * factorial)
+        result = result + term
+        x_power = x_power * (-x)
+        If Abs(term) < 1E-14 Then Exit For
+    Next n
+    
+    E1 = result
+End Function
+
+'========== DRAWDOWN_WBS ==========
+Public Function DRAWDOWN_WBS(tD As Double, CD As Double, S As Double) As Double
+    If tD <= 0 Then
+        DRAWDOWN_WBS = CVErr(xlErrValue)
+        Exit Function
+    End If
+    DRAWDOWN_WBS = E1(1 / (4 * tD)) + S
+End Function
+
+'========== IARF ==========
+Public Function IARF(tD As Double, S As Double) As Double
+    If tD <= 0 Then
+        IARF = CVErr(xlErrValue)
+        Exit Function
+    End If
+    IARF = 0.5 * (Log(tD) + 0.80907 + 2 * S)
+End Function
+
+'========== EI_NEG ==========
+Public Function EI_NEG(x As Double) As Double
+    If x <= 0 Then
+        EI_NEG = CVErr(xlErrValue)
+        Exit Function
+    End If
+    EI_NEG = -E1(x)
+End Function
