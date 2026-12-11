@@ -59,6 +59,21 @@ def build_pseudopressure(pvt,z,mu):
 
 
 # =============================================================================
+# COMPRESSIBILITY
+# =============================================================================
+
+def total_compressibility(params,z):
+    """c_t = S_g*c_g at the initial pressure, with c_g = 1/p - (1/z)(dz/dp) from the z table.
+
+    Water and formation compressibility are neglected, as in isochron.py's default.
+    """
+    p=params['p_i']; h=1.0
+    dzdp=(z(p+h)-z(p-h))/(2*h)
+    cg=1.0/p-dzdp/z(p)
+    return params['S_g']*cg
+
+
+# =============================================================================
 # SUPERPOSITION
 # =============================================================================
 
@@ -77,7 +92,7 @@ def delta_m(t,rate_changes,params,mu,ct):
         dt=t-tj
         if dt>1e-6:
             tD=conv*dt
-            F=0.5*np.log(tD)+0.80907+skin
+            F=0.5*(np.log(tD)+0.80907)+skin   # Eq.: pD = 0.5*(ln tD + 0.80907) + s
             dm+=dq*F
 
     return coeff*dm
@@ -101,7 +116,7 @@ def build_schedule(params,m_of_p,p_of_m,z,mu):
     m_i=m_of_p(p_i)
 
     mu0=mu(p_i)
-    ct=1e-5*params['S_g']
+    ct=total_compressibility(params,z)
 
     t1=params['t1']
     rates=[params['q1'],params['q2'],
@@ -165,7 +180,7 @@ def run_simulation(params,pvt):
     p_i=params['p_i']
     m_i=m_of_p(p_i)
     mu0=mu(p_i)
-    ct=1e-5*params['S_g']
+    ct=total_compressibility(params,z)
 
     for i,time in enumerate(t):
         dm=delta_m(time,rate_changes,params,mu0,ct)

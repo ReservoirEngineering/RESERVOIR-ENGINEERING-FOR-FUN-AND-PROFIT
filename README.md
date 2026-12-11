@@ -43,7 +43,7 @@ Codes not in this table have no chapter reference in their source yet. Add a row
 ### pvt-and-fluid-properties
 - `OGPVT.py` - oil and gas PVT properties versus pressure (DAK z-factor, Bg, Bo, Rs, gas and oil viscosity, compressibility). Reads its inputs from `OGPVT.inp` and writes `OGPVT_output.csv` and `OGPVT_plots.png`.
 - `OGPVT.inp` - inputs for `OGPVT.py`; the default values are those of Table 12.1.
-- `z-factor.py` - gas z-factor using Sutton pseudocriticals, the Wichert-Aziz sour-gas correction and the DAK correlation. Asks for pressure and gas properties when run.
+- `z-factor.py` - gas z-factor from the Dranchuk-Abou-Kassem (DAK) correlation, with Sutton pseudocriticals for the hydrocarbons, Kay's rule for N2, CO2 and H2S, and the Wichert-Aziz sour-gas correction. Asks for pressure, temperature, gas gravity and composition when run; `python z-factor.py --check` prints benchmark values.
 - `HY.ipynb` - gas z-factor using Sutton pseudocriticals, the Wichert-Aziz sour-gas correction and the Hall-Yarborough correlation, as a Jupyter/Colab notebook. Run all cells; it writes `HYout.png` and `HYout.csv`.
 - `muz.dat` - table of pressure, z-factor and gas viscosity. Read by `isochronal-gas-well-test/isochron.py`.
 - `VDW.xlsx` - ideal-gas pressure compared with van der Waals pressure at different volumes.
@@ -70,6 +70,7 @@ Codes not in this table have no chapter reference in their source yet. Add a row
 - A small Python package (replaces `MBE.py`) with three cases, each a JSON file in `examples/mbe/`: `oil_forward` (cumulative oil, gas and producing GOR versus pressure; the old `MBE.py` case), `oil_simple` (oil in place from F versus Eo history) and `gas_volumetric` (gas in place from p/z versus Gp). From this folder, run `pip install -e .` once, then for example `python -m reservoir_toolkit.cli mbe run --case examples/mbe/oil_forward.json --out outputs/oil_forward`. Each run writes `summary.json`, `calculations.csv` and `diagnostic.png`. `python -m unittest discover -s tests` runs 13 tests. Equations and assumptions are in `ENGINEERING_SCOPE.md`.
 - `forc.py` - material-balance production forecast (Np, Gp and producing GOR versus pressure). Reads `RESDAT.txt` (reservoir and fluid inputs) and `PVT.txt` (PVT table), and writes `FORC.txt` and two plots. Run it from this folder with `python forc.py`.
 - `RESDAT.txt`, `PVT.txt` - inputs for `forc.py`. `FORC.txt` is the output for these inputs.
+- `make_pvt.py` - rebuilds `PVT.txt` from `RESDAT.txt` with the material-balance package's PVT correlations (`python make_pvt.py`).
 - `pot.py` - pot-aquifer water influx for a linear pressure decline. Inputs are at the top of the script.
 
 ### well-testing
@@ -121,7 +122,7 @@ The EAGLE data are from the SPE Data Repository, which asks that they be referen
 
 ### economics-and-decision-analysis
 - `EMV.py` - decision tree with expected monetary value and exponential utility (certainty equivalent).
-- `emvlog.py` - Monte Carlo project NPV using lognormal inputs and exponential utility.
+- `emvlog.py` - Monte Carlo project NPV using lognormal inputs and exponential utility. P90 is the low case and P10 the high case, for the inputs and the results.
 - `BAYES.py` - Bayesian update after a test, value of the test (gross and net) and value of perfect information. Unit tests are in `tests/` (`python -m unittest discover tests`).
 - `DICE_CODE.py` - two-dice simulation compared with the exact probabilities, as a first Monte Carlo example.
 - `correlated.py` - correlated random variables from a Gaussian copula with lognormal and beta marginals.
@@ -139,7 +140,7 @@ The EAGLE data are from the SPE Data Repository, which asks that they be referen
 - `COMPARE-A-B-C-D.xlsx` - cash flows for Projects A to D, with NPV, IRR and payout compared.
 
 ### utilities
-- `weights.py` - mean-variance portfolio weights from expected values, standard deviations and a correlation matrix, for several risk-aversion levels.
+- `weights.py` - mean-variance portfolio weights from expected values, standard deviations and a correlation matrix, for several risk-aversion levels. The weights sum to 1 and are not negative.
 
 ## Old file names
 

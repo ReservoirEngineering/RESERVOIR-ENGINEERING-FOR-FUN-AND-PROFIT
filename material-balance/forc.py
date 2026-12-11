@@ -81,30 +81,24 @@ def interp_fn(x, y):
 # ----------------------------
 # Relperm (Corey two-phase o-g)
 # ----------------------------
-def build_relperm_corey(Swi, Sgc, n_og, n_g, kro_end=1.0, krg_end=0.8):
+def build_relperm_corey(Swi, Sgc, n_og, n_g, kro_end=1.0, krg_end=0.8, Sorg=0.0):
     """
-    Two-phase oil-gas Corey correlations with immobile water.
-    Normalization uses hydrocarbon pore space: 1 - Swi.
-    Sg_eff = (Sg - Sgc) / (1 - Swi - Sgc)
-    kro(Sg) = kro_end * (1 - Sg_eff)^{n_og}, for Sg >= Sgc; at Sg<Sgc use kro at Sgc.
-    krg(Sg) = 0 for Sg < Sgc; else krg_end * (Sg_eff)^{n_g}.
+    Two-phase oil-gas Corey relative permeabilities with immobile water.
+    The mobile interval is 1 - Swi - Sorg - Sgc:
+      Sg_eff = (Sg - Sgc) / (1 - Swi - Sorg - Sgc)
+      So_eff = (1 - Swi - Sg - Sorg) / (1 - Swi - Sorg - Sgc)
+      kro = kro_end * So_eff^n_og,   krg = krg_end * Sg_eff^n_g   (both clipped to [0, 1])
     """
-    eps = 1e-12
-    denom = max(1.0 - Swi - Sgc, eps)
-    
-    def Sg_eff(Sg):
-        return np.clip((Sg - Sgc) / denom, 0.0, 1.0)
-    
+    denom = max(1.0 - Swi - Sorg - Sgc, 1e-12)
+
     def kro(Sg):
-        Se = Sg_eff(Sg)
-        # enforce kro plateau at Sg < Sgc by evaluating at Sgc
-        kro_sgc = kro_end * (1.0 - 0.0) ** n_og
-        return np.where(Sg < Sgc, kro_sgc, kro_end * (1.0 - Se) ** n_og)
-    
+        So_eff = np.clip((1.0 - Swi - Sg - Sorg) / denom, 0.0, 1.0)
+        return kro_end * So_eff ** n_og
+
     def krg(Sg):
-        Se = Sg_eff(Sg)
-        return np.where(Sg < Sgc, 0.0, krg_end * (Se ** n_g))
-    
+        Sg_eff = np.clip((Sg - Sgc) / denom, 0.0, 1.0)
+        return krg_end * Sg_eff ** n_g
+
     return kro, krg
 
 # ----------------------------
@@ -154,6 +148,7 @@ def forecast(resdat, pvt_df, alpha=0.6, tol=1e-7, itmax=200):
     
     # Relperm params
     Sgc = float(resdat.get('Sgc', 0.05))
+    Sorg = float(resdat.get('Sorg', 0.0))
     n_og = float(resdat.get('n_og', 2.0))
     n_g = float(resdat.get('n_g', 2.0))
     # Endpoints: oil endpoint (kro_end) default 1.0 if not provided
@@ -184,7 +179,7 @@ def forecast(resdat, pvt_df, alpha=0.6, tol=1e-7, itmax=200):
     Hp = N * Boi  # RB
     
     # Relperms
-    kro_fn, krg_fn = build_relperm_corey(Swi=Swi, Sgc=Sgc, n_og=n_og, n_g=n_g, kro_end=kro_end, krg_end=krg_end)
+    kro_fn, krg_fn = build_relperm_corey(Swi=Swi, Sgc=Sgc, n_og=n_og, n_g=n_g, kro_end=kro_end, krg_end=krg_end, Sorg=Sorg)
     
     # Pressure grid
     Pgrid = build_pressure_grid(pvt_df['P'], Pi, Pb, Pab)
@@ -193,6 +188,7 @@ def forecast(resdat, pvt_df, alpha=0.6, tol=1e-7, itmax=200):
     Np_prev = 0.0
     Gp_prev = 0.0
     Rp_prev = Rsi
+    R_prev = Rsi      # instantaneous producing GOR at the previous pressure
     first = True
     
     for k, p in enumerate(Pgrid):
@@ -206,52 +202,44 @@ def forecast(resdat, pvt_df, alpha=0.6, tol=1e-7, itmax=200):
         if Pi >= Pb and p >= Pb - 1e-9:
             # Constant GOR (Rp = Rsi), Sg = 0
             Rp = Rsi
-            # Material balance above bubblepoint: Np = N (Boi - Bo) / Bo
-            Np = (N * (Boi - Bo)) / max(Bo, 1e-12)
+            # Material balance above bubblepoint (no free gas, rock and water
+            # expansion neglected): Np*Bo = N*(Bo - Boi)
+            Np = (N * (Bo - Boi)) / max(Bo, 1e-12)
             Gp = Rp * Np
             Sg_avg = 0.0
         else:
-            # Below bubblepoint: iterate on Rp using fractional-flow closure
-            # MBE: Np = [N Eo] / [Bo + (Rp - Rs) Bg], with Eo = (Boi - Bo) + (Rs - Rsi) Bg
-            Eo = (Boi - Bo) + (Rs - Rsi) * Bg
-            Rp_it = Rp_prev if not first else max(Rs, Rp_prev)
-            
+            # Below the bubble point: Tarner-type step from the previous pressure.
+            # Gas produced in the step is the average instantaneous GOR times the oil
+            # produced in the step:  Gp = Gp_prev + 0.5*(R_prev + R)*(Np - Np_prev).
+            # MBE (no gas cap, no influx):  Np*(Bo - Rs*Bg) + Gp*Bg = N*Eo,
+            #   Eo = (Bo - Boi) + (Rsi - Rs)*Bg.
+            # The instantaneous GOR R = Rs + (krg/kro)(muo/mug)(Bo/Bg) depends on Sg,
+            # and Sg on Np, so R is found by relaxed iteration.
+            Eo = (Bo - Boi) + (Rsi - Rs) * Bg
+
+            def step(R_end):
+                R_avg = 0.5 * (R_prev + R_end)
+                dNp = (N * Eo - Np_prev * (Bo - Rs * Bg) - Gp_prev * Bg) / ((Bo - Rs * Bg) + R_avg * Bg)
+                Np_s = Np_prev + max(dNp, 0.0)
+                Gp_s = Gp_prev + R_avg * (Np_s - Np_prev)
+                So = (1.0 - Swi) * (1.0 - Np_s / N) * Bo / Boi
+                Sg_s = float(np.clip(1.0 - Swi - So, 0.0, 1.0 - Swi))
+                kro = float(kro_fn(Sg_s))
+                krg = float(krg_fn(Sg_s))
+                R_inst = Rs + (krg / max(kro, 1e-12)) * (muo / max(mug, 1e-12)) * (Bo / max(Bg, 1e-12))
+                return Np_s, Gp_s, Sg_s, R_inst
+
+            R_it = max(Rs, R_prev)
             for it in range(itmax):
-                denom = Bo + (Rp_it - Rs) * Bg
-                denom = max(denom, 1e-14)
-                Np_it = (N * Eo) / denom
-                
-                # Free gas in place (scf) from balance
-                Gf_it = N * (Rsi - Rs) - (Rp_it - Rs) * Np_it
-                
-                # Average Sg
-                Sg_avg = float(np.clip((Gf_it * Bg) / max(Hp, 1e-12), 0.0, 1.0 - Swi))
-                
-                # Fractional-flow Rp
-                if Sg_avg < Sgc:
-                    Rp_ff = Rs
-                else:
-                    kro = max(float(kro_fn(Sg_avg)), 1e-12)
-                    krg = max(float(krg_fn(Sg_avg)), 0.0)
-                    Rp_ff = Rs + (krg / kro) * (muo / max(mug, 1e-12)) * (Bo / max(Bg, 1e-12))
-                
-                # Relax / converge
-                Rp_new = alpha * Rp_ff + (1.0 - alpha) * Rp_it
-                if abs(Rp_new - Rp_it) <= tol * max(1.0, Rp_new):
-                    Rp_it = Rp_new
+                Np, Gp, Sg_avg, R_new = step(R_it)
+                R_new = alpha * R_new + (1.0 - alpha) * R_it
+                if abs(R_new - R_it) <= tol * max(1.0, R_new):
+                    R_it = R_new
                     break
-                Rp_it = Rp_new
-            
-            Rp = max(Rp_it, Rs)  # Rp cannot be less than Rs
-            denom = Bo + (Rp - Rs) * Bg
-            denom = max(denom, 1e-14)
-            Np = (N * Eo) / denom
-            Gp = Rp * Np
-            
-            # Recompute Sg_avg for report
-            Gf = N * (Rsi - Rs) - (Rp - Rs) * Np
-            Sg_avg = float(np.clip((Gf * Bg) / max(Hp, 1e-12), 0.0, 1.0 - Swi))
-        
+                R_it = R_new
+            Np, Gp, Sg_avg, _ = step(R_it)
+            Rp = R_it          # instantaneous producing GOR at this pressure
+
         # Guards for monotonicity
         Np = max(Np, Np_prev)
         Gp = max(Gp, Gp_prev)
@@ -279,6 +267,7 @@ def forecast(resdat, pvt_df, alpha=0.6, tol=1e-7, itmax=200):
         
         # Update prevs
         Np_prev, Gp_prev, Rp_prev = Np, Gp, Rp
+        R_prev = Rp
         first = False
     
     result_df = pd.DataFrame(rows)
@@ -416,4 +405,4 @@ if __name__ == '__main__':
         print(f"Error: {e}", file=sys.stderr)
         import traceback
         traceback.print_exc()
-        sys.exit(1)
+        sys.exit(1)

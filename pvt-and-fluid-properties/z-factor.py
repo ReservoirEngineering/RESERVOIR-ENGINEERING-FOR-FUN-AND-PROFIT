@@ -22,23 +22,46 @@ def sutton_pseudocriticals(gamma_g: float) -> Tuple[float, float]:
 def wichert_aziz_correction(Tpc_R: float, Ppc_psia: float,
                             yH2S: float, yCO2: float) -> Tuple[float, float, float]:
     """
-    Wichert–Aziz correction for sour gas.
+    Wichert-Aziz (1972) correction of pseudocriticals for H2S and CO2.
     Inputs:
-      Tpc_R, Ppc_psia: Sutton pseudocriticals (sweet).
+      Tpc_R, Ppc_psia: pseudocriticals of the whole gas before correction.
       yH2S, yCO2: mole fractions.
     Returns:
       (Tpc_corr_R, Ppc_corr_psia, epsilon_R)
-    Notes:
-      epsilon [Rankine] = 120*(yH2S+yCO2)^0.9 - 15*sqrt(yH2S)
+    Equations:
+      A = yH2S + yCO2,  B = yH2S
+      epsilon [R] = 120*(A^0.9 - A^1.6) + 15*(B^0.5 - B^4)
       Tpc' = Tpc - epsilon
-      Ppc' = Ppc * Tpc' / (Tpc + yH2S*(1 - yH2S)*epsilon)
-      This pressure correction form is a common implementation of Wichert–Aziz.
+      Ppc' = Ppc * Tpc' / (Tpc + B*(1 - B)*epsilon)
     """
-    eps = 120.0 * (yH2S + yCO2)**0.9 - 15.0 * math.sqrt(max(yH2S, 0.0))
+    A = yH2S + yCO2
+    B = yH2S
+    eps = 120.0 * (A**0.9 - A**1.6) + 15.0 * (B**0.5 - B**4)
     Tpcp = Tpc_R - eps
-    denom = Tpc_R + yH2S * (1.0 - yH2S) * eps
-    Ppcp = Ppc_psia * (Tpcp / denom) if denom > 0 else Ppc_psia * (Tpcp / Tpc_R)
+    Ppcp = Ppc_psia * Tpcp / (Tpc_R + B * (1.0 - B) * eps)
     return Tpcp, Ppcp, eps
+
+def mixture_pseudocriticals(gamma_g: float, yH2S: float, yCO2: float,
+                            yN2: float) -> Tuple[float, float]:
+    """
+    Pseudocriticals of a gas that contains N2, CO2 and H2S.
+    The hydrocarbon part gets Sutton (1985) pseudocriticals from its own gravity,
+    and the non-hydrocarbons are mixed in with Kay's rule using their true
+    critical properties (Tc in R, Pc in psia):
+        N2: 227.3, 493.0   CO2: 547.6, 1071.0   H2S: 672.4, 1306.0
+    For a sweet gas with no N2 this is the same as Sutton applied to gamma_g.
+    """
+    y_hc = 1.0 - yH2S - yCO2 - yN2
+    if y_hc <= 0:
+        raise ValueError("H2S + CO2 + N2 must be less than 1.")
+    # gas gravities of the pure non-hydrocarbons: N2 0.967, CO2 1.52, H2S 1.18
+    gamma_hc = (gamma_g - 0.967 * yN2 - 1.52 * yCO2 - 1.18 * yH2S) / y_hc
+    if gamma_hc <= 0.55:
+        raise ValueError(f"Hydrocarbon gas gravity is {gamma_hc:.3f}; check the gravity and composition.")
+    Tpc_hc, Ppc_hc = sutton_pseudocriticals(gamma_hc)
+    Tpc = y_hc * Tpc_hc + 227.3 * yN2 + 547.6 * yCO2 + 672.4 * yH2S
+    Ppc = y_hc * Ppc_hc + 493.0 * yN2 + 1071.0 * yCO2 + 1306.0 * yH2S
+    return Tpc, Ppc
 
 def F_to_R(TF: float) -> float:
     return TF + 459.67
@@ -63,69 +86,59 @@ class DAKCoeffs:
 
 def Z_DAK(Tpr: float, Ppr: float, coeffs: DAKCoeffs = DAKCoeffs()) -> float:
     """
-    Compute Z using Dranchuk–Abou-Kassem correlation by solving for reduced density rho_r.
-    Equation form (common implementation):
-      Ppr = rho*Tpr
-            + (A1 + A2/Tpr + A3/Tpr^3 + A4/Tpr^4 + A5/Tpr^5)*rho^2
-            + (A6 + A7/Tpr + A8/Tpr^2)*rho^3
-            + A9*(1 + A10*rho^2)*rho^2 * exp(-A11*rho^2)
-      Then Z = Ppr / (rho * Tpr)
-    Robust 1D root solve with safeguarded Newton + bisection on rho in [lo, hi].
+    Gas z-factor from Dranchuk and Abou-Kassem (1975).
+    With the reduced density rho_r = 0.27*Ppr/(z*Tpr):
+      z = 1 + (A1 + A2/Tpr + A3/Tpr^3 + A4/Tpr^4 + A5/Tpr^5)*rho_r
+            + (A6 + A7/Tpr + A8/Tpr^2)*rho_r^2
+            - A9*(A7/Tpr + A8/Tpr^2)*rho_r^5
+            + A10*(1 + A11*rho_r^2)*(rho_r^2/Tpr^3)*exp(-A11*rho_r^2)
+    Solved for rho_r by Newton's method with bisection as a safeguard.
+    Valid for roughly 0.2 <= Ppr < 30 and 1.0 < Tpr <= 3.0.
     """
     if Tpr <= 0 or Ppr < 0:
         return float('nan')
+    if Ppr == 0:
+        return 1.0
 
     A1, A2, A3, A4, A5, A6, A7, A8, A9, A10, A11 = (
         coeffs.a1, coeffs.a2, coeffs.a3, coeffs.a4, coeffs.a5,
         coeffs.a6, coeffs.a7, coeffs.a8, coeffs.a9, coeffs.a10, coeffs.a11
     )
+    c1 = A1 + A2/Tpr + A3/Tpr**3 + A4/Tpr**4 + A5/Tpr**5
+    c2 = A6 + A7/Tpr + A8/Tpr**2
+    c3 = A9 * (A7/Tpr + A8/Tpr**2)
+
+    def z_of_rho(rho: float) -> float:
+        return (1.0 + c1*rho + c2*rho**2 - c3*rho**5
+                + A10*(1.0 + A11*rho**2)*(rho**2/Tpr**3)*math.exp(-A11*rho**2))
 
     def f(rho: float) -> float:
-        term2 = (A1 + A2/Tpr + A3/Tpr**3 + A4/Tpr**4 + A5/Tpr**5) * rho**2
-        term3 = (A6 + A7/Tpr + A8/Tpr**2) * rho**3
-        term4 = A9 * (1.0 + A10 * rho**2) * rho**2 * math.exp(-A11 * rho**2)
-        return rho * Tpr + term2 + term3 + term4 - Ppr
+        # zero when z from DAK equals z from the definition of rho_r
+        return z_of_rho(rho) * rho * Tpr - 0.27 * Ppr
 
-    # Bracket rho_r
-    lo, hi = 1e-12, 10.0
-    flo, fhi = f(lo), f(hi)
-    # If not bracketed, expand hi a bit
-    tries = 0
-    while flo * fhi > 0 and tries < 10:
+    # bracket: f(0) < 0; increase hi until f(hi) > 0
+    lo, hi = 0.0, 0.27 * Ppr / Tpr      # ideal-gas density as the first guess
+    while f(hi) <= 0:
         hi *= 2.0
-        fhi = f(hi)
-        tries += 1
-    if flo * fhi > 0:
-        # Fall back: ideal-gas Z
-        return 1.0
-
-    # Safeguarded Newton–bisection
-    rho = 0.5 * (lo + hi)
-    for _ in range(80):
+        if hi > 50:
+            return float('nan')
+    rho = 0.27 * Ppr / Tpr
+    for _ in range(100):
         fr = f(rho)
-        if abs(fr) < 1e-10:
-            break
-        # Numerical derivative
-        h = max(1e-6, 1e-3 * rho)
-        dfr = (f(rho + h) - f(rho - h)) / (2*h)
-        # Newton step
-        if dfr != 0:
-            rho_new = rho - fr / dfr
-        else:
-            rho_new = rho
-        # Keep within bracket; otherwise bisect
-        if not (lo < rho_new < hi):
-            rho_new = 0.5 * (lo + hi)
-        # Update bracket
         if fr > 0:
             hi = rho
         else:
             lo = rho
+        h = 1e-7 * max(rho, 1e-3)
+        dfr = (f(rho + h) - f(rho - h)) / (2 * h)
+        rho_new = rho - fr / dfr if dfr != 0 else 0.5 * (lo + hi)
+        if not (lo < rho_new < hi):
+            rho_new = 0.5 * (lo + hi)
+        if abs(rho_new - rho) < 1e-12 * max(rho, 1.0):
+            rho = rho_new
+            break
         rho = rho_new
-
-    if rho <= 0:
-        return 1.0
-    return Ppr / (rho * Tpr)
+    return 0.27 * Ppr / (rho * Tpr)
 
 # --------------------------
 # Main interactive routine
@@ -155,8 +168,12 @@ def main():
         print("Sum of H2S+CO2+N2 cannot exceed 1.0.")
         return
 
-    # Pseudocriticals (sweet) from Sutton
-    Tpc_R, Ppc_psia = sutton_pseudocriticals(gg)
+    # Pseudocriticals of the whole gas: Sutton for the hydrocarbons, Kay's rule for N2, CO2, H2S
+    try:
+        Tpc_R, Ppc_psia = mixture_pseudocriticals(gg, yH2S, yCO2, yN2)
+    except ValueError as e:
+        print(e)
+        return
 
     # Wichert–Aziz correction for sour gas
     Tpc_corr_R, Ppc_corr_psia, eps_R = wichert_aziz_correction(Tpc_R, Ppc_psia, yH2S, yCO2)
@@ -173,11 +190,24 @@ def main():
     print("\n--- Results ---")
     print(f"Inputs: P = {P_psia:.3f} psia, T = {T_F:.3f} F ({TR:.3f} R), gg = {gg:.5f}, "
           f"yH2S={yH2S:.5f}, yCO2={yCO2:.5f}, yN2={yN2:.5f}")
-    print(f"Pseudocriticals (Sutton sweet):    Tpc = {Tpc_R:.3f} R,  Ppc = {Ppc_psia:.3f} psia")
+    print(f"Pseudocriticals (before W-A):      Tpc = {Tpc_R:.3f} R,  Ppc = {Ppc_psia:.3f} psia")
     print(f"Wichert–Aziz epsilon:              eps = {eps_R:.3f} R")
     print(f"Pseudocriticals (sour corrected):  Tpc' = {Tpc_corr_R:.3f} R,  Ppc' = {Ppc_corr_psia:.3f} psia")
     print(f"Pseudoreduced properties:          Tpr = {Tpr:.6f},  Ppr = {Ppr:.6f}")
     print(f"Z-factor (DAK):                    Z   = {Z:.6f}")
 
+def check():
+    """Benchmarks: python z-factor.py --check"""
+    Tpc, Ppc = mixture_pseudocriticals(0.65, 0.0, 0.0, 0.0)
+    z = Z_DAK(F_to_R(200.0) / Tpc, 2000.0 / Ppc)
+    print(f"Sweet gas, gg 0.65, 2000 psia, 200 F: z = {z:.4f} (expected about 0.897)")
+    # Wichert-Aziz paper example: 20% H2S, 10% CO2 gives epsilon of about 29.8 R
+    _, _, eps = wichert_aziz_correction(400.0, 670.0, 0.20, 0.10)
+    print(f"Wichert-Aziz epsilon for yH2S 0.20, yCO2 0.10: {eps:.1f} R (expected about 29.8)")
+
 if __name__ == "__main__":
-    main()
+    import sys
+    if "--check" in sys.argv:
+        check()
+    else:
+        main()

@@ -104,16 +104,19 @@ def compute_material_balance_time(df, rate_col, use_cum=False, cum_col=None):
         t_mb = cum / q_clean
     return t_mb
 
-def pseudo_pressure_approx(p, mu_over_z=1.0):
+def pseudo_pressure_approx(p, mu_z=1.0):
     """
-    Approximate pseudo-pressure: m(p) ~ (mu/Z) * p^2
-    This is a practical scaling. For rigorous gas, replace with the integral of 2μ/Z(p) dp.
+    Approximate real-gas pseudopressure for constant mu*z:
+        m(p) = 2 * integral of p/(mu z) dp  ~=  p^2 / (mu z)
+    mu_z is the average product of gas viscosity (cp) and z-factor.
+    For a rigorous gas analysis, use the full integral (for example from
+    ../pvt-and-fluid-properties/REALGAS.xlsm).
     """
-    return mu_over_z * (p ** 2)
+    return p ** 2 / mu_z
 
 def compute_normalization(df, rate_col, pwf_col, p_res,
                           phase='liquid',
-                          gas_mu_over_z=1.0,
+                          gas_mu_z=1.0,
                           use_pseudo_pressure_for_gas=True):
     """
     Builds normalized rate q/Δp (liquid) or q/Δm (gas) for Blasingame.
@@ -126,8 +129,8 @@ def compute_normalization(df, rate_col, pwf_col, p_res,
         qn = q / dP
     elif phase == 'gas':
         if use_pseudo_pressure_for_gas:
-            m_pwf = pseudo_pressure_approx(pwf, mu_over_z=gas_mu_over_z)
-            m_pres = pseudo_pressure_approx(p_res, mu_over_z=gas_mu_over_z)
+            m_pwf = pseudo_pressure_approx(pwf, mu_z=gas_mu_z)
+            m_pres = pseudo_pressure_approx(p_res, mu_z=gas_mu_z)
             dM = m_pres - m_pwf
             dM = np.where(dM > 0, dM, np.nan)
             qn = q / dM
@@ -156,7 +159,7 @@ def log_derivative(x, y):
     return x, dly_dlx
 
 def build_blasingame(df, rate_col, pwf_col, p_res, phase='liquid',
-                     gas_mu_over_z=1.0, pseudo=True,
+                     gas_mu_z=1.0, pseudo=True,
                      use_cum=False, cum_col=None):
     """
     Computes t_mb, normalized rate, and Blasingame F1/F2/F3 functions + derivative.
@@ -166,7 +169,7 @@ def build_blasingame(df, rate_col, pwf_col, p_res, phase='liquid',
     df_local['t_mb'] = t_mb
     qn = compute_normalization(df_local, rate_col, pwf_col, p_res,
                                phase=phase,
-                               gas_mu_over_z=gas_mu_over_z,
+                               gas_mu_z=gas_mu_z,
                                use_pseudo_pressure_for_gas=pseudo)
     df_local['qn'] = qn
     with np.errstate(invalid='ignore'):
@@ -257,8 +260,8 @@ def main():
                         help='Use cumulative column (Oil Production or Gas Production) for t_mb')
 
     parser.add_argument('--p-res', type=float, required=True, help='Reservoir/initial pressure (psi)')
-    parser.add_argument('--gas-mu-over-z', type=float, default=1.0,
-                        help='For gas pseudo-pressure approx: μ/Z scaling (constant)')
+    parser.add_argument('--gas-mu-z', type=float, default=1.0,
+                        help='For gas: average product of viscosity (cp) and z-factor; m(p) ~ p^2/(mu z)')
     parser.add_argument('--no-gas-pseudo', action='store_true',
                         help='For gas, use linear Δp instead of pseudo-pressure')
 
@@ -290,7 +293,7 @@ def main():
 
     df_a_b = build_blasingame(df_a, rate_col=rate_col, pwf_col='pwf',
                               p_res=args.p_res, phase=args.phase,
-                              gas_mu_over_z=args.gas_mu_over_z,
+                              gas_mu_z=args.gas_mu_z,
                               pseudo=(not args.no_gas_pseudo),
                               use_cum=args.use_cumulative, cum_col=cum_col)
     out_a_csv = os.path.join(args.outdir, 'actual_blasingame.csv')
@@ -308,7 +311,7 @@ def main():
 
         df_c_b = build_blasingame(df_c, rate_col=rate_col, pwf_col='pwf',
                                   p_res=args.p_res, phase=args.phase,
-                                  gas_mu_over_z=args.gas_mu_over_z,
+                                  gas_mu_z=args.gas_mu_z,
                                   pseudo=(not args.no_gas_pseudo),
                                   use_cum=args.use_cumulative, cum_col=cum_col_c)
         out_c_csv = os.path.join(args.outdir, 'calculated_blasingame.csv')
@@ -323,4 +326,4 @@ def main():
         print(f'Wrote CSV:  {out_c_csv}')
 
 if __name__ == '__main__':
-    main()
+    main()

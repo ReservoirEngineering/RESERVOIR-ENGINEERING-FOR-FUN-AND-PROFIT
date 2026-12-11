@@ -1,19 +1,64 @@
+"""Mean-variance portfolio weights for several levels of risk aversion.
+
+For each risk-aversion factor lambda the weights w maximize
+
+    w . m  -  lambda * w . Sigma . w
+
+subject to sum(w) = 1 and w >= 0 (no short positions), where m holds the expected
+values and Sigma = (sd sd^T) * corr is the covariance matrix.
+
+The earlier version solved the unconstrained problem, w = Sigma^-1 m / (2 lambda),
+and then divided by sum(w). Lambda cancels in that division, so every lambda gave
+the same weights. Here the constraints are part of the optimization, so a small
+lambda puts most of the weight on the highest expected value and a large lambda
+spreads it to reduce the variance.
+"""
+import itertools
+
 import numpy as np
-m = np.array([5.0, 4.0, 2.0])
-sd = np.array([5.0, 2.0, 1.0])
-corr = np.identity(3)
+
+m = np.array([5.0, 4.0, 2.0])    # expected values
+sd = np.array([5.0, 2.0, 1.0])   # standard deviations
+corr = np.identity(3)            # correlation matrix
 Sigma = np.outer(sd, sd) * corr
 
+
 def mean_variance_weights(m, Sigma, lam):
-    invSigma = np.linalg.pinv(Sigma)
-    w_star = (1.0/(2.0*lam)) * invSigma.dot(m)
-    w_star[w_star < 0] = 0.0
-    if w_star.sum() == 0:
-        return np.ones_like(w_star) / len(w_star)
-    return w_star / w_star.sum()
+    """Exact solution of: max w.m - lam*w.Sigma.w, with sum(w) = 1 and w >= 0.
+
+    The Karush-Kuhn-Tucker conditions are solved for every possible set of assets
+    held (fine for a handful of assets); the feasible solution with the highest
+    objective is returned.
+    """
+    n = len(m)
+    best_w, best_obj = None, -np.inf
+    for k in range(1, n + 1):
+        for held in itertools.combinations(range(n), k):
+            idx = list(held)
+            S = Sigma[np.ix_(idx, idx)]
+            # stationarity on the held assets: 2*lam*S w - nu*1 = m_held, and sum(w) = 1
+            A = np.zeros((k + 1, k + 1))
+            A[:k, :k] = 2.0 * lam * S
+            A[:k, k] = -1.0
+            A[k, :k] = 1.0
+            b = np.append(m[idx], 1.0)
+            try:
+                sol = np.linalg.solve(A, b)
+            except np.linalg.LinAlgError:
+                continue
+            w = np.zeros(n)
+            w[idx] = sol[:k]
+            if np.any(w < -1e-12):
+                continue
+            w = np.clip(w, 0.0, None)
+            obj = w @ m - lam * w @ Sigma @ w
+            if obj > best_obj + 1e-12:
+                best_w, best_obj = w, obj
+    return best_w
+
 
 for lam in [0.01, 0.03, 0.07, 0.12]:
     w = mean_variance_weights(m, Sigma, lam)
     mu_p = w.dot(m)
     var_p = w.dot(Sigma).dot(w)
-    print(f"lambda: {lam:.4g}  weights: {np.round(w,3)}  mean: {mu_p:.2f}  stdev: {np.sqrt(var_p):.2f}")
+    print(f"lambda: {lam:.4g}  weights: {np.round(w, 3)}  mean: {mu_p:.2f}  stdev: {np.sqrt(var_p):.2f}")

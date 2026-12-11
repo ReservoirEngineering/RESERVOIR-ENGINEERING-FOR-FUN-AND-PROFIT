@@ -16,5 +16,5 @@ Sorg	0.05
 Sgc	0.05
 n_og	2.5
 n_g	2.5
-kRGMAX	0.601
-KRGMAX	0.8
+KRGMAX	0.601
+KROMAX	0.8
