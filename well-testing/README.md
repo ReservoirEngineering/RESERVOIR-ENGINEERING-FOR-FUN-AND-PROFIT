@@ -6,6 +6,11 @@ Pressure-transient solutions and test data.
 
 - `STEHFEST.py` - Stehfest numerical inversion of the Chapter 13 Laplace-space solutions: finite-radius or line-source well, skin, wellbore storage, infinite, closed or constant-pressure outer boundary, dual porosity and the Bourdet derivative. Writes `pd_vs_td_bounded.csv` and five figures, including Figs. 13.4 and 13.6. `python STEHFEST.py --validate` runs 21 checks against Chapter 13 results.
 - `ptadata1.txt` - pressure-transient test data (time, flowing pressure, pressure change and test phase).
+- `bourdet-example.py` - Bourdet pressure derivative of the data in `TP1.txt` (time, pressure); writes `TP1.CSV` (time, pressure, derivative) and a plot.
+- `TP1.txt` - input for `bourdet-example.py`. `TP1.CSV` is its output.
+- `DDBUdata.txt` - drawdown and buildup test data (time in hours, flowing pressure).
+- `TYPE_CURVE_EXAMPLE_DD.txt` - drawdown data for the type-curve-matching example.
+- `EI.txt` - Excel VBA functions for the exponential integral.
 
 ## Where it is used in the book
 

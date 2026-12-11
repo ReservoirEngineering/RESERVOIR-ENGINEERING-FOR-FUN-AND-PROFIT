@@ -27,6 +27,10 @@ Known issue: `pvt-and-fluid-properties/z-factor.py` gives z = 1.005 at 2000 psia
 
 All codes were run from their own folders on 1 Dec 2026 with Python 3.13, NumPy 2.5, SciPy 1.18 and Matplotlib 3.11. `farmout.py` opens a tkinter window, so its calculation was checked separately, and `HY.ipynb` was run cell by cell. The material-balance package was added and run on 11 Dec 2026 with the same versions.
 
+## December 2026, second batch
+
+Added the book codes that were missing from the repository, with their input files, in their topic folders, including the two new folders `waterflooding/` and `production-data-analysis/`. Each was run from its folder. Two one-line fixes were needed: `valko.py` was missing `import numpy as np`, and `bourdet-example.py` opened `TP1.TXT`, which fails on Linux because the file is `TP1.txt`. `forc.py` reproduces the `FORC.txt` supplied with it exactly. `econexample.py` needs `numpy-financial`, now in `requirements.txt`. Three codes cannot run until their input files are added: `hermite.py` (`mofp.dat`), `klink.py` (`data/klink.dat`) and `waterflood.py` (`waterflood.in`).
+
 ## How to run
 
 Python 3.10 or newer. Install the packages once with `pip install -r requirements.txt`, then run each code from inside its folder, as described in `README.md`.
