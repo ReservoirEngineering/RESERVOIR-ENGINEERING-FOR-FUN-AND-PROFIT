@@ -80,6 +80,7 @@ Codes not in this table have no chapter reference in their source yet. Add a row
 - `DDBUdata.txt` - drawdown and buildup test data (time in hours, flowing pressure).
 - `TYPE_CURVE_EXAMPLE_DD.txt` - drawdown data for the type-curve-matching example.
 - `EI.txt` - Excel VBA functions for the exponential integral.
+- `Laplace_theorems.pdf` - properties of Laplace transforms, with notes on their use in well testing, Stehfest inversion and the line-source solution.
 - `EXP-INT.xlsm` - exponential-integral and line-source solution spreadsheet (contains macros).
 - `type_curve_match.xlsx` - spreadsheet showing type-curve matching for the data in `TYPE_CURVE_EXAMPLE_DD.txt`.
 
@@ -133,7 +134,7 @@ The EAGLE data are from the SPE Data Repository, which asks that they be referen
 - `econexample.py` - single-well economics example: monthly cash flow, NPV, IRR and payout. Inputs are at the top of the script; writes three `economic_forecast_*.csv` files. Needs `numpy-financial`.
 - `12thman.xlsm` - facilities-optimization model for the 12th Man Field (contains macros).
 - `econexample.xlsx` - spreadsheet version of the single-well economics example.
-- `ECON.xlsx` - single-well economics in Excel.
+- `ECON.xlsm` - single-well economics in Excel, with cash flow, summary and input sheets.
 - `COMPARE-A-B-C-D.xlsx` - cash flows for Projects A to D, with NPV, IRR and payout compared.
 
 ### utilities

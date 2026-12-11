@@ -19,7 +19,7 @@ Decision trees, Monte Carlo, value of information, payout and spacing economics.
 - `econexample.py` - single-well economics example: monthly cash flow, NPV, IRR and payout. Inputs are at the top of the script; writes three `economic_forecast_*.csv` files. Needs `numpy-financial`.
 - `12thman.xlsm` - facilities-optimization model for the 12th Man Field (contains macros).
 - `econexample.xlsx` - spreadsheet version of the single-well economics example.
-- `ECON.xlsx` - single-well economics in Excel.
+- `ECON.xlsm` - single-well economics in Excel, with cash flow, summary and input sheets.
 - `COMPARE-A-B-C-D.xlsx` - cash flows for Projects A to D, with NPV, IRR and payout compared.
 
 ## Where it is used in the book
