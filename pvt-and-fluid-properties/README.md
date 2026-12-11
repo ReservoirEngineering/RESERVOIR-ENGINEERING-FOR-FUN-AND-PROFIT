@@ -17,6 +17,7 @@ Oil and gas fluid properties, gas z-factor, equation-of-state comparison.
 - `hermite.py` - PCHIP (Hermite) interpolation of real-gas pseudopressure m(p). Reads `mofp.dat` and writes the fitted equations, an Excel formula and a plot.
 - `spline.txt` - Excel VBA function for spline interpolation.
 - `mofp.dat` - pressure (psia) and real-gas pseudopressure m(p), input for `hermite.py`.
+- `data/realgas.dat` - real-gas pressure, z-factor, viscosity, density and pseudopressure table, exported from the Example sheet of `REALGAS.xlsm`.
 - `spline-example.xlsm` - example of spline interpolation for p from p/z, using the macro in `spline.txt` (contains macros).
 - `REALGAS.xlsm` - real-gas pseudopressure calculations (contains macros).
 - `HALL-Y_EXCEL_MACROS.txt` - Excel VBA for the Hall-Yarborough z-factor (with Sutton pseudocriticals and the Wichert-Aziz correction) and gas Bg, with instructions for use in a worksheet.

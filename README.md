@@ -38,6 +38,7 @@ Codes not in this table have no chapter reference in their source yet. Add a row
 
 ### introduction
 - `shipping-manifest-1764.png` - color copy of a 1764 bill of lading (shipping manifest) listing cargo in barrels (bbl).
+- `punchedcard.jpg` - computer punched cards. Photo by José Antonio González Nieto, cropped by Eyesinthefire, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), from [Wikimedia Commons](https://commons.wikimedia.org/wiki/Special:Redirect/page/188996531).
 
 ### pvt-and-fluid-properties
 - `OGPVT.py` - oil and gas PVT properties versus pressure (DAK z-factor, Bg, Bo, Rs, gas and oil viscosity, compressibility). Reads its inputs from `OGPVT.inp` and writes `OGPVT_output.csv` and `OGPVT_plots.png`.
@@ -53,6 +54,7 @@ Codes not in this table have no chapter reference in their source yet. Add a row
 - `hermite.py` - PCHIP (Hermite) interpolation of real-gas pseudopressure m(p). Reads `mofp.dat` and writes the fitted equations, an Excel formula and a plot.
 - `spline.txt` - Excel VBA function for spline interpolation.
 - `mofp.dat` - pressure (psia) and real-gas pseudopressure m(p), input for `hermite.py`.
+- `data/realgas.dat` - real-gas pressure, z-factor, viscosity, density and pseudopressure table, exported from the Example sheet of `REALGAS.xlsm`.
 - `spline-example.xlsm` - example of spline interpolation for p from p/z, using the macro in `spline.txt` (contains macros).
 - `REALGAS.xlsm` - real-gas pseudopressure calculations (contains macros).
 - `HALL-Y_EXCEL_MACROS.txt` - Excel VBA for the Hall-Yarborough z-factor (with Sutton pseudocriticals and the Wichert-Aziz correction) and gas Bg, with instructions for use in a worksheet.
@@ -111,6 +113,9 @@ Codes not in this table have no chapter reference in their source yet. Add a row
 - `blasingame.py` - Blasingame rate-transient diagnostic plots. Run `python blasingame.py --actual actual.csv --calculated calculated.csv --p-res <initial reservoir pressure, psia>`; writes `blasingame_output/`.
 - `actual.csv` - EAGLE well daily production and pressure data (tab-separated, with a units row).
 - `calculated.csv` - EAGLE well rates, calculated sandface pressures and cumulatives (tab-separated, with a units row).
+- `dataset_1_well_3.xlsx` - the original SPE workbook (well data, deviation survey, production and calculated data) that `actual.csv` and `calculated.csv` were taken from.
+
+The EAGLE data are from the SPE Data Repository, which asks that they be referenced as: SPE Data Repository: Data Set: 1, Well Number: 3. From URL: https://www.spe.org/en/industry/berg/
 
 ### economics-and-decision-analysis
 - `EMV.py` - decision tree with expected monetary value and exponential utility (certainty equivalent).
