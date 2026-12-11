@@ -19,6 +19,7 @@ These codes were replaced with improved versions from the PETE 323 extra-credit 
 | `economics-and-decision-analysis/farmout.py` | Window-based calculator with input checks and the no-farmout case. Uses a different cost-sharing model: with the default inputs, farmor 34.3 and farminee 8.7 $MM (old version: 46.1 and 17.5). | 06 | Calculation checked without the window |
 | `economics-and-decision-analysis/correlated.py`, `correlated_realistic.py` (new), `correlated_with_oip.py` (new) | Cleaned copula example with the same inputs, plus a realistic-input version and an oil-in-place example. | 11 | All run |
 | `material-balance/` (replaces `MBE.py`) | Rewritten as a small package with JSON case files: oil forward depletion (the `MBE.py` case), oil in place from F versus Eo history, and gas in place from p/z. Bg is now in RB/scf (0.00504 zT/p). The old code used 0.0282793 zT/p, which is ft³/scf, next to Bo in RB/STB without the 5.615 conversion. | 12 | 13 unit tests pass and the 3 example cases run. Same Np and Gp as `MBE.py` above the bubble point. Below it the results differ because of the Bg units: at about 1,823 psia, Np = 4.03 MMSTB (old: 10.74). |
+| `economics-and-decision-analysis/correlated.py`, `correlated_realistic.py` | Plot files renamed to match their scripts: `correlated.png` and `correlated_realistic.png` (they were `correlated_original.png` and `correlated.png`). | - | Output file names only |
 
 Removed: `pvt-and-fluid-properties/zfactHALLYARB.py`, which did not run (`HY.ipynb` has the corrected Hall-Yarborough code).
 
@@ -35,7 +36,6 @@ Python 3.10 or newer. Install the packages once with `pip install -r requirement
 1. Put the new version in place of the old one, with the same file name, and add any input files it needs next to it. Keep the folder and file name the same where you can, since the book may link to them. Git keeps the old version, so don't save copies such as `_old` or `_v2`.
 2. Run it from its folder (and its tests, if it has any).
 3. Update its entry in `README.md` and in its folder's `README.md`, and add a row to this file saying what changed and how it was checked.
-4. If the update fixes something in `KNOWN_ISSUES.md`, delete that row and remove the ⚠ marks.
 
 ## Adding a new file
 

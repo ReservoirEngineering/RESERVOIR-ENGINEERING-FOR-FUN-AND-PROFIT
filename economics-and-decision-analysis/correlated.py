@@ -23,7 +23,7 @@ SEED = None   # None = new random draw each run; set an integer (e.g. 42) to rep
 # samples are above 1.0 (median = 1), and the mean So is about 0.29.
 PHI_DIST = lognorm(s=0.2, scale=1)
 SO_DIST = beta(2, 5)
-PLOT_FILE = "correlated_original.png"
+PLOT_FILE = "correlated.png"
 
 
 def correlated_samples(n, rho, dist_x, dist_y, rng):

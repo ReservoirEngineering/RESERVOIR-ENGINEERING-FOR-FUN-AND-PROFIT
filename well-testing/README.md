@@ -11,4 +11,4 @@ Pressure-transient solutions and test data.
 
 - Chapter 13: `STEHFEST.py` (Eqs. 13.35-13.133; reproduces Figs. 13.4 and 13.6, see also Fig. 13.7).
 
-Run each script from inside this folder. Known problems are listed in [`../KNOWN_ISSUES.md`](../KNOWN_ISSUES.md); the full index is in the [main README](../README.md).
+Run each script from inside this folder. The full index is in the [main README](../README.md).

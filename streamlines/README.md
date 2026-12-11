@@ -11,4 +11,4 @@ Streamline plots for an injector and producer pair.
 
 - Chapter 13: `stream.py` (Example 13.0, pp. 209-211; Eq. 13.144).
 
-Run each script from inside this folder. Known problems are listed in [`../KNOWN_ISSUES.md`](../KNOWN_ISSUES.md); the full index is in the [main README](../README.md).
+Run each script from inside this folder. The full index is in the [main README](../README.md).

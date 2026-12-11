@@ -35,7 +35,7 @@ def beta_from_mean_sd(mean, sd):
 # the book uses truncated normals; here a lognormal (phi) and a beta (So) match them.
 PHI_DIST = lognormal_from_mean_sd(0.21, 0.025)   # porosity
 SO_DIST = beta_from_mean_sd(0.75, 0.05)          # oil saturation
-PLOT_FILE = "correlated.png"
+PLOT_FILE = "correlated_realistic.png"
 
 
 def correlated_samples(n, rho, dist_x, dist_y, rng):
