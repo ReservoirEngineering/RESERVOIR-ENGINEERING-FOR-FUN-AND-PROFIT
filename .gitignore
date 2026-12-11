@@ -47,5 +47,8 @@ material-balance/NP_GP_vs_P.png
 material-balance/RP_vs_P.png
 well-testing/bourdet_plot.png
 waterflooding/waterflood.out
-waterflooding/0[1-5]_*.png
+waterflooding/0[1-9]_*.png
 economics-and-decision-analysis/economic_forecast_*.csv
+isochronal-gas-well-test/isochron_results.csv
+production-data-analysis/figs/
+production-data-analysis/blasingame_output/

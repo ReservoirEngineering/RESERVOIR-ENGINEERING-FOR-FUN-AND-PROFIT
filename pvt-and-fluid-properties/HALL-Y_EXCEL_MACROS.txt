@@ -1,0 +1,181 @@
+The following is the Hall and Yarborough module -- Excel VBA macro that takes your inputs, computes Tpc and Ppc via Sutton, adjusts using Wichert–Aziz, calculates Tr and Pr, calls the Hall–Yarborough Z-factor, and finally calculates Bg in rb/scf.
+
+This VBA macro is written to prompt with an input box for each input and show results in a message box (for flexible use without templates). You can adapt it to worksheet cells if you want.
+
+Paste this in a VBA module (Alt-F11 > Insert > Module you can run with Alt+F8 --- CUSTOM FUNCTIONS FOLLOW, CODE IS BETWEEN ASTERISK LINES
+DO NOT INCLUDE ASTERISKS
+***********************************************************************************
+' Hall–Yarborough as a VBA custom function
+Function Z_HallYarborough(Tpr As Double, Ppr As Double) As Double
+    Dim tol As Double: tol = 0.00000001
+    Dim maxit As Integer: maxit = 80
+    Dim invT As Double: invT = 1# / Tpr
+    Dim A As Double: A = 0.06125 * Ppr * Exp(-1.2 * (1# - invT) ^ 2)
+    Dim B As Double: B = invT * (14.76 - 9.76 * invT + 4.58 * invT ^ 2)
+    Dim C As Double: C = invT * (90.7 - 242.2 * invT + 42.4 * invT ^ 2)
+    Dim D As Double: D = 2.18 + 2.82 * invT
+    
+    ' RHS function
+    Dim y As Double
+    Dim fy As Double
+    Dim h As Double, yp As Double, ym As Double
+    Dim df As Double, y_new As Double
+    Dim lo As Double, hi As Double
+    Dim it As Integer
+    lo = 0.00000001
+    hi = 2#
+    y = A
+    If y < lo Then y = lo
+    If y > hi Then y = hi
+    
+    For it = 1 To maxit
+        fy = (y + y * y + y ^ 3 - y ^ 4) / (1# - y) ^ 3 - B * y * y + C * (y ^ D) - A
+        If Abs(fy) < tol Then Exit For
+        h = 0.0001 * y
+        yp = y + h: ym = y - h
+        Dim fyp As Double, fym As Double
+        fyp = (yp + yp * yp + yp ^ 3 - yp ^ 4) / (1# - yp) ^ 3 - B * yp * yp + C * (yp ^ D) - A
+        fym = (ym + ym * ym + ym ^ 3 - ym ^ 4) / (1# - ym) ^ 3 - B * ym * ym + C * (ym ^ D) - A
+        If (yp - ym) = 0 Then Exit For
+        df = (fyp - fym) / (yp - ym)
+        If df = 0 Then Exit For
+        y_new = y - fy / df
+        If y_new < lo Or y_new > hi Or Abs(y_new - 1#) < 0.000000001 Then
+            If fy > 0 Then hi = y
+            If fy < 0 Then lo = y
+            y_new = (lo + hi) / 2
+        End If
+        y = y_new
+    Next it
+    If Abs((y + y * y + y ^ 3 - y ^ 4) / (1# - y) ^ 3 - B * y * y + C * (y ^ D) - A) > tol Then
+        Z_HallYarborough = 1#
+    Else
+        Z_HallYarborough = A / y
+    End If
+End Function
+
+Sub GasBgCalculator()
+    Dim gas_grav As Double, T_F As Double, P_psia As Double
+    Dim yH2S As Double, yCO2 As Double, yN2 As Double
+
+    Dim Tpc_R As Double, Ppc_psia As Double
+    Dim eps_R As Double, Tpc_corr_R As Double, Ppc_corr_psia As Double
+    
+    Dim TR As Double, Tpr As Double, Ppr As Double
+    Dim Z As Double, bg As Double
+
+    ' Inputs - You can replace with cells, e.g. Range("A1").Value, etc.
+    gas_grav = InputBox("Gas gravity (air=1):")
+    T_F = InputBox("Temperature (°F):")
+    P_psia = InputBox("Pressure (psia):")
+    yH2S = InputBox("Mole fraction H2S:")
+    yCO2 = InputBox("Mole fraction CO2:")
+    yN2 = InputBox("Mole fraction N2:")
+
+    ' Validate
+    If gas_grav <= 0 Or yH2S < 0 Or yCO2 < 0 Or yN2 < 0 Or yH2S + yCO2 + yN2 > 1.00001 Then
+        MsgBox "Check inputs: gg>0; mole fractions nonnegative; yH2S+yCO2+yN2 <= 1.0.", vbCritical
+        Exit Sub
+    End If
+    
+    ' Sutton pseudocriticals
+    Tpc_R = 169.2 + 349.5 * gas_grav - 74# * gas_grav ^ 2
+    Ppc_psia = 756.8 - 131# * gas_grav - 3.6 * gas_grav ^ 2
+    ' Wichert–Aziz correction
+    eps_R = 120# * (yH2S + yCO2) ^ 0.9 - 15# * Sqr(Application.Max(yH2S, 0#))
+    Tpc_corr_R = Tpc_R - eps_R
+    Dim denom As Double
+    denom = Tpc_R + yH2S * (1# - yH2S) * eps_R
+    If denom <= 0# Then
+        Ppc_corr_psia = Ppc_psia * (Tpc_corr_R / Tpc_R)
+    Else
+        Ppc_corr_psia = Ppc_psia * (Tpc_corr_R / denom)
+    End If
+    
+    ' Reduced properties
+    TR = T_F + 459.67
+    Tpr = TR / Tpc_corr_R
+    Ppr = P_psia / Ppc_corr_psia
+    
+    ' Z-factor
+    Z = Z_HallYarborough(Tpr, Ppr)
+    
+    ' Bg calculation (scf/rcf, with Tstd=60 F, Pstd=14.696 psia)
+    Dim Tstd_R As Double, Pstd_psia As Double
+    Tstd_R = 60# + 459.67
+    Pstd_psia = 14.696
+    bg = 0.02827 * Z * TR / P_psia
+    
+    ' Give full results
+    Dim result As String
+    result = "Tpc (R): " & Round(Tpc_R, 2) & vbCrLf & _
+             "Ppc (psia): " & Round(Ppc_psia, 2) & vbCrLf & _
+             "Tpc_corr (R): " & Round(Tpc_corr_R, 2) & vbCrLf & _
+             "Ppc_corr (psia): " & Round(Ppc_corr_psia, 2) & vbCrLf & _
+             "Epsilon (R): " & Round(eps_R, 2) & vbCrLf & _
+             "Tpr: " & Round(Tpr, 4) & vbCrLf & _
+             "Ppr: " & Round(Ppr, 4) & vbCrLf & _
+             "Z-factor: " & Round(Z, 5) & vbCrLf & _
+             "Bg (rcf/scf): " & Format(bg, "0.00000") & " (rcf/scf)" & vbCrLf & _
+             "Bg (rb/scf): " & Format(bg, "0.00000") & " (rb/scf)"
+    MsgBox result, vbInformation, "Gas Property Calculations"
+End Sub
+***********************************************************************************
+
+here are two functions. you can insert them as two new modules. and then call them from excel
+***********************************************************************************
+Function Gas_Z(bg As Double, tempF As Double, yH2S As Double, yCO2 As Double, yN2 As Double, press_psia As Double) As Double
+    ' Input order: gas gravity, tempF, yH2S, yCO2, yN2, pressure
+    Dim Tpc_R As Double, Ppc_psia As Double
+    Dim eps_R As Double, Tpc_corr_R As Double, Ppc_corr_psia As Double
+    Dim Tpr As Double, Ppr As Double
+    Dim TR As Double
+    
+    ' Sutton pseudocriticals
+    Tpc_R = 169.2 + 349.5 * bg - 74.0 * bg ^ 2
+    Ppc_psia = 756.8 - 131.0 * bg - 3.6 * bg ^ 2
+    
+    ' Wichert–Aziz
+    eps_R = 120# * (yH2S + yCO2) ^ 0.9 - 15# * Sqr(Application.Max(yH2S, 0#))
+    Tpc_corr_R = Tpc_R - eps_R
+    Dim denom As Double
+    denom = Tpc_R + yH2S * (1# - yH2S) * eps_R
+    If denom <= 0# Then
+        Ppc_corr_psia = Ppc_psia * (Tpc_corr_R / Tpc_R)
+    Else
+        Ppc_corr_psia = Ppc_psia * (Tpc_corr_R / denom)
+    End If
+    
+    ' Reduced T & P
+    TR = tempF + 459.67
+    Tpr = TR / Tpc_corr_R
+    Ppr = press_psia / Ppc_corr_psia
+    
+    ' Z-factor
+    Gas_Z = Z_HallYarborough(Tpr, Ppr)
+End Function
+
+***********************************************************************************
+Suppose your data is like this:
+
+| B3: | Gas gravity |
+| B4: | Temperature (°F) |
+| B5: | Mol fraction H2S |
+| B6: | Mol fraction CO2 |
+| B7: | Mol fraction N2 |
+| B9: | Pressure (psia) |
+
+then in any cell use =Gas_Z(B3, B4, B5, B6, B7, B9)
+
+***********************************************************************************
+
+Function Gas_Bg(bg As Double, tempF As Double, yH2S As Double, yCO2 As Double, yN2 As Double, press_psia As Double) As Double
+    Dim Z As Double
+    Dim TR As Double
+    
+    Z = Gas_Z(bg, tempF, yH2S, yCO2, yN2, press_psia)
+    TR = tempF + 459.67
+    Gas_Bg = 0.02827 * Z * TR / press_psia
+End Function
+***********************************************************************************
+like wise for Bg in rb/scf use =Gas_Bg(B3, B4, B5, B6, B7, B9)

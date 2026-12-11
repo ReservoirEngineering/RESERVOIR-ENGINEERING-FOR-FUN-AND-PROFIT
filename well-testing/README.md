@@ -11,6 +11,8 @@ Pressure-transient solutions and test data.
 - `DDBUdata.txt` - drawdown and buildup test data (time in hours, flowing pressure).
 - `TYPE_CURVE_EXAMPLE_DD.txt` - drawdown data for the type-curve-matching example.
 - `EI.txt` - Excel VBA functions for the exponential integral.
+- `EXP-INT.xlsm` - exponential-integral and line-source solution spreadsheet (contains macros).
+- `type_curve_match.xlsx` - spreadsheet showing type-curve matching for the data in `TYPE_CURVE_EXAMPLE_DD.txt`.
 
 ## Where it is used in the book
 

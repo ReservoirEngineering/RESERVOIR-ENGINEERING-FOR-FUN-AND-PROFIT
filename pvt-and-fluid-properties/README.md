@@ -14,8 +14,12 @@ Oil and gas fluid properties, gas z-factor, equation-of-state comparison.
 - `bors.py` - solution gas-oil ratio (Rs) and oil formation volume factor (Bo) versus pressure from Standing's correlations, with the bubble point solved from Rsi. Inputs are at the top of the script; writes `Standing_rs_bo_vs_pressure.csv`.
 - `valko.py` - bubble-point pressure from the Valkó-McCain correlation. Inputs are in the last lines of the script.
 - `tpcppc.py` - pseudocritical temperature and pressure versus gas gravity, comparing correlations.
-- `hermite.py` - PCHIP (Hermite) interpolation of real-gas pseudopressure m(p). Reads `mofp.dat` (not yet in the repository) and writes the fitted equations, an Excel formula and a plot.
+- `hermite.py` - PCHIP (Hermite) interpolation of real-gas pseudopressure m(p). Reads `mofp.dat` and writes the fitted equations, an Excel formula and a plot.
 - `spline.txt` - Excel VBA function for spline interpolation.
+- `mofp.dat` - pressure (psia) and real-gas pseudopressure m(p), input for `hermite.py`.
+- `spline-example.xlsm` - example of spline interpolation for p from p/z, using the macro in `spline.txt` (contains macros).
+- `REALGAS.xlsm` - real-gas pseudopressure calculations (contains macros).
+- `HALL-Y_EXCEL_MACROS.txt` - Excel VBA for the Hall-Yarborough z-factor (with Sutton pseudocriticals and the Wichert-Aziz correction) and gas Bg, with instructions for use in a worksheet.
 
 ## Where it is used in the book
 

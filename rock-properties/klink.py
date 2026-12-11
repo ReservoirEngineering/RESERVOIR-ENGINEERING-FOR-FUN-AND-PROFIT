@@ -2,7 +2,7 @@ import numpy as np
 import matplotlib.pyplot as plt
 
 # Load data
-data = np.loadtxt('data/klink.dat')
+data = np.loadtxt('data/klink.dat', skiprows=1)
 X = data[:,0]
 A = data[:,1]
 B = data[:,2]

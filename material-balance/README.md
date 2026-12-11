@@ -65,3 +65,7 @@ Separate from the package, this folder also holds the forecast script used in th
 - `RESDAT.txt` - reservoir and fluid inputs for `forc.py`, one name and value per line.
 - `PVT.txt` - PVT table for `forc.py` (columns P, Rs, Bo, mu_o, Z, Bg, mu_g).
 - `FORC.txt` - output of `forc.py` for these inputs. Running it also writes `NP_GP_vs_P.png` and `RP_vs_P.png`.
+
+## Aquifer script
+
+- `pot.py` - pot-aquifer water influx for a linear pressure decline. Inputs are at the top of the script.
