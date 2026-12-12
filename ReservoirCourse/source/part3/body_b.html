@@ -1,0 +1,107 @@
+
+<!-- ================= M5 ================= -->
+<section class="mod" id="m5" data-nav="The general oil material balance">
+  <p class="mod-meta">Module 5 · about 60 min</p>
+  <h2>The general oil material balance</h2>
+  <p class="goal">Add free gas, a gas cap and water influx to the balance, and read each term as one source of reservoir energy.</p>
+  <div class="prose">
+    <p>Below the bubble point gas comes out of solution and can be produced separately. Above, the balance had one expansion term for oil. Now we need terms for the oil with its dissolved gas, for a free-gas cap, for rock and water, and for water entering from an aquifer. Written as <i>withdrawal equals expansion plus influx</i>, the balance is</p>
+    <div class="eq" data-sheet="General material balance"><span class="cap">Material balance with gas cap, rock and water, and influx</span>⟪F=N\,E_o+N\,m\,E_g+N(1+m)\,E_{r}+W_e⟫</div>
+    <p>The terms are defined once and used for the rest of this part:</p>
+    <div class="eq" data-sheet="Underground withdrawal"><span class="cap">Underground withdrawal</span>⟪F=N_p\left[B_o+(R_p-R_s)B_g\right]+W_pB_w,\qquad R_p=G_p/N_p⟫</div>
+    <div class="eq" data-sheet="Oil and dissolved gas expansion"><span class="cap">Expansion of oil with its original dissolved gas</span>⟪E_o=(B_o-B_{oi})+(R_{si}-R_s)B_g=B_t-B_{ti}⟫</div>
+    <div class="eq" data-sheet="Gas-cap expansion"><span class="cap">Expansion of the gas cap, per STB of oil</span>⟪E_g=B_{oi}\left(\dfrac{B_g}{B_{gi}}-1\right)⟫</div>
+    <p>Here ⟦B_t=B_o+(R_{si}-R_s)B_g⟧ is the <b>two-phase volume factor</b>: the reservoir volume occupied by one stock-tank barrel and all the gas originally dissolved in it, wherever the gas now is. The gas-cap ratio is ⟦m=G\,B_{gi}/(N\,B_{oi})⟧, the cap's hydrocarbon volume as a fraction of the oil zone's. The rock and water term ⟦E_r⟧ is the same as in Module 4. It is small when a gas cap or aquifer is present and is often left out.</p>
+    <h3>What each term means</h3>
+    <ul>
+      <li><b>⟦NE_o⟧.</b> Oil and its dissolved gas expand as pressure falls. This is the <i>depletion drive</i>.</li>
+      <li><b>⟦NmE_g⟧.</b> The cap expands and pushes oil toward the wells. The <i>gas-cap drive</i>.</li>
+      <li><b>⟦W_e⟧.</b> Water from the aquifer enters and replaces produced fluid. The <i>water drive</i>.</li>
+      <li><b>⟦N(1+m)E_r⟧.</b> The pore space shrinks and connate water expands. Usually minor, except above the bubble point.</li>
+    </ul>
+    <h3>The gas-cap example</h3>
+    <p>A reservoir has produced 1.0 MMSTB of oil, 1,100 MMscf of gas and 50,000 STB of water. Fluid properties at the current pressure are ⟦B_o=1.655⟧ and ⟦B_{oi}=1.45⟧ RB/STB, ⟦R_s=R_{si}=1040⟧ scf/STB, ⟦B_g=0.001584⟧ and ⟦B_{gi}=0.001187⟧ RB/scf. With ⟦m=0.25⟧ and a water influx of 411,281 RB the lab gives ⟦N≈4.26⟧ MMSTB. A gas-cap estimate is <b>very</b> sensitive to ⟦m⟧ and ⟦W_e⟧ because their terms are large compared with oil expansion.</p>
+  </div>
+  <div class="supp"><span class="tag s">Supplementary</span>With gas or water injection, add ⟦G_{inj}B_{g,inj}+W_{inj}B_w⟧ to the right-hand side. Injected fluid occupies reservoir volume and supports the voidage.</div>
+  <div class="lab" id="lab5"></div>
+  <div data-worked="wGC"></div>
+  <div data-check="m5q1 m5n1 m5q2 m5n2 m5q3 m5n3 m5s" class="checks"></div>
+  <div data-review="m5"></div>
+</section>
+
+<!-- ================= M6 ================= -->
+<section class="mod" id="m6" data-nav="Havlena–Odeh straight-line plots">
+  <p class="mod-meta">Module 6 · about 60 min</p>
+  <h2>Havlena–Odeh straight-line plots</h2>
+  <p class="goal">Rearrange the balance so the unknowns appear as the slope and intercept of a line, and learn to read curvature as a diagnosis.</p>
+  <div class="prose">
+    <p>Solving the balance at one pressure for three unknowns (⟦N⟧, ⟦m⟧, ⟦W_e⟧) is hopeless. Plotting the history gives a pattern, and the pattern shows which unknowns matter. Havlena and Odeh showed that with the right choice of axes the data fall on a straight line when the model is right. Four plots cover the common cases.</p>
+    <table class="t"><thead><tr><th>Plot</th><th>Axes</th><th>Use when</th><th>Reads</th></tr></thead><tbody>
+     <tr><td>A</td><td>⟦F⟧ versus ⟦E_o⟧</td><td>No gas cap, no aquifer</td><td>Slope ⟦N⟧ (through the origin)</td></tr>
+     <tr><td>B</td><td>⟦F/E_o⟧ versus ⟦E_g/E_o⟧</td><td>Gas cap, no aquifer</td><td>Intercept ⟦N⟧, slope ⟦Nm⟧</td></tr>
+     <tr><td>C</td><td>⟦F⟧ versus ⟦E_o+mE_g⟧</td><td>Gas cap, no aquifer; tune ⟦m⟧</td><td>Slope ⟦N⟧; curvature shows wrong ⟦m⟧</td></tr>
+     <tr><td>D</td><td>⟦F/E_o⟧ versus ⟦\sum\Delta p\,W_{eD}/E_o⟧</td><td>Water drive, no gas cap</td><td>Intercept ⟦N⟧, slope ⟦B⟧</td></tr>
+    </tbody></table>
+    <div class="eq" data-sheet="Havlena–Odeh plot B"><span class="cap">Plot B: gas cap with negligible influx</span>⟪\dfrac{F}{E_o}=N+Nm\,\dfrac{E_g}{E_o}⟫</div>
+    <div class="eq" data-sheet="Havlena–Odeh plot D"><span class="cap">Plot D: unsteady-state water drive</span>⟪\dfrac{F}{E_o}=N+B\,\dfrac{\sum\Delta p\,W_{eD}}{E_o}⟫</div>
+    <h3>Reading the shapes</h3>
+    <p>In plot C, a value of ⟦m⟧ that is too small leaves the gas-cap work out of the abscissa, so late points rise above the early trend. A value that is too large bends the line down. Aim for the straight line through the origin. In plot A, upward curvature means something besides depletion is helping: a gas cap or an aquifer. In plot B, an upward curve at large ⟦E_g/E_o⟧ means water influx is mimicking a larger gas cap. Plot D is the same idea for water.</p>
+    <p>Early points in every plot are the most uncertain, because ⟦E_o⟧ is tiny and any pressure error gets divided by it. Do not draw the line through the first one or two points alone. The last points carry the information.</p>
+  </div>
+  <div class="supp"><span class="tag s">Supplementary</span>Plot D needs the aquifer geometry through ⟦r_D⟧ and ⟦t_D⟧ (Module 9). Changing ⟦r_D⟧ until the data straighten is the same as fitting the aquifer, so the aquifer size is a result of the match, not an input.</div>
+  <div class="lab" id="lab6"></div>
+  <div data-worked="wHO"></div>
+  <div data-check="m6q1 m6n1 m6q2 m6n2 m6q3 m6n3 m6s" class="checks"></div>
+  <div data-review="m6"></div>
+</section>
+
+<!-- ================= M7 ================= -->
+<section class="mod" id="m7" data-nav="Gas material balance and p/z">
+  <p class="mod-meta">Module 7 · about 60 min</p>
+  <h2>Gas material balance and p/z</h2>
+  <p class="goal">Turn a gas composition into a z-factor, a formation volume factor and a gas in place, and use the p/z straight line to find what the pressures say.</p>
+  <div class="prose">
+    <p>A dry-gas reservoir with no aquifer is a closed tank of fixed hydrocarbon pore volume. As gas is produced it expands to fill the space, so</p>
+    <div class="eq" data-sheet="Gas material balance"><span class="cap">Volumetric gas reservoir</span>⟪G\,B_{gi}=(G-G_p)\,B_g⟫</div>
+  </div>
+  <div data-deriv="dGas"></div>
+  <div class="prose">
+    <p>Using ⟦B_g\propto z/p⟧, the balance becomes a straight line of ⟦p/z⟧ against cumulative production, reaching zero at ⟦G_p=G⟧:</p>
+    <div class="eq" data-sheet="p/z line"><span class="cap">The p/z plot</span>⟪\dfrac{p}{z}=\dfrac{p_i}{z_i}\left(1-\dfrac{G_p}{G}\right)⟫</div>
+    <h3>Getting z from the composition</h3>
+    <p>The Plum Nearly gas has eleven components, with 6.5% CO₂ and 3.5% H₂S. Normalize the mole fractions to 100%. The mixture molecular weight is 22.03 and the gas gravity ⟦\gamma_g=0.760⟧ (air = 1). Kay's mixing rule gives pseudo-critical temperature and pressure as mole-fraction averages of the component values. Acid gases distort the result, so the Wichert–Aziz correction lowers ⟦T_{pc}⟧ and ⟦p_{pc}⟧ with the CO₂ and H₂S fractions. At 7,644 psia and 235 °F the reduced properties are ⟦T_{pr}≈1.78⟧ and ⟦p_{pr}≈11.2⟧, and the Hall–Yarborough correlation gives ⟦z_i≈1.20⟧. Hall–Yarborough is reliable at these high reduced pressures where the Papay shortcut is not.</p>
+    <div class="eq" data-sheet="Gas volume factor"><span class="cap">Gas formation volume factor (psc = 14.65 psia, Tsc = 60 °F)</span>⟪B_g=\dfrac{p_{sc}}{T_{sc}}\dfrac{zT}{p}\ \ \mathrm{ft^3/scf},\qquad B_g/5.615\ \ \mathrm{RB/scf}⟫</div>
+    <p>Volumetric gas in place for 640 acres, 58 ft, ⟦\phi=0.19⟧ and ⟦S_{wi}=0.355⟧ is ⟦G=43{,}560\,Ah\phi(1-S_{wi})/B_{gi}⟧, about 64 Bcf in the lab.</p>
+    <h3>What the line says</h3>
+    <p>A line drawn through the pressure–depletion test of five readings reaches ⟦p/z=0⟧ at about 51 Bcf, roughly 80% of the volumetric number. The two methods answer different questions. Volumetrics counts everything under the map. Material balance counts the gas that has felt the pressure drop, so a smaller number points to a smaller connected volume, or to uncertainty in area, thickness or pressure.</p>
+    <h3>When water enters</h3>
+    <p>Water entering a gas reservoir replaces some of the produced gas, so pressure falls more slowly. The p/z line flattens, and extrapolating the early points then <b>over</b>states the gas in place. If a fraction ⟦\varepsilon⟧ of each withdrawal is replaced by water, the line behaves like one for ⟦G/(1-\varepsilon)⟧. The lab shows this with <b>synthetic</b> influx so the effect is clear. Module 10 treats the real fix: an influx model and a straight line on a different plot.</p>
+  </div>
+  <div class="supp"><span class="tag s">From the field</span>Gas pressures must be measured at one datum and shut in long enough to stabilize. In low-permeability reservoirs an early shut-in gives a pressure below the average and makes the p/z plot look as though the reservoir is smaller than it is.</div>
+  <div class="lab" id="lab7"></div>
+  <div data-worked="wGas"></div>
+  <div data-check="m7q1 m7n1 m7q2 m7n2 m7q3 m7n3 m7s" class="checks"></div>
+  <div data-review="m7"></div>
+</section>
+
+<!-- ================= M8 ================= -->
+<section class="mod" id="m8" data-nav="Pot aquifer">
+  <p class="mod-meta">Module 8 · about 45 min</p>
+  <h2>Pot aquifer</h2>
+  <p class="goal">Model the aquifer as a second tank that expands as the reservoir pressure falls, and compute the water it supplies.</p>
+  <div class="prose">
+    <p>The simplest aquifer model has no flow resistance. The water in the aquifer and the rock around it share the pressure of the reservoir, and the water that enters is the expansion of the aquifer. For a small aquifer next to a permeable reservoir this is a good model.</p>
+    <div class="eq" data-sheet="Pot aquifer"><span class="cap">Cumulative influx from a pot aquifer</span>⟪W_e=(c_w+c_f)\,PV_a\,\Delta p,\qquad PV_a=\dfrac{\pi\,(r_e^2-r_R^2)\,h\,\phi}{5.615}\cdot\dfrac{\theta}{360}⟫</div>
+  </div>
+  <div data-deriv="dPot"></div>
+  <div class="prose">
+    <p>Aquifer pore volume ⟦PV_a⟧ comes from the outer radius ⟦r_e⟧, the reservoir radius ⟦r_R⟧, the thickness, the porosity and the fraction of the circle (⟦\theta/360⟧) the aquifer touches. The total compressibility ⟦c_t=c_w+c_f⟧ is small, so a huge aquifer is needed to matter. With ⟦r_e=18{,}000⟧ ft, ⟦r_R=3{,}600⟧ ft, ⟦h=35⟧ ft, ⟦\phi=0.192⟧, ⟦c_f=4.30\times10^{-6}⟧ and ⟦c_w=3.10\times10^{-6}⟧ 1/psi, the aquifer holds 1.17 billion RB of pore space and supplies about 8,650 RB for each psi of decline.</p>
+    <p>Because influx is proportional to pressure drop, the material balance contains a constant ⟦W_c=c_tPV_a⟧ multiplied by ⟦\Delta p⟧. Plot D of Module 6 with ⟦\sum\Delta p\,W_{eD}⟧ replaced by ⟦\Delta p⟧ gives ⟦W_c⟧ as the slope.</p>
+    <h3>Limits</h3>
+    <p>The pot model assumes the aquifer pressure equals the reservoir pressure at all times. It is exact only if water moves infinitely fast, so it overstates early influx in a low-permeability aquifer. Modules 9 and 10 add flow resistance.</p>
+  </div>
+  <div class="lab" id="lab8"></div>
+  <div data-worked="wPot"></div>
+  <div data-check="m8q1 m8n1 m8q2 m8n2 m8q3 m8n3 m8s" class="checks"></div>
+  <div data-review="m8"></div>
+</section>
