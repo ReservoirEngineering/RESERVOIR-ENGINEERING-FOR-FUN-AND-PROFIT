@@ -1,0 +1,27 @@
+<section class="mod" id="wrap" data-nav="Wrap-up">
+  <p class="mod-meta">Finish</p>
+  <h2>Wrap-up</h2>
+  <div class="prose"><p>Rate yourself honestly. A "5" means you could teach it to a classmate at a whiteboard. Anything below 3 tells you which module to reopen.</p></div>
+  <h3>Self-assessment</h3>
+  <div class="rating" id="rating"></div>
+  <h3>Your suggestions</h3>
+  <p class="note">Anything confusing, missing, or wrong? Write it here. It is included in the exported record, which you can paste into an email or an LMS box.</p>
+  <textarea class="exp" id="fbText" style="min-height:120px" aria-label="Suggestions for improving this module"></textarea>
+  <div class="foot">The labs use the equations named in each module. Where a lab generates its own data, it is labelled synthetic or illustrative. Boxes marked Supplementary go beyond the core material.</div>
+</section>
+</main>
+</div>
+<aside class="drawer" id="drawer" hidden aria-label="Formula sheet and glossary">
+  <div class="dh"><b style="font:700 20px var(--f-head)">Formula sheet and glossary</b><button class="btn" id="dClose">Close</button></div>
+  <h3>Formulas</h3><div id="sheet"></div>
+  <h3>Glossary</h3>
+  <input type="text" id="gq" placeholder="Filter terms" aria-label="Filter glossary" style="width:100%">
+  <dl id="gloss"></dl>
+</aside>
+<aside class="drawer" id="exportBox" hidden aria-label="Export my record">
+  <div class="dh"><b style="font:700 20px var(--f-head)">My record</b><button class="btn" id="eClose">Close</button></div>
+  <p class="note">Copy this text into an email or your LMS. It reflects this browser only.</p>
+  <textarea class="exp" id="expText" readonly aria-label="Exported record"></textarea>
+  <div style="display:flex;gap:8px;margin-top:8px"><button class="btn pri" id="eCopy">Copy to clipboard</button></div>
+  <p class="note" id="eMsg"></p>
+</aside>

@@ -1,0 +1,165 @@
+<div class="shell">
+<aside class="rail" aria-label="Module navigation">
+  <p class="brand">Waterflooding, EOR and Simulation Lab</p>
+  <p class="brand-sub">Part 5B · independent study · field units</p>
+  <div class="bar" role="progressbar" aria-label="Checkpoint progress" aria-valuemin="0" aria-valuemax="100"><i id="pbar"></i></div>
+  <div class="bar-lbl"><span id="plabel">0 / 0 checkpoints</span><span id="ppct">0%</span></div>
+  <ul class="nav" id="nav"></ul>
+  <div class="tools">
+    <button class="btn" id="bStep">Step mode</button>
+    <button class="btn" id="bSheet">Formula sheet and glossary</button>
+    <button class="btn" id="bExport">Export my record</button>
+  </div>
+</aside>
+<main>
+<section class="hero" id="start" data-nav="Start here">
+  <p class="eyebrow">Independent study · Part 5B</p>
+  <h1>Waterflooding, EOR and Simulation Lab</h1>
+  <p class="lede">How injected fluids push oil toward producers, and how far they succeed. This part builds the displacement picture from a single saturation front, adds the geometry of patterns and layers that decides how much of the reservoir the front reaches, and then asks what enhanced oil recovery changes: the pore-scale forces, the mobility of the injected fluid, or the viscosity of the oil. It ends with the numerical models that put all of this together.</p>
+  <blockquote class="epi">A good reservoir engineer should be able to predict not the automobile, but the traffic jam.<cite>Adapted from Frederik Pohl</cite></blockquote>
+  <p class="note">A waterflood is a forecast about where water goes. Each module adds one reason the real answer differs from a piston pushing oil out of a pipe.</p>
+  <div class="chips"><span class="chip">12 modules · about 12 h self-paced</span><span class="chip" id="nChecks">checkpoints</span><span class="chip">14 live labs</span><span class="chip">12 worked examples</span><span class="chip">field units</span></div>
+  <div class="callout"><p><b>How to work through a module.</b> Read, then run the lab and change <i>one</i> thing at a time. Predict what will happen before you move a slider. Then answer the checkpoints. Wrong answers explain themselves. Boxes tagged <span class="tag s">Supplementary</span> go beyond the core material. Where a lab uses made-up numbers, it says <b>synthetic</b> or <b>illustrative</b>.</p></div>
+  <p>This part uses relative permeability from Part 2, material balance from Part 3, and the permeability and skin that well tests give (Part 4). The decline-curve and gas-deliverability material that belongs with forecasting is in Part 5A.</p>
+  <h3>What you will be able to do</h3>
+  <ol class="outcomes">
+    <li>Split recovery into displacement, areal sweep and vertical sweep, and say which one a given measure improves</li>
+    <li>Build a fractional flow curve from relative permeability and viscosity, with and without gravity</li>
+    <li>Find the shock saturation with the Welge tangent and read the breakthrough point from it</li>
+    <li>Forecast oil and water production before and after breakthrough</li>
+    <li>Use pattern sweep, Dykstra–Parsons, Lorenz and Stiles ideas to see how layers and patterns limit recovery</li>
+    <li>Estimate injectivity, fill-up time and the pressure limit on injection</li>
+    <li>Explain how capillary number, mobility ratio and heat each act in an enhanced recovery method</li>
+    <li>Screen EOR options and judge them by cost per incremental barrel and expected value</li>
+    <li>Describe how a numerical simulator treats the same flow, and where numerical diffusion comes from</li>
+  </ol>
+  <h3>Roadmap</h3>
+  <table class="t"><thead><tr><th>Block</th><th>Modules</th><th>Question it answers</th></tr></thead><tbody>
+   <tr><td>The displacement</td><td>1 to 4</td><td>What does water do to oil inside the rock it touches, and when does it reach the producer?</td></tr>
+   <tr><td>Contact with the reservoir</td><td>5 to 7</td><td>How much of the pattern and thickness does the water reach, and can it be injected at all?</td></tr>
+   <tr><td>Enhanced recovery</td><td>8 to 11</td><td>Which force does each method change, and is it worth the cost?</td></tr>
+   <tr><td>Models</td><td>12</td><td>How does a simulator reproduce this, and what does it add?</td></tr>
+  </tbody></table>
+</section>
+
+<section class="mod" id="m1" data-nav="Recovery efficiency">
+  <p class="mod-meta">Module 1 · about 45 min</p>
+  <h2>Recovery efficiency: three questions</h2>
+  <p class="goal">Split the recovery of a flood into the oil displaced where water goes, the area it reaches, and the thickness it reaches.</p>
+  <div class="prose">
+    <h3>Displacement, area and thickness</h3>
+    <p>Imagine a flood that has run for years. Some oil is still in the ground. Where is it? Part of it sits in rock the water never reached, between wells or in a tight layer. The rest sits in rock the water did sweep, held in place by capillary forces. These are different problems with different fixes, so recovery is written as a product of three efficiencies.</p>
+    <div class="eq" data-sheet="Overall recovery efficiency"><span class="cap">Fraction of the oil in place that is produced</span>⟪E_R=E_d\,E_{vol}=E_d\,E_A\,E_V⟫</div>
+    <p>⟦E_d⟧ is the <b>displacement efficiency</b>: the fraction of the oil in the swept rock that the water actually pushes out. ⟦E_A⟧ is the <b>areal sweep</b>: the fraction of the pattern area the injected water contacts. ⟦E_V⟧ is the <b>vertical sweep</b>: the fraction of the thickness it contacts. The product ⟦E_{vol}=E_AE_V⟧ is the volumetric sweep.</p>
+    <p class="note"><b>Quick example.</b> ⟦E_d=0.60⟧, ⟦E_A=0.70⟧ and ⟦E_V=0.65⟧ give ⟦E_R=0.60\times0.70\times0.65=0.273⟧. A flood that displaces 60% of the oil in the swept rock still produces only 27% of the oil in place, because the water reaches less than half of the volume.</p>
+    <h3>What sets displacement efficiency</h3>
+    <p>If the front were a perfect piston, water would remove every movable barrel behind it. The movable oil is limited by the residual oil saturation ⟦S_{or}⟧, so the ceiling for ⟦E_d⟧ is</p>
+    <div class="eq" data-sheet="Ideal displacement efficiency"><span class="cap">Piston-like displacement, perfectly swept</span>⟪E_{d,max}=\dfrac{1-S_{or}-S_{wi}}{1-S_{wi}}⟫</div>
+    <p class="note"><b>Quick example.</b> With ⟦S_{wi}=0.20⟧ and ⟦S_{or}=0.20⟧ the ceiling is ⟦(1-0.20-0.20)/(1-0.20)=0.75⟧. Reaching ⟦S_{or}⟧ takes the injection of many pore volumes of water, so the displacement efficiency at the time the flood is abandoned is lower than this ceiling. Modules 3 and 4 show how much lower.</p>
+    <p>Residual oil depends on interfacial tension, wettability, capillary pressure and relative permeability. Mixed-wet rocks often leave the least oil after long flooding. The <b>capillary number</b>, the ratio of viscous to capillary forces, rises when interfacial tension falls. Surfactants act mainly here. Polymer does not: it raises the viscosity of the water and mainly improves sweep.</p>
+    <h3>What sets sweep</h3>
+    <p>Areal sweep is controlled by the well pattern and spacing, the mobility ratio and lateral heterogeneity. Vertical sweep is controlled by permeability layering and by gravity segregation. These are the subjects of Modules 5 and 6. For now, keep the split in mind: displacement is a pore-scale question, sweep is a reservoir-scale question.</p>
+    <div class="eq" data-sheet="Oil produced from efficiencies"><span class="cap">Oil in place N in the floodable pore volume</span>⟪N_p\approx N\,E_A\,E_V\,E_d⟫</div>
+    <p>This accounting assumes little free gas at the start of the flood. If gas is present, part of the injected water first fills the gas-filled pores. Module 7 treats that fill-up.</p>
+  </div>
+  <div class="supp"><span class="tag s">Supplementary</span>Early empirical correlations for solution-gas-drive recovery, published by Arps and the American Petroleum Institute, relate recovery to porosity, connate water, formation volume factor, permeability, viscosity and pressure ratio. They are dimensionally specific and are now mostly of historical interest. Modern forecasts rely on characterising heterogeneity and connectivity and on simulation.</div>
+  <div class="supp"><span class="tag s">From the field</span>Add your own story here: a flood where good displacement efficiency in the core did not translate into field recovery because of sweep.</div>
+  <div class="lab" id="lab1"></div>
+  <div data-worked="wEff"></div>
+  <div data-check="m1q1 m1n1 m1q2 m1n2 m1q3 m1n3 m1s" class="checks"></div>
+  <div data-review="m1"></div>
+</section>
+
+<section class="mod" id="m2" data-nav="Fractional flow">
+  <p class="mod-meta">Module 2 · about 60 min</p>
+  <h2>Fractional flow: who carries the flow</h2>
+  <p class="goal">Write the fraction of the flow carried by water as a function of saturation, and see how viscosity, relative permeability and dip change it.</p>
+  <div class="prose">
+    <h3>Two phases share the pore space</h3>
+    <p>In a water-oil system each phase obeys its own Darcy law. The <b>mobility</b> of a phase is its relative permeability divided by its viscosity, ⟦\lambda_i=k_{ri}/\mu_i⟧. A phase with a high mobility moves easily under a given pressure gradient. The total flow is the sum of the two, ⟦q_t=q_w+q_o⟧, and the <b>fractional flow</b> of water is the share that water carries.</p>
+    <div class="eq" data-sheet="Fractional flow, mobility form"><span class="cap">Horizontal flow, capillary pressure gradient neglected</span>⟪f_w=\dfrac{q_w}{q_t}=\dfrac{\lambda_w}{\lambda_w+\lambda_o}=\dfrac{1}{1+\dfrac{k_{ro}\,\mu_w}{k_{rw}\,\mu_o}}⟫</div>
+    <p>It is convenient to define the <b>mobility ratio</b> ⟦M=\lambda_w/\lambda_o⟧ at a given saturation, so that ⟦f_w=M/(1+M)⟧.</p>
+    <p class="note"><b>Quick example.</b> At some saturation ⟦k_{rw}=0.20⟧ and ⟦k_{ro}=0.10⟧ with ⟦\mu_w=1⟧ cp and ⟦\mu_o=2⟧ cp. Then ⟦\lambda_w=0.20⟧, ⟦\lambda_o=0.05⟧, ⟦M=4⟧ and ⟦f_w=4/5=0.80⟧. Water is only 2 parts in 3 of the relative permeability, but four fifths of the flow, because the oil is twice as viscous.</p>
+    <h3>Shape of the curve</h3>
+    <p>At connate water saturation, water does not move, so ⟦f_w=0⟧. At ⟦1-S_{or}⟧, oil does not move, so ⟦f_w=1⟧. In between, the curve rises in an S shape for most real rocks. The S shape is what produces a shock front (Module 3). A thicker oil (higher ⟦\mu_o⟧) pushes the curve up and to the left, so water takes over the flow at a lower saturation.</p>
+    <h3>Gravity and capillary pressure</h3>
+    <p>Fluids differ in density, and in a tilted reservoir gravity adds a driving force to each phase. Capillary pressure ⟦p_c=p_o-p_w⟧ adds a term that depends on how fast saturation changes with distance. Starting from the two Darcy laws and eliminating the pressure gradient of one phase gives</p>
+    <div class="eq" data-sheet="Fractional flow with gravity and capillarity"><span class="cap">z positive upward, water denser than oil</span>⟪f_w=\dfrac{\lambda_w}{\lambda_w+\lambda_o}+\dfrac{kA}{q_t}\;\dfrac{\dfrac{\partial p_c}{\partial x}-(\rho_w-\rho_o)\,g\sin\alpha}{\dfrac1{\lambda_w}+\dfrac1{\lambda_o}}⟫</div>
+    <p>The first term is the mobility fraction. The second is the correction. In a waterflood the viscous forces are large and capillary forces matter only at small scales, in fine-grained rock or near wells. Gravity matters whenever the reservoir dips. In oilfield units, with capillarity neglected,</p>
+    <div class="eq" data-sheet="Fractional flow with dip, oilfield units"><span class="cap">k in md, A in ft², q<sub>t</sub> in RB/D, μ in cp, Δγ specific-gravity difference, α dip angle (positive when displacement is updip)</span>⟪f_w\approx\dfrac{1-\dfrac{0.001127\,k\,k_{ro}\,A}{\mu_o\,q_t}\,(0.433\,\Delta\gamma)\sin\alpha}{1+\dfrac{k_{ro}}{k_{rw}}\dfrac{\mu_w}{\mu_o}}⟫</div>
+    <p>Reading the equation: when water is injected downdip and oil is pushed updip, ⟦\sin\alpha>0⟧ and the numerator falls, so the water fraction falls and the front is stabilised. A faster flood (larger ⟦q_t⟧) shrinks the gravity term and moves ⟦f_w⟧ back toward the mobility fraction.</p>
+    <ul>
+      <li>Updip displacement generally improves gravity stability. Downdip displacement can cause underrun or override, depending on density contrast, rate, dip and mobility ratio.</li>
+      <li>Capillary pressure gradients smooth saturation changes. Their effect fades at high rates and high permeability.</li>
+      <li>Improving the mobility balance (a more viscous water, a less viscous oil, or a change of relative permeability through wettability) lowers ⟦f_w⟧ at a given ⟦S_w⟧.</li>
+    </ul>
+    <p class="note">The fractional flow is a ratio of reservoir volumes. Water cut and water–oil ratio are usually quoted at surface conditions. Because ⟦B_w⟧ is close to 1 the two are nearly equal, but the labs keep the difference.</p>
+  </div>
+  <div data-deriv="dFw"></div>
+  <div class="supp"><span class="tag s">From the field</span>Add your own story here: a dipping field where injection direction was changed and the water cut curve moved.</div>
+  <div class="lab" id="lab2"></div>
+  <div data-worked="wFw"></div>
+  <div data-check="m2q1 m2n1 m2q2 m2n2 m2q3 m2n3 m2s" class="checks"></div>
+  <div data-review="m2"></div>
+</section>
+
+<section class="mod" id="m3" data-nav="Buckley–Leverett and the Welge tangent">
+  <p class="mod-meta">Module 3 · about 75 min</p>
+  <h2>Buckley–Leverett and the Welge tangent</h2>
+  <p class="goal">Show why water moves as a front, and find the saturation at that front from a straight line drawn on the fractional flow curve.</p>
+  <div class="prose">
+    <h3>Conservation of water</h3>
+    <p>Take a one-dimensional bed of length ⟦L⟧ and area ⟦A⟧. Water that flows in must either flow out or stay and raise the water saturation. For an incompressible system, with the water flux written as ⟦q_t f_w(S_w)⟧,</p>
+    <div class="eq" data-sheet="Saturation conservation law"><span class="cap">One-dimensional, horizontal, incompressible</span>⟪\phi A\,\dfrac{\partial S_w}{\partial t}+q_t\,\dfrac{\mathrm d f_w}{\mathrm d S_w}\,\dfrac{\partial S_w}{\partial x}=0⟫</div>
+    <p>This equation says that a given saturation value is carried along the bed at a fixed speed. In dimensionless form, with ⟦x_D=x/L⟧ and ⟦t_D=q_tt/(\phi AL)⟧ (pore volumes injected), that speed is simply</p>
+    <div class="eq" data-sheet="Characteristic speed"><span class="cap">Speed of a saturation value S<sub>w</sub></span>⟪\dfrac{\mathrm dx_D}{\mathrm dt_D}=\dfrac{\mathrm d f_w}{\mathrm d S_w}⟫</div>
+    <p>So the speed of a saturation is the slope of the fractional flow curve at that saturation. Now look at an S-shaped curve. The slope is small at low saturation, grows to a maximum, and falls again. Higher saturations in the middle of the curve would move <i>faster</i> than lower ones, which is impossible for water that has to push through water ahead of it. The saturations pile up into a <b>shock</b>, a sharp front.</p>
+    <h3>The shock and the Welge tangent</h3>
+    <p>The front speed comes from a mass balance across the discontinuity, the Rankine–Hugoniot condition: the speed equals the jump in flux divided by the jump in saturation. Ahead of the front the saturation is the initial ⟦S_{wi}⟧. Behind it is the unknown ⟦S_w^*⟧. The speed given by the jump must also equal the characteristic speed at the back of the front, which fixes ⟦S_w^*⟧:</p>
+    <div class="eq" data-sheet="Shock saturation (Welge)"><span class="cap">Tangent from (S<sub>wi</sub>, f<sub>w</sub>(S<sub>wi</sub>)) touches the curve at S<sub>w</sub>*</span>⟪\left.\dfrac{\mathrm d f_w}{\mathrm d S_w}\right|_{S_w^*}=\dfrac{f_w(S_w^*)-f_w(S_{wi})}{S_w^*-S_{wi}}⟫</div>
+    <p>Graphically: draw a straight line from the point ⟦(S_{wi},f_w(S_{wi}))⟧ and rotate it until it just touches the curve from above. The touching point is ⟦S_w^*⟧. This is the <b>Welge tangent</b>. Equivalently, the tangent point is the saturation at which the chord from the starting point has the largest slope, and that largest slope is the shock speed. The lab below finds it that way.</p>
+    <p class="note"><b>Quick example.</b> A flood with ⟦S_{wi}=0.20⟧ and Corey exponents of 1.5 (the table case in Lab 3) has a tangent point at ⟦S_w^*=0.499⟧ with ⟦f_w^*=0.6656⟧. The slope of the line is ⟦(0.6656-0)/(0.499-0.20)=2.226⟧. The front moves 2.226 times faster than the injected water would move if it carried all the flow evenly through the whole pore volume.</p>
+    <h3>What lies behind the front</h3>
+    <p>Behind the shock the saturations from ⟦S_w^*⟧ up to ⟦1-S_{or}⟧ spread out as a rarefaction, each saturation at its own speed ⟦\mathrm df_w/\mathrm dS_w⟧. When capillary pressure is included, experiments and analysis show a short <b>stabilised zone</b> at the front in which all saturations move at the same speed, and the leading edge saturation is the Welge tangent point. In field-rate floods this zone is thin compared with a pattern, so the Welge construction is enough for design.</p>
+    <p>The shape of the curve decides whether there is a shock at all. With straight-line relative permeabilities (exponent 1) and an end-point mobility ratio below one, the fractional flow curve has no S shape. The tangent point then falls at the very start of the curve, so there is no sharp front, and the saturation spreads out gradually. The lab has a preset for this case.</p>
+  </div>
+  <div data-deriv="dWelge"></div>
+  <div class="supp"><span class="tag s">Supplementary</span>The same construction works for any displacement with an S-shaped flux function, including gas into oil and polymer into water. The tangent point depends only on the shape of the curve, not on the rate or the size of the bed.</div>
+  <div class="supp"><span class="tag s">From the field</span>Add your own story here: a core flood whose measured breakthrough matched or missed the tangent construction.</div>
+  <div class="lab" id="lab3"></div>
+  <div data-worked="wWelge"></div>
+  <div data-check="m3q1 m3n1 m3q2 m3n2 m3q3 m3n3 m3s" class="checks"></div>
+  <div data-review="m3"></div>
+</section>
+
+<section class="mod" id="m4" data-nav="Breakthrough and after">
+  <p class="mod-meta">Module 4 · about 75 min</p>
+  <h2>Breakthrough, and the flood after it</h2>
+  <p class="goal">Turn the shock saturation into a forecast: when water arrives, how much oil has come out, and how oil and water production change afterwards.</p>
+  <div class="prose">
+    <h3>Before breakthrough</h3>
+    <p>Before the front reaches the producer, the producer sees the initial saturation. Every barrel of water injected displaces one barrel of oil (in reservoir volumes), so oil production equals injection. The front sits at ⟦x_D=t_D\,(\mathrm df_w/\mathrm dS_w)_{S_w^*}⟧, and reaches the producer at ⟦x_D=1⟧.</p>
+    <div class="eq" data-sheet="Breakthrough"><span class="cap">Pore volumes injected at breakthrough, water cut jump, and WOR</span>⟪t_{D,bt}=\dfrac{1}{\left(\mathrm df_w/\mathrm dS_w\right)_{S_w^*}},\qquad f_{w,bt}=f_w(S_w^*),\qquad \mathrm{WOR}_{bt}=\dfrac{f_w(S_w^*)}{1-f_w(S_w^*)}⟫</div>
+    <p>The water cut at the producer jumps from zero to ⟦f_w(S_w^*)⟧ the moment the front arrives. A producer does not see a gradual rise from zero. In the table case the jump is to 67% water.</p>
+    <p>The average water saturation behind the front follows from a material balance (Welge's result), and the oil recovered at breakthrough is that average minus the initial saturation:</p>
+    <div class="eq" data-sheet="Average saturation and recovery at breakthrough"><span class="cap">Pore volumes of oil produced equal pore volumes of water injected</span>⟪\bar S_{w,bt}=S_{wi}+\dfrac{1}{\left(\mathrm df_w/\mathrm dS_w\right)_{S_w^*}},\qquad RF_{bt}=\dfrac{\bar S_{w,bt}-S_{wi}}{1-S_{wi}},\qquad N_{pD,bt}=t_{D,bt}⟫</div>
+    <h3>Volumes and times</h3>
+    <p>The bed has a pore volume ⟦V_p=\phi AL/5.615⟧ in reservoir barrels. Water is injected at a surface rate ⟦i_w⟧ (STB/D), which is ⟦i_wB_w⟧ in reservoir barrels per day.</p>
+    <div class="eq" data-sheet="Injection volume and time at breakthrough"><span class="cap">Reservoir barrels; B<sub>w</sub> and B<sub>o</sub> convert to stock tank</span>⟪W_{i,bt}=\dfrac{t_{D,bt}\,V_p}{B_w},\qquad t_{bt}=\dfrac{t_{D,bt}\,V_p}{i_wB_w},\qquad N_{p,bt}=\dfrac{\left(\bar S_{w,bt}-S_{wi}\right)V_p}{B_o}⟫</div>
+    <p class="note"><b>Quick example.</b> The table case has ⟦L=600⟧ ft, ⟦A=26{,}400⟧ ft², ⟦\phi=0.22⟧, so ⟦V_p=600\times26400\times0.22/5.615=620{,}623⟧ RB. With ⟦t_{D,bt}=1/2.2259=0.4493⟧, injection at breakthrough is ⟦0.4493\times620623/1.02=273{,}349⟧ STB of water. At ⟦900⟧ STB/D (918 RB/D) that takes 303.7 days. Oil produced is ⟦0.4493\times620623/1.25=223{,}053⟧ STB, which is 56.2% of the oil in place.</p>
+    <h3>After breakthrough</h3>
+    <p>After the front arrives, the saturation at the producer climbs from ⟦S_w^*⟧ toward ⟦1-S_{or}⟧. At the producer, whose saturation we call ⟦S_{w2}⟧, the same characteristic speed idea applies: the saturation ⟦S_{w2}⟧ arrives when ⟦t_D\,\mathrm df_w/\mathrm dS_w=1⟧. A material balance over the whole bed (the Welge integral) gives the average saturation, and so the oil recovered, as a function of the producer saturation.</p>
+    <div class="eq" data-sheet="Production after breakthrough"><span class="cap">Everything evaluated at the producer saturation S<sub>w2</sub> ≥ S<sub>w</sub>*</span>⟪t_D=\dfrac{1}{f_w'(S_{w2})},\qquad \bar S_w=S_{w2}+\dfrac{1-f_w(S_{w2})}{f_w'(S_{w2})},\qquad N_{pD}=\bar S_w-S_{wi}⟫</div>
+    <p class="note"><b>Quick example.</b> Table case, producer saturation ⟦S_{w2}=0.70⟧: ⟦f_w=0.9574⟧ and ⟦f_w'=0.7342⟧. Then ⟦t_D=1.362⟧ pore volumes, ⟦\bar S_w=0.70+0.0426/0.7342=0.758⟧ and ⟦N_{pD}=0.558⟧. The flood has produced 69.8% of the oil in place after injecting 1.36 pore volumes, and the producer is at 96% water.</p>
+    <p>The surface water–oil ratio at any time is ⟦\mathrm{WOR}=(f_w/B_w)/[(1-f_w)/B_o]⟧. Water cut rises quickly after breakthrough. Whether production continues depends on the economic limit: the water-oil ratio at which the oil revenue no longer pays for lifting and treating the water.</p>
+    <h3>When to trust the 1-D result</h3>
+    <p>The curves are for a horizontal bed with no layering and no gravity or capillary effects other than those in the fractional flow curve. They describe displacement efficiency, not sweep. Real patterns reach breakthrough earlier along the shortest streamlines (Module 5), and layers can bring water to the producer much earlier still (Module 6). Combining the displacement curve with the sweep efficiencies of Module 1 is how a project forecast is assembled.</p>
+  </div>
+  <div data-deriv="dAvg"></div>
+  <div class="supp"><span class="tag s">From the field</span>Add your own story here: a producer whose water cut jumped at breakthrough, and how it compared with the forecast.</div>
+  <div class="lab" id="lab4"></div>
+  <div data-worked="wBT"></div>
+  <div data-worked="wPost"></div>
+  <div data-check="m4q1 m4n1 m4q2 m4n2 m4q3 m4n3 m4s" class="checks"></div>
+  <div data-review="m4"></div>
+</section>
