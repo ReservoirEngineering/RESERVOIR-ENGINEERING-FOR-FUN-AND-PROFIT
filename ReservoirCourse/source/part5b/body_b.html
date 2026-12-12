@@ -1,0 +1,124 @@
+<section class="mod" id="m5" data-nav="Patterns and areal sweep">
+  <p class="mod-meta">Module 5 · about 60 min</p>
+  <h2>Patterns and areal sweep</h2>
+  <p class="goal">See why a pattern floods unevenly in plan view, and how areal sweep grows with the water injected after breakthrough.</p>
+  <div class="prose">
+    <h3>Wells inject and produce at points</h3>
+    <p>Real floods inject and produce at points, so the flow lines curve and are longest between wells that are far apart. Water breaks through along the shortest line first, while oil in the corners of the pattern is still untouched. The fraction of the pattern area that the water has contacted is the areal sweep ⟦E_A⟧.</p>
+    <ul>
+      <li><b>Direct and staggered line drive.</b> Rows of injectors face rows of producers. Staggering the rows lengthens the shortest path relative to the longest and improves sweep at the same spacing.</li>
+      <li><b>Five-spot.</b> Square drilling with one injector for every producer. It is flexible: the same wells can be converted to line drive or nine-spot later.</li>
+      <li><b>Seven-spot and nine-spot.</b> Different injector-to-producer ratios, normal or inverted, to match injectivity and productivity.</li>
+    </ul>
+    <h3>Mobility ratio sets the sweep at breakthrough</h3>
+    <p>For a given pattern the areal sweep at breakthrough, ⟦E_{A,bt}⟧, falls as the mobility ratio ⟦M⟧ rises. At ⟦M=1⟧ a developed five-spot reaches about 0.7 at breakthrough. Published correlations give ⟦E_{A,bt}⟧ against ⟦M⟧ for each pattern. In a developed pattern ⟦E_A\le1⟧. A single isolated pattern can show an apparent ⟦E_A>1⟧ because it pulls oil in from outside its own boundary.</p>
+    <h3>Sweep after breakthrough</h3>
+    <p>Injection does not stop at breakthrough. Water keeps entering the pattern, the contacted area keeps growing, and the water cut keeps rising. For a five-spot, the growth is well described by a logarithm of the water injected relative to the water at breakthrough.</p>
+    <div class="eq" data-sheet="Areal sweep after breakthrough (five-spot)"><span class="cap">W<sub>i</sub> and W<sub>i,bt</sub> in reservoir volumes; valid until E<sub>A</sub> reaches 1</span>⟪E_A\approx E_{A,bt}+0.2749\,\ln\dfrac{W_i}{W_{i,bt}}⟫</div>
+    <p class="note"><b>Quick example.</b> A five-spot with ⟦E_{A,bt}=0.60⟧ has taken twice its breakthrough volume: ⟦E_A=0.60+0.2749\ln2=0.60+0.191=0.791⟧. To reach 0.95 it needs ⟦W_i/W_{i,bt}=e^{(0.95-0.60)/0.2749}=3.57⟧, about 3.6 times the breakthrough volume.</p>
+    <p>Each extra increment of sweep costs a larger volume of water, and the extra water arrives mostly as produced water. That is why the economic limit, not the geometry, usually decides how far a flood goes.</p>
+    <h3>Line floods and pattern choice</h3>
+    <p>Peripheral (edge) injection and line drives need fewer injectors per producer. With watered-out producers shut in selectively, they can recover about as much oil with less produced water than dense pattern floods. The choice depends on existing well spacing, injector and producer capacity, dip, directional permeability and cost. Square developments are popular because they convert easily between five-spot, nine-spot and line-drive layouts without new drilling.</p>
+  </div>
+  <div class="supp"><span class="tag s">From the field</span>Add your own story here: a pattern that was converted from five-spot to line drive, or an infill injector that changed the water cut.</div>
+  <div class="lab" id="lab5"></div>
+  <div data-worked="wAreal"></div>
+  <div data-check="m5q1 m5n1 m5q2 m5n2 m5q3 m5n3 m5s" class="checks"></div>
+  <div data-review="m5"></div>
+</section>
+
+<section class="mod" id="m6" data-nav="Layers and vertical sweep">
+  <p class="mod-meta">Module 6 · about 90 min</p>
+  <h2>Layers and vertical sweep</h2>
+  <p class="goal">Measure how uneven the permeability is from core data, and see how layering sends water to the producer early.</p>
+  <div class="prose">
+    <h3>Why layers matter</h3>
+    <p>Water takes the easiest route. In a stack of layers with different permeabilities, it reaches the producer through the most permeable layers first and leaves oil in the tight ones. Vertical sweep ⟦E_V⟧ is the fraction of the thickness the water has contacted, and stratification is its main control. The standard layer-cake model assumes layers with no crossflow between them and piston-like displacement inside each layer.</p>
+    <h3>The Dykstra–Parsons coefficient</h3>
+    <p>Collect every core permeability, ignoring where it came from. Sort them from high to low, compute for each the percentage of samples that are higher, and plot permeability (log scale) against that percentage on probability paper. For a log-normal distribution the points fall on a straight line.</p>
+    <div class="eq" data-sheet="Dykstra–Parsons coefficient"><span class="cap">k<sub>50</sub> median; k<sub>84.1</sub> the permeability exceeded by 84.1% of samples</span>⟪V_{DP}=\dfrac{k_{50}-k_{84.1}}{k_{50}}⟫</div>
+    <p>A perfectly uniform reservoir has ⟦V_{DP}=0⟧. Larger values mean greater contrast and poorer sweep. As a rough guide, values below about 0.5 are moderate and above 0.7 are severe.</p>
+    <p class="note"><b>Quick example.</b> A core data set has median ⟦k_{50}=3.0⟧ md and ⟦k_{84.1}=1.78⟧ md. Then ⟦V_{DP}=(3.0-1.78)/3.0=0.407⟧.</p>
+    <h3>The Lorenz coefficient</h3>
+    <p>Rank the intervals from the highest to the lowest permeability. Plot the cumulative fraction of flow capacity ⟦kh⟧ against the cumulative fraction of pore volume ⟦\phi h⟧. A uniform reservoir follows the diagonal. A heterogeneous one bows above it, because a small part of the pore volume carries most of the flow.</p>
+    <div class="eq" data-sheet="Lorenz coefficient"><span class="cap">Area between the capacity curve and the diagonal, divided by the area below the diagonal</span>⟪L_c=\dfrac{A_{curve}-\tfrac12}{\tfrac12}⟫</div>
+    <p>A value near 0 means uniform. A value near 1 means a few intervals carry nearly all the flow. Both measures work best on thickness-weighted layer averages, because vertical conformance depends on how transmissibility and pore volume are shared among layers.</p>
+    <h3>Stiles method for a unit mobility ratio</h3>
+    <p>Stiles treats the reservoir as independent layers with piston-like displacement and ⟦M=1⟧. The front in each layer advances in proportion to its permeability. Sort the layers from highest to lowest ⟦k⟧. At the moment layer ⟦j⟧ breaks through, all layers above it are fully flooded, and each tighter layer ⟦i>j⟧ has been swept a fraction ⟦k_i/k_j⟧ of its length.</p>
+    <div class="eq" data-sheet="Stiles method (M = 1)"><span class="cap">C<sub>j</sub> is the fraction of total flow capacity in layers 1 to j</span>⟪\mathrm{WOR}_j=\dfrac{C_j}{1-C_j},\qquad R_j=\dfrac{\sum_{i\le j}\phi_ih_i+\sum_{i>j}\phi_ih_i\,k_i/k_j}{\sum_i\phi_ih_i}⟫</div>
+    <p class="note"><b>Quick example.</b> Three layers of equal thickness and porosity have ⟦k=10, 5, 2.5⟧ md. Layer 1 holds ⟦C_1=10/17.5=0.571⟧ of the flow capacity, so when it breaks through ⟦\mathrm{WOR}=0.571/0.429=1.33⟧. By then layer 2 is half swept and layer 3 a quarter, so ⟦R_1=(1+0.5+0.25)/3=0.583⟧ of the displaceable oil is out. When layer 2 breaks through, ⟦C_2=0.857⟧ and ⟦\mathrm{WOR}=6.0⟧.</p>
+    <p>With ⟦M\ne1⟧ the Stiles assumptions no longer hold, and a common heuristic scales the water–oil ratio by ⟦M⟧. Treat that as a first estimate.</p>
+    <h3>Crossflow, gravity and zonation</h3>
+    <p>Some vertical permeability always exists. Crossflow can help sweep, because fluid moves from thief layers into tight ones, or hurt it, when gravity moves the water to the bottom and leaves oil above. The net effect is case-specific and is best tested with simulation. Unfavourable mobility ratio amplifies channelling. In water-wet rock, imbibition pulls water into fine pores that would otherwise be bypassed. In practice, layers can come from equal-thickness zoning, equal-capacity zoning, statistical zonation, geologic facies or geostatistical modelling. The geostatistical approach is preferred.</p>
+  </div>
+  <div data-deriv="dStiles"></div>
+  <div class="supp"><span class="tag s">From the field</span>Add your own story here: a layered reservoir where a production log or tracer showed one thief layer taking most of the water.</div>
+  <div class="lab" id="lab6"></div>
+  <div class="lab" id="lab7"></div>
+  <div data-worked="wDP"></div>
+  <div data-worked="wStiles"></div>
+  <div data-check="m6q1 m6n1 m6q2 m6n2 m6q3 m6n3 m6s" class="checks"></div>
+  <div data-review="m6"></div>
+</section>
+
+<section class="mod" id="m7" data-nav="Injection and fill-up">
+  <p class="mod-meta">Module 7 · about 75 min</p>
+  <h2>Injection rates, pressures and fill-up</h2>
+  <p class="goal">Estimate how much water a well can take, how much pressure it needs, and how long a gas-filled reservoir takes to fill before the flood works.</p>
+  <div class="prose">
+    <h3>The pressure limit and the injectivity index</h3>
+    <p>An injector runs against a ceiling: the bottomhole pressure must stay below the formation parting pressure ⟦p_{frac}⟧. The driving force is ⟦\Delta p=p_{wf}-p_r⟧, and the measure of well performance is the injectivity index.</p>
+    <div class="eq" data-sheet="Injectivity index and maximum rate"><span class="cap">II in BWPD/psi; i<sub>w</sub> in BWPD</span>⟪II=\dfrac{i_w}{p_{wf}-p_r},\qquad i_{w,max}=II\,(p_{frac}-p_r)⟫</div>
+    <p>The ceiling is usually set at the surface, so the bottomhole pressure comes from ⟦p_{wf}\approx p_{surf}+\Delta p_{hyd}-\Delta p_{fric}⟧. Friction is better measured than calculated: shut the well in and look for the immediate pressure drop.</p>
+    <h3>Radial (matrix) injectivity</h3>
+    <p>Near the well the flow is radial. In oilfield units the injection rate is:</p>
+    <div class="eq" data-sheet="Radial injectivity, oilfield units"><span class="cap">k md, h ft, μ<sub>w</sub> cp, B<sub>w</sub> RB/STB, pressures psi; the −0.75 is the pseudosteady-state constant for a circular drainage area</span>⟪i_w=\dfrac{0.00708\,k\,h\,(p_{wf}-p_r)}{\mu_wB_w\left[\ln(r_e/r_w)-0.75+S\right]}⟫</div>
+    <p class="note"><b>Quick example.</b> ⟦k=100⟧ md, ⟦h=20⟧ ft, ⟦\mu_w=0.5⟧ cp, ⟦B_w=1.02⟧, ⟦r_e=660⟧ ft, ⟦r_w=0.35⟧ ft, ⟦S=0⟧. The bracket is ⟦\ln(660/0.35)-0.75=6.792⟧, so ⟦II=0.00708\times100\times20/(0.5\times1.02\times6.792)=4.09⟧ BWPD/psi. With ⟦p_r=2{,}500⟧ and ⟦p_{frac}=4{,}000⟧ psi, ⟦i_{w,max}=4.09\times1500=6{,}132⟧ BWPD.</p>
+    <h3>Two banks and effective mobility</h3>
+    <p>Injected water forms a bank around the well while oil remains farther out. The pressure drop is the sum across the banks, each with its own mobility ⟦\lambda=k_r/(\mu B)⟧. As the water bank grows, injectivity changes even if ⟦k⟧, ⟦h⟧ and ⟦\Delta p⟧ do not. A high-mobility water bank raises injectivity as it expands. A lower-mobility bank lowers it. In practice an effective mobility is used in place of bank radii, which are rarely known, and it changes with time.</p>
+    <p>Skin is added in the bracket. In pattern floods an equivalent skin lumps the injector and producer near-well effects.</p>
+    <h3>Estimating injectivity from data</h3>
+    <p>From stabilised rate and pressure points, ⟦II\approx\Delta i_w/\Delta p_{wf}⟧. A step-rate test plots ⟦p_{wf}⟧ against ⟦i_w⟧. Matrix injection gives a straight line, and a bend to a lower slope shows fracture initiation and estimates ⟦p_{frac}⟧. A falloff test gives ⟦kh=162.6\,i_w\mu_wB_w/m⟧ from the semilog slope ⟦m⟧.</p>
+    <h3>Fill-up</h3>
+    <p>If free gas is present when injection starts, the first water fills or compresses the gas before oil is displaced. Fill-up is the injected volume needed to bring the average gas saturation from ⟦S_{gi}⟧ down to a target ⟦S_{gf}⟧ near the critical gas saturation.</p>
+    <div class="eq" data-sheet="Fill-up volume and time"><span class="cap">A<sub>s</sub> in ft²; W<sub>if</sub> in STB; i<sub>w</sub> in STB/D</span>⟪W_{if}=\dfrac{\phi\,h\,A_s\,(S_{gi}-S_{gf})}{5.615\,B_w},\qquad t_f=\dfrac{W_{if}}{365.25\,i_w}\ \text{years}⟫</div>
+    <p class="note"><b>Quick example.</b> A 40-acre region (1,742,400 ft²), ⟦\phi=0.20⟧, ⟦h=20⟧ ft, ⟦S_{gi}=0.20⟧, ⟦S_{gf}=0.05⟧, ⟦B_w=1.02⟧: ⟦W_{if}=0.20\times20\times1{,}742{,}400\times0.15/(5.615\times1.02)=182{,}580⟧ STB. At 1,000 STB/D, ⟦t_f=0.50⟧ years.</p>
+    <p>If pressure rises during fill-up the gas is compressed, and less water is needed. Screening calculations often neglect this or use an average pressure.</p>
+    <h3>A practical cut-off for waterfloodable pay</h3>
+    <p>An interval is waterfloodable if it can take the fill-up volume and then sustain a useful rate below the parting pressure. First find ⟦W_{if}⟧, then the injection rate from the injectivity model, then ⟦t_f⟧. Intervals whose ⟦t_f⟧ exceeds a project limit (often 5 to 10 years, project-specific) are left out of net pay. Fill-up volume scales with ⟦\phi h⟧ while injectivity scales with ⟦kh⟧, so thickness cancels only if injection is allocated in proportion to ⟦kh⟧. An alternative cut-off excludes layers that give less than about 5% of their theoretical oil at an economic water cut such as 98%.</p>
+    <p>Oil in place from material balance can be lower than the volumetric figure when pay is not connected. The ratio of the two is a rough measure of continuity under the present wells.</p>
+  </div>
+  <div class="supp"><span class="tag s">From the field</span>Add your own story here: a depleted reservoir where injection took months to build pressure, or a step-rate test that revealed a parting pressure.</div>
+  <div class="lab" id="lab8"></div>
+  <div data-worked="wInj"></div>
+  <div data-worked="wFill"></div>
+  <div data-check="m7q1 m7n1 m7q2 m7n2 m7q3 m7n3 m7s" class="checks"></div>
+  <div data-review="m7"></div>
+</section>
+
+<section class="mod" id="m8" data-nav="Mobility and capillary number">
+  <p class="mod-meta">Module 8 · about 75 min</p>
+  <h2>Enhanced recovery: mobility ratio and capillary number</h2>
+  <p class="goal">Split every enhanced recovery method into the force it changes: viscous contrast (sweep) or capillary trapping (displacement).</p>
+  <div class="prose">
+    <h3>Two efficiencies, two kinds of method</h3>
+    <p>Enhanced recovery raises oil recovery beyond primary and waterflood. It works on the two efficiencies of Module 1. Macroscopic (volumetric) efficiency is about contact, set by mobility contrast, heterogeneity, gravity and fingering. Microscopic efficiency is about the pore scale, set by interfacial tension, wettability and capillary pressure. Asking which one a method acts on is the fastest way to judge what it can and cannot do.</p>
+    <h3>Mobility ratio and sweep</h3>
+    <div class="eq" data-sheet="Mobility ratio"><span class="cap">Mobility of the displacing fluid over that of the displaced fluid</span>⟪M=\dfrac{k_{r,d}/\mu_d}{k_{r,o}/\mu_o}⟫</div>
+    <p>With ⟦M<1⟧ the front is stable and sweeps well. With ⟦M>1⟧ the displacing fluid fingers through the oil. When both relative permeabilities are close to equal over the relevant range, ⟦M\approx\mu_o/\mu_d⟧, but that shortcut needs the relative permeabilities to be near unity. Polymers raise the viscosity of the water, and foams and gels block swept zones, so later injection enters bypassed rock. Polymer flooding mainly improves sweep. It does little to the residual oil saturation.</p>
+    <h3>Capillary number and displacement</h3>
+    <p>Oil is trapped at the pore scale as isolated ganglia after snap-off. Viscous forces try to move it and capillary forces hold it. Their ratio is the capillary number.</p>
+    <div class="eq" data-sheet="Capillary number"><span class="cap">μ cp, u Darcy velocity ft/D, σ dyn/cm; 3.528×10⁻⁶ makes it dimensionless</span>⟪C_a=\dfrac{3.528\times10^{-6}\,\mu\,u}{\sigma}⟫</div>
+    <p class="note"><b>Quick example.</b> Water with ⟦\mu=1⟧ cp at ⟦u=1⟧ ft/D and ⟦\sigma=30⟧ dyn/cm: ⟦C_a=3.528\times10^{-6}/30=1.2\times10^{-7}⟧. A surfactant that cuts the tension to ⟦0.001⟧ dyn/cm gives ⟦C_a=3.5\times10^{-3}⟧, about 30,000 times larger.</p>
+    <p>Many definitions of the capillary number exist, and some include a contact-angle factor. Here it is the plain ratio of viscous to capillary forces. A capillary desaturation curve shows that residual oil starts to fall only when ⟦C_a⟧ rises by several orders of magnitude above waterflood values. A bounded model of the curve is:</p>
+    <div class="eq" data-sheet="Capillary desaturation (bounded model)"><span class="cap">S<sub>or,ref</sub> at low C<sub>a</sub>, S<sub>or,min</sub> at ultralow tension, C<sub>a</sub>* and m fitted to core floods</span>⟪S_{or}(C_a)=S_{or,min}+\dfrac{S_{or,ref}-S_{or,min}}{1+(C_a/C_a^*)^m}⟫</div>
+    <p>Raising the rate does little: velocity alone cannot get you a thousand-fold increase in ⟦C_a⟧ without fracturing the reservoir. Tension reduction can. Methods that act on ⟦E_d⟧ include surfactant, alkali–surfactant–polymer and CO₂ (swelling and tension reduction).</p>
+    <h3>Wettability and tension</h3>
+    <p>In mixed-wet and oil-wet rocks, oil adheres to the surface. Moving the contact angle toward water-wet reduces adhesion. The contact angle follows ⟦\cos\theta=(\gamma_{so}-\gamma_{sw})/\gamma_{ow}⟧, measured through the water. Surfactants and some microbial products can alter wettability, and ultralow tensions (below about 10⁻³ dyn/cm) are needed to free trapped oil ganglia. In water-wet rock, snap-off and ganglion trapping dominate residual oil. Mixed-wet systems often leave the lowest residual oil after extended flooding.</p>
+  </div>
+  <div class="supp"><span class="tag s">From the field</span>Add your own story here: a polymer or surfactant pilot, what it changed, and what it did not.</div>
+  <div class="lab" id="lab9"></div>
+  <div data-worked="wCap"></div>
+  <div data-check="m8q1 m8n1 m8q2 m8n2 m8q3 m8n3 m8s" class="checks"></div>
+  <div data-review="m8"></div>
+</section>

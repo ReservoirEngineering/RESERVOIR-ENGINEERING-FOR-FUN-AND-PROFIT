@@ -1,0 +1,146 @@
+<section class="mod" id="m9" data-nav="Gas and chemical methods">
+  <p class="mod-meta">Module 9 · about 80 min</p>
+  <h2>Gas and chemical methods: miscibility and polymer</h2>
+  <p class="goal">Decide when an injected gas can mix with the oil, and see how a polymer slug changes both the fractional flow curve and the speed of the chemical itself.</p>
+  <div class="prose">
+    <h3>Gas injection and miscibility</h3>
+    <p>Injected gases such as CO₂, nitrogen and hydrocarbon gas recover oil in two ways. Below a critical pressure they are immiscible: they swell the oil, lower its viscosity and displace some of it, but a gas–oil interface remains and the gas fingers through the oil because gas is far less viscous. Above the minimum miscibility pressure (MMP) repeated contact between gas and oil transfers components until no interface is left. The displacement then acts like a single-phase flush, and the residual oil in the swept rock can fall very low.</p>
+    <p>Miscibility is reached through the pressure, the oil composition and the temperature, so the MMP has to be measured or computed for each oil and gas pair. The mobility ratio problem remains even when the gas is miscible, because a gas of 0.05 cp displaces an oil of a few centipoise. Water-alternating-gas (WAG) injection and foams are used to cut the gas mobility.</p>
+    <h3>The slimtube test</h3>
+    <p>A slimtube is a long, narrow coil, typically 40 to 80 ft of ¼ in. tubing, packed with sand or glass beads and saturated with oil. The geometry keeps the flow almost one-dimensional and nearly removes viscous fingering and gravity effects, so the recovery shows mass transfer between phases alone. Gas is injected at a fixed pressure and the oil recovered after 1.2 pore volumes is recorded. Four to six pressures are run.</p>
+    <p>Plotted against pressure, the recovery rises steadily while the displacement is immiscible and then levels off at about 90 percent or more. The MMP is read where the rising trend meets the plateau. Two straight lines fitted by least squares make that reading repeatable, and the choice of how many points belong to each line is the judgement that Lab 11 lets you test.</p>
+    <div class="eq" data-sheet="MMP from a slimtube"><span class="cap">Rising line RF = a + b p and plateau RF<sub>pl</sub>; the pressure where they cross is the estimate</span>⟪p_{MMP}=\dfrac{RF_{pl}-a}{b}⟫</div>
+    <p class="note"><b>Quick example.</b> A rising line ⟦RF=0.30+0.00032(p-1000)⟧ and a plateau of ⟦0.94⟧ cross at ⟦p=1000+(0.94-0.30)/0.00032=3000⟧ psia.</p>
+    <h3>Polymer flooding</h3>
+    <p>Polymer is a mobility control agent. A few hundred milligrams per litre of a high-molecular-weight polymer multiplies the viscosity of the injected water. With ⟦\mu_w⟧ larger, ⟦f_w⟧ falls at each saturation, the S-shaped curve moves right and down, and the Welge tangent touches it at a higher saturation. Breakthrough comes later and more oil is recovered at each pore volume injected. Lab 10 shows this by changing only the aqueous viscosity.</p>
+    <p>Polymer leaves the displacing water by sticking to rock. In one dimension the polymer balance is advection plus accumulation in the water plus adsorption on the rock. A Langmuir isotherm describes the adsorbed mass:</p>
+    <div class="eq" data-sheet="Langmuir adsorption"><span class="cap">Γ in μg per g of rock, c in mg/L, K<sub>L</sub> in L/mg</span>⟪\Gamma(c)=\dfrac{\Gamma_{max}K_Lc}{1+K_Lc}⟫</div>
+    <p>Adsorption slows the chemical, and polymer is also excluded from the smallest pores (inaccessible pore volume, a fraction ⟦\theta⟧), which can make it travel faster than a conservative tracer. Compared with water carrying a tracer, the front speed is divided by a retardation factor:</p>
+    <div class="eq" data-sheet="Polymer retardation factor"><span class="cap">ρ<sub>b</sub> bulk density (g/cm³), φ porosity, S<sub>w</sub> water saturation behind the oil bank</span>⟪R=(1-\theta)+\dfrac{\rho_b}{\phi\,S_w}\dfrac{d\Gamma}{dc},\qquad t_{D,c}=S_wR⟫</div>
+    <div data-deriv="dRetard"></div>
+    <p class="note"><b>Quick example.</b> With ⟦\theta=0.10⟧, ⟦\rho_b=2.0⟧, ⟦\phi=0.22⟧, ⟦S_w=0.80⟧ and ⟦d\Gamma/dc=0.0017⟧ (μg/g)/(mg/L), ⟦R=0.90+\dfrac{2.0}{0.22\times0.80}\times0.0017=0.93⟧, so the polymer reaches the producer after ⟦0.80\times0.93=0.74⟧ pore volumes.</p>
+    <p>A polymer with low retardation arrives early and protects the front. If adsorption is large, the water that follows the bank may run ahead of the polymer. Resistance factors from core floods, RF and RRF, measure the effect on flow resistance. Polymer works best in moderately viscous oil (about 10 to 150 cp), at temperatures below about 185 °F (85 °C), and where the permeability is high enough to accept the solution.</p>
+  </div>
+  <div class="supp"><span class="tag s">From the field</span>Add your own story here: a CO₂ flood that reached or missed miscibility, or a polymer project and what the produced polymer concentration showed.</div>
+  <div class="lab" id="lab10"></div>
+  <div class="lab" id="lab11"></div>
+  <div data-worked="wPoly"></div>
+  <div data-worked="wMMP"></div>
+  <div data-check="m9q1 m9n1 m9q2 m9n2 m9q3 m9n3 m9s" class="checks"></div>
+  <div data-review="m9"></div>
+</section>
+
+<section class="mod" id="m10" data-nav="Thermal and emerging methods">
+  <p class="mod-meta">Module 10 · about 60 min</p>
+  <h2>Thermal methods and emerging processes</h2>
+  <p class="goal">Link the strong fall of oil viscosity with temperature to the way steam delivers heat, and estimate how far conduction carries it.</p>
+  <div class="prose">
+    <h3>Why heat works</h3>
+    <p>Thermal recovery is aimed at oils below about 20 °API that hardly move under primary or waterflood conditions. Their viscosity can fall by two or three orders of magnitude between reservoir temperature and 400 °F. Because the end-point mobility ratio ⟦M=(k_{rw}/\mu_w)/(k_{ro}/\mu_o)⟧ contains the oil viscosity, heating moves a hopeless displacement toward a workable one. A common description is the Andrade form:</p>
+    <div class="eq" data-sheet="Andrade viscosity law"><span class="cap">T in °F, converted to °R by adding 459.67; B in °R; μ<sub>ref</sub> measured at T<sub>ref</sub></span>⟪\mu(T)=\mu_{ref}\exp\!\left[B\left(\dfrac1{T+459.67}-\dfrac1{T_{ref}+459.67}\right)\right]⟫</div>
+    <p class="note"><b>Quick example.</b> An oil of ⟦2{,}000⟧ cp at ⟦100⟧ °F with ⟦B=5{,}500⟧ °R is at ⟦\mu=2000\exp[5500(1/859.67-1/559.67)]=65⟧ cp at ⟦400⟧ °F, about 30 times thinner.</p>
+    <h3>Methods in use</h3>
+    <p><b>Cyclic steam stimulation</b> (huff-and-puff) injects steam, shuts in to let heat soak for a few days, and then produces the heated oil from the same well. It needs low capital and responds fast, but typical recovery is only 15 to 25 percent of the oil in place. <b>Steamflooding</b> injects steam continuously into injectors and produces oil from offset wells. A steam zone forms and a displacement front moves outward, with condensing steam heating the oil by latent heat and hot water pushing ahead of the front. <b>In-situ combustion</b> and hot-water methods are other ways to deliver heat. The low density of steam makes it rise, so the steam zone tends to override and leave the lower part of the sand cold.</p>
+    <h3>Heat delivery and conduction length</h3>
+    <p>The heat entering the formation has two parts: latent heat released when steam condenses and sensible heat given up as the condensate cools.</p>
+    <div class="eq" data-sheet="Injected heat rate"><span class="cap">ṁ<sub>s</sub> steam mass rate, f<sub>s</sub> quality, h<sub>fg</sub> latent heat, c<sub>pw</sub> water heat capacity, ΔT cooling of condensate</span>⟪\dot Q_{in}\approx\dot m_s\left[f_s\,h_{fg}+c_{pw}\,\Delta T\right]⟫</div>
+    <p>Heat is lost to the rock above and below the sand by conduction. In the classical Marx–Langenheim heat balance, that loss is governed by the thermal diffusivity ⟦\alpha=\lambda/(\rho C)⟧ and the conduction length is:</p>
+    <div class="eq" data-sheet="Conduction length"><span class="cap">α in ft²/D, t in days; δ<sub>T</sub> is a length, not an area</span>⟪\delta_T=\sqrt{4\,\alpha\,t}⟫</div>
+    <p class="note"><b>Quick example.</b> With ⟦\alpha=0.8⟧ ft²/D after ⟦365.25⟧ days, ⟦\delta_T=\sqrt{4\times0.8\times365.25}=34⟧ ft.</p>
+    <p>Because the length grows only as the square root of time, doubling it needs four times as long. Heating efficiency is the heat stored in the heated rock and fluids divided by the cumulative heat injected. Operators watch producer subcool, the saturation temperature at the local pressure minus the producer temperature, and keep it positive to avoid producing live steam. A buoyancy index, ⟦\Delta\rho\,g\,h/(\Delta p/L)⟧, compares gravity override with the viscous drive.</p>
+    <h3>Emerging and hybrid ideas</h3>
+    <p>Other proposals pair heat with solvents, use microbes to make gas and surfactant, or combine conformance gels with chemical slugs. These have fewer field cases than steam, so each needs pilot results before it is trusted.</p>
+  </div>
+  <div class="supp"><span class="tag s">From the field</span>Add your own story here: a steam project, the producer subcool that was held, or what an override looked like in the temperature log.</div>
+  <div class="lab" id="lab12"></div>
+  <div data-worked="wTherm"></div>
+  <div data-check="m10q1 m10n1 m10q2 m10n2 m10q3 m10n3 m10s" class="checks"></div>
+  <div data-review="m10"></div>
+</section>
+
+<section class="mod" id="m11" data-nav="Screening and economics">
+  <p class="mod-meta">Module 11 · about 60 min</p>
+  <h2>Screening and the economics of enhanced recovery</h2>
+  <p class="goal">Use property ranges to screen methods in minutes, then rank the survivors by cost per incremental barrel and by expected value under risk.</p>
+  <div class="prose">
+    <h3>Technical screening</h3>
+    <p>Screening guidelines reduce a long list of methods to a few using ranges for oil gravity, viscosity, temperature, permeability and depth. They are ranges from published field experience, so use them to exclude, not to approve. For polymer flooding, approximate guideline ranges are oil gravity between about 10 and 25 °API, oil viscosity below about 150 cp and reservoir temperature below about 85 °C (185 °F). For CO₂ flooding, the reservoir pressure should exceed the MMP, the porosity should exceed about 10 percent and the permeability about 10 md. Steam suits heavy oil, as Module 10 showed.</p>
+    <h3>Economics</h3>
+    <p>Whether a screened project is worth doing depends on the oil price, the cost of the injectant, capital and operating cost, and the incremental recovery. The net present value discounts each year's net cash:</p>
+    <div class="eq" data-sheet="Net present value"><span class="cap">R<sub>t</sub> revenue, C<sub>t</sub> cost in year t, r discount rate</span>⟪NPV=\sum_{t=0}^{n}\dfrac{R_t-C_t}{(1+r)^t}⟫</div>
+    <p>A simple yardstick is the cost per incremental barrel, the up-front capital spread over the extra oil plus the operating and chemical cost per barrel. Published polymer and surfactant–polymer floods have often needed a cost of a few dollars per barrel for chemical alone to compete with the waterflood baseline. Hybrid schemes that add conformance gels have reported incremental barrels near $4 each in mature, high-contrast waterfloods.</p>
+    <div class="eq" data-sheet="Cost per incremental barrel"><span class="cap">C<sub>x</sub> capital, ΔN incremental oil, c<sub>b</sub> operating and chemical cost per barrel</span>⟪c_{inc}=\dfrac{C_x}{\Delta N}+c_b⟫</div>
+    <h3>Risk and expected value</h3>
+    <p>Most enhanced recovery projects can fail technically, so the NPV is a range. If scenario ⟦i⟧ has probability ⟦p_i⟧ and outcome ⟦NPV_i⟧, the expected monetary value is:</p>
+    <div class="eq" data-sheet="Expected monetary value"><span class="cap">p<sub>i</sub> probabilities sum to 1</span>⟪EMV=\sum_{i=1}^{n}p_i\,NPV_i⟫</div>
+    <p class="note"><b>Quick example.</b> A project with ⟦NPV=+20⟧ million dollars at success probability ⟦0.4⟧ and ⟦NPV=-6⟧ million dollars on failure has ⟦EMV=0.4\times20+0.6\times(-6)=4.4⟧ million dollars.</p>
+    <p>Early screening may run Monte Carlo on price, cost and incremental recovery, or a decision tree with a pilot as the first branch. A pilot is worth its cost when it removes the failure branch cheaply. The EMV is a probability-weighted average of the outcomes. No single project ever delivers it, so read it together with the success and failure values.</p>
+  </div>
+  <div class="supp"><span class="tag s">From the field</span>Add your own story here: a project that screened well and failed, or one that screened poorly and worked.</div>
+  <div class="lab" id="lab13"></div>
+  <div data-worked="wNPV"></div>
+  <div data-check="m11q1 m11n1 m11q2 m11n2 m11q3 m11n3 m11s" class="checks"></div>
+  <div data-review="m11"></div>
+</section>
+
+<section class="mod" id="m12" data-nav="Reservoir simulation">
+  <p class="mod-meta">Module 12 · about 75 min</p>
+  <h2>Reservoir simulation: the same flow on a grid</h2>
+  <p class="goal">See how a simulator marches the saturation equation, why a coarse grid smears the front, and what history matching can and cannot tell you.</p>
+  <div class="prose">
+    <h3>From the equation to a grid</h3>
+    <p>A simulator replaces the continuous reservoir with cells. In each cell it writes a mass balance for every phase. Flow between cells follows Darcy's law with the relative permeability of the cell the fluid comes from. In one dimension, with no capillary pressure, the water balance for cell ⟦i⟧ is:</p>
+    <div class="eq" data-sheet="Finite-difference saturation update"><span class="cap">Upstream (upwind) weighting of the flux; Δt<sub>D</sub> and Δx<sub>D</sub> are dimensionless time and cell length</span>⟪S_i^{n+1}=S_i^n-\dfrac{\Delta t_D}{\Delta x_D}\left[f_w(S_i^n)-f_w(S_{i-1}^n)\right]⟫</div>
+    <p>Taking the flux from the cell upstream is physical, because information in the displacement moves downstream. It is also the reason the front smears, as the derivation below shows. Three solution schemes are common. <b>Explicit</b> schemes use saturations from the old time step. They are simple and cheap per step, but the step must stay below a stability limit. <b>Implicit</b> schemes solve for the new saturations and pressures together. Each step costs more, but large steps stay stable. <b>IMPES</b> solves pressure implicitly and saturation explicitly, a compromise used in many models.</p>
+    <h3>Numerical diffusion and the time step</h3>
+    <p>For the explicit scheme to stay stable, a saturation change must not cross more than one cell in one step. With ⟦f_w'^{max}⟧ the largest slope of the fractional flow curve, the limit is:</p>
+    <div class="eq" data-sheet="Explicit stability limit"><span class="cap">Δx<sub>D</sub> = 1/N for N cells over the length; the limit is a ceiling on the time step</span>⟪\Delta t_D\le\dfrac{\Delta x_D}{f_w'^{\,max}}⟫</div>
+    <div data-deriv="dNumDiff"></div>
+    <p class="note"><b>Quick example.</b> A 40-cell model with ⟦f_w'^{max}=2.4⟧ has ⟦\Delta x_D=1/40=0.025⟧ and ⟦\Delta t_D\le0.025/2.4=0.0104⟧ pore volumes, so about ⟦96⟧ steps inject one pore volume. Doubling the cells doubles the steps and halves the cell size.</p>
+    <p>The truncation error of upwind weighting acts like extra diffusion. A sharp front on a coarse grid becomes a smeared one, and some water appears at the producer too soon. The error shrinks as the grid is refined. Lab 14 compares both schemes with the analytic solution so you can see how many cells you need before the answer stops changing.</p>
+    <h3>Grids, data and history matching</h3>
+    <p>Real models need a geologic grid with porosity and permeability for each cell, relative permeability and capillary pressure tables, PVT, and wells with their schedules. A cell's pore volume is ⟦V_p=\phi\,\Delta x\,\Delta y\,h/5.615⟧ in reservoir barrels with the sides in feet. Simulators run in full-field and sector models, and streamline methods trace flow paths to give fast sweep pictures in waterfloods.</p>
+    <p>History matching adjusts uncertain inputs until the model reproduces measured pressures and rates. Many different sets of inputs can fit the same history, so a matched model is one of many possible ones. A forecast is more credible when it comes from several matched models and is shown as a range. Where the physics is known, such as the Buckley–Leverett solution, the analytic result makes a good test of the grid and the scheme.</p>
+  </div>
+  <div class="supp"><span class="tag s">From the field</span>Add your own story here: a model that matched history and still forecast badly, or a grid refinement that changed a decision.</div>
+  <div class="lab" id="lab14"></div>
+  <div data-worked="wSim"></div>
+  <div data-check="m12q1 m12n1 m12q2 m12n2 m12q3 m12n3 m12s" class="checks"></div>
+  <div data-review="m12"></div>
+</section>
+
+<section class="mod" id="rev" data-nav="Cumulative review">
+  <p class="mod-meta">Review · about 25 min</p>
+  <h2>Cumulative review</h2>
+  <p class="goal">Problems that mix displacement, sweep, injection, enhanced recovery, economics and simulation, so each idea has to be recalled.</p>
+  <div data-check="rev1 rev2 rev3 rev4 rev5 rev6 rev7 rev8" class="checks"></div>
+  <div data-review="rev"></div>
+</section>
+
+<section class="mod" id="wrap" data-nav="Wrap-up">
+  <p class="mod-meta">Finish</p>
+  <h2>Wrap-up</h2>
+  <div class="prose"><p>Rate yourself honestly. A "5" means you could teach it to a classmate at a whiteboard. Anything below 3 tells you which module to reopen.</p></div>
+  <h3>Self-assessment</h3>
+  <div class="rating" id="rating"></div>
+  <h3>Your suggestions</h3>
+  <p class="note">Anything confusing, missing, or wrong? Write it here. It is included in the exported record, which you can paste into an email or an LMS box.</p>
+  <textarea class="exp" id="fbText" style="min-height:120px" aria-label="Suggestions for improving this module"></textarea>
+  <div class="foot">The labs use the equations named in each module. Where a lab generates its own data, it is labelled synthetic or illustrative. Boxes marked Supplementary go beyond the core material.</div>
+</section>
+</main>
+</div>
+<aside class="drawer" id="drawer" hidden aria-label="Formula sheet and glossary">
+  <div class="dh"><b style="font:700 20px var(--f-head)">Formula sheet and glossary</b><button class="btn" id="dClose">Close</button></div>
+  <h3>Formulas</h3><div id="sheet"></div>
+  <h3>Glossary</h3>
+  <input type="text" id="gq" placeholder="Filter terms" aria-label="Filter glossary" style="width:100%">
+  <dl id="gloss"></dl>
+</aside>
+<aside class="drawer" id="exportBox" hidden aria-label="Export my record">
+  <div class="dh"><b style="font:700 20px var(--f-head)">My record</b><button class="btn" id="eClose">Close</button></div>
+  <p class="note">Copy this text into an email or your LMS. It reflects this browser only.</p>
+  <textarea class="exp" id="expText" readonly aria-label="Exported record"></textarea>
+  <div style="display:flex;gap:8px;margin-top:8px"><button class="btn pri" id="eCopy">Copy to clipboard</button></div>
+  <p class="note" id="eMsg"></p>
+</aside>
