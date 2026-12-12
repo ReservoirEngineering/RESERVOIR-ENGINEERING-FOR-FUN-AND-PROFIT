@@ -1,0 +1,191 @@
+<div class="shell">
+<aside class="rail" aria-label="Module navigation">
+  <p class="brand">Project Economics Lab</p>
+  <p class="brand-sub">Part 7A · independent study · field units</p>
+  <div class="bar" role="progressbar" aria-label="Checkpoint progress" aria-valuemin="0" aria-valuemax="100"><i id="pbar"></i></div>
+  <div class="bar-lbl"><span id="plabel">0 / 0 checkpoints</span><span id="ppct">0%</span></div>
+  <ul class="nav" id="nav"></ul>
+  <div class="tools">
+    <button class="btn" id="bStep">Step mode</button>
+    <button class="btn" id="bSheet">Formula sheet and glossary</button>
+    <button class="btn" id="bExport">Export my record</button>
+  </div>
+</aside>
+<main>
+<section class="hero" id="start" data-nav="Start here">
+  <p class="eyebrow">Independent study · Part 7A</p>
+  <h1>Project Economics Lab</h1>
+  <p class="lede">How to decide whether an oil or gas project is worth doing, and which of several projects is worth doing first. This part starts with undiscounted measures such as payout, adds the time value of money, and then builds up to net present value, rate of return, well spacing, facilities sizing, the cost of capital and the way a government shares the revenue. Each module adds one question that a decision maker will ask of a reservoir engineer's forecast.</p>
+  <p class="note">An economic result is only as good as the forecast beneath it. The same well can look excellent or poor depending on the price deck, the discount rate and the measure chosen, so the skill is in knowing what each measure rewards and what it hides.</p>
+  <div class="chips"><span class="chip">8 modules · about 9 h self-paced</span><span class="chip" id="nChecks">checkpoints</span><span class="chip">8 live labs</span><span class="chip">10 worked examples</span><span class="chip">field units</span></div>
+  <div class="callout"><p><b>How to work through a module.</b> Read, then run the lab and change <i>one</i> thing at a time. Predict what will happen before you move a slider. Then answer the checkpoints. Wrong answers explain themselves. Boxes tagged <span class="tag s">Supplementary</span> go beyond the core material. Where a lab uses made-up numbers, it says <b>synthetic</b> or <b>illustrative</b>. All money is in United States dollars, and the prices used are examples, not forecasts.</p></div>
+  <p>This part uses the decline equations of Part 5A to generate production, and the gas deliverability ideas of Parts 4 and 5A. Uncertainty, Monte Carlo simulation and decision trees are in Part 7B, and professional conduct is in Part 7C.</p>
+  <h3>What you will be able to do</h3>
+  <ol class="outcomes">
+    <li>Compute payout, the profitability index (NTIR) and the economic limit from a cash flow forecast, and say what each leaves out</li>
+    <li>Discount a cash flow stream with annual, monthly, mid-period and continuous conventions, and avoid the common spreadsheet error</li>
+    <li>Explain why a constant price case is itself a forecast, and match real discount rates to constant-dollar cash flows</li>
+    <li>Compute NPV, IRR, discounted payout, the present value ratio, the growth rate of return and a perpetuity value, and rank projects with them</li>
+    <li>Build the monthly cash flow of a single well from a decline forecast, including royalty, severance tax and the economic limit</li>
+    <li>Choose well spacing and facility size by incremental analysis, and explain why a high rate of return does not mean the best choice</li>
+    <li>Build a weighted average cost of capital and show how beta, leverage, tax shield and country risk move it</li>
+    <li>Follow one year of a production-sharing contract and compute the government take</li>
+  </ol>
+  <h3>Roadmap</h3>
+  <table class="t"><thead><tr><th>Block</th><th>Modules</th><th>Question it answers</th></tr></thead><tbody>
+   <tr><td>Simple measures and time value</td><td>1 to 3</td><td>When is the money back, what is a dollar later worth, and what price do we assume?</td></tr>
+   <tr><td>Value and ranking</td><td>4</td><td>Which measure should rank projects, and where does each one fail?</td></tr>
+   <tr><td>Reservoir decisions</td><td>5 to 7</td><td>What is a well worth, how many wells per section, and how big should the facilities be?</td></tr>
+   <tr><td>Capital and fiscal terms</td><td>8</td><td>What discount rate is right, and how is the revenue shared with the host government?</td></tr>
+  </tbody></table>
+</section>
+
+<section class="mod" id="m1" data-nav="Payout and profitability index">
+  <p class="mod-meta">Module 1 · about 70 min</p>
+  <h2>Payout and the profitability index</h2>
+  <p class="goal">Compute when an investment is recovered and how many times it is returned, find the economic limit of a producing well, and see why these simple measures are screening tools and not value measures.</p>
+  <div class="prose">
+    <h3>Net cash flow and payout</h3>
+    <p>Every economic measure in this part starts from the <b>net cash flow</b> (NCF) of a project: the money received less the money spent, period by period. Revenue is the production times the price, less royalty and severance taxes. Costs are the investment, which is mostly spent at the start, and operating expense, which is spent as long as the well produces. The cumulative net cash flow starts negative, because the investment comes first, and rises as production pays it back.</p>
+    <p><b>Payout</b> is the time at which the cumulative net cash flow first reaches zero. It is undiscounted unless it is called discounted payout, and before tax unless stated. Between two time steps the payout is found by linear interpolation:</p>
+    <div class="eq" data-sheet="Payout by interpolation"><span class="cap">C<sub>k</sub> cumulative net cash flow at the end of month k, positive for the first time at month k</span>⟪t_{po}=(k-1)+\dfrac{-C_{k-1}}{C_k-C_{k-1}}⟫</div>
+    <p class="note"><b>Quick example.</b> A well costs 1,000 and returns 400 per month. The cumulative is −600 after month 1, −200 after month 2 and +200 after month 3, so ⟦t_{po}=2+\dfrac{200}{400}=2.5⟧ months.</p>
+    <p>Payout is the most quoted measure in field decisions because everyone understands it. It is best for small, familiar projects such as a recompletion. Its weaknesses are as real as its appeal. It says nothing about what happens after payout, so a project that pays out in a year and dies is ranked above one that pays out in two years and produces for thirty. It ignores the time value of money. It also depends on when the clock starts. In an acquisition the cash may change hands before or after closing. In a well the clock may start at the first expenditure, at rig mobilisation or at first production. Whichever is used must be stated.</p>
+    <p>Costs already spent are <b>sunk</b>. When a later decision is evaluated, for example whether to drill a second well after seismic has been shot and a lease acquired, the earlier costs are excluded and the clock restarts at the next expenditure. Phased projects can have a payout for each phase.</p>
+    <h3>The profitability index, or NTIR</h3>
+    <p>In this part the <b>profitability index</b> is the simple, undiscounted ratio of all positive cash flow to the investment. Because the name is used for several different ratios, it is also called the number of times the investment is returned (NTIR), and that name is used here.</p>
+    <div class="eq" data-sheet="NTIR"><span class="cap">Positive cash flows and investment in the same currency</span>⟪\text{NTIR}=\dfrac{\text{sum of positive cash flows}}{\text{investment}}⟫</div>
+    <p class="note"><b>Quick example.</b> An investment of $1,000,000 that returns $6,000,000 has ⟦\text{NTIR}=6.0⟧. The net gain is $5,000,000, and the ratio of net gain to investment is 5.0. The second ratio is one less than NTIR, and a project that only recovers its cost has NTIR 1.0. Using both ratios in one report is confusing, so report one and name it.</p>
+    <p>NTIR is useful for screening projects with similar timing, and it tracks more complicated measures well when the revenue comes early, as it does for high-decline shale wells. It misleads when the investments differ greatly in size, because a tiny project can have a large ratio, and when the revenue is spread over many years, because it does not discount. It is sometimes called return on investment, which is best avoided because that term usually means a discounted rate of return.</p>
+    <div class="supp"><span class="tag s">Supplementary</span>Payout and NTIR can be computed before tax or after tax and with or without discounting. A report that says only "payout 14 months" is incomplete. It should say whether it is before tax, whether the investment includes facilities, and where the clock starts.</div>
+    <h3>The economic limit</h3>
+    <p>A well should be produced as long as its monthly net revenue exceeds the cost of producing it. The rate at which they are equal is the <b>economic limit</b>. With a constant price, a net revenue interest ⟦NRI⟧, a severance tax fraction ⟦s⟧ on the working interest share and a fixed monthly operating cost ⟦C_{op}⟧:</p>
+    <div class="eq" data-sheet="Economic limit rate"><span class="cap">q<sub>el</sub> in barrels per month; divide by 30.44 for STB/D</span>⟪q_{el}=\dfrac{C_{op}}{P\times NRI\times(1-s)}⟫</div>
+    <div data-deriv="dLimit"></div>
+    <p class="note"><b>Quick example.</b> With a price of $25 per barrel, ⟦NRI=0.85⟧, ⟦s=0.10⟧ and $2,000 per month of operating cost, ⟦q_{el}=\dfrac{2000}{25\times0.85\times0.90}=104.6⟧ barrels per month, or 3.44 STB/D. If the decline is hyperbolic, the time to reach it comes from the Arps equation of Part 5A, which for this well gives 44.2 years.</p>
+    <p>Only the costs that stop when the well stops belong in the economic limit. A pumper's salary shared by thirty wells does not go away when one is shut in, so charging a share of it to one well raises its limit wrongly. Future costs, not past ones, apply.</p>
+    <p>The end of life brings its own cost. Plugging and abandonment, and any decommissioning, are paid at the end, so they have little effect on present value, but they can change a decision. A well with a small positive cash flow each month may have a negative total value once plugging costs are counted, and salvage value can offset them. Producing a marginal well past the simple limit accepts small monthly losses but postpones the abandonment payment, which can be worth it when the liability is large or the discount rate is high.</p>
+  </div>
+  <div class="supp"><span class="tag s">From the field</span>Add your own story here: a well whose payout was quoted from a different starting point than the investment, or a limit that moved when shared costs were reallocated.</div>
+  <div class="lab" id="lab1"></div>
+  <div data-worked="wPay"></div>
+  <div data-check="m1q1 m1n1 m1n2 m1q2 m1n3 m1q3 m1s" class="checks"></div>
+  <div data-review="m1"></div>
+</section>
+
+<section class="mod" id="m2" data-nav="Discounting">
+  <p class="mod-meta">Module 2 · about 75 min</p>
+  <h2>Discounting and the time value of money</h2>
+  <p class="goal">Convert between present and future money, choose a discounting convention for monthly and annual cash flows, and avoid the spreadsheet error that shifts every cash flow by a period.</p>
+  <div class="prose">
+    <h3>Compounding and discounting</h3>
+    <p>Would you rather receive $60,000 today or $2,000 a year for thirty years? Money has a time value: a dollar today can be invested, so it is worth more than a dollar later. Compounding looks forward. A deposit of $200 at 5 percent per year is worth $210 after a year and $220.50 after two. Discounting is the inverse and looks back from the future to now:</p>
+    <div class="eq" data-sheet="Future and present value"><span class="cap">i the annual rate as a fraction, t in years</span>⟪FV=PV\,(1+i)^{t},\qquad PV=\dfrac{FV}{(1+i)^{t}}⟫</div>
+    <p>The <b>net present value</b> of a series of cash flows ⟦F_t⟧ is their sum, each discounted from its own time:</p>
+    <div class="eq" data-sheet="Net present value"><span class="cap">F<sub>0</sub> at time zero is not discounted</span>⟪NPV=\sum_{t=0}^{n}\dfrac{F_t}{(1+i)^{t}}⟫</div>
+    <p>The rate is chosen by the company or the regulator. It is often the weighted average cost of capital (Module 8) or a policy rate such as 10 percent. A subscript names it: NPV10 is the net present value at 10 percent per year. The date to which the value is discounted, the "as of" date, must also be stated.</p>
+    <h3>Annual, monthly or continuous?</h3>
+    <p>Oil and gas cash flows are reported monthly, so monthly discounting is more accurate for early-time flows that change quickly. There are three common ways to turn an annual rate into monthly discount factors. The first cash flow of $2,000 at 10 percent per year shows how they differ:</p>
+    <table class="t"><thead><tr><th>Method</th><th>Factor for month ⟦m⟧</th><th>PV of $2,000 at month 1</th></tr></thead><tbody>
+     <tr><td><b>A</b> non-integer year</td><td>⟦(1+i)^{-m/12}⟧</td><td>$1,984.18</td></tr>
+     <tr><td><b>B</b> nominal (APR), ⟦i/12⟧ per month</td><td>⟦(1+i/12)^{-m}⟧</td><td>$1,983.47</td></tr>
+     <tr><td><b>C</b> effective monthly rate</td><td>⟦\big[(1+i)^{1/12}\big]^{-m}⟧</td><td>$1,984.18</td></tr>
+    </tbody></table>
+    <p>Methods A and C are the same. The effective monthly rate ⟦(1+i)^{1/12}-1⟧ is the rate that compounds to exactly ⟦i⟧ in twelve months, which is 0.7974 percent for 10 percent per year. Dividing by twelve (method B) gives 0.8333 percent, and compounds to 10.47 percent per year, so it discounts a little too hard. When cash flows are close to continuous, the present value is an integral with ⟦\lambda=\ln(1+i)⟧:</p>
+    <div class="eq" data-sheet="Continuous discounting"><span class="cap">NCF(t) in $ per year, t in years</span>⟪PV=\int_0^{T}NCF(t)\,e^{-\lambda t}\,dt,\qquad \lambda=\ln(1+i)⟫</div>
+    <h3>End of period or mid-period</h3>
+    <p>Cash flows are usually assumed to occur at the end of each period. That is slightly conservative for revenue and slightly optimistic for costs. <b>Mid-period</b> discounting places the flow half a period earlier, which is closer to how oil and gas is sold: through the month or the year. For annual forecasts mid-year discounting is recommended. Lump sums, such as a lease bonus or a property purchase, should be discounted from the time they occur.</p>
+    <div class="eq" data-sheet="Mid-period discounting"><span class="cap">m month number; half a month earlier</span>⟪PV=\dfrac{F_m}{(1+i)^{(m-0.5)/12}}⟫</div>
+    <p>There is no single correct method. The best one is the one that matches when the cash really arrives, stated clearly. The recommended wording for a monthly report reads: the cash flows were determined monthly and discounted at an annual rate of X percent, converted to the effective monthly rate ⟦(1+X/100)^{1/12}-1⟧, with the cash flow for a month assumed to occur at the end of that month. For an annual report: the cash flows were determined annually and discounted at X percent compounded annually, with cash flow assumed at the middle of the year.</p>
+    <h3>The spreadsheet trap</h3>
+    <p>The spreadsheet NPV function discounts every value it is given, and discounts the first one by a full period. A project with −1,000 at time zero and five yearly flows of 300 should be evaluated as the NPV of the five flows plus the time-zero value, which at 10 percent is $137.24. Applying the function to all six values gives $124.76, which is wrong because it treats the investment as if it were paid a year from now. Mid-year timing for the five flows gives $192.74. Spreadsheet IRR has the same assumption of equal, regular periods, and an irregular-date version exists for flows on specific dates.</p>
+    <p class="note"><b>Quick example.</b> Check the first value by hand: ⟦300\times\dfrac{1-1.1^{-5}}{0.1}=1{,}137.24⟧ and then ⟦1{,}137.24-1{,}000=137.24⟧.</p>
+    <p>Differences between conventions are small at low rates and become large at high ones, and they can reorder projects whose cash flows come early, so a comparison must use one convention for all the cases.</p>
+  </div>
+  <div class="supp"><span class="tag s">From the field</span>Add your own story here: a reserves report or an acquisition model where a discounting convention changed the value by more than the price change did.</div>
+  <div class="lab" id="lab2"></div>
+  <div data-worked="wDisc"></div>
+  <div data-check="m2q1 m2n1 m2n2 m2q2 m2n3 m2q3 m2s" class="checks"></div>
+  <div data-review="m2"></div>
+</section>
+
+<section class="mod" id="m3" data-nav="Price forecasts">
+  <p class="mod-meta">Module 3 · about 60 min</p>
+  <h2>Price forecasts, price decks and real rates</h2>
+  <p class="goal">Treat a constant price as a forecast, build a capped escalating price deck, and keep the discount rate consistent with whether the cash flows are in constant or future dollars.</p>
+  <div class="prose">
+    <h3>Nobody knows the price</h3>
+    <p>Oil and gas prices are volatile, and the methods for forecasting them range from models of global supply and demand to extrapolation of past trends. Extrapolation is unreliable and no single approach should be trusted. A common response is the <b>flat</b> or <b>constant price</b> case. It is not a statement that prices will not move. It is as much a forecast as any other, with the advantage that it is transparent, easy to compare between projects and easy to explain.</p>
+    <p>A company usually adopts an official <b>price deck</b>, sometimes with a cap and a limited number of years in which the price may escalate, so that all projects in its portfolio are compared on the same assumptions. Many evaluations now show both an escalated and a constant case, to show how much of the value comes from rising prices and costs and how much from the project itself.</p>
+    <h3>Escalating prices and costs together</h3>
+    <p>If the price escalates at a fraction ⟦e_p⟧ per year to a cap ⟦P_{max}⟧, the price at time ⟦t⟧ is</p>
+    <div class="eq" data-sheet="Escalating price with cap"><span class="cap">P<sub>0</sub> today's price, t in years</span>⟪P(t)=\min\left[P_0(1+e_p)^{t},\;P_{max}\right]⟫</div>
+    <p>Prices and costs usually rise together. When prices rise, service companies raise their rates, so an analysis that escalates the price and holds costs flat overstates the gain. A constant-price case normally holds costs flat too, except for changes in the operations themselves, such as more water to lift.</p>
+    <h3>Real and nominal rates</h3>
+    <p>Cash flows in <b>constant dollars</b> have no inflation in them. They must be discounted at a <b>real</b> rate. Cash flows in <b>future dollars</b>, with prices and costs rising, are discounted at a <b>nominal</b> rate that includes expected inflation ⟦\Pi⟧. The two rates are related by</p>
+    <div class="eq" data-sheet="Real and nominal rates"><span class="cap">Π expected inflation, as a fraction</span>⟪1+i_{real}=\dfrac{1+i_{nom}}{1+\Pi}\;\approx\;i_{real}\approx i_{nom}-\Pi⟫</div>
+    <p class="note"><b>Quick example.</b> A nominal rate of 10 percent with 2.5 percent inflation gives ⟦i_{real}=1.10/1.025-1=7.32⟧ percent. The approximation gives 7.5 percent, adequate when inflation is well below 10 percent. Using 10 percent on constant-dollar flows would discount twice for inflation and undervalue the project.</p>
+    <h3>The regulatory price</h3>
+    <p>Securities regulators prescribe their own case for reported reserves. In United States filings the price is not one end-of-year spot price. It is the unweighted average of the first-day-of-the-month prices over the twelve months before the end of the reporting year, held constant, with costs also held constant. The standardized measure of discounted future net cash flows uses a prescribed 10 percent annual rate, not a company's own rate. It is a standard for comparison, not a forecast.</p>
+    <p class="note"><b>Quick example.</b> If the twelve first-of-month prices average $64.20 and the spot price on the last day of the year is $71, the reserves case uses $64.20.</p>
+    <p>A corporate investment decision will use the company's price deck and its own discount rate. The constant-price and regulatory cases are references that isolate what the project itself adds.</p>
+    <div class="supp"><span class="tag s">Supplementary</span>Gas is priced per million British thermal units (MMBtu), while volumes are in Mscf. A gas of 1,040 Btu per scf has 1.04 MMBtu per Mscf, so the revenue per Mscf is the price times 1.04.</div>
+  </div>
+  <div class="supp"><span class="tag s">From the field</span>Add your own story here: a price deck that was cut, and what it did to the projects in the portfolio.</div>
+  <div class="lab" id="lab3"></div>
+  <div data-worked="wPrice"></div>
+  <div data-check="m3q1 m3n1 m3n2 m3q2 m3n3 m3s" class="checks"></div>
+  <div data-review="m3"></div>
+</section>
+
+<section class="mod" id="m4" data-nav="NPV, IRR and ranking">
+  <p class="mod-meta">Module 4 · about 100 min</p>
+  <h2>NPV, rate of return and ranking projects</h2>
+  <p class="goal">Compute NPV, internal rate of return, the present value ratio, the growth rate of return and a perpetuity value, and know which measure answers which question.</p>
+  <div class="prose">
+    <h3>Four projects</h3>
+    <p>Four sets of annual cash flows (in thousands of dollars) show how the measures disagree. Project D is exactly five times Project A.</p>
+    <table class="t"><thead><tr><th>Year</th><th>A</th><th>B</th><th>C</th><th>D</th></tr></thead><tbody>
+     <tr><td>0</td><td>−3,500</td><td>−3,500</td><td>−3,500</td><td>−17,500</td></tr>
+     <tr><td>1</td><td>900</td><td>100</td><td>6,500</td><td>4,500</td></tr>
+     <tr><td>2 to 7</td><td>900 each</td><td>100 each</td><td>100 each</td><td>4,500 each</td></tr>
+     <tr><td>8</td><td>900</td><td>6,600</td><td>100</td><td>4,500</td></tr>
+     <tr><td>Net cash flow</td><td>3,700</td><td>3,800</td><td>3,700</td><td>18,500</td></tr>
+     <tr><td>NPV10</td><td>1,301.43</td><td>65.79</td><td>2,851.67</td><td>6,507.17</td></tr>
+     <tr><td>Payout, years</td><td>3.89</td><td>7.42</td><td>0.54</td><td>3.89</td></tr>
+     <tr><td>IRR</td><td>19.6%</td><td>10.3%</td><td>88.9%</td><td>19.6%</td></tr>
+    </tbody></table>
+    <p>NTIR ranks B first, with 2.09 against 2.06 for A and C. Almost nobody would choose B over A or C, because B returns its money seven years from now. NPV10, payout and IRR all rank C first, then A, then B. Project C beats A at every positive discount rate, and beats B above about 0.2 percent. D has the largest NPV only because it is five times larger.</p>
+    <h3>Net present value</h3>
+    <p>NPV is the total wealth created at the chosen discount rate. It has a single answer, even for strange cash flows, it works for probabilistic as well as deterministic forecasts, and it can compare all-negative alternatives such as lease or buy. Its weakness is that it measures size and not efficiency. It must be computed from net cash flow, never from book profit, which leaves out the investment and includes non-cash items. Name the rate: NPV10 is at 10 percent.</p>
+    <h3>Internal rate of return</h3>
+    <p>The IRR, also called the discounted cash flow return on investment (DCFROI), is the discount rate at which NPV is zero:</p>
+    <div class="eq" data-sheet="Internal rate of return"><span class="cap">Solved by trial; r is the unknown</span>⟪0=\sum_{t=0}^{n}\dfrac{F_t}{(1+r)^t}⟫</div>
+    <p>It looks like an interest rate, and because two projects in the same proportion, such as A and D, have the same IRR, it measures efficiency and not size. It has limits. Its solution is a polynomial in ⟦1/(1+r)⟧, so by Descartes' rule of signs a cash flow with several sign changes can have several IRRs. A project with an investment, a payback, and then a later outlay, such as a compression addition or a large abandonment cost, may have two. The cash flows ⟦-100,\;500,\;-600⟧ have IRRs of 100 and 200 percent, and the NPV is positive between them. A single IRR in such a case can mislead, so report the NPV profile instead. With no sign change, such as a dry hole, no IRR exists. Very high values, beyond 100 percent, are usually capped in reports.</p>
+    <p>Interpreting the IRR as the return actually earned assumes that every interim cash flow is reinvested at the IRR, which is rarely realistic. The modified IRR (MIRR) uses separate finance and reinvestment rates to correct it.</p>
+    <h3>NPV or IRR?</h3>
+    <p>For one conventional project with a fixed hurdle rate they give the same accept or reject decision: IRR above the hurdle rate means NPV at that rate is positive. They can rank differently, especially when projects have different sizes, timings or lives, and when the discount rate changes the order. Lab 4 plots the NPV against the discount rate, where each IRR is the point at which a curve crosses zero, and the crossovers between curves are the discount rates at which two projects swap rank.</p>
+    <h3>Present value ratio and discounted profitability index</h3>
+    <p>When capital is limited, projects are ranked by the value created per dollar invested. With a single outlay at time zero,</p>
+    <div class="eq" data-sheet="PVR and DPI"><span class="cap">Initial outlay in the same dollars as the numerator</span>⟪DPI=\dfrac{PV\text{ of future net inflows}}{\text{outlay}},\qquad PVR=\dfrac{NPV}{\text{outlay}}=DPI-1⟫</div>
+    <p>They rank identically. A project is acceptable when ⟦DPI>1⟧ or ⟦PVR>0⟧. If capital is spread over time, both can mislead.</p>
+    <p class="note"><b>Quick example.</b> Project A has ⟦PVR=1{,}301.43/3{,}500=0.372⟧, and Project D has the same 0.372, since it is a scaled copy.</p>
+    <h3>Growth rate of return and CAGR</h3>
+    <p>PVR does not look like an interest rate. The <b>growth rate of return</b> (GRR) does. Compound all positive cash flows forward at the corporate rate to a horizon of ⟦T⟧ years, discount all negative flows back to time zero, and find the rate that would grow that investment into the accumulated cash:</p>
+    <div class="eq" data-sheet="Growth rate of return"><span class="cap">B accumulated positive cash at time T; I net investment at time 0</span>⟪GRR=\left(\dfrac{B}{|I|}\right)^{1/T}-1⟫</div>
+    <p class="note"><b>Quick example.</b> Project A at 10 percent for 8 years: the flows of 900 grow to ⟦B=900\,\dfrac{1.1^8-1}{0.1}=10{,}292.3⟧, and ⟦GRR=(10{,}292.3/3{,}500)^{1/8}-1=14.4⟧ percent, less than the 19.6 percent IRR because the interim cash is reinvested at 10 percent and not at the IRR.</p>
+    <p>The <b>compound annual growth rate</b> (CAGR) is simpler: from a beginning value ⟦BV⟧ to an ending value ⟦EV⟧ over ⟦n⟧ years, ⟦CAGR=(EV/BV)^{1/n}-1⟧. It is convenient to benchmark against indices and peer groups. It ignores interim cash flows and risk, and describes a path that never happened, so it is a description and not a return.</p>
+    <h3>Perpetuities and terminal value</h3>
+    <p>A <b>perpetuity</b> is a payment that continues for ever. It has a finite present value, because distant payments are discounted to almost nothing. A level payment ⟦P⟧ per year has ⟦PV=P/r⟧. If the payment grows at a rate ⟦g<r⟧, with ⟦P⟧ the first payment, ⟦PV=P/(r-g)⟧. In valuing a company, a forecast over five to ten years is followed by a <b>terminal value</b> at the end of the forecast, which uses the final year's cash flow ⟦P_n⟧:</p>
+    <div class="eq" data-sheet="Terminal value"><span class="cap">Value at year n; discount back to time zero</span>⟪TV_n=\dfrac{P_n(1+g)}{r-g}⟫</div>
+    <p class="note"><b>Quick example.</b> A services company expected to earn $150 million in year 10 and grow 2.5 percent a year, at a cost of capital of 8 percent, has ⟦TV_{10}=\dfrac{150\times1.025}{0.08-0.025}=2{,}795⟧ million, and with a year-10 discount factor of 0.463 its present value is about $1,294 million.</p>
+    <p>The terminal value is often the largest part of the answer, and it is very sensitive to ⟦g⟧ as it approaches ⟦r⟧. For an individual well the approach is not used: the forecast is extended until later cash flows are negligible. For companies, compare the result with exit multiples, liquidation values and finite-life models.</p>
+  </div>
+  <div class="supp"><span class="tag s">From the field</span>Add your own story here: a project ranking that changed when the company's discount rate changed.</div>
+  <div class="lab" id="lab4"></div>
+  <div data-worked="wNPV"></div>
+  <div data-worked="wGRR"></div>
+  <div data-check="m4q1 m4n1 m4n2 m4q2 m4n3 m4q3 m4n4 m4s" class="checks"></div>
+  <div data-review="m4"></div>
+</section>
+

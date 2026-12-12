@@ -1,0 +1,203 @@
+
+<section class="mod" id="m5" data-nav="A single well">
+  <p class="mod-meta">Module 5 · about 90 min</p>
+  <h2>Economics of a single well</h2>
+  <p class="goal">Turn a decline forecast into a monthly cash flow with royalty, severance tax and operating cost, stop at the economic limit, and read NPV, IRR, payout and the NPV profile.</p>
+  <div class="prose">
+    <h3>The model</h3>
+    <p>A hydraulically fractured well is drilled and equipped for $10,075,000 ($9,200,000 for drilling and completion and $875,000 for facilities). All of that is spent at time zero, and production starts at time zero. This is not realistic, because a real project has a delay between spending and first production, and delays belong in the cash flow schedule, but it keeps the first example clear. The monthly steps run as follows.</p>
+    <ol>
+      <li><b>Rate.</b> Oil follows a hyperbolic decline, ⟦q=q_i/(1+bD_it)^{1/b}⟧, with ⟦q_i=900⟧ STB/D, ⟦D_i=1.45⟧ per year and ⟦b=0.62⟧, until the nominal decline has fallen to a minimum, then an exponential decline (Part 5A). A minimum effective decline of 8 percent per year is a nominal ⟦D_t=-\ln(1-0.08)=0.0834⟧ per year. The switch is at ⟦t_t=\dfrac1b\left(\dfrac1{D_t}-\dfrac1{D_i}\right)⟧, which is 18.23 years and rounds to month 219, where the rate is 8.99 STB/D.</li>
+      <li><b>Volumes.</b> Monthly oil is the difference between cumulative production at the end and at the start of the month. Gas is the oil times a constant gas–oil ratio of 450 scf/STB.</li>
+      <li><b>Revenue.</b> Oil revenue is the oil volume times $55 per barrel. Gas revenue is the gas volume (Mscf) times the gas price ($2.90 per MMBtu) times the heating value (1,045 Btu/scf, which is 1.045 MMBtu per Mscf).</li>
+      <li><b>Taxes and royalty.</b> Severance tax of 4.6 percent on oil and 7.1 percent on gas is taken from gross revenue, and then the royalty of 16.67 percent is taken from what remains. Royalty owners pay their own taxes.</li>
+      <li><b>Costs.</b> Operating cost is $8,600 per month, plus $2.75 per barrel and $0.10 per Mscf produced, all paid by the operator in full.</li>
+      <li><b>Net cash flow and stopping.</b> NCF is net revenue less operating cost. Production stops in the first month when this is negative, which is the economic limit.</li>
+    </ol>
+    <div class="eq" data-sheet="Monthly net cash flow, single well"><span class="cap">V<sub>o</sub> STB and V<sub>g</sub> Mscf produced in the month; P<sub>o</sub> $/bbl, P<sub>g</sub> $/MMBtu, h MMBtu/Mscf</span>⟪NCF=\big[V_oP_o(1-s_o)+V_gP_gh(1-s_g)\big](1-R)-\big[C_f+c_oV_o+c_gV_g\big]⟫</div>
+    <p class="note"><b>Quick example.</b> In month 1 the well makes about 25,840 STB and 11,628 Mscf, and the net cash flow is $1,076,260. Revenue is large because the initial rate is high, and it falls fast: the same well makes only about 3,400 barrels a month after 3 years.</p>
+    <p>NPV and IRR are computed from the monthly cash flows. The IRR is the annual rate whose effective monthly rate makes the discounted cash flow zero.</p>
+    <div class="eq" data-sheet="Single-well results"><span class="cap">Discounting by effective monthly rate, end of month</span>⟪NPV_{10}=\sum_{m=0}^{M}\dfrac{NCF_m}{(1.10)^{m/12}},\qquad NTIR=\dfrac{\sum NCF_{>0}}{10.075\times10^6}⟫</div>
+    <h3>What the answers look like</h3>
+    <table class="t"><thead><tr><th>Quantity</th><th>Value</th></tr></thead><tbody>
+     <tr><td>Initial investment</td><td>$10,075,000</td></tr>
+     <tr><td>Undiscounted net cash flow</td><td>$8,799,963</td></tr>
+     <tr><td>NTIR</td><td>1.87</td></tr>
+     <tr><td>NPV10</td><td>$5,139,401</td></tr>
+     <tr><td>IRR</td><td>48.6%</td></tr>
+     <tr><td>Payout (by interpolation)</td><td>18.1 months</td></tr>
+     <tr><td>Discounted payout at 10%</td><td>20.6 months</td></tr>
+     <tr><td>Last producing month</td><td>260 (21.7 years)</td></tr>
+     <tr><td>Cumulative oil and gas</td><td>502,834 STB and 226,275 Mscf</td></tr>
+     <tr><td>NPV at 0, 5, 20, 30, 40 and 50%</td><td>$8.80, $6.67, $3.05, $1.67, $0.67 and −$0.10 million</td></tr>
+    </tbody></table>
+    <p>The NPV profile falls from $8.8 million at zero discount rate to about zero at 48.6 percent, which is where the profile crosses zero. About 61 percent of all the positive cash flow arrives in the first two years. Cash flow after year 10, when the rate is about 22 STB/D, adds only $0.28 million to NPV10, about 5 percent of it.</p>
+    <p>Details that decide the answer: the revenue is net of both royalty and severance tax, the operating cost is a full cost to the operator, and the decline switch month is a rounded integer. A commercial package that handles any of these differently will give a close but not identical result. Test it on this example.</p>
+  </div>
+  <div class="supp"><span class="tag s">From the field</span>Add your own story here: a well whose actual first-year cash flow differed from the forecast because of a facilities delay or a gas price differential.</div>
+  <div class="lab" id="lab5"></div>
+  <div data-worked="wWell"></div>
+  <div data-check="m5q1 m5n1 m5n2 m5q2 m5n3 m5q3 m5s" class="checks"></div>
+  <div data-review="m5"></div>
+</section>
+
+<section class="mod" id="m6" data-nav="Spacing and acceleration">
+  <p class="mod-meta">Module 6 · about 90 min</p>
+  <h2>Rate acceleration and well spacing</h2>
+  <p class="goal">Use incremental NPV, not total IRR, to choose how many wells to drill per section, and see how the discount rate and well cost move the optimum.</p>
+  <div class="prose">
+    <h3>Faster, not more</h3>
+    <p>Infill drilling, debottlenecking and compression recover much of the same gas or oil as the base case, only sooner. Earlier revenue is worth more at a positive discount rate, so the accelerated case has a higher NPV, but its recovery may be little changed. The evaluation is therefore a <b>comparison</b>: the NPV with the investment against the NPV of the base case without it. The investment is worth considering if the difference is positive and large enough to cover the risk.</p>
+    <p>The usual measures are poor guides here. Many spacing alternatives have a high IRR, because each is profitable, so IRR does not discriminate among them. The PVR favours the cheapest option, such as the widest spacing, because it divides by a small investment, even when that option does not maximise total value. The answer is the <b>incremental analysis</b>: move from one alternative to the next and compare the added NPV with the added investment:</p>
+    <div class="eq" data-sheet="Incremental present value ratio"><span class="cap">Alternatives ordered by increasing investment</span>⟪\text{incremental PVR}_{j}=\dfrac{NPV_j-NPV_{j-1}}{I_j-I_{j-1}}⟫</div>
+    <p>Add wells while the incremental PVR is worth the capital, and stop when it falls to the company's threshold. With unlimited capital, the best alternative is simply the one with the largest NPV.</p>
+    <h3>Gas wells per section</h3>
+    <p>A tight gas section of 640 acres can be drained by from one to sixteen wells. The per-well volumes below, in billions of cubic feet over 30 years, come from a reservoir simulation with identical fracture designs (supplied with the course files). Close spacing recovers much more gas from the section and in less time, because the transient flow of each well ends sooner. In the model all wells are drilled and paid for at time zero at $1.25 million each, with a gas price of $2.40 per Mscf, royalty of 12.5 percent, state tax of 7.2 percent, variable operating cost of $0.10 per Mscf and fixed cost of $2,500 per well per month.</p>
+    <table class="t"><thead><tr><th>Spacing, acres</th><th>Wells</th><th>Gas per section, Bcf</th><th>NPV10, $ million</th><th>PVR</th><th>IRR</th></tr></thead><tbody>
+     <tr><td>40</td><td>16</td><td>25.3</td><td>−0.11</td><td>−0.01</td><td>9.9%</td></tr>
+     <tr><td>80</td><td>8</td><td>20.5</td><td>3.23</td><td>0.32</td><td>15.6%</td></tr>
+     <tr><td>160</td><td>4</td><td>12.9</td><td>3.01</td><td>0.60</td><td>19.9%</td></tr>
+     <tr><td>320</td><td>2</td><td>7.5</td><td>2.17</td><td>0.87</td><td>24.6%</td></tr>
+     <tr><td>640</td><td>1</td><td>4.0</td><td>1.23</td><td>0.99</td><td>26.8%</td></tr>
+    </tbody></table>
+    <p>The highest NPV is at 80 acres. The highest IRR and PVR are at 640 acres. The 40-acre case recovers the most gas and loses money, because the last eight wells add only 4.8 Bcf and cost $10 million. Lab 6 shows how the optimum moves: it goes to wider spacing as the discount rate rises, and to closer spacing as wells get cheaper or gas more valuable.</p>
+    <p class="note"><b>Quick example.</b> Going from 160 acres to 80 adds $5 million of wells and $0.22 million of NPV, so the incremental PVR is ⟦\dfrac{3.2347-3.0141}{10-5}=0.044⟧, a poor return on the extra capital even though the total NPV is higher.</p>
+    <h3>What the model leaves out</h3>
+    <p>The ultimate technical recovery of a homogeneous gas reservoir does not depend on spacing. The large differences in recovery per section above are the result of the 30-year cut-off, which wide spacing has not finished draining. Real fields differ in other ways, and each of these changes the optimum:</p>
+    <ul>
+      <li>Wells are drilled in sequence by one or two rigs, so cost and first production are spread over time and the later wells see depleted pressure.</li>
+      <li>Costs fall with repetition, and larger fracture treatments may be possible with wider spacing.</li>
+      <li>Heterogeneity favours closer spacing than a homogeneous model suggests, and a denser well pattern is more robust when a well fails.</li>
+      <li>Facilities, gathering pressure, compression and liquid loading may limit the benefit of added wells.</li>
+    </ul>
+    <p>Prices and costs also move together. In a strong price cycle, drilling and service costs rise too, which pulls the optimum back toward wider spacing.</p>
+  </div>
+  <div class="supp"><span class="tag s">From the field</span>Add your own story here: a spacing decision where the first wells outperformed the infill wells, and by how much.</div>
+  <div class="lab" id="lab6"></div>
+  <div data-worked="wSpace"></div>
+  <div data-check="m6q1 m6n1 m6n2 m6q2 m6n3 m6q3 m6s" class="checks"></div>
+  <div data-review="m6"></div>
+</section>
+
+<section class="mod" id="m7" data-nav="Sizing facilities">
+  <p class="mod-meta">Module 7 · about 90 min</p>
+  <h2>Sizing the facilities for a gas field</h2>
+  <p class="goal">Combine gas in place, deliverability and a capped rate to forecast a field, put a cost and a construction delay on each facility size, and find the size that maximises value.</p>
+  <div class="prose">
+    <h3>The problem</h3>
+    <p>The 12th Man Field is an offshore gas field with four drilled wells. The platform and processing facilities set a maximum rate, and a larger plant costs more and takes longer to build. A small plant produces for longer and starts sooner, and a large one produces more gas early but costs more, starts later and sees its rate fall. The task is to find the size with the best economics. The inputs are illustrative, not a real field.</p>
+    <table class="t"><thead><tr><th>Input</th><th>Value</th><th>Input</th><th>Value</th></tr></thead><tbody>
+     <tr><td>Porosity</td><td>0.24</td><td>Initial pressure</td><td>3,422 psia</td></tr>
+     <tr><td>Water saturation</td><td>0.33</td><td>Temperature</td><td>188 °F</td></tr>
+     <tr><td>Net thickness</td><td>144 ft</td><td>Gas gravity</td><td>0.72</td></tr>
+     <tr><td>Area</td><td>540 acres</td><td>Minimum flowing pressure</td><td>600 psia</td></tr>
+     <tr><td>Deliverability ⟦C,\;n⟧</td><td>0.0225, 0.9</td><td>Minimum rate</td><td>200 Mscf/D</td></tr>
+     <tr><td>Gas price</td><td>$3.50/MMBtu</td><td>Royalty</td><td>16.67%</td></tr>
+     <tr><td>Facilities at 25,000 Mscf/D</td><td>$31 million</td><td>Operating cost</td><td>$7,500/month plus $0.55/Mscf</td></tr>
+    </tbody></table>
+    <h3>Steps</h3>
+    <ol>
+      <li><b>Gas in place.</b> The pseudocritical properties come from the gas gravity (Sutton correlation), the z-factor from Hall–Yarborough, and ⟦B_{gi}=0.02827\,z_iT/p_i⟧ in ft³/scf with ⟦T⟧ in °R. Then ⟦G=43{,}560\,Ah\phi(1-S_w)/B_{gi}⟧ scf.</li>
+      <li><b>Deliverability.</b> With the whole field represented by one backpressure curve, ⟦q=C(\bar p^2-p_{wf}^2)^n⟧, with the average pressure from the gas material balance ⟦\bar p/z=(p_i/z_i)(1-G_p/G)⟧. The largest possible rate is at the initial pressure.</li>
+      <li><b>Capped rate.</b> The rate is the smaller of the deliverability and the design rate ⟦Q⟧. Production stops at the minimum rate, at the economic limit, or after 30 years.</li>
+      <li><b>Cost and delay.</b> Facilities cost scales as a power law, and the construction time grows with size, during which nothing is produced and pressure stays at its initial value:</li>
+    </ol>
+    <div class="eq" data-sheet="Facilities cost and delay"><span class="cap">Q in Mscf/D; C<sub>d</sub> the cost at the 25,000 Mscf/D design; delay in years</span>⟪C_Q=C_d\left(\dfrac{Q}{25{,}000}\right)^{0.6},\qquad t_{delay}=0.5+\dfrac{Q}{15{,}000}⟫</div>
+    <p class="note"><b>Quick example.</b> A 15,000 Mscf/D plant costs ⟦31\times0.6^{0.6}=22.8⟧ million dollars and takes ⟦0.5+1.0=1.5⟧ years to build. A 40,000 Mscf/D plant costs $41.1 million and takes 3.2 years.</p>
+    <h3>Reading the result</h3>
+    <p>For these inputs the gas in place is 115 Bcf, the initial z-factor is 0.885, and the field could deliver 50,300 Mscf/D at the start with no facility limit. Lab 7 sweeps the design rate from 5,000 Mscf/D to the unconstrained rate. Three optima appear, and they differ:</p>
+    <ul>
+      <li>The <b>NPV</b> is highest, at about $70 million, for a plant of about 20,000 to 25,000 Mscf/D, and it is flat there. The loss of value from missing the best size by 10 percent is very small.</li>
+      <li>The <b>IRR</b> is highest, near 40 percent, for a smaller plant of about 15,000 Mscf/D, because the cost rises more slowly than the early revenue only up to a point.</li>
+      <li>The <b>PVR</b> is highest, at about 3.0, for an even smaller plant near 12,500 Mscf/D.</li>
+    </ul>
+    <p>With unlimited capital the NPV decides, and the chosen size is the NPV optimum. With limited capital the smaller, more efficient plant frees money for other projects. The optimum moves toward a larger plant with a higher gas price, a lower discount rate or more gas in place, and toward a smaller one in the opposite cases. A plant sized by the best estimate of gas in place will be too large if the gas in place turns out to be 25 percent less.</p>
+  </div>
+  <div class="supp"><span class="tag s">From the field</span>Add your own story here: a facility that was built too large or too small, and what it cost when the reservoir turned out different from the forecast.</div>
+  <div class="lab" id="lab7"></div>
+  <div data-worked="wFac"></div>
+  <div data-check="m7q1 m7n1 m7n2 m7q2 m7n3 m7q3 m7s" class="checks"></div>
+  <div data-review="m7"></div>
+</section>
+
+<section class="mod" id="m8" data-nav="Cost of capital and fiscal terms">
+  <p class="mod-meta">Module 8 · about 100 min</p>
+  <h2>Cost of capital, fiscal terms and after-tax cash flow</h2>
+  <p class="goal">Build a weighted average cost of capital from its parts, follow after-tax cash flow, and follow one year of a production-sharing contract to the government take.</p>
+  <div class="prose">
+    <h3>Who gets the money?</h3>
+    <p>The earlier modules were before tax. A company reports after-tax numbers, and the fiscal system also decides how the value is divided between the investor and the host government. Three families of contract are common. In a <b>concession</b> (royalty and tax) system the company owns the hydrocarbons and pays a royalty, production taxes and income tax. In a <b>production-sharing contract</b> (PSC) the state keeps ownership. The contractor recovers its costs from a limited share of the revenue, <b>cost oil</b>, and the rest, <b>profit oil</b>, is divided by an agreed split. In a <b>service contract</b> the contractor is paid a fee per barrel. Bonuses, state participation, windfall terms and ring-fencing of costs by field adjust these.</p>
+    <h3>After-tax cash flow</h3>
+    <p>Income tax is charged on taxable income, which is not the cash flow, because capital is deducted over time by depreciation or depletion and some costs are deducted when spent. With a tax rate ⟦t⟧:</p>
+    <div class="eq" data-sheet="After-tax cash flow"><span class="cap">NOL net operating loss carried forward</span>⟪ATCF=NCF_{pre}-t\,\max(\text{revenue}-\text{royalty}-\text{severance}-\text{opex}-\text{deductions}-NOL,\;0)⟫</div>
+    <p>Depreciation is a non-cash deduction and affects cash only through the tax it shields. After-tax IRR is lower than before-tax, and the NPV is lower by about the present value of the taxes paid. Rapid deduction of capital reduces the burden, and deferred deductions or limits on losses increase it.</p>
+    <h3>A production-sharing year</h3>
+    <p>Gross revenue is $100 million, royalty is 10 percent, the contractor may recover costs from at most 60 percent of the revenue after royalty, recoverable costs this year are $80 million, and profit oil is split 40 percent to the contractor and 60 percent to the government.</p>
+    <table class="t"><thead><tr><th>Item</th><th>$ million</th></tr></thead><tbody>
+     <tr><td>Revenue after royalty</td><td>90.0</td></tr>
+     <tr><td>Cost-oil limit (60% of 90.0)</td><td>54.0</td></tr>
+     <tr><td>Cost oil recovered</td><td>54.0</td></tr>
+     <tr><td>Unrecovered costs carried forward</td><td>26.0</td></tr>
+     <tr><td>Profit oil (90.0 − 54.0)</td><td>36.0</td></tr>
+     <tr><td>Contractor profit oil (40%)</td><td>14.4</td></tr>
+     <tr><td>Government profit oil (60%)</td><td>21.6</td></tr>
+     <tr><td>Contractor entitlement (54.0 + 14.4)</td><td>68.4</td></tr>
+     <tr><td>Government take (10.0 + 21.6)</td><td>31.6</td></tr>
+    </tbody></table>
+    <p>The contractor receives $68.4 million, and if it spent $80 million its net cash flow is −$11.6 million. The unrecovered $26 million carries forward, and is recovered in later years. The cost-recovery limit delays payout without changing the total recoverable. The usual way to compare contracts for the same field is the government's share of discounted net revenue, the <b>government take</b>.</p>
+    <h3>The weighted average cost of capital</h3>
+    <p>Free cash flows of a company or a project are discounted at the after-tax <b>weighted average cost of capital</b> (WACC): the opportunity cost that investors in both debt and equity require, weighted by market values. With ⟦D⟧ and ⟦E⟧ the market values of debt and equity, ⟦V=D+E⟧, a pre-tax cost of debt ⟦r_d⟧, a cost of equity ⟦r_e⟧ and a marginal tax rate ⟦T_c⟧:</p>
+    <div class="eq" data-sheet="WACC"><span class="cap">φ = 1 when the interest tax shield is fully used</span>⟪WACC=\dfrac DV\,r_d\,(1-\varphi T_c)+\dfrac EV\,r_e⟫</div>
+    <p>Use market weights and marginal rates, not book values or historical averages. The cost of equity comes from the capital asset pricing model (CAPM): the risk-free rate plus the levered beta times the market risk premium, and for projects with sovereign or expropriation risk a country risk premium scaled by a factor ⟦\lambda⟧ between 0 and 1:</p>
+    <div class="eq" data-sheet="Cost of equity"><span class="cap">r<sub>f</sub> risk-free rate, MRP market risk premium</span>⟪r_e=r_f+\beta_L\,MRP+\lambda\,CRP⟫</div>
+    <p>Betas of individual companies are noisy, so the usual approach is to <b>unlever</b> the betas of peers to an asset beta, take a median, and <b>relever</b> to the target capital structure with the Hamada relation:</p>
+    <div class="eq" data-sheet="Hamada relation"><span class="cap">D/E debt to equity at market value</span>⟪\beta_L=\beta_U\left[1+(1-T_c)\dfrac DE\right]⟫</div>
+    <div data-deriv="dWacc"></div>
+    <p class="note"><b>Quick example.</b> An onshore producer with a peer beta of 1.50 at ⟦D/E=0.5⟧ and a 25 percent tax rate has ⟦\beta_U=1.50/(1+0.75\times0.5)=1.091⟧. At a target of 40 percent debt (⟦D/E=0.667⟧) the relevered beta is ⟦1.091\times(1+0.75\times0.667)=1.636⟧, so with a risk-free rate of 4 percent and a market risk premium of 5.5 percent the cost of equity is ⟦4.0+1.636\times5.5=13.0⟧ percent. Debt at 7.5 percent costs 5.625 percent after tax, and the WACC is ⟦0.40\times5.625+0.60\times13.0=10.05⟧ percent.</p>
+    <h3>Debt, discounts and tax shields</h3>
+    <p>The cost of debt is the yield to maturity (YTM): the rate that makes the present value of the coupons and principal equal the issue price. A five-year bond with a face value of $100, a 4 percent coupon and an issue price of $96 has a $4 original issue discount, and a YTM of 4.92 percent, not 4 percent. After a 25 percent tax rate the cost is 3.69 percent. The tax shield is realised only if there is taxable income to shield. Ring-fencing, PSCs in which government take replaces income tax, loss-carry-forward limits and resource-rent taxes can delay or reduce it, which is what the factor ⟦\varphi<1⟧ represents. If it is very uncertain, adjusted present value (APV) is cleaner: discount the unlevered cash flow at the asset cost of capital, and add the value of the tax shields separately.</p>
+    <p>Keep currencies and inflation consistent (Module 3), and do not count country risk twice, once in the cash flows (for example probability-weighted interruptions) and again in the discount rate. A single corporate WACC should not be used for projects with very different risk. Midstream pipelines with regulated tariffs, deepwater developments in an emerging market and an integrated major have different discount rates, which Lab 8 shows with four presets: 10.05, 11.58, 6.64 and 8.20 percent.</p>
+  </div>
+  <div class="supp"><span class="tag s">From the field</span>Add your own story here: a hurdle rate that differed by country or by asset type, and how the company chose it.</div>
+  <div class="lab" id="lab8"></div>
+  <div data-worked="wWacc"></div>
+  <div data-worked="wPSC"></div>
+  <div data-check="m8q1 m8n1 m8n2 m8q2 m8n3 m8q3 m8s" class="checks"></div>
+  <div data-review="m8"></div>
+</section>
+
+<section class="mod" id="rev" data-nav="Cumulative review">
+  <p class="mod-meta">Review · about 25 min</p>
+  <h2>Cumulative review</h2>
+  <p class="goal">Problems that mix payout, discounting, price decks, NPV and IRR, spacing, facilities and the cost of capital, so each idea has to be recalled.</p>
+  <div data-check="rev1 rev2 rev3 rev4 rev5 rev6" class="checks"></div>
+  <div data-review="rev"></div>
+</section>
+
+<section class="mod" id="wrap" data-nav="Wrap-up">
+  <p class="mod-meta">Finish</p>
+  <h2>Wrap-up</h2>
+  <div class="prose"><p>Rate yourself honestly. A "5" means you could teach it to a classmate at a whiteboard. Anything below 3 tells you which module to reopen.</p></div>
+  <h3>Self-assessment</h3>
+  <div class="rating" id="rating"></div>
+  <h3>Your suggestions</h3>
+  <p class="note">Anything confusing, missing, or wrong? Write it here. It is included in the exported record, which you can paste into an email or an LMS box.</p>
+  <textarea class="exp" id="fbText" style="min-height:120px" aria-label="Suggestions for improving this module"></textarea>
+  <div class="foot">The labs use the equations named in each module. Where a lab generates its own data, it is labelled synthetic or illustrative. Boxes marked Supplementary go beyond the core material.</div>
+</section>
+</main>
+</div>
+<aside class="drawer" id="drawer" hidden aria-label="Formula sheet and glossary">
+  <div class="dh"><b style="font:700 20px var(--f-head)">Formula sheet and glossary</b><button class="btn" id="dClose">Close</button></div>
+  <h3>Formulas</h3><div id="sheet"></div>
+  <h3>Glossary</h3>
+  <input type="text" id="gq" placeholder="Filter terms" aria-label="Filter glossary" style="width:100%">
+  <dl id="gloss"></dl>
+</aside>
+<aside class="drawer" id="exportBox" hidden aria-label="Export my record">
+  <div class="dh"><b style="font:700 20px var(--f-head)">My record</b><button class="btn" id="eClose">Close</button></div>
+  <p class="note">Copy this text into an email or your LMS. It reflects this browser only.</p>
+  <textarea class="exp" id="expText" readonly aria-label="Exported record"></textarea>
+  <div style="display:flex;gap:8px;margin-top:8px"><button class="btn pri" id="eCopy">Copy to clipboard</button></div>
+  <p class="note" id="eMsg"></p>
+</aside>
