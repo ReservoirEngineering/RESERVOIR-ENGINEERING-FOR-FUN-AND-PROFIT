@@ -805,6 +805,30 @@ class Plot{
   hline(y,s={}){this.it.push({k:'hline',y,...s});return this}
   text(x,y,t,s={}){this.it.push({k:'text',x,y,t,...s});return this}
   legend(l){this.lg=l;return this}
+  /* collision-safe labels: nudge annotation text down (or up) until it clears everything already placed; hide it if there is no room */
+  dodge(T,B){
+    const svg=this.host.querySelector('svg');if(!svg)return;
+    const all=[...svg.querySelectorAll('text')];const ok=[];
+    const box=t=>{try{const b=t.getBBox();return b.width>0?{x:b.x,y:b.y,w:b.width,h:b.height}:null}catch(e){return null}};
+    const hit=(a,b)=>a.x<b.x+b.w-1&&b.x<a.x+a.w-1&&a.y<b.y+b.h-1&&b.y<a.y+a.h-1;
+    for(const t of all){
+      if(!t.getAttribute('style')&&!t.classList.contains('in')){const b=box(t);if(b)ok.push(b);continue}
+      if(t.classList.contains('lbl')||t.classList.contains('in')){const b=box(t);if(b)ok.push(b);continue}
+    }
+    for(const t of all){
+      if(!(t.getAttribute('style')&&!t.classList.contains('lbl')&&!t.classList.contains('in')))continue;
+      let b=box(t);if(!b)continue;
+      const y0=+t.getAttribute('y');let tries=0;
+      const clash=()=>ok.find(o=>hit(b,o));
+      let c=clash();
+      while(c&&tries<14){const dy=c.y+c.h-b.y+1;t.setAttribute('y',(+t.getAttribute('y'))+dy);b=box(t);tries++;c=clash();if(b&&b.y+b.h>B)break}
+      if(c||!b||b.y+b.h>B+2){t.setAttribute('y',y0);tries=0;
+        b=box(t);c=clash();
+        while(c&&tries<14){const dy=c.y-(b.y+b.h)-1;t.setAttribute('y',(+t.getAttribute('y'))+dy);b=box(t);tries++;c=clash();if(b&&b.y<T)break}
+        if(c||!b||b.y<T-2){t.setAttribute('y',y0);t.style.opacity=0;continue}}
+      ok.push(b);
+    }
+  }
   draw(){
     const o=this.o,cw=Math.round(this.host.getBoundingClientRect().width);
     if(cw>150){o.w=cw;o.h=Math.max(230,Math.round(cw*0.56));this.last=cw}
@@ -839,7 +863,7 @@ class Plot{
     const cols=o.w>560?3:o.w>400?2:1;
     this.lg.forEach((g,j)=>{const x=L+10+(j%cols)*((R-L-20)/cols),y=T+12+Math.floor(j/cols)*14;
       s+=`<line x1="${x}" y1="${y-3.5}" x2="${x+16}" y2="${y-3.5}" style="stroke:${col(g.c)};stroke-width:2.4;${g.dash?'stroke-dasharray:'+g.dash:''}"/><text class="in" x="${x+20}" y="${y}">${esc(g.l)}</text>`});
-    s+='</svg>';this.host.innerHTML=s;this.drawn=true;this.hover();return this;
+    s+='</svg>';this.host.innerHTML=s;this.drawn=true;this.dodge(T,B);this.hover();return this;
   }
 }
 
