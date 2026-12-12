@@ -1,0 +1,37 @@
+/* Worked examples: formula first, hints only, full solution after a correct answer, two wrong tries or all hints. */
+(function(){
+const F={
+wFWL:`⟦p_o(z)=p_o+\\gamma_o(z_o-z)⟧,  ⟦p_w(z)=p_w+\\gamma_w(z_w-z)⟧,  ⟦z_{FWL}=\\dfrac{(p_o+\\gamma_oz_o)-(p_w+\\gamma_wz_w)}{\\gamma_o-\\gamma_w}⟧;  pressures in psia, depths in ft subsea (negative downward), gradients in psi/ft.`,
+wTZ:`⟦h_e=\\dfrac{p_e}{\\gamma_w-\\gamma_o}⟧;  ⟦S_e=\\dfrac{S_w-S_{wi}}{1-S_{wi}}⟧;  ⟦p_c=p_e\\,S_e^{-1/\\lambda}⟧;  ⟦h=\\dfrac{p_c}{\\gamma_w-\\gamma_o}⟧.`,
+wVol:`⟦V=\\sum\\dfrac{A_i+A_{i+1}}{2}\\Delta h⟧ (acre-ft);  ⟦N=\\dfrac{7758.4\\,V\\,\\phi\\,(N/G)(1-S_{wi})}{B_{oi}}⟧ (STB).`,
+wKyle:`⟦F=N_pB_o⟧;  ⟦E_o=B_o-B_{oi}⟧;  ⟦E_{fw}=B_{oi}\\dfrac{S_{wi}c_w+c_f}{1-S_{wi}}\\Delta p⟧;  ⟦N=\\dfrac{F}{E_o+E_{fw}}⟧.`,
+wGC:`⟦E_o=(B_o-B_{oi})+(R_{si}-R_s)B_g⟧;  ⟦E_g=B_{oi}(B_g/B_{gi}-1)⟧;  ⟦F=N_p[B_o+(R_p-R_s)B_g]+W_pB_w⟧;  ⟦N=\\dfrac{F-W_e}{E_o+mE_g}⟧.`,
+wHO:`Plot A: ⟦F=N\\,E_o⟧, a line through the origin;  least-squares slope ⟦N=\\dfrac{\\sum E_oF}{\\sum E_o^2}⟧.`,
+wGas:`⟦\\dfrac{p}{z}=\\dfrac{p_i}{z_i}\\left(1-\\dfrac{G_p}{G}\\right)⟧;  recovery factor ⟦G_p/G⟧.`,
+wPot:`⟦PV_a=\\dfrac{\\pi(r_e^2-r_R^2)h\\phi}{5.615}\\dfrac{\\theta}{360}⟧;  ⟦c_t=c_w+c_f⟧;  ⟦W_e=c_tPV_a\\Delta p⟧.`,
+wVEH:`⟦t_D=25.7958\\,t⟧ (t in years);  ⟦W_e(t_n)=B\\sum_j\\Delta p_j\\,W_{eD}(t_{D,n}-t_{D,j-1})⟧;  mid-point pulses ⟦\\Delta p_1=(p_0-p_1)/2⟧, ⟦\\Delta p_j=(p_{j-2}-p_j)/2⟧.`,
+wFet:`⟦\\tau=\\dfrac{J\\,p_i\\,\\Delta t}{W_{ei}}⟧ with ⟦\\Delta t⟧ in days;  ⟦\\Delta W_e=\\dfrac{W_{ei}}{p_i}(p_{a,n-1}-\\bar p_n)(1-e^{-\\tau})⟧.`,
+wHM:`⟦F=NE_o+NmE_g+W_e⟧;  ⟦\\mathrm{DDI}=NE_o/F⟧,  ⟦\\mathrm{SDI}=NmE_g/F⟧,  ⟦\\mathrm{WDI}=W_e/F⟧.`,
+wTar:`⟦E_o=(B_o-B_{oi})+(R_{si}-R_s)B_g⟧;  ⟦\\Delta N_p=\\dfrac{NE_o-N_{p,prev}(B_o-R_sB_g)-G_{p,prev}B_g}{(B_o-R_sB_g)+\\bar RB_g}⟧;  ⟦\\bar R=\\tfrac12(R_{prev}+R)⟧.`
+};
+const H={
+wFWL:[`Concept: each fluid has its own pressure line. The FWL is the depth where the two lines give the same pressure, so write both lines and set them equal.`,`Formula check: depths are negative below sea level. The two gradients differ by only 0.145 psi/ft, so keep several digits through the algebra. Put the depth you find back into either line to get the pressure.`,`Similar problem: oil point (−5,000 ft, 2,500 psia), water point (−5,200 ft, 2,590 psia), same gradients. Solve in the same way and compare the structure of your steps.`],
+wTZ:[`Concept: the 100%-water level is where gravity pressure first equals the entry pressure. Above it water saturation falls along the capillary curve. Find the saturation-dependent pressure first, then the height.`,`Formula check: ⟦S_e⟧ is the normalized saturation, ⟦p_c=p_eS_e^{-1/\\lambda}⟧ in psi, and height is pressure divided by the gradient difference in psi/ft.`,`Similar problem: ⟦p_e=2⟧ psi, ⟦\\lambda=2⟧, ⟦S_{wi}=0.25⟧, gradient difference 0.145. Find the height of the 100%-water level and of ⟦S_w=0.60⟧.`],
+wVol:[`Concept: the area under the area-versus-height curve is the volume. With contours at equal spacing, the trapezoid gives each slab as the mean of its two areas times the spacing.`,`Formula check: area in acres times height in ft gives acre-ft. Multiply by 7,758.4 to get barrels of pore space, then by ⟦\\phi⟧, net-to-gross and ⟦(1-S_{wi})⟧, and divide by ⟦B_{oi}⟧.`,`Similar problem: areas of 100, 80, 40 and 0 acres at 0, 3, 6 and 9 ft, ⟦\\phi=0.2⟧, ⟦N/G=0.8⟧, ⟦S_{wi}=0.3⟧, ⟦B_{oi}=1.3⟧. Find V and N the same way.`],
+wKyle:[`Concept: convert production to a reservoir volume, convert the pressure drop to expansion of oil and of rock and connate water, and divide.`,`Formula check: ⟦F⟧ in RB, ⟦E⟧ in RB/STB, so ⟦N=F/E⟧ in STB. Use the full pressure drop from the initial pressure of 3,767 psia in ⟦E_{fw}⟧.`,`Similar problem: use the first Kyle point (⟦N_p=190{,}922⟧, ⟦B_o=1.2446⟧, ⟦p=3667⟧) and the same compressibilities. Work out ⟦F⟧, ⟦E⟧ and ⟦N⟧.`],
+wGC:[`Concept: with ⟦R_s=R_{si}⟧ the solution-gas part of ⟦E_o⟧ vanishes. The gas cap expands, and the aquifer supplies part of the withdrawal, so subtract it before dividing.`,`Formula check: ⟦R_p=G_p/N_p⟧ in scf/STB. ⟦F⟧ in RB. ⟦E_o⟧ and ⟦E_g⟧ in RB/STB, and ⟦N⟧ in STB.`,`Similar problem: ⟦N_p=0.8⟧ MMSTB, ⟦G_p=900⟧ MMscf, ⟦W_p=30{,}000⟧ STB, ⟦m=0.2⟧, ⟦W_e=300{,}000⟧ RB with the same fluid properties. Find N.`],
+wHO:[`Concept: with no gas cap and no aquifer, F is proportional to ⟦E_o⟧. The best line through the origin has the slope that minimizes the sum of squared misses.`,`Formula check: ⟦E_o⟧ in RB/STB and ⟦F⟧ in million RB give ⟦N⟧ in MMSTB. Compute the two sums first.`,`Similar problem: ⟦E_o=0.03,\\ 0.06⟧ with ⟦F=0.9,\\ 1.5⟧ million RB. Find the slope the same way.`],
+wGas:[`Concept: the p/z line starts at ⟦p_i/z_i⟧ and falls linearly to zero as production reaches G. Compute ⟦p/z⟧ at the abandonment pressure first.`,`Formula check: ⟦G_p/G=1-(p/z)/(p_i/z_i)⟧, as a fraction. Multiply by ⟦G⟧ in Bcf for the cumulative gas.`,`Similar problem: ⟦p_i/z_i=5000⟧, ⟦G=40⟧ Bcf, abandonment at 400 psia with ⟦z=0.96⟧. Find recovery factor and ⟦G_p⟧.`],
+wPot:[`Concept: the aquifer is a compressible tank. Its pore volume times its total compressibility gives barrels per psi, and the pressure drop sets the total.`,`Formula check: radii and thickness in ft, so ⟦\\pi(r_e^2-r_R^2)h\\phi⟧ is in ft³. Divide by 5.615 to get RB.`,`Similar problem: ⟦r_e=12000⟧, ⟦r_R=3000⟧, ⟦h=40⟧, ⟦\\phi=0.2⟧, ⟦c_t=7\\times10^{-6}⟧ and a 150 psi drop. Find PV, influx per psi and total influx.`],
+wVEH:[`Concept: each pressure step sends its own pulse into the aquifer, starting when that step started. Total influx is the sum of the pulses at the elapsed times since each start.`,`Formula check: elapsed time for pulse 1 is 1.0 year and for pulse 2 is 0.5 year, so use ⟦W_{eD}⟧ at those two times. Multiply the sum by ⟦B⟧ in RB/psi.`,`Similar problem: pulses 3 and 7 psi with ⟦W_{eD}=10⟧ for the older and ⟦W_{eD}=6⟧ for the newer, ⟦B=100⟧ RB/psi. Find the influx.`],
+wFet:[`Concept: the time constant compares the step length to how fast the aquifer can respond. The influx is the pot value for this step times the fraction ⟦1-e^{-\\tau}⟧ that actually arrives.`,`Formula check: convert hours to days first. ⟦W_{ei}/p_i⟧ is in RB/psi, and ⟦(p_a-\\bar p)⟧ is the driving pressure difference in psi.`,`Similar problem: ⟦J=100⟧, ⟦p_i=3000⟧, ⟦W_{ei}=2\\times10^7⟧, a 48 hour step with average pressure 2,950 psia. Compute ⟦\\tau⟧ and ⟦\\Delta W_e⟧.`],
+wHM:[`Concept: each drive index is one term of the balance divided by the withdrawal. Add the terms to get the withdrawal first.`,`Formula check: the three indices are fractions and must add to 1 when no rock and water term is present.`,`Similar problem: ⟦NE_o=3\\times10^6⟧, ⟦NmE_g=0.5\\times10^6⟧, ⟦W_e=1.5\\times10^6⟧. Find the three indices.`],
+wTar:[`Concept: ⟦E_o⟧ is the expansion of oil with its original gas. The step balance spends that expansion on oil and its produced gas. With no mobile gas, the instantaneous GOR equals ⟦R_s⟧.`,`Formula check: ⟦\\bar R⟧ is the mean of the previous and current ratios in scf/STB. Multiply by ⟦B_g⟧ in RB/scf to get RB/STB. The previous ⟦N_p⟧ and ⟦G_p⟧ are zero.`,`Similar problem: ⟦N=10^7⟧, ⟦E_o=0.01⟧, ⟦B_o=1.20⟧, ⟦R_s=500⟧, ⟦B_g=0.0012⟧, ⟦\\bar R=505⟧, no previous production. Find ⟦\\Delta N_p⟧.`]
+};
+for(const id of Object.keys(WK)){
+  const w=WK[id];
+  w.sol=w.steps.map(s=>'<p>'+s+'</p>').join('');
+  w.steps=H[id]||[];w.formula=F[id]||'';
+  if(!H[id]||!F[id])console.error('worked rules missing',id);
+}
+})();

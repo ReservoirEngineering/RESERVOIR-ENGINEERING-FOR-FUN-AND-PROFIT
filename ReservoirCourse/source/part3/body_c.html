@@ -1,0 +1,145 @@
+
+<!-- ================= M9 ================= -->
+<section class="mod" id="m9" data-nav="Unsteady-state aquifer: van Everdingen–Hurst">
+  <p class="mod-meta">Module 9 · about 60 min</p>
+  <h2>Unsteady-state aquifer: van Everdingen–Hurst</h2>
+  <p class="goal">Account for the time a pressure change takes to travel through an aquifer, and combine many pressure steps by superposition.</p>
+  <div class="prose">
+    <p>A pressure drop at the reservoir boundary spreads outward through the aquifer as a diffusion process. Early on only water near the boundary moves, so influx is much smaller than the pot model predicts. Later, when the whole aquifer feels the drop, the two agree. van Everdingen and Hurst solved the radial diffusion equation for a constant boundary pressure drop and wrote the answer in dimensionless form.</p>
+    <div class="eq" data-sheet="Dimensionless time"><span class="cap">Dimensionless time (t in days, k in md, lengths in ft)</span>⟪t_D=\dfrac{0.006328\,k\,t}{\phi_a\,\mu_w\,c_t\,r_R^2}⟫</div>
+    <div class="eq" data-sheet="Aquifer constant"><span class="cap">Aquifer constant (RB/psi)</span>⟪B=1.119\,\phi_a\,c_t\,r_R^2\,h\,(\theta/360)⟫</div>
+    <div class="eq" data-sheet="Influx for one pressure step"><span class="cap">Cumulative influx for a constant pressure drop</span>⟪W_e=B\,\Delta p\,W_{eD}(t_D,r_D),\qquad r_D=r_e/r_R⟫</div>
+    <p>The function ⟦W_{eD}⟧ depends on the aquifer's size ratio ⟦r_D⟧. For an infinite aquifer it keeps growing with ⟦t_D⟧. For a finite one it levels off at a maximum that equals the pot-aquifer limit. The lab uses the Fathaddin approximation to the tabulated solution for ⟦1.5\le r_D\le10⟧ and for infinite aquifers, taking the lower of the finite and infinite values.</p>
+    <h3>Superposition</h3>
+    <p>Reservoir pressure does not drop once. Each pressure interval sends a new pulse into the aquifer. Since the diffusion equation is linear, the influx is the sum of the responses to each step, each measured from when its step began.</p>
+    <div class="eq" data-sheet="Superposition"><span class="cap">Cumulative influx at time t_n</span>⟪W_e(t_n)=B\sum_{j=1}^{n}\Delta p_j\,W_{eD}\!\left(t_{D,n}-t_{D,j-1}\right)⟫</div>
+    <p>With mid-point plateaus, the first pulse is ⟦\Delta p_1=(p_0-p_1)/2⟧ and later ones are ⟦\Delta p_j=(p_{j-2}-p_j)/2⟧, each starting at the previous time point. The lab pressure history is 2,500, 2,490, 2,472, 2,444 and 2,408 psia at half-year intervals. This gives pulses of 5, 14, 23 and 32 psi.</p>
+    <h3>Using it with the balance</h3>
+    <p>Substituting ⟦W_e=B\sum\Delta p\,W_{eD}⟧ into the balance gives plot D of Module 6. If ⟦r_D⟧ or ⟦k⟧ is wrong, ⟦t_D⟧ and ⟦W_{eD}⟧ are wrong and the plot curves. Adjust until it straightens.</p>
+  </div>
+  <div class="supp"><span class="tag s">Supplementary</span>The permeability in ⟦t_D⟧ is that of the aquifer, which is rarely measured. Treat ⟦k⟧ and ⟦r_D⟧ as history-matching parameters, and see that they trade off against each other: a bigger aquifer with lower permeability can give almost the same influx.</div>
+  <div class="lab" id="lab9"></div>
+  <div data-worked="wVEH"></div>
+  <div data-check="m9q1 m9n1 m9q2 m9n2 m9q3 m9n3 m9s" class="checks"></div>
+  <div data-review="m9"></div>
+</section>
+
+<!-- ================= M10 ================= -->
+<section class="mod" id="m10" data-nav="Fetkovich and Schilthuis aquifers">
+  <p class="mod-meta">Module 10 · about 65 min</p>
+  <h2>Fetkovich and Schilthuis aquifers</h2>
+  <p class="goal">Use two simpler influx models, one that decays as the aquifer is depleted and one with a constant productivity, and use the Gigem gas field to see what each gives.</p>
+  <div class="prose">
+    <p>The Fetkovich model treats the aquifer as a tank that discharges through a productivity index <b>J</b>, like a well with a drawdown. Influx rate is proportional to the difference between the average aquifer pressure ⟦p_a⟧ and the reservoir pressure ⟦p⟧:</p>
+    <div class="eq" data-sheet="Fetkovich rate"><span class="cap">Aquifer inflow rate</span>⟪\dfrac{dW_e}{dt}=J\,(p_a-p)⟫</div>
+  </div>
+  <div data-deriv="dFet"></div>
+  <div class="prose">
+    <p>The tank compressibility ties ⟦p_a⟧ to the water already supplied, ⟦p_a=p_i(1-W_e/W_{ei})⟧ with ⟦W_{ei}=(c_w+c_f)PV_ap_i⟧. For a radial aquifer ⟦J=0.007082\,kh/\{\mu[\ln(r_a/r_R)-0.75]\}⟧ with a factor ⟦\theta/360⟧ for partial encroachment (RB/d/psi). Over a time step ⟦\Delta t⟧, with the reservoir pressure held at its average ⟦\bar p_n⟧, the exact solution gives</p>
+    <div class="eq" data-sheet="Fetkovich step"><span class="cap">Influx in step n</span>⟪\Delta W_{e,n}=\dfrac{W_{ei}}{p_i}\,(p_{a,n-1}-\bar p_n)\left(1-e^{-J\,p_i\,\Delta t/W_{ei}}\right)⟫</div>
+    <p>The exponent is a time constant. When it is large the aquifer keeps up with the pressure change (a pot aquifer). When it is small, influx is limited by flow resistance. For the aquifer in the lab, ⟦J=180.3⟧ RB/d/psi and ⟦W_{ei}/p_i=8{,}654⟧ RB/psi. Unlike the superposition method, the Fetkovich calculation needs only the previous step, so it is easy to do in a spreadsheet and to forecast with.</p>
+    <h3>Schilthuis: steady-state influx</h3>
+    <p>If the aquifer is large, its pressure at the outer boundary stays at ⟦p_i⟧ and flow into the reservoir becomes steady, proportional to the pressure difference:</p>
+    <div class="eq" data-sheet="Schilthuis influx"><span class="cap">Steady-state influx</span>⟪W_e=J\int_0^t (p_i-p)\,dt⟫</div>
+    <p>For a gas reservoir with this influx, rearrange ⟦G_pB_g=G(B_g-B_{gi})+W_e⟧:</p>
+    <div class="eq" data-sheet="Gas with Schilthuis influx"><span class="cap">The Gigem plot</span>⟪\dfrac{G_pB_g}{B_g-B_{gi}}=G+J\,\dfrac{\int(p_i-p)\,dt}{B_g-B_{gi}}⟫</div>
+    <p>The left side against the fraction on the right is a straight line with intercept ⟦G⟧ and slope ⟦J⟧. For the Gigem gas field (160 °F) the four points from 2002 to 2008 give ⟦G≈233⟧ Bcf and ⟦J≈6{,}730⟧ RB/(psi·yr). If production runs 25% faster for two more years, the same line gives a 2010 pressure near 2,410 psia, because the aquifer supplies about 36 MMRB by then.</p>
+    <p>Notice what the plot does to the earlier p/z problem. A line through all the data on the p/z plot would overestimate ⟦G⟧. The Gigem line separates the tank (the intercept) from the aquifer (the slope).</p>
+  </div>
+  <div class="supp"><span class="tag s">Supplementary</span>Schilthuis assumes an infinite supply. Applied for too long to a small aquifer it keeps adding water that does not exist. Fetkovich fixes that by letting ⟦p_a⟧ fall. For a large, strong aquifer the two give nearly the same early influx.</div>
+  <div class="lab" id="lab10a"></div>
+  <div class="lab" id="lab10b"></div>
+  <div data-worked="wFet"></div>
+  <div data-check="m10q1 m10n1 m10q2 m10n2 m10q3 m10n3 m10s" class="checks"></div>
+  <div data-review="m10"></div>
+</section>
+
+<!-- ================= M11 ================= -->
+<section class="mod" id="m11" data-nav="History matching and drive indices">
+  <p class="mod-meta">Module 11 · about 55 min</p>
+  <h2>History matching and drive indices</h2>
+  <p class="goal">Adjust oil in place, gas-cap size and aquifer strength until the model reproduces the pressure and production history, then say which mechanism did the work.</p>
+  <div class="prose">
+    <p>History matching is the same idea as the straight-line plots, but all at once. With a production history you choose parameters, compute the model withdrawal and compare it to the actual ⟦F⟧. For a chosen gas-cap ratio and aquifer shape the balance is linear in ⟦N⟧ and ⟦B⟧, so a least-squares fit gives both directly.</p>
+    <div class="eq" data-sheet="Matching model"><span class="cap">Model for the withdrawal at each pressure step</span>⟪F_k=N\,E_{o,k}+N\,m\,E_{g,k}+B\sum\Delta p\,W_{eD}⟫</div>
+    <p>Three practical lessons come from doing this on real data:</p>
+    <ul>
+      <li><b>The parameters are not independent.</b> A bigger aquifer with a smaller gas cap can fit as well as the reverse. A good match is necessary, not sufficient. Check it against geology and independent evidence (contact movement, gas-cap size from logs).</li>
+      <li><b>Scatter is information.</b> A pressure error of a few psi hides in the late data but ruins the early points where ⟦E_o⟧ is small. Weight the fit by reliability, or ignore the first points.</li>
+      <li><b>A match is a model of the past.</b> It becomes a forecast only after you decide what will change (rates, injection, completions).</li>
+    </ul>
+    <h3>Drive indices</h3>
+    <p>Divide each term of the balance by ⟦F⟧ and the fractions add to one. They show how much of the produced fluid each energy source supplied:</p>
+    <div class="eq" data-sheet="Drive indices"><span class="cap">Drive indices</span>⟪\mathrm{DDI}=\dfrac{NE_o}{F},\quad \mathrm{SDI}=\dfrac{NmE_g}{F},\quad \mathrm{WDI}=\dfrac{W_e}{F},\quad \mathrm{EDI}=\dfrac{N(1+m)E_r}{F},\quad \sum=1⟫</div>
+    <p>The indices change with time. Early in a reservoir with a gas cap and an aquifer, depletion and gas-cap expansion dominate, and as pressure falls the aquifer supplies a larger share. Indices tell managers what to protect: water drive suggests keeping voidage replacement up, and gas-cap drive suggests keeping the gas cap from being produced.</p>
+  </div>
+  <div class="supp"><span class="tag s">From the field</span>Declare the history synthetic or real every time you show a match. A match to a history you generated yourself tests the method. It says nothing about a reservoir. The lab says so on screen.</div>
+  <div class="lab" id="lab11"></div>
+  <div data-worked="wHM"></div>
+  <div data-check="m11q1 m11n1 m11q2 m11n2 m11q3 m11n3 m11s" class="checks"></div>
+  <div data-review="m11"></div>
+</section>
+
+<!-- ================= M12 ================= -->
+<section class="mod" id="m12" data-nav="Forecasting: above and below the bubble point">
+  <p class="mod-meta">Module 12 · about 70 min</p>
+  <h2>Forecasting: above and below the bubble point</h2>
+  <p class="goal">Predict oil and gas recovery as pressure declines, first with the simple balance above the bubble point and then with the Tarner step method below it.</p>
+  <div class="prose">
+    <h3>Above the bubble point</h3>
+    <p>With no free gas, all produced gas equals the dissolved gas and the producing gas–oil ratio stays at ⟦R_{si}⟧. The balance gives cumulative oil for any pressure at which the fluid properties are known:</p>
+    <div class="eq" data-sheet="Forecast above the bubble point"><span class="cap">Cumulative oil above the bubble point</span>⟪N_p=\dfrac{N\,(E_o+E_{fw})}{B_o}⟫</div>
+    <p>The same equation estimates ⟦N⟧ from data. For a field that fell from 4,400 psia (⟦B_{oi}=1.572⟧) to 3,550 psia (⟦B_o=1.600⟧) after 680,000 STB, ⟦S_{wi}=0.25⟧, ⟦c_f=3.4\times10^{-6}⟧ and ⟦c_w=3.1\times10^{-6}⟧ 1/psi, leaving out rock and water gives ⟦N=38.86⟧ MMSTB and 1.75% recovery. Including them gives ⟦N=30.70⟧ MMSTB and 2.21%. The rock and water supplied about a fifth of the expansion.</p>
+    <h3>Below the bubble point: the Tarner method</h3>
+    <p>Below ⟦p_b⟧ free gas forms in the pores. At first it stays put, until the gas saturation passes a critical value ⟦S_{gc}⟧. After that gas flows far more easily than oil because it is much less viscous, so the producing gas–oil ratio climbs. Tarner steps the pressure down and solves two equations at each step: the material balance, and a saturation-based gas–oil ratio.</p>
+    <div class="eq" data-sheet="Instantaneous GOR"><span class="cap">Instantaneous producing gas–oil ratio</span>⟪R=R_s+\dfrac{k_{rg}}{k_{ro}}\dfrac{\mu_o}{\mu_g}\dfrac{B_o}{B_g}⟫</div>
+    <div class="eq" data-sheet="Oil saturation"><span class="cap">Oil saturation from cumulative recovery</span>⟪S_o=(1-S_{wi})\left(1-\dfrac{N_p}{N}\right)\dfrac{B_o}{B_{oi}},\qquad S_g=1-S_{wi}-S_o⟫</div>
+    <div class="eq" data-sheet="Tarner step"><span class="cap">Oil produced in a step (no influx, no gas cap)</span>⟪\Delta N_p=\dfrac{N\,E_o-N_{p,\mathrm{prev}}(B_o-R_sB_g)-G_{p,\mathrm{prev}}B_g}{(B_o-R_sB_g)+\bar R\,B_g},\quad \bar R=\tfrac12(R_{\mathrm{prev}}+R)⟫</div>
+    <p>Because ⟦R⟧ depends on ⟦S_g⟧ and ⟦S_g⟧ on ⟦N_p⟧, each step is solved by iteration: guess ⟦R⟧, compute ⟦\Delta N_p⟧, update ⟦S_g⟧, recompute ⟦R⟧, and repeat until it settles. Gas produced in the step is ⟦\bar R\,\Delta N_p⟧.</p>
+    <h3>The Reveille forecast</h3>
+    <p>The lab runs this on a solution-gas-drive reservoir with 1,765 acres, 35 ft, ⟦\phi=0.125⟧, ⟦S_{wi}=0.32⟧, initial pressure 3,000 psia and bubble point 2,422 psia. This gives ⟦N=32.07⟧ MMSTB and ⟦B_{oi}=1.2703⟧ RB/STB. Pressure is stepped from 3,000 to 200 psia. At the end, recovery is about 29.9%, 9.59 MMSTB of oil and 16.2 Bscf of gas. The fluid properties are generated from correlations and the oil viscosity is a placeholder, so the data are <b>synthetic</b> and the gas–oil ratios are illustrative. The shape of the curves is the lesson: gas–oil ratio is flat until the critical gas saturation is exceeded and then rises steeply, and recovery grows quickly down to about 1,000 psia and slowly after.</p>
+    <h3>Limits</h3>
+    <p>Tarner assumes uniform saturation in the tank, no gravity segregation and no gas-cap or influx. Gravity drainage and segregation can improve recovery by letting gas move up instead of toward the wells. Real forecasts add those effects with numerical models, but the tank forecast is the first sanity check.</p>
+  </div>
+  <div class="supp"><span class="tag s">Supplementary</span>Muskat and Tracy are two other classic solution-gas-drive methods that you will meet in the literature. This module teaches only the Tarner method.</div>
+  <div class="lab" id="lab12"></div>
+  <div data-worked="wTar"></div>
+  <div data-check="m12q1 m12n1 m12q2 m12n2 m12q3 m12n3 m12s" class="checks"></div>
+  <div data-review="m12"></div>
+</section>
+
+<section class="mod" id="rev" data-nav="Cumulative review">
+  <p class="mod-meta">Review · about 20 min</p>
+  <h2>Cumulative review</h2>
+  <p class="goal">Problems that mix pressures, volumetrics, oil and gas balances, aquifers and forecasting, so each idea has to be recalled instead of read.</p>
+  <div data-check="rev1 rev2 rev3 rev4 rev5 rev6 rev7 rev8" class="checks"></div>
+  <div data-review="rev"></div>
+</section>
+
+<section class="mod" id="wrap" data-nav="Wrap-up">
+  <p class="mod-meta">Finish</p>
+  <h2>Wrap-up</h2>
+  <div class="prose"><p>Rate yourself honestly. A "5" means you could teach it to a classmate at a whiteboard. Anything below 3 tells you which module to reopen.</p></div>
+  <h3>Self-assessment</h3>
+  <div class="rating" id="rating"></div>
+  <h3>Your suggestions</h3>
+  <p class="note">Anything confusing, missing, or wrong? Write it here. It is included in the exported record, which you can paste into an email or an LMS box.</p>
+  <textarea class="exp" id="fbText" style="min-height:120px" aria-label="Suggestions for improving this module"></textarea>
+  <div class="foot">The labs use the correlations named in each module. Where a lab generates its own data, it is labelled synthetic. Boxes marked Supplementary go beyond the core material.</div>
+</section>
+</main>
+</div>
+<aside class="drawer" id="drawer" hidden aria-label="Formula sheet and glossary">
+  <div class="dh"><b style="font:700 20px var(--f-head)">Formula sheet and glossary</b><button class="btn" id="dClose">Close</button></div>
+  <h3>Formulas</h3><div id="sheet"></div>
+  <h3>Glossary</h3>
+  <input type="text" id="gq" placeholder="Filter terms" aria-label="Filter glossary" style="width:100%">
+  <dl id="gloss"></dl>
+</aside>
+<aside class="drawer" id="exportBox" hidden aria-label="Export my record">
+  <div class="dh"><b style="font:700 20px var(--f-head)">My record</b><button class="btn" id="eClose">Close</button></div>
+  <p class="note">Copy this text into an email or your LMS. It reflects this browser only.</p>
+  <textarea class="exp" id="expText" readonly aria-label="Exported record"></textarea>
+  <div style="display:flex;gap:8px;margin-top:8px"><button class="btn pri" id="eCopy">Copy to clipboard</button></div>
+  <p class="note" id="eMsg"></p>
+</aside>

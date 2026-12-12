@@ -1,0 +1,150 @@
+<div class="shell">
+<aside class="rail" aria-label="Module navigation">
+  <p class="brand">Reservoir Material Balance Lab</p>
+  <p class="brand-sub">Part 3 · independent study · field units</p>
+  <div class="bar" role="progressbar" aria-label="Checkpoint progress" aria-valuemin="0" aria-valuemax="100"><i id="pbar"></i></div>
+  <div class="bar-lbl"><span id="plabel">0 / 0 checkpoints</span><span id="ppct">0%</span></div>
+  <ul class="nav" id="nav"></ul>
+  <div class="tools">
+    <button class="btn" id="bStep">Step mode</button>
+    <button class="btn" id="bSheet">Formula sheet and glossary</button>
+    <button class="btn" id="bExport">Export my record</button>
+  </div>
+</aside>
+<main>
+<section class="hero" id="start" data-nav="Start here">
+  <p class="eyebrow">Independent study · Part 3</p>
+  <h1>Reservoir Material Balance Lab</h1>
+  <p class="lede">Conservation of mass applied to a whole reservoir. This part starts with the pressures that fix where the fluids sit, converts maps into volumes in place, and then uses production and pressure history to test and improve those volumes. It covers oil and gas, with and without a gas cap or an aquifer, and finishes with a forecast.</p>
+  <blockquote class="epi">All models are wrong, but some are useful.<cite>George E. P. Box</cite></blockquote>
+  <p class="note">Material balance treats the reservoir as a tank with one average pressure. It cannot say where the fluids are, only how much has moved and which energy source moved it. That is why it pairs so well with maps and simulation.</p>
+  <div class="chips"><span class="chip">12 modules · about 10 h self-paced</span><span class="chip" id="nChecks">checkpoints</span><span class="chip">13 live labs</span><span class="chip">12 worked examples</span><span class="chip">field units</span></div>
+  <div class="callout"><p><b>How to work through a module.</b> Read, then run the lab and change <i>one</i> thing at a time. Predict what will happen before you move a slider. Then answer the checkpoints. Wrong answers explain themselves. Boxes tagged <span class="tag s">Supplementary</span> go beyond the core material. Where a lab uses made-up numbers, it says <b>synthetic</b>.</p></div>
+  <p>This is Part 3. It uses the vocabulary of Part 1 (porosity, saturation, pressure and fluid properties) and Part 2 (capillary pressure and Darcy flow). Part 6 treats unconventional reservoirs, where the tank model needs modifying.</p>
+  <h3>What you will be able to do</h3>
+  <ol class="outcomes">
+    <li>Locate the free-water level and fluid contacts from pressures measured in wells</li>
+    <li>Explain how a capillary transition zone separates a defined contact from the free-water level</li>
+    <li>Turn contour maps into gross rock volume and original oil in place, and compare numerical rules</li>
+    <li>Write the material balance for undersaturated oil, gas-cap oil and gas reservoirs</li>
+    <li>Build and read the four Havlena–Odeh straight-line plots, and say what curvature means</li>
+    <li>Estimate water influx with pot, van Everdingen–Hurst, Fetkovich and Schilthuis models</li>
+    <li>Match a production history and report drive indices</li>
+    <li>Forecast oil and gas recovery below the bubble point with the Tarner method</li>
+  </ol>
+  <h3>Roadmap</h3>
+  <table class="t"><thead><tr><th>Block</th><th>Modules</th><th>Question it answers</th></tr></thead><tbody>
+   <tr><td>Where the fluids are</td><td>1 to 3</td><td>What do pressures say about contacts, and how many barrels does the structure hold?</td></tr>
+   <tr><td>The material balance</td><td>4 to 7</td><td>What does a pressure decline tell us about oil or gas in place?</td></tr>
+   <tr><td>Water influx</td><td>8 to 10</td><td>How much water has entered, and how do we model it?</td></tr>
+   <tr><td>Matching and forecasting</td><td>11 and 12</td><td>Which mechanism drives production, and what happens next?</td></tr>
+  </tbody></table>
+</section>
+
+<!-- ================= M1 ================= -->
+<section class="mod" id="m1" data-nav="Pressure gradients and fluid contacts">
+  <p class="mod-meta">Module 1 · about 50 min</p>
+  <h2>Pressure gradients and fluid contacts</h2>
+  <p class="goal">Use the weight of each fluid to draw pressure lines, find where oil and water pressures are equal, and name the contacts that follow.</p>
+  <div class="prose">
+    <p>In a connected column of fluid at rest, pressure increases with depth because of the weight above. For a fluid of constant density the rate is a constant: the <b>pressure gradient</b> ⟦\gamma=\rho g⟧. In field units it is about 0.465 psi/ft for a reservoir brine and about 0.320 psi/ft for a medium oil. Gas is far lighter, roughly 0.05 to 0.15 psi/ft at reservoir pressure.</p>
+    <div class="eq" data-sheet="Hydrostatic pressure line"><span class="cap">Pressure in a fluid column, depth z positive upward (ft subsea)</span>⟪p(z)=p_0+\gamma\,(z_0-z)⟫</div>
+    <p>Here ⟦z_0⟧ is any depth where the pressure ⟦p_0⟧ is known. A depth shallower than ⟦z_0⟧ has a larger ⟦z⟧ and a lower pressure. Because oil is lighter than water, the oil line loses pressure with height more slowly than the water line does. Draw both lines on one plot and they cross.</p>
+    <h3>The free-water level</h3>
+    <p>Water fills every pore down to great depth, and its pressure follows the water line. Oil sits in the upper part of the same pore network. At the depth where the oil line and the water line meet, the two phases have the same pressure, so the capillary pressure between them is zero. That depth is the <b>free-water level (FWL)</b>. Above it, oil pressure exceeds water pressure by exactly the capillary pressure needed to hold the oil in the pores.</p>
+    <div class="eq" data-sheet="Free-water level"><span class="cap">Depth where the oil line and water line cross</span>⟪z_{FWL}=\dfrac{(p_o+\gamma_o z_o)-(p_w+\gamma_w z_w)}{\gamma_o-\gamma_w}⟫</div>
+  </div>
+  <div data-deriv="dFWL"></div>
+  <div class="prose">
+    <h3>Names for contacts</h3>
+    <table class="t"><thead><tr><th>Term</th><th>Meaning</th><th>How it is found</th></tr></thead><tbody>
+     <tr><td>LKO, lowest known oil</td><td>Deepest depth where a well proved oil</td><td>Logs and tests</td></tr>
+     <tr><td>HKW, highest known water</td><td>Shallowest depth where a well proved water</td><td>Logs and tests</td></tr>
+     <tr><td>FWL, free-water level</td><td>Oil and water pressures are equal (⟦p_c=0⟧)</td><td>Pressure lines (this module)</td></tr>
+     <tr><td>OWC, oil–water contact</td><td>The depth a map or volumetric model uses for the boundary</td><td>Choice made from logs and capillary data (Module 2)</td></tr>
+     <tr><td>GOC, gas–oil contact</td><td>Same idea for gas over oil</td><td>Logs, tests, pressure lines</td></tr>
+    </tbody></table>
+    <p>The LKO and the HKW bracket the true contact, but they depend on where wells happened to be drilled. Pressure lines can place the FWL between them, and sometimes outside them. When a well sees only oil, the FWL can lie far below the LKO. In the lab, the LKO sits 77 ft above the FWL and the HKW 101 ft below it.</p>
+  </div>
+  <div class="supp"><span class="tag s">From the field</span>Formation-tester pressures are the usual source. Two or three good pressure points in each fluid are enough to fit a gradient, and a gradient that does not match the fluid sample density is a flag for a gauge problem or for compartments.</div>
+  <div class="lab" id="lab1"></div>
+  <div class="prose"><p>Pressure points have uncertainty, commonly a fraction of a psi, and a 1 psi error moves the FWL by several feet because the two gradients are close. Report the FWL with a range, not a single digit.</p></div>
+  <div data-worked="wFWL"></div>
+  <div data-check="m1q1 m1n1 m1q2 m1n2 m1q3 m1n3 m1s" class="checks"></div>
+  <div data-review="m1"></div>
+</section>
+
+<!-- ================= M2 ================= -->
+<section class="mod" id="m2" data-nav="Transition zones and contact shifts">
+  <p class="mod-meta">Module 2 · about 45 min</p>
+  <h2>Transition zones and contact shifts</h2>
+  <p class="goal">See why the contact in a map is not the free-water level, and how rock quality and wettability move it.</p>
+  <div class="prose">
+    <p>Module 1 gave the free-water level as the depth where oil and water pressures match. It does not follow that the rock is full of oil just above it. Oil must overcome the capillary entry pressure of the rock before it can enter the pores. At height ⟦h⟧ above the FWL the pressure difference between oil and water is set by gravity alone:</p>
+    <div class="eq" data-sheet="Capillary pressure at height"><span class="cap">Capillary pressure at height h above the FWL</span>⟪p_c=(\gamma_w-\gamma_o)\,h⟫</div>
+    <p>A rock whose capillary curve has entry pressure ⟦p_e⟧ stays 100% water-filled until ⟦p_c⟧ reaches it, at height ⟦h_e=p_e/(\gamma_w-\gamma_o)⟧. Above that, water saturation falls along the capillary curve. In the lab the curve is a Brooks–Corey form from Part 2, with pore-size index ⟦\lambda⟧:</p>
+    <div class="eq" data-sheet="Brooks–Corey saturation"><span class="cap">Water saturation above the 100% water level</span>⟪S_w=S_{wi}+(1-S_{wi})\left(\dfrac{p_e}{p_c}\right)^{\lambda}⟫</div>
+    <p>The band between the 100%-water level and the height where saturation reaches ⟦S_{wi}⟧ is the <b>transition zone</b>. A tight rock has a large ⟦p_e⟧ and a thick transition zone, perhaps tens of feet. A clean, coarse sandstone has a thin one.</p>
+    <h3>Where is the contact?</h3>
+    <p>A map or volumetric model needs one surface. It is a convention. One team might choose the depth where ⟦S_w=0.5⟧, another the depth where water cut at the well reaches a limit. Two reservoirs with the same FWL can have contacts tens of feet apart because their rocks differ. The convention must be stated with every volume.</p>
+    <h3>Wettability and contact shifts</h3>
+    <p>The entry pressure scales with ⟦\cos\theta⟧ (Part 2). A rock that is less water-wet has a lower effective ⟦p_e⟧, a thinner transition zone and a contact that sits closer to the FWL. If wettability changes with height (more oil-wet toward the crest, where oil has been in contact with the rock longer), the shape of the transition zone changes with height too.</p>
+  </div>
+  <div class="supp"><span class="tag s">Supplementary</span>A tilted free-water level appears in some fields where flow in the aquifer is strong enough to bend the water gradient. Pressure lines taken from different wells then give different FWL depths. That is a signal to ask about aquifer flow before blaming the gauges.</div>
+  <div class="lab" id="lab2"></div>
+  <div data-worked="wTZ"></div>
+  <div data-check="m2q1 m2n1 m2q2 m2n2 m2q3 m2n3 m2s" class="checks"></div>
+  <div data-review="m2"></div>
+</section>
+
+<!-- ================= M3 ================= -->
+<section class="mod" id="m3" data-nav="Volumetrics: gross rock volume to OOIP">
+  <p class="mod-meta">Module 3 · about 50 min</p>
+  <h2>Volumetrics: gross rock volume to OOIP</h2>
+  <p class="goal">Integrate contour areas into a rock volume, convert it to stock-tank barrels, and see how much the integration rule matters.</p>
+  <div class="prose">
+    <p>Volumetric oil in place is the volume of pore space holding oil, expressed at surface conditions. In field units it is</p>
+    <div class="eq" data-sheet="Original oil in place"><span class="cap">Original oil in place (A in acres, h in ft)</span>⟪N=\dfrac{7758.4\,A\,h\,\phi\,(N/G)\,(1-S_{wi})}{B_{oi}}⟫</div>
+    <p>The factor 7758.4 converts acre-feet to barrels (1 acre-ft = 7758.4 bbl). Dividing by ⟦B_{oi}⟧ converts reservoir barrels to stock-tank barrels. When area and thickness vary, replace ⟦Ah⟧ by the <b>gross rock volume</b> ⟦V⟧ obtained from a map.</p>
+    <h3>From contours to volume</h3>
+    <p>A structure map gives the area enclosed by each contour above the contact. Plot area against height and the area under the curve is the volume. Two numerical rules are common:</p>
+    <div class="eq" data-sheet="Trapezoidal rule"><span class="cap">Trapezoidal rule between contours</span>⟪V\approx\sum_i \dfrac{A_i+A_{i+1}}{2}\,\Delta h⟫</div>
+    <div class="eq" data-sheet="Simpson's rule"><span class="cap">Simpson's 1/3 rule on pairs of intervals</span>⟪V\approx\dfrac{\Delta h}{3}\left[A_0+4A_1+2A_2+\cdots+4A_{n-1}+A_n\right]⟫</div>
+    <p>Simpson's rule needs an even number of intervals. When the number is odd, apply it to all but the last interval and use the trapezoid for the tip. Simpson's rule is exact when the area curve is a parabola, while the trapezoid is exact only for straight segments. The tip is small, so the choice there changes little.</p>
+    <h3>The Reveille example</h3>
+    <p>Fifteen intervals of 2 ft take the Reveille structure from the contact (204.96 acres) to the crest at 30 ft. The lab uses the contour areas as tabulated and the properties ⟦\phi=0.185⟧, ⟦N/G=0.87⟧, ⟦S_{wi}=0.305⟧, ⟦B_{oi}=1.36⟧ RB/STB. The two rules differ by 0.15%, much less than the uncertainty in porosity or saturation.</p>
+    <p>A second route uses the net pore volume read from a map that already combines porosity and net thickness (516.55 acre-ft). It needs only ⟦S_{wi}⟧ and ⟦B_{oi}⟧ and gives 2.048 MMSTB, about 9% below the constant-average route. Averaging choices can matter more than the integration rule.</p>
+  </div>
+  <div class="supp"><span class="tag s">From the field</span>Volumetrics gives a range, not a number. Area (contact depth), net-to-gross, porosity and saturation all carry error, and they multiply. Teams quote P90, P50 and P10 volumes (Part 1) instead of one value, and material balance later narrows the range.</div>
+  <div class="lab" id="lab3"></div>
+  <div data-worked="wVol"></div>
+  <div data-check="m3q1 m3n1 m3q2 m3n2 m3q3 m3n3 m3s" class="checks"></div>
+  <div data-review="m3"></div>
+</section>
+
+<!-- ================= M4 ================= -->
+<section class="mod" id="m4" data-nav="Undersaturated oil and the Kyle example">
+  <p class="mod-meta">Module 4 · about 55 min</p>
+  <h2>Undersaturated oil and the Kyle example</h2>
+  <p class="goal">Write the simplest material balance, for oil above its bubble point, and see why rock and connate-water expansion matter when oil barely expands.</p>
+  <div class="prose">
+    <p>Material balance is mass conservation for the whole reservoir. Withdrawals at reservoir conditions equal the expansion of what stays behind. For oil above its bubble point there is no free gas, so only the liquids and the rock can expand. Define</p>
+    <div class="eq" data-sheet="Underground withdrawal"><span class="cap">Underground withdrawal (no gas cap, no influx)</span>⟪F=N_p B_o+W_pB_w⟫</div>
+    <div class="eq" data-sheet="Oil expansion"><span class="cap">Expansion of the oil, per STB of original oil</span>⟪E_o=B_o-B_{oi}⟫</div>
+    <div class="eq" data-sheet="Rock and connate-water expansion"><span class="cap">Expansion of rock and connate water, per STB of original oil</span>⟪E_{fw}=B_{oi}\,\dfrac{S_{wi}c_w+c_f}{1-S_{wi}}\,\Delta p⟫</div>
+    <p>The balance is then</p>
+    <div class="eq" data-sheet="Undersaturated material balance"><span class="cap">Material balance above the bubble point</span>⟪F=N\,(E_o+E_{fw})⟫</div>
+  </div>
+  <div data-deriv="dMBE"></div>
+  <div class="prose">
+    <p>With a few pressure and production points, the estimate that minimizes the squared error for a straight line through the origin is ⟦\hat N=\sum EF/\sum E^2⟧, where ⟦E=E_o+E_{fw}⟧. Two rules keep this honest: always use the same pressure (average reservoir pressure) for ⟦E_o⟧ and ⟦E_{fw}⟧, and check that the points trend toward the origin.</p>
+    <h3>The Kyle example</h3>
+    <p>Kyle Field is above its bubble point. At the initial pressure of 3,767 psia the oil volume factor is 1.2435 RB/STB. Three later pressure and production readings are in the lab, with ⟦S_{wi}=0.335⟧, ⟦c_w=3.2\times10^{-6}⟧ and ⟦c_f=4.5\times10^{-6}⟧ 1/psi. The oil expansion alone is only about 0.001 to 0.004 RB/STB over this range because oil compressibility is small. Rock and water expansion are a similar size.</p>
+    <p>Leaving out ⟦E_{fw}⟧ roughly doubles the estimate of oil in place. The rock and water make up for the fluid that the oil alone could not supply, and ignoring them assigns their work to the oil. A good habit is to carry a compressibility estimate for the rock, even a rough one from a correlation (Newman), and then see how sensitive ⟦\hat N⟧ is to it.</p>
+  </div>
+  <div class="supp"><span class="tag s">From the field</span>An undersaturated reservoir is a poor place to test material balance. Pressure falls quickly and recovery is tiny, so small gauge errors dominate. Production history from a field that has dropped through the bubble point gives a far better answer.</div>
+  <div class="lab" id="lab4"></div>
+  <div data-worked="wKyle"></div>
+  <div data-check="m4q1 m4n1 m4q2 m4n2 m4q3 m4n3 m4s" class="checks"></div>
+  <div data-review="m4"></div>
+</section>
