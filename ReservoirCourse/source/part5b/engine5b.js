@@ -85,7 +85,8 @@ const fillUp=(phi,h,As,Sgi,Sgf,Bw)=>phi*h*As*(Sgi-Sgf)/5.615/Bw; /* bbl; As in f
 const CaNum=(mu,u,sig)=>3.528e-6*mu*u/sig; /* mu cP, u ft/day, sigma dyn/cm */
 const SorCa=(Ca,Sref,Smin,Cs,m)=>Smin+(Sref-Smin)/(1+Math.pow(Ca/Cs,m));
 const langmuir=(c,Gm,KL)=>Gm*KL*c/(1+KL*c), dLang=(c,Gm,KL)=>Gm*KL/Math.pow(1+KL*c,2);
-const polyR=(c,th,rb,phi,Sw,Gm,KL)=>(1-th)+rb/(phi*Sw)*dLang(c,Gm,KL); /* retardation: front speed = 1/R times the water speed */
+const polyR=(c,th,rb,phi,Sw,Gm,KL)=>(1-th)+rb/(phi*Sw)*(Gm*KL/(1+KL*c)); /* shock retardation for injection at concentration c (secant slope of the isotherm): front speed = 1/R times the water speed */
+const polyRtan=(c,th,rb,phi,Sw,Gm,KL)=>(1-th)+rb/(phi*Sw)*dLang(c,Gm,KL); /* tangent slope: small changes in concentration, trailing edge */
 const marx=(alpha,t)=>Math.sqrt(4*alpha*t);
 const andrade=(T,Tref,muref,B)=>muref*Math.exp(B*(1/(T+459.67)-1/(Tref+459.67))); /* degF -> degR */
 function npv(cf,r){return cf.reduce((a,c,t)=>a+c/Math.pow(1+r,t),0)}

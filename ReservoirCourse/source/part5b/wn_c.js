@@ -4,8 +4,8 @@ const pw=mu=>{const P={...WF0,muw:mu};return{w:welge(P),np:npdAt(P,1,floodCurve(
 def('lab10',()=>({notice:[
  `At the defaults the polymer solution has ⟦\\mu_w=1⟧ cp, the same as water, so the two curves coincide. Raise it to 5 cp. The mobility ratio falls to ${f2(pw(5).M)}, the tangent point moves to ⟦S_w^*=${f3(pw(5).w.Sf)}⟧ and recovery at 1 pore volume rises to ${pc1(pw(5).np)}.`,
  `Past about 10 cp the gain is small: at 20 cp recovery at 1 pore volume is ${pc1(pw(20).np)}. The mobility ratio is already well below 1, and the residual oil has not changed.`,
- `Raise the inaccessible pore volume from 0.10 to 0.30. The retardation factor falls, and the polymer front arrives earlier on the right plot.`],
- eq:`M = (k<sub>rw</sub>/μ<sub>w</sub>)/(k<sub>ro</sub>/μ<sub>o</sub>);  R = (1 − θ) + ρ<sub>b</sub>/(φ S<sub>w</sub>) · dΓ/dc;  t<sub>D,c</sub> = S<sub>w</sub> R.`}));
+ `Raise the inaccessible pore volume from 0.10 to 0.30. The retardation factor falls, and the polymer front arrives earlier on the right plot. In the isotherm plot, the dashed chord from the origin sets the front speed. The dotted tangent is flatter than the chord, and it governs the back edge of a slug.`],
+ eq:`M = (k<sub>rw</sub>/μ<sub>w</sub>)/(k<sub>ro</sub>/μ<sub>o</sub>);  R = (1 − θ) + ρ<sub>b</sub>/(φ S<sub>w</sub>) · Γ(c)/c;  t<sub>D,c</sub> = S<sub>w</sub> R.`}));
 def('lab11',()=>({notice:[
  `With 4 points on the rising line the two lines cross at ${f0(slimFit(4).mmp)} psia. The plateau is ${f3(slimFit(4).pl)}.`,
  `Move to 2 or 3 points on the rising line. The plateau is then fitted to points that still lie on the rising trend, the misfit grows, and the crossing pressure shifts.`,
@@ -27,7 +27,7 @@ def('lab14',()=>{const P={...WF0},fc=floodCurve(P),A=npdAt(P,0.8,fc),e=sim1d(P,5
  `Raise the explicit step toward its stability limit and past it. Above 1 the explicit solution is no longer accurate near the front.`],
  eq:`S<sub>i</sub><sup>n+1</sup> = S<sub>i</sub><sup>n</sup> − (Δt<sub>D</sub>/Δx<sub>D</sub>)[f<sub>w</sub>(S<sub>i</sub>) − f<sub>w</sub>(S<sub>i−1</sub>)];  Δt<sub>D</sub> ≤ Δx<sub>D</sub>/f<sub>w</sub>′<sub>max</sub>.`}});
 Object.assign(MODSUM,{
- m9:[`Gas floods recover most when the pressure is above the MMP, which a slimtube finds where recovery levels off.`,`Polymer lowers the mobility ratio and delays breakthrough, and it leaves the residual oil nearly unchanged.`,`Adsorption slows the polymer front and inaccessible pore volume speeds it up, so R = (1 − θ) + ρ<sub>b</sub>/(φ S<sub>w</sub>) dΓ/dc.`],
+ m9:[`Gas floods recover most when the pressure is above the MMP, which a slimtube finds where recovery levels off.`,`Polymer lowers the mobility ratio and delays breakthrough, and it leaves the residual oil nearly unchanged.`,`Adsorption slows the polymer front and inaccessible pore volume speeds it up, so R = (1 − θ) + ρ<sub>b</sub>/(φ S<sub>w</sub>) Γ(c)/c.`],
  m10:[`Oil viscosity falls steeply with temperature, so heat turns a bad mobility ratio into a workable one.`,`Steam delivers latent and sensible heat, and conduction reaches a distance δ<sub>T</sub> = √(4 α t).`,`Steam overrides because of its low density. Producer subcool is kept positive to avoid live steam.`],
  m11:[`Screening ranges exclude methods quickly. They do not approve a project.`,`Cost per incremental barrel is capital over extra oil plus the operating and chemical cost.`,`EMV is the probability-weighted NPV. Read it with the success and failure values.`],
  m12:[`A simulator updates saturation cell by cell with upstream flux. Explicit steps are limited by Δt<sub>D</sub> ≤ Δx<sub>D</sub>/f<sub>w</sub>′<sub>max</sub>.`,`Upwind weighting smears a front. Finer grids reduce it.`,`History matching has many solutions. Forecast from several matched models and show a range.`],

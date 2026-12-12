@@ -16,10 +16,10 @@ CK.m9q2=LAB(Q('m9',`In Lab 10 raise the inaccessible pore volume from 0.10 to 0.
  [[`It arrives later, because the excluded pore volume forces the polymer to take a longer path`,`Exclusion shortens the effective pore space the polymer fills, so it runs ahead of a water tracer.`],
   [`It arrives at the same time, because adsorption alone sets the speed and pore space plays no part`,`The inaccessible fraction enters the retardation factor directly, as ⟦1-\\theta⟧.`],
   [`It stalls inside the excluded pores, because the polymer is trapped there for good`,`The excluded pores are bypassed, not blocked. Polymer travels through the pores it can enter.`]],2,
- `⟦R=(1-\\theta)+\\dfrac{\\rho_b}{\\phi S_w}\\dfrac{d\\Gamma}{dc}⟧ falls from ${f3(_R(1000,0.1,20,0.01))} to ${f3(_R(1000,0.3,20,0.01))}.`,1));
-CK.m9n2=NUM('m9',`A polymer solution at ⟦c=500⟧ mg/L has ⟦\\Gamma_{max}=25⟧ μg/g and ⟦K_L=0.02⟧ L/mg. The inaccessible pore volume is ⟦\\theta=0.10⟧, ⟦\\rho_b=2.0⟧ g/cm³, ⟦\\phi=0.22⟧ and ⟦S_w=0.80⟧. What is the retardation factor?`,`dimensionless`,_R(500,0.1,25,0.02),0.01,
- `First find the slope of the isotherm at 500 mg/L, then use the retardation factor.`,
- `⟦d\\Gamma/dc=25\\times0.02/(1+0.02\\times500)^2=${f4(dLang(500,25,0.02))}⟧, so ⟦R=0.90+\\dfrac{2.0}{0.22\\times0.80}\\times${f4(dLang(500,25,0.02))}=${f3(_R(500,0.1,25,0.02))}⟧.`);
+ `⟦R=(1-\\theta)+\\dfrac{\\rho_b}{\\phi S_w}\\dfrac{\\Gamma(c)}{c}⟧ falls from ${f3(_R(1000,0.1,20,0.01))} to ${f3(_R(1000,0.3,20,0.01))}.`,1));
+CK.m9n2=NUM('m9',`A polymer solution at ⟦c=500⟧ mg/L has ⟦\\Gamma_{max}=25⟧ μg/g and ⟦K_L=0.02⟧ L/mg. The inaccessible pore volume is ⟦\\theta=0.10⟧, ⟦\\rho_b=2.0⟧ g/cm³, ⟦\\phi=0.22⟧ and ⟦S_w=0.80⟧. What is the retardation factor of the polymer front injected at this concentration?`,`dimensionless`,_R(500,0.1,25,0.02),0.01,
+ `First find the adsorbed amount at 500 mg/L and divide by the concentration, then use the retardation factor.`,
+ `⟦\\Gamma(c)=25\\times0.02\\times500/(1+0.02\\times500)=${f2(langmuir(500,25,0.02))}⟧ μg/g, so ⟦\\Gamma/c=${f4(langmuir(500,25,0.02)/500)}⟧ and ⟦R=0.90+\\dfrac{2.0}{0.22\\times0.80}\\times${f4(langmuir(500,25,0.02)/500)}=${f3(_R(500,0.1,25,0.02))}⟧.`);
 CK.m9q3=Q('m9',`Why is a slimtube a long, narrow tube packed with sand or beads?`,
  `It keeps flow nearly one-dimensional with little fingering, so recovery shows mass transfer`,
  [[`It matches the permeability layering of the reservoir so that sweep can be measured in the lab`,`A packed tube is uniform. It removes sweep effects instead of reproducing them.`],

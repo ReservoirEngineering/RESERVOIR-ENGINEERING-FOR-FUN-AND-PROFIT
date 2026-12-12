@@ -1,0 +1,144 @@
+<div class="shell">
+<aside class="rail" aria-label="Module navigation">
+  <p class="brand">Forecasting Primary Recovery Lab</p>
+  <p class="brand-sub">Part 5A · independent study · field units</p>
+  <div class="bar" role="progressbar" aria-label="Checkpoint progress" aria-valuemin="0" aria-valuemax="100"><i id="pbar"></i></div>
+  <div class="bar-lbl"><span id="plabel">0 / 0 checkpoints</span><span id="ppct">0%</span></div>
+  <ul class="nav" id="nav"></ul>
+  <div class="tools">
+    <button class="btn" id="bStep">Step mode</button>
+    <button class="btn" id="bSheet">Formula sheet and glossary</button>
+    <button class="btn" id="bExport">Export my record</button>
+  </div>
+</aside>
+<main>
+<section class="hero" id="start" data-nav="Start here">
+  <p class="eyebrow">Independent study · Part 5A</p>
+  <h1>Forecasting Primary Recovery Lab</h1>
+  <p class="lede">How to turn a well's production history into a forecast of rate, cumulative production and reserves. This part starts from the three Arps decline equations, adds the terminal decline that keeps a forecast realistic, shows why a well made of several layers fools a simple fit, and then works through matching real monthly data. It ends with gas wells, where the deliverability equation and material balance decide the shape of the decline.</p>
+  <p class="note">A decline curve is a description of what the well has done, not a law of what it must do. Each module adds one reason a good-looking fit can still give a poor forecast.</p>
+  <div class="chips"><span class="chip">6 modules · about 7 h self-paced</span><span class="chip" id="nChecks">checkpoints</span><span class="chip">8 live labs</span><span class="chip">8 worked examples</span><span class="chip">field units</span></div>
+  <div class="callout"><p><b>How to work through a module.</b> Read, then run the lab and change <i>one</i> thing at a time. Predict what will happen before you move a slider. Then answer the checkpoints. Wrong answers explain themselves. Boxes tagged <span class="tag s">Supplementary</span> go beyond the core material. Where a lab uses made-up numbers, it says <b>synthetic</b> or <b>illustrative</b>.</p></div>
+  <p>This part uses material balance from Part 3 and the pseudopressure and flow regimes from Parts 2 and 4. Waterflooding and enhanced recovery, which also forecast recovery, are in Part 5B.</p>
+  <h3>What you will be able to do</h3>
+  <ol class="outcomes">
+    <li>Write the exponential, harmonic and hyperbolic decline equations and convert between nominal and effective decline</li>
+    <li>Forecast rate, cumulative production and time to an economic limit from q<sub>i</sub>, D<sub>i</sub> and b</li>
+    <li>Impose a minimum effective decline and find the transition time, the life and the reserves</li>
+    <li>Explain why a well with several layers looks hyperbolic and why early-time fits underestimate its recovery</li>
+    <li>Convert monthly volumes to daily rates, fit a decline model, and report reserves as of a stated date</li>
+    <li>Recognise when a fit is built on transient flow, changing operations or noise, and say how much to trust it</li>
+    <li>Analyse a flow-after-flow gas test with the Houpeurt and Rawlins–Schellhardt equations and find the absolute open flow</li>
+    <li>Explain how the non-Darcy term and material balance shape the rate decline of a gas well</li>
+  </ol>
+  <h3>Roadmap</h3>
+  <table class="t"><thead><tr><th>Block</th><th>Modules</th><th>Question it answers</th></tr></thead><tbody>
+   <tr><td>Decline curves</td><td>1 to 3</td><td>What curve describes a falling rate, how long does it last, and when does a simple curve mislead?</td></tr>
+   <tr><td>From data to forecast</td><td>4</td><td>How do monthly volumes become rates, fits and reserves, and how much can the fit be trusted?</td></tr>
+   <tr><td>Gas wells</td><td>5 to 6</td><td>What does a deliverability test measure, and how does the gas well's decline follow from it?</td></tr>
+  </tbody></table>
+</section>
+
+<section class="mod" id="m1" data-nav="Arps decline curves">
+  <p class="mod-meta">Module 1 · about 80 min</p>
+  <h2>Arps decline curves</h2>
+  <p class="goal">Describe how a well's rate falls with time using one differential equation and three families of curve, and turn a rate forecast into cumulative production.</p>
+  <div class="prose">
+    <h3>Forecasting from production history</h3>
+    <p>Material balance gives recovery as a function of pressure. Operators need it as a function of time, because decisions on wells, facilities and sales depend on when the oil arrives. Decline curve analysis (DCA) is the simplest way to get there: fit a smooth curve to the rate history of a well and extend it. It is easy when there is enough well-behaved data and unreliable when there is not. It describes the shape of the history. It says nothing about why the rate falls.</p>
+    <p>Many wells are produced at capacity, so their rate falls. Some are held at a fixed rate for a facility limit, a contract or to protect the reservoir by controlling gas–oil or water–oil ratio. A fixed-rate period has no decline to fit. Decline analysis starts once the well is allowed to decline.</p>
+    <h3>The basic equation</h3>
+    <p>J. J. Arps summarised many observations of declining wells with one differential equation. The fractional rate of change of production rate is the <b>nominal decline</b> ⟦D⟧:</p>
+    <div class="eq" data-sheet="Nominal decline"><span class="cap">D in 1/time, q any rate (STB/D, Mscf/D)</span>⟪\dfrac1q\dfrac{dq}{dt}=-D(t),\qquad D(t)=\dfrac{D_i}{1+b\,D_i\,t}⟫</div>
+    <p>The decline exponent ⟦b⟧ is dimensionless. It sets how fast ⟦D⟧ itself falls. For ⟦b=0⟧ the decline is constant. For ⟦b>0⟧ it fades with time. Classical Arps decline uses ⟦0\le b\le1⟧. Fits to unconventional wells sometimes give ⟦b>1⟧, which should not be extrapolated without a limit (Modules 2 and 4).</p>
+    <p>Units must agree. If ⟦D_i⟧ is per year, time is in years. With a rate in STB/D, a cumulative volume in barrels needs the factor 365.25 days per year. Forgetting it is the most common slip in decline arithmetic.</p>
+    <h3>Three families</h3>
+    <p>Integrating the equation gives the three canonical forms. <b>Exponential</b> (⟦b=0⟧) has a constant percentage decline. <b>Harmonic</b> (⟦b=1⟧) has a decline that is inversely proportional to ⟦1+D_it⟧. <b>Hyperbolic</b> (⟦0<b<1⟧) lies between them.</p>
+    <div class="eq" data-sheet="Exponential decline"><span class="cap">b = 0. q in STB/D, D<sub>i</sub> in 1/year, t in years, N<sub>p</sub> in STB</span>⟪q=q_ie^{-D_it},\qquad N_p=\dfrac{365.25\,q_i}{D_i}\left(1-e^{-D_it}\right)⟫</div>
+    <p class="note"><b>Quick example.</b> A well at ⟦q_i=500⟧ STB/D with ⟦D_i=0.30⟧ per year has ⟦q=500e^{-0.6}=274.4⟧ STB/D after 2 years and has produced ⟦N_p=\dfrac{365.25\times500}{0.30}(1-e^{-0.6})=274{,}661⟧ STB.</p>
+    <p>The <b>effective annual decline</b> is the fraction by which the rate falls over one year of an exponential decline, ⟦a=1-e^{-D_i}⟧. A nominal decline of 0.30 per year is an effective decline of 25.9 percent per year. Company guidelines are usually quoted as effective percentages, so the conversion ⟦D=-\ln(1-a)⟧ matters.</p>
+    <div class="eq" data-sheet="Harmonic decline"><span class="cap">b = 1</span>⟪q=\dfrac{q_i}{1+D_it},\qquad N_p=\dfrac{365.25\,q_i}{D_i}\ln\left(1+D_it\right)⟫</div>
+    <p class="note"><b>Quick example.</b> With ⟦q_i=400⟧ STB/D and ⟦D_i=0.80⟧ per year, the rate after 3 years is ⟦400/(1+2.4)=117.6⟧ STB/D and ⟦N_p=\dfrac{365.25\times400}{0.80}\ln(3.4)=223{,}492⟧ STB.</p>
+    <p>The logarithm grows without limit, so a harmonic forecast has infinite reserves unless it is stopped at an economic rate. That makes it a useful upper bound and a poor basis for a field forecast.</p>
+    <div class="eq" data-sheet="Hyperbolic decline"><span class="cap">0 &lt; b &lt; 1</span>⟪q=\dfrac{q_i}{(1+bD_it)^{1/b}},\qquad N_p=\dfrac{365.25\,q_i}{D_i(1-b)}\left[1-(1+bD_it)^{(b-1)/b}\right]⟫</div>
+    <div data-deriv="dArps"></div>
+    <p class="note"><b>Quick example.</b> With ⟦q_i=600⟧ STB/D, ⟦D_i=0.90⟧ per year and ⟦b=0.5⟧, the rate after 4 years is ⟦600/(1+1.8)^2=76.5⟧ STB/D. The nominal decline has fallen from 0.90 to ⟦0.90/2.8=0.321⟧ per year.</p>
+    <h3>Rate against cumulative production, and the limit</h3>
+    <p>Each family becomes a straight line on a suitable plot of rate against cumulative production. Exponential decline gives ⟦q=q_i-D_iN_p⟧ (rate and cumulative with matching time units), a straight line on a linear rate axis. Harmonic decline gives ⟦\ln q⟧ against ⟦N_p⟧ straight. Hyperbolic decline gives ⟦q^{1-b}⟧ against ⟦N_p⟧ straight. These forms are the usual way to see whether a fit is believable, and they give the cumulative to any rate directly:</p>
+    <div class="eq" data-sheet="Time and cumulative to an economic rate"><span class="cap">q<sub>ab</sub> is the economic limit rate (same units as q<sub>i</sub>)</span>⟪t_{ab}=\dfrac{(q_i/q_{ab})^{b}-1}{b\,D_i},\qquad N_{p,ab}=\dfrac{365.25\,q_i^{\,b}}{D_i(1-b)}\left(q_i^{\,1-b}-q_{ab}^{\,1-b}\right)⟫</div>
+    <p class="note"><b>Quick example.</b> For the same well, ⟦q_{ab}=10⟧ STB/D is reached after ⟦t_{ab}=\dfrac{60^{0.5}-1}{0.5\times0.90}=15.0⟧ years, with ⟦N_{p,ab}=424{,}129⟧ STB produced.</p>
+    <p>The economic limit is the rate at which the net value of the hydrocarbons produced falls to the marginal cost of producing them. Fixed costs do not depend on volume and variable costs do. Costs allocated to a well from a lease, a platform or a gathering system may not go away when that well stops, so allocating them to the well overstates the limit. Reservoir, production and finance engineers should agree on the marginal cost together. A well below its limit is a candidate for stimulation or repair, a workover to a new zone, conversion, or plugging.</p>
+    <h3>Nominal, effective, tangent and secant declines</h3>
+    <p>For hyperbolic and harmonic declines the nominal decline ⟦D_i⟧ is the initial instantaneous (tangent) value. Some authors instead state a one-period secant effective decline ⟦D_{esi}⟧, the fraction by which the rate falls over the first year. The two are related by</p>
+    <div class="eq" data-sheet="Secant effective decline"><span class="cap">b &gt; 0. D<sub>esi</sub> is the first-year fractional fall in rate</span>⟪D_i=\dfrac{(1-D_{esi})^{-b}-1}{b},\qquad D_{esi}=1-(1+bD_i)^{-1/b}⟫</div>
+    <p>This part uses the tangent definition throughout. Lab 2 shows why the two must not be confused: for ⟦b=1⟧ a secant effective decline of 60 percent corresponds to a nominal ⟦D_i=1.5⟧ per year, and the tangent line then falls to 22 percent of the starting rate in one year, not 40 percent.</p>
+    <p class="note"><b>Quick example.</b> A harmonic well (⟦b=1⟧) with a first-year secant decline of 60 percent has ⟦D_i=(0.4^{-1}-1)/1=1.5⟧ per year.</p>
+    <p>Decline analysis assumes boundary-dominated flow and stable operating conditions. Many modern horizontal, multi-stage fractured wells stay in transient flow for years, and rate-transient analysis (Part 4) replaces classical decline for them. Classical decline is still the language of reserves reports and the basis for interpreting those methods.</p>
+  </div>
+  <div class="supp"><span class="tag s">From the field</span>Add your own story here: a well that followed a clean exponential for years, or one where the fitted <i>b</i> changed the reserves.</div>
+  <div class="lab" id="lab1"></div>
+  <div class="lab" id="lab2"></div>
+  <div data-worked="wExp"></div>
+  <div data-worked="wHyp"></div>
+  <div data-worked="wSec"></div>
+  <div data-check="m1q1 m1n1 m1n2 m1q2 m1n3 m1q3 m1n4 m1s" class="checks"></div>
+  <div data-review="m1"></div>
+</section>
+
+<section class="mod" id="m2" data-nav="Terminal decline">
+  <p class="mod-meta">Module 2 · about 60 min</p>
+  <h2>Terminal decline and forecasting strategy</h2>
+  <p class="goal">Stop a hyperbolic forecast from flattening unrealistically, by switching to an exponential tail at a minimum effective decline, and measure what that does to life and reserves.</p>
+  <div class="prose">
+    <h3>Why a hyperbola needs a floor</h3>
+    <p>In a hyperbolic decline the nominal decline ⟦D(t)=D_i/(1+bD_it)⟧ falls toward zero. The rate curve flattens, and a low economic limit can then be reached only after decades. Real wells do not decline more slowly and more slowly forever: pressure support, lift limits and operating constraints put a floor under the decline. Forecasters therefore impose a <b>minimum (terminal) decline rate</b> and let the forecast revert to exponential once the hyperbolic decline has slowed to it.</p>
+    <p>Guidelines are quoted as an effective annual percentage ⟦a⟧, such as 10 percent per year. The nominal equivalent comes from ⟦1-a=e^{-D_t}⟧:</p>
+    <div class="eq" data-sheet="Terminal nominal decline"><span class="cap">a effective annual decline (fraction); D<sub>t</sub> nominal, 1/year</span>⟪D_t=-\ln(1-a)⟫</div>
+    <p>The transition happens when the hyperbolic nominal decline has fallen to ⟦D_t⟧. Setting ⟦D_i/(1+bD_it_t)=D_t⟧ and solving, and then evaluating the rate there, gives</p>
+    <div class="eq" data-sheet="Transition time and rate"><span class="cap">If D<sub>t</sub> ≥ D<sub>i</sub>, there is no hyperbolic period</span>⟪t_t=\dfrac1b\left(\dfrac1{D_t}-\dfrac1{D_i}\right),\qquad q_t=q_i\left(\dfrac{D_t}{D_i}\right)^{1/b}⟫</div>
+    <p>After the transition the rate is ⟦q=q_te^{-D_t(t-t_t)}⟧. The exponential tail lasts ⟦t_{exp}=\dfrac1{D_t}\ln\dfrac{q_t}{q_{ab}}⟧ and adds ⟦N_{p,2}=365.25(q_t-q_{ab})/D_t⟧ barrels. The hyperbolic part adds the usual ⟦N_{p,1}(t_t)⟧.</p>
+    <p class="note"><b>Quick example.</b> A well with ⟦q_i=600⟧ STB/D, ⟦D_i=0.90⟧ per year and ⟦b=0.80⟧ is given a minimum decline of 8 percent per year. Then ⟦D_t=-\ln0.92=0.0834⟧, ⟦t_t=\tfrac1{0.8}(11.99-1.11)=13.6⟧ years and ⟦q_t=600(0.0834/0.9)^{1.25}=30.7⟧ STB/D.</p>
+    <div data-deriv="dTerm"></div>
+    <h3>Comparing the two forecasts</h3>
+    <p>Take a well with ⟦q_i=900⟧ STB/D, ⟦D_i=1.1⟧ per year, ⟦b=0.72⟧, an economic limit of 4 STB/D and a minimum decline of 10 percent per year. The pure hyperbolic forecast reaches 4 STB/D after 61.1 years and recovers 833,044 STB. With the terminal decline, the transition comes at 11.9 years and 34.6 STB/D. The exponential tail lasts another 20.5 years, for a life of 32.4 years and 744,786 STB. The terminal decline removes almost thirty years of tail and about 10 percent of the reserves.</p>
+    <table class="t"><thead><tr><th>Forecast</th><th>Life, years</th><th>Recovery, STB</th><th>Effective decline at q<sub>ab</sub></th></tr></thead><tbody>
+     <tr><td>Hyperbolic only</td><td>61.1</td><td>833,044</td><td>2.2% per year</td></tr>
+     <tr><td>With terminal decline</td><td>32.4</td><td>744,786</td><td>10% per year</td></tr></tbody></table>
+    <p>Pushing the economic limit down shows how weak the tail is. At 2 STB/D the pure hyperbolic forecast lasts more than 100 years and recovers 874,367 STB. That is less than 5 percent more oil for over 40 more years of production. Few wells run 60 years without a workover for mechanical trouble or skin, and a long tail must carry enough reserves to justify those interventions. In gas wells, liquid loading at low rates often ends the life first. Whether to forecast a long tail is a matter of engineering judgement.</p>
+    <p>Apply a minimum decline only once boundary-dominated flow is established. In a transient period the decline is steep and flattening for reasons that have nothing to do with the terminal behaviour of the well.</p>
+  </div>
+  <div class="supp"><span class="tag s">From the field</span>Add your own story here: the minimum decline your company uses, and the reserves it removed from a late-life tail.</div>
+  <div class="lab" id="lab3"></div>
+  <div data-worked="wTerm"></div>
+  <div data-check="m2q1 m2n1 m2n2 m2q2 m2n3 m2q3 m2s" class="checks"></div>
+  <div data-review="m2"></div>
+</section>
+
+<section class="mod" id="m3" data-nav="Multilayer wells">
+  <p class="mod-meta">Module 3 · about 65 min</p>
+  <h2>Multilayer wells and the limits of curve fitting</h2>
+  <p class="goal">See how a well made of layers with different decline rates produces a curve that looks hyperbolic, and why a fit to the early years can lock in a steep decline and underestimate recovery.</p>
+  <div class="prose">
+    <h3>A sum of exponentials</h3>
+    <p>Arps equations began as empirical observations. Physical models reproduce their shapes only under restrictive conditions. One clear case is a well that produces at constant bottomhole pressure from several non-communicating layers. If crossflow is neglected, each layer ⟦j⟧ declines exponentially, and the well rate is the sum:</p>
+    <div class="eq" data-sheet="Multilayer decline"><span class="cap">N independent layers, constant flowing pressure; D<sub>j</sub> nominal, 1/year</span>⟪q(t)=\sum_{j=1}^{N}q_{ji}\,e^{-D_jt}⟫</div>
+    <p>This is a multiexponential superposition. Carbonates with several fractures and vugs and compartmentalised reservoirs behave similarly. The table gives a three-layer case. These values are illustrative, built to show the effect.</p>
+    <table class="t"><thead><tr><th>Quantity</th><th>Layer 1</th><th>Layer 2</th><th>Layer 3</th></tr></thead><tbody>
+     <tr><td>Effective decline, % per year</td><td>40.0</td><td>15.0</td><td>10.0</td></tr>
+     <tr><td>Nominal decline, 1/year</td><td>0.5108</td><td>0.1625</td><td>0.1054</td></tr>
+     <tr><td>Initial rate, STB/D</td><td>500</td><td>200</td><td>100</td></tr></tbody></table>
+    <p class="note"><b>Quick example.</b> After 5 years, ⟦q=500e^{-2.554}+200e^{-0.8126}+100e^{-0.5268}=186.7⟧ STB/D. Layer 1 contributes only 38.8 STB/D of that, against 500 at the start.</p>
+    <p>Layer 1 has the high permeability and the high initial rate, so it dominates early and fades quickly. The slower layers control the combined response later. The combined curve therefore bends: its decline rate falls with time, as in a hyperbola, although every layer is exactly exponential.</p>
+    <h3>Why an excellent fit can forecast badly</h3>
+    <p>Fit an exponential and a hyperbolic curve to the first two years of the combined rate. Both fit very well, with correlation near 0.999. Over those two years the rate falls from 800 to about 405 STB/D, and the three curves are almost indistinguishable on a linear axis. Extend them to twenty years and they separate. The exponential falls far below the true rate and the hyperbolic falls below it too, because the early data carry mostly the steep decline of the first layer. The later contribution of the tighter layers is not yet visible, so no fit to early data can see it.</p>
+    <div class="eq" data-sheet="Cumulative from layers"><span class="cap">STB with q in STB/D and D in 1/year</span>⟪N_p(t)=\sum_{j}\dfrac{365.25\,q_{ji}}{D_j}\left(1-e^{-D_jt}\right)⟫</div>
+    <p class="note"><b>Quick example.</b> After 10 years the three layers have produced the sum of three terms, one per layer:</p>
+    <div class="eq"><span class="cap">N<sub>p</sub> in STB, t = 10 years</span>⟪N_p=\dfrac{365.25\times500}{0.5108}(1-e^{-5.108})+\dfrac{365.25\times200}{0.1625}(1-e^{-1.625})+\dfrac{365.25\times100}{0.1054}(1-e^{-1.054})=942{,}133⟫</div>
+    <p>The lesson is general. A model chosen only because it fits the available history cannot warn you about behaviour the history has not yet shown. Wells with more than one flow unit, or with changing support, need that knowledge from outside the rate curve: geology, completion records, pressure data. Lab 4 lets you change the layers and the length of history used and watch the forecasts separate from the truth.</p>
+  </div>
+  <div class="supp"><span class="tag s">From the field</span>Add your own story here: a commingled well whose decline changed character, or a forecast that missed because a tighter layer came on late.</div>
+  <div class="lab" id="lab4"></div>
+  <div data-worked="wLayer"></div>
+  <div data-check="m3q1 m3n1 m3n2 m3q2 m3n3 m3q3 m3s" class="checks"></div>
+  <div data-review="m3"></div>
+</section>

@@ -17,7 +17,7 @@ const WN={
   eq:`m = [f<sub>w</sub>(S<sub>w</sub><sup>*</sup>) − f<sub>w</sub>(S<sub>wi</sub>)]/(S<sub>w</sub><sup>*</sup> − S<sub>wi</sub>) = f<sub>w</sub>′(S<sub>w</sub><sup>*</sup>);  t<sub>D,bt</sub> = 1/m;  S̄<sub>w,bt</sub> = S<sub>wi</sub> + 1/m.`}},
  get lab4(){const P=WF0,w=welge(P),V=wfVol(P);return{notice:[
   `Before breakthrough the oil produced equals the water injected. At ${f3(w.tDbt)} pore volumes (${f0(w.tDbt*V.PV/V.qin)} days) the front reaches the producer.`,
-  `Move the slider past breakthrough. The water cut jumps to ${pc0(w.fwf)} at once and then climbs, while recovery keeps rising more slowly.`,
+  `Move the slider past breakthrough. The water cut jumps to ${pc0(w.fwf)} at once and then climbs. On the rate plot the oil rate drops from ${f0(V.qin/P.Bo)} STB/D to ${f0((1-w.fwf)*V.qin/P.Bo)} STB/D at that moment, then declines while the water rate rises toward the injection rate.`,
   `At 1.00 pore volume injected the producer saturation has risen to ${f3(profile(P,1).Sout)} and the water cut is ${pc0(fw(profile(P,1).Sout,P))}.`],
   eq:`t<sub>D</sub> = W<sub>i</sub>/V<sub>p</sub>;  after breakthrough S̄<sub>w</sub> = S<sub>w2</sub> + (1 − f<sub>w2</sub>)/f<sub>w</sub>′(S<sub>w2</sub>);  t<sub>D</sub> = 1/f<sub>w</sub>′(S<sub>w2</sub>);  N<sub>pD</sub> = S̄<sub>w</sub> − S<sub>wi</sub>.`}}
 };
