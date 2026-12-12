@@ -46,8 +46,8 @@
   <h2>Rate acceleration and well spacing</h2>
   <p class="goal">Use incremental NPV, not total IRR, to choose how many wells to drill per section, and see how the discount rate and well cost move the optimum.</p>
   <div class="prose">
-    <h3>Faster, not more</h3>
-    <p>Infill drilling, debottlenecking and compression recover much of the same gas or oil as the base case, only sooner. Earlier revenue is worth more at a positive discount rate, so the accelerated case has a higher NPV, but its recovery may be little changed. The evaluation is therefore a <b>comparison</b>: the NPV with the investment against the NPV of the base case without it. The investment is worth considering if the difference is positive and large enough to cover the risk.</p>
+    <h3>Faster, and sometimes a little more</h3>
+    <p>Infill drilling, debottlenecking and compression recover much of the same gas or oil as the base case, only sooner, and many cases also add a small amount of recovery. Earlier revenue is worth more at a positive discount rate, so the accelerated case has a higher NPV, even when its recovery is little changed. The evaluation is therefore a <b>comparison</b>: the NPV with the investment against the NPV of the base case without it. The investment is worth considering if the difference is positive and large enough to cover the risk.</p>
     <p>The usual measures are poor guides here. Many spacing alternatives have a high IRR, because each is profitable, so IRR does not discriminate among them. The PVR favours the cheapest option, such as the widest spacing, because it divides by a small investment, even when that option does not maximise total value. The answer is the <b>incremental analysis</b>: move from one alternative to the next and compare the added NPV with the added investment:</p>
     <div class="eq" data-sheet="Incremental present value ratio"><span class="cap">Alternatives ordered by increasing investment</span>⟪\text{incremental PVR}_{j}=\dfrac{NPV_j-NPV_{j-1}}{I_j-I_{j-1}}⟫</div>
     <p>Add wells while the incremental PVR is worth the capital, and stop when it falls to the company's threshold. With unlimited capital, the best alternative is simply the one with the largest NPV.</p>
@@ -61,7 +61,7 @@
      <tr><td>640</td><td>1</td><td>4.0</td><td>1.23</td><td>0.99</td><td>26.8%</td></tr>
     </tbody></table>
     <p>The highest NPV is at 80 acres. The highest IRR and PVR are at 640 acres. The 40-acre case recovers the most gas and loses money, because the last eight wells add only 4.8 Bcf and cost $10 million. Lab 6 shows how the optimum moves: it goes to wider spacing as the discount rate rises, and to closer spacing as wells get cheaper or gas more valuable.</p>
-    <p class="note"><b>Quick example.</b> Going from 160 acres to 80 adds $5 million of wells and $0.22 million of NPV, so the incremental PVR is ⟦\dfrac{3.2347-3.0141}{10-5}=0.044⟧, a poor return on the extra capital even though the total NPV is higher.</p>
+    <p class="note"><b>Quick example.</b> Choosing 80-acre spacing instead of 160-acre spacing adds four wells, which is $5 million of investment, and $0.22 million of NPV, so the incremental PVR is ⟦\dfrac{3.2347-3.0141}{10-5}=0.044⟧, a poor return on the extra capital even though the total NPV is higher.</p>
     <h3>What the model leaves out</h3>
     <p>The ultimate technical recovery of a homogeneous gas reservoir does not depend on spacing. The large differences in recovery per section above are the result of the 30-year cut-off, which wide spacing has not finished draining. Real fields differ in other ways, and each of these changes the optimum:</p>
     <ul>
@@ -72,7 +72,7 @@
     </ul>
     <p>Prices and costs also move together. In a strong price cycle, drilling and service costs rise too, which pulls the optimum back toward wider spacing.</p>
   </div>
-  <div class="supp"><span class="tag s">From the field</span>Add your own story here: a spacing decision where the first wells outperformed the infill wells, and by how much.</div>
+  <div class="supp"><span class="tag s">From the field</span><b>Carthage (Cotton Valley) Field, East Texas.</b> The field was first developed on 640-acre spacing. Everyone knew the permeability was so low that no single gas well could drain the whole area. When I was first asked to estimate reserves, I chose 80 acres as the drainage area and called it the upside, with 40 acres as the downside. I was young and did not know any better. When we went to the Texas Railroad Commission to ask for 320-acre spacing, I had reservoir simulations to support the request, yet some operators opposed it. They did not doubt that it was technically justified. Their gas contracts were less attractive, and they were trying to negotiate higher prices. By the time we asked for 160 acres the gas price had changed and everyone supported it. The field was eventually downspaced to 80 acres with optional 40-acre wells, and now operators are drilling horizontal wells. Nowhere does closer spacing matter more than in heterogeneous oil reservoirs. As wells are added, we usually find that our early estimates of continuity and variability understated the real heterogeneity. That is especially true in waterflooding and enhanced recovery.</div>
   <div class="lab" id="lab6"></div>
   <div data-worked="wSpace"></div>
   <div data-check="m6q1 m6n1 m6n2 m6q2 m6n3 m6q3 m6s" class="checks"></div>

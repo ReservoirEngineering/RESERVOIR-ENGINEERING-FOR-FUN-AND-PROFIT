@@ -490,8 +490,8 @@ blockquote.epi cite::before{content:"— "}
   <h2>Rate acceleration and well spacing</h2>
   <p class="goal">Use incremental NPV, not total IRR, to choose how many wells to drill per section, and see how the discount rate and well cost move the optimum.</p>
   <div class="prose">
-    <h3>Faster, not more</h3>
-    <p>Infill drilling, debottlenecking and compression recover much of the same gas or oil as the base case, only sooner. Earlier revenue is worth more at a positive discount rate, so the accelerated case has a higher NPV, but its recovery may be little changed. The evaluation is therefore a <b>comparison</b>: the NPV with the investment against the NPV of the base case without it. The investment is worth considering if the difference is positive and large enough to cover the risk.</p>
+    <h3>Faster, and sometimes a little more</h3>
+    <p>Infill drilling, debottlenecking and compression recover much of the same gas or oil as the base case, only sooner, and many cases also add a small amount of recovery. Earlier revenue is worth more at a positive discount rate, so the accelerated case has a higher NPV, even when its recovery is little changed. The evaluation is therefore a <b>comparison</b>: the NPV with the investment against the NPV of the base case without it. The investment is worth considering if the difference is positive and large enough to cover the risk.</p>
     <p>The usual measures are poor guides here. Many spacing alternatives have a high IRR, because each is profitable, so IRR does not discriminate among them. The PVR favours the cheapest option, such as the widest spacing, because it divides by a small investment, even when that option does not maximise total value. The answer is the <b>incremental analysis</b>: move from one alternative to the next and compare the added NPV with the added investment:</p>
     <div class="eq" data-sheet="Incremental present value ratio"><span class="cap">Alternatives ordered by increasing investment</span><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mtext>incremental PVR</mtext><mi>j</mi></msub><mo>=</mo><mstyle scriptlevel="0" displaystyle="true"><mfrac><mrow><mi>N</mi><mi>P</mi><msub><mi>V</mi><mi>j</mi></msub><mo>−</mo><mi>N</mi><mi>P</mi><msub><mi>V</mi><mrow><mi>j</mi><mo>−</mo><mn>1</mn></mrow></msub></mrow><mrow><msub><mi>I</mi><mi>j</mi></msub><mo>−</mo><msub><mi>I</mi><mrow><mi>j</mi><mo>−</mo><mn>1</mn></mrow></msub></mrow></mfrac></mstyle></mrow></math></span></div>
     <p>Add wells while the incremental PVR is worth the capital, and stop when it falls to the company's threshold. With unlimited capital, the best alternative is simply the one with the largest NPV.</p>
@@ -505,7 +505,7 @@ blockquote.epi cite::before{content:"— "}
      <tr><td>640</td><td>1</td><td>4.0</td><td>1.23</td><td>0.99</td><td>26.8%</td></tr>
     </tbody></table>
     <p>The highest NPV is at 80 acres. The highest IRR and PVR are at 640 acres. The 40-acre case recovers the most gas and loses money, because the last eight wells add only 4.8 Bcf and cost $10 million. Lab 6 shows how the optimum moves: it goes to wider spacing as the discount rate rises, and to closer spacing as wells get cheaper or gas more valuable.</p>
-    <p class="note"><b>Quick example.</b> Going from 160 acres to 80 adds $5 million of wells and $0.22 million of NPV, so the incremental PVR is <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mstyle scriptlevel="0" displaystyle="true"><mfrac><mrow><mn>3.2347</mn><mo>−</mo><mn>3.0141</mn></mrow><mrow><mn>10</mn><mo>−</mo><mn>5</mn></mrow></mfrac></mstyle><mo>=</mo><mn>0.044</mn></mrow></math></span>, a poor return on the extra capital even though the total NPV is higher.</p>
+    <p class="note"><b>Quick example.</b> Choosing 80-acre spacing instead of 160-acre spacing adds four wells, which is $5 million of investment, and $0.22 million of NPV, so the incremental PVR is <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mstyle scriptlevel="0" displaystyle="true"><mfrac><mrow><mn>3.2347</mn><mo>−</mo><mn>3.0141</mn></mrow><mrow><mn>10</mn><mo>−</mo><mn>5</mn></mrow></mfrac></mstyle><mo>=</mo><mn>0.044</mn></mrow></math></span>, a poor return on the extra capital even though the total NPV is higher.</p>
     <h3>What the model leaves out</h3>
     <p>The ultimate technical recovery of a homogeneous gas reservoir does not depend on spacing. The large differences in recovery per section above are the result of the 30-year cut-off, which wide spacing has not finished draining. Real fields differ in other ways, and each of these changes the optimum:</p>
     <ul>
@@ -516,7 +516,7 @@ blockquote.epi cite::before{content:"— "}
     </ul>
     <p>Prices and costs also move together. In a strong price cycle, drilling and service costs rise too, which pulls the optimum back toward wider spacing.</p>
   </div>
-  <div class="supp"><span class="tag s">From the field</span>Add your own story here: a spacing decision where the first wells outperformed the infill wells, and by how much.</div>
+  <div class="supp"><span class="tag s">From the field</span><b>Carthage (Cotton Valley) Field, East Texas.</b> The field was first developed on 640-acre spacing. Everyone knew the permeability was so low that no single gas well could drain the whole area. When I was first asked to estimate reserves, I chose 80 acres as the drainage area and called it the upside, with 40 acres as the downside. I was young and did not know any better. When we went to the Texas Railroad Commission to ask for 320-acre spacing, I had reservoir simulations to support the request, yet some operators opposed it. They did not doubt that it was technically justified. Their gas contracts were less attractive, and they were trying to negotiate higher prices. By the time we asked for 160 acres the gas price had changed and everyone supported it. The field was eventually downspaced to 80 acres with optional 40-acre wells, and now operators are drilling horizontal wells. Nowhere does closer spacing matter more than in heterogeneous oil reservoirs. As wells are added, we usually find that our early estimates of continuity and variability understated the real heterogeneity. That is especially true in waterflooding and enhanced recovery.</div>
   <div class="lab" id="lab6"></div>
   <div data-worked="wSpace"></div>
   <div data-check="m6q1 m6n1 m6n2 m6q2 m6n3 m6q3 m6s" class="checks"></div>
@@ -1284,7 +1284,7 @@ function lab2(root){
 /* ---- Lab 3: price decks ---- */
 const L3D={...WELL0,oilP:52,gasP:2.25,btu:1040,escO:0.025,escG:0.025,capO:100,capG:5,opexMo:8500,opexBbl:2.5,sevO:0.046,sevG:0.075,roy:0.175,drill:5.6e6,fac:0,qi:1400,Di:3.7,b:0.4,qab:4,aMin:0.001,maxLife:480,gor:450,escC:0,infl:0.025};
 function lab3(root){
-  const{ctl,plots}=shell(root,'Lab 3','Constant price and escalated price decks (single well, illustrative gas-oil ratio)');plots.classList.add('two');
+  const{ctl,plots}=shell(root,'Lab 3','Constant price and escalated price decks (single well, constant gas-oil ratio)');plots.classList.add('two');
   const S={...L3D};const out=h('div',{class:'out'});
   const pA=new Plot(plots,{title:'Oil price deck',xmin:0,xmax:30,ymin:0,ymax:120,xl:'time, years',yl:'oil price, $/bbl'});
   const pB=new Plot(plots,{title:'Cumulative discounted cash flow',xmin:0,xmax:30,ymin:-6,ymax:10,xl:'time, years',yl:'cumulative PV, $ million'});
@@ -1304,7 +1304,7 @@ function lab3(root){
   hs.escO=sl('escO',{label:'Price escalation',min:0,max:0.08,step:0.0025,fmt:v=>f2(100*v)+' %/yr'});
   hs.capO=sl('capO',{label:'Price cap',min:40,max:150,step:1,fmt:v=>'$'+f0(v)+'/bbl'});
   hs.escC=sl('escC',{label:'Operating-cost escalation',min:0,max:0.08,step:0.0025,fmt:v=>f2(100*v)+' %/yr'});
-  hs.gor=sl('gor',{label:'Gas-oil ratio (illustrative)',min:0,max:2000,step:10,fmt:v=>f0(v)+' scf/STB'});
+  hs.gor=sl('gor',{label:'Gas-oil ratio (held constant)',min:0,max:2000,step:10,fmt:v=>f0(v)+' scf/STB'});
   hs.disc=sl('disc',{label:'Discount rate (nominal)',min:0.02,max:0.3,step:0.005,fmt:v=>f1(100*v)+' %'});
   hs.infl=sl('infl',{label:'Expected inflation',min:0,max:0.08,step:0.0025,fmt:v=>f2(100*v)+' %'});
   addPresets(ctl,[{name:'Base case, 2.5% escalation',v:{oilP:52,escO:0.025,capO:100,escC:0,disc:0.1,infl:0.025}},{name:'Costs rise with prices',v:{escC:0.025}},{name:'Prices cap early, $60',v:{capO:60}}],p=>{setAll(S,hs,p.v);upd()});

@@ -62,7 +62,7 @@ function lab2(root){
 /* ---- Lab 3: price decks ---- */
 const L3D={...WELL0,oilP:52,gasP:2.25,btu:1040,escO:0.025,escG:0.025,capO:100,capG:5,opexMo:8500,opexBbl:2.5,sevO:0.046,sevG:0.075,roy:0.175,drill:5.6e6,fac:0,qi:1400,Di:3.7,b:0.4,qab:4,aMin:0.001,maxLife:480,gor:450,escC:0,infl:0.025};
 function lab3(root){
-  const{ctl,plots}=shell(root,'Lab 3','Constant price and escalated price decks (single well, illustrative gas-oil ratio)');plots.classList.add('two');
+  const{ctl,plots}=shell(root,'Lab 3','Constant price and escalated price decks (single well, constant gas-oil ratio)');plots.classList.add('two');
   const S={...L3D};const out=h('div',{class:'out'});
   const pA=new Plot(plots,{title:'Oil price deck',xmin:0,xmax:30,ymin:0,ymax:120,xl:'time, years',yl:'oil price, $/bbl'});
   const pB=new Plot(plots,{title:'Cumulative discounted cash flow',xmin:0,xmax:30,ymin:-6,ymax:10,xl:'time, years',yl:'cumulative PV, $ million'});
@@ -82,7 +82,7 @@ function lab3(root){
   hs.escO=sl('escO',{label:'Price escalation',min:0,max:0.08,step:0.0025,fmt:v=>f2(100*v)+' %/yr'});
   hs.capO=sl('capO',{label:'Price cap',min:40,max:150,step:1,fmt:v=>'$'+f0(v)+'/bbl'});
   hs.escC=sl('escC',{label:'Operating-cost escalation',min:0,max:0.08,step:0.0025,fmt:v=>f2(100*v)+' %/yr'});
-  hs.gor=sl('gor',{label:'Gas-oil ratio (illustrative)',min:0,max:2000,step:10,fmt:v=>f0(v)+' scf/STB'});
+  hs.gor=sl('gor',{label:'Gas-oil ratio (held constant)',min:0,max:2000,step:10,fmt:v=>f0(v)+' scf/STB'});
   hs.disc=sl('disc',{label:'Discount rate (nominal)',min:0.02,max:0.3,step:0.005,fmt:v=>f1(100*v)+' %'});
   hs.infl=sl('infl',{label:'Expected inflation',min:0,max:0.08,step:0.0025,fmt:v=>f2(100*v)+' %'});
   addPresets(ctl,[{name:'Base case, 2.5% escalation',v:{oilP:52,escO:0.025,capO:100,escC:0,disc:0.1,infl:0.025}},{name:'Costs rise with prices',v:{escC:0.025}},{name:'Prices cap early, $60',v:{capO:60}}],p=>{setAll(S,hs,p.v);upd()});
