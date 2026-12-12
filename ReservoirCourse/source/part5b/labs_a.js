@@ -96,16 +96,27 @@ function lab4(root){
   const S={...WF0,...WFPRE.table.v,tD:0.3};const out=h('div',{class:'out'});
   const pA=new Plot(plots,{title:'Water saturation along the bed',xmin:0,xmax:1,ymin:0,ymax:1,xl:'distance from injector, x_D',yl:'S_w'});
   const pB=new Plot(plots,{title:'Recovery and water cut against water injected',xmin:0,xmax:4,ymin:0,ymax:1,xl:'pore volumes injected, t_D',yl:'fraction',lgb:1});
+  const pC=new Plot(plots,{title:'Production rates against time',xmin:0,xmax:3000,ymin:0,ymax:1200,xl:'time, days',yl:'rate, STB/D',lgb:1});
+  const pD=new Plot(plots,{title:'Cumulative oil and water against time',xmin:0,xmax:3000,ymin:0,ymax:400,xl:'time, days',yl:'volume, MSTB'});
   function upd(){
     const P=S,w=welge(P),fc=floodCurve(P),pr=profile(P,S.tD),V=fc.V,tmax=4;
     pA.reset().line(pr.pts,{c:'accent',w:2.6}).hline(1-P.Sor,{c:'ink2',dash:'3 3',w:1}).hline(P.Swi,{c:'ink2',dash:'3 3',w:1})
       .vline(Math.min(1,pr.xf),{c:'warn',dash:'4 3',label:pr.bt?'producer':'front',anchor:'end'}).draw();
     const N=fc.pts.filter(p=>p.WiD<=tmax),rf=N.map(p=>[p.WiD,p.RF]),wc=[[0,0],[w.tDbt,0],...N.filter(p=>p.WiD>=w.tDbt).map(p=>[p.WiD,p.fw])];
     const np=npdAt(P,S.tD,fc),wcNow=S.tD<w.tDbt?0:fw(pr.Sout,P);
-    pB.reset().line([[0,0],...rf],{c:'oil',w:2.6}).line(wc,{c:'accent',w:2.6}).vline(w.tDbt,{c:'ink2',dash:'4 3',label:'breakthrough',anchor:'end'}).vline(S.tD,{c:'warn',w:1.6,dash:'2 2'})
+    pB.reset().line([[0,0],...rf],{c:'oil',w:2.6}).line(wc,{c:'accent',w:2.6}).vline(w.tDbt,{c:'ink2',dash:'4 3'}).text(w.tDbt+0.1,0.4,'breakthrough',{c:'ink2',size:11}).vline(S.tD,{c:'warn',w:1.6,dash:'2 2'})
       .legend([{c:'oil',l:'oil recovered / OOIP'},{c:'accent',l:'water cut f_w'}]).draw();
     const t=S.tD*V.PV/V.qin,Npo=np*V.PV/P.Bo,wor=wcNow>=1?Infinity:(wcNow/P.Bw)/((1-wcNow)/P.Bo);
     out.innerHTML=`Injected <b>${f2(S.tD)}</b> pore volumes (<b>${f0(S.tD*V.PV/P.Bw)}</b> STB, day <b>${f0(t)}</b>). Breakthrough is at ⟦t_D=${f3(w.tDbt)}⟧ (day ${f0(w.tDbt*V.PV/V.qin)}). Oil produced <b>${f0(Npo)}</b> STB = <b>${pc1(np/(1-P.Swi))}</b> of ${f0(V.ooip)} STB in place. Producer water cut <b>${pc1(wcNow)}</b>, surface WOR <b>${isFinite(wor)?f2(wor):'very high'}</b>.${S.tD<w.tDbt?'':` Saturation at the producer: ⟦S_{w2}=${f3(pr.Sout)}⟧.`}`;
+    const tEnd=tmax*V.PV/V.qin,qo0=V.qin/P.Bo,qwi=V.qin/P.Bw,tb=w.tDbt*V.PV/V.qin,Z=fc.pts.filter(p=>p.WiD>=w.tDbt&&p.WiD<=tmax);
+    pC.set({xmax:tEnd,ymax:Math.ceil(Math.max(qo0,qwi)*1.15/100)*100});
+    pC.reset().line([[0,qwi],[tEnd,qwi]],{c:'ink2',w:1.6,dash:'5 4',noPin:1}).line([[0,qo0],[tb,qo0],...Z.map(p=>[p.t,(1-p.fw)*qo0])],{c:'oil',w:2.6})
+      .line([[0,0],[tb,0],...Z.map(p=>[p.t,p.fw*qwi])],{c:'accent',w:2.6}).vline(S.tD*V.PV/V.qin,{c:'warn',w:1.6,dash:'2 2'})
+      .text(tEnd*0.97,qwi+pC.o.ymax*0.04,'water injected',{c:'ink2',size:11,anchor:'end'}).text(tb*0.5,qo0*0.88,'oil',{c:'oil',size:12,anchor:'middle'}).text(tEnd*0.8,qwi*0.8,'water produced',{c:'accent',size:11,anchor:'end'}).draw();
+    const Cn=fc.pts.filter(p=>p.WiD<=tmax),wpOf=p=>Math.max(0,(p.Wi-p.Np*P.Bo/P.Bw)),ymaxD=Math.ceil(Math.max(...Cn.map(p=>Math.max(p.Np,wpOf(p))))/1000/50)*50;
+    pD.set({xmax:tEnd,ymax:Math.max(50,ymaxD)});
+    pD.reset().line(Cn.map(p=>[p.t,p.Np/1000]),{c:'oil',w:2.6}).line(Cn.map(p=>[p.t,wpOf(p)/1000]),{c:'accent',w:2.6}).vline(S.tD*V.PV/V.qin,{c:'warn',w:1.6,dash:'2 2'})
+      .text(tEnd*0.97,Cn[Cn.length-1].Np/1000+(Math.max(50,ymaxD))*0.07,'oil',{c:'oil',size:12,anchor:'end'}).text(tEnd*0.6,wpOf(Cn[Math.round(Cn.length*0.6)])/1000+Math.max(50,ymaxD)*0.06,'water',{c:'accent',size:12,anchor:'end'}).draw();
     root._last={w,np,wcNow};
   }
   wfControls(ctl,S,upd);
