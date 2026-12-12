@@ -103,11 +103,12 @@
     <p>A straight line can be drawn through any few points, and the last points of a buildup form a line whatever the flow regime. So the <b>log–log plot of Δp and Δp′ against Δt is used to confirm radial flow</b> before any line is fitted. A buildup shows up to three zones on that plot:</p>
     <table class="t"><thead><tr><th>Zone</th><th>What Δp′ does</th><th>What it means</th><th>Use for the Horner line?</th></tr></thead><tbody>
       <tr><td>Early</td><td>Δp and Δp′ lie on one unit-slope line, then Δp′ makes a hump and falls</td><td>Wellbore storage, then the transition out of it</td><td>No. The points are dominated by the well.</td></tr>
-      <tr><td>Middle</td><td>Δp′ is flat</td><td>Infinite-acting radial flow</td><td><b>Yes. Only these points.</b></td></tr>
+      <tr><td>Middle</td><td>Δp′ is flat, at a dimensionless derivative of 0.5</td><td>Infinite-acting radial flow</td><td><b>Yes. Only these points.</b></td></tr>
       <tr><td>Late</td><td>Δp′ leaves the plateau; a buildup in a closed region bends down as the pressure levels out</td><td>A boundary is felt</td><td>No. The slope shrinks and k reads too high.</td></tr>
     </tbody></table>
-    <div class="eq" data-sheet="Radial-flow level"><span class="cap">the flat level of Δp′ in psi, and the Horner slope in psi per log cycle</span>⟦\Delta p'_{radial}=\dfrac{70.6\,qB\mu}{kh},\qquad m=2.303\,\Delta p'_{radial}⟧</div>
-    <p>So the flat level is the Horner slope, expressed per natural-log unit. It gives a permeability estimate before any line is drawn, and it is a cross-check on the line. Pick the window this way:</p>
+    <div class="eq" data-sheet="Radial flow on the derivative"><span class="cap">in dimensionless form the flat part sits at p<sub>D</sub>′ = 0.5, for every well</span>⟦p_D'=t_D\dfrac{dp_D}{dt_D}=\dfrac12\quad\text{in radial flow}⟧</div>
+    <div class="eq" data-sheet="Radial-flow level"><span class="cap">the same flat level in psi, and the Horner slope in psi per log cycle</span>⟦\Delta p'_{radial}=\dfrac{141.2\,qB\mu}{kh}\times0.5=\dfrac{70.6\,qB\mu}{kh},\qquad m=2.303\,\Delta p'_{radial}⟧</div>
+    <p>So the flat part is where the dimensionless derivative equals 0.5, and its height in psi is that 0.5 times the pressure scale ⟦141.2qB\mu/(kh)⟧. This is the plateau that the type curves of Module 5 settle on. The flat level is also the Horner slope, expressed per natural-log unit. It gives a permeability estimate before any line is drawn, and it is a cross-check on the line. Pick the window this way:</p>
     <ul>
       <li><b>Start</b> after the hump has fallen and the derivative has flattened, typically a cycle or two after the hump peak.</li>
       <li><b>End</b> where the derivative leaves the plateau by more than about 5 to 10%.</li>

@@ -65,7 +65,7 @@ CK.m8q4=Q('m8',`On the log–log plot of a buildup, which part of the derivative
  [[`The unit-slope part at the start, where Δp and Δp′ lie on one line`,`That is wellbore storage. The points there are not radial flow.`],
   [`The peak of the early hump, where the derivative is largest of all`,`The peak is the end of the storage transition. The derivative is still falling toward the plateau.`],
   [`The last few points, since a line can be drawn through any few points`,`A line through a few points says nothing about the flow regime. Late points are often bent by boundaries.`]],2,
- `A flat derivative means pressure is linear in ⟦\\ln t⟧, which is what the Horner line assumes. In Lab 9 the flat stretch is ${f1(R.level)} psi, from about ${f1(R.t1)} to ${f0(R.t2)} hr.`,1);
+ `A flat derivative, at a dimensionless value of 0.5, means pressure is linear in ⟦\\ln t⟧, which is what the Horner line assumes. In Lab 9 the flat stretch is ${f1(R.level)} psi, from about ${f1(R.t1)} to ${f0(R.t2)} hr.`,1);
 {const k=162.6*300*0.9*1.3/(35*45);
 CK.m8n1=NUM('m8',`A Horner slope is ⟦m=35⟧ psi/cycle at ⟦q=300⟧ STB/D, ⟦\\mu=0.9⟧ cp, ⟦B=1.3⟧ and ⟦h=45⟧ ft. Find the permeability.`,`md`,k,0.01,
  `⟦k=162.6qB\\mu/(mh)⟧.`,

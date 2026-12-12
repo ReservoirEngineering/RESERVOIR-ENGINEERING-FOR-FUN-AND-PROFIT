@@ -41,7 +41,7 @@ const WN={
   `Choose "Rate, then shut in". The model adds an injection of equal rate at the shut-in time and the pressure rises.`],
   eq:`p<sub>wf</sub>(t) = p<sub>i</sub> − (141.2 B μ / k h) Σ Δq<sub>j</sub> [ p<sub>D</sub>(t − t<sub>j</sub>) + S ];  image at 2L.`}},
  get lab9(){const r=buRadial(),g=buFit(+r.t1.toPrecision(3),+r.t2.toPrecision(3)),w=buFit(5,100),e=buFit(0.01,0.3);return{notice:[
-  `Press "Snap to radial flow". The green band sits on the flat part of the dashed derivative, about ${f1(r.level)} psi. The Horner slope is ${f1(g.m)} psi/cycle, which is 2.303 times that level, and k = ${f1(g.k)} md with S = ${f2(g.S)}.`,
+  `Press "Snap to radial flow". The green band sits on the flat part of the dashed derivative, about ${f1(r.level)} psi. In dimensionless form that level is 0.5. The Horner slope is ${f1(g.m)} psi/cycle, which is 2.303 times it, and k = ${f1(g.k)} md with S = ${f2(g.S)}.`,
   `Press "Storage part". The line through those points has no meaning: it gives k = ${f1(e.k)} md. Then press "Includes the late bend": the slope falls to ${f1(w.m)} psi/cycle and k rises to ${f1(w.k)} md.`,
   `The two derivatives agree at small Δt and part company later. The one on equivalent time stays flat longer, and it is the one whose level equals the Horner slope divided by 2.303.`],
   eq:`Horner line: p<sub>ws</sub> = p* − m log[(t<sub>p</sub> + Δt)/Δt]; radial-flow level of Δp′ on equivalent time = m/2.303 = 70.6 q B μ / (k h).`}},

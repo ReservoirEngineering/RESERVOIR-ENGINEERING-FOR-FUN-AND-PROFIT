@@ -89,7 +89,7 @@ function lab9(root){
       const vals=idx.map(i=>hor?D.dA[i]:D.dT[i]).filter(v=>v>0),spread=Math.max(...vals)/Math.min(...vals),kd=70.6*RT.q*RT.mu*RT.B/(RT.h*lv);
       const flat=spread<=1.12;
       if(hor)pB.text(1.25,f.a+4,'p*',{c:'warn',size:11,anchor:'end'});
-      txt=`<b>Derivative in your window:</b> ${f2(lv)} psi on average, high to low ${f2(spread)}× — ${flat?'<b>flat</b>, so this is radial flow':'<b>not flat</b>, so this is not radial flow'}.<br>`+
+      txt=`<b>Derivative in your window:</b> ${f2(lv)} psi on average, or ⟦p_D'=${f2(lv*k*RT.h/(141.2*RT.q*RT.B*RT.mu))}⟧ in dimensionless form (0.5 in radial flow), high to low ${f2(spread)}× — ${flat?'<b>flat</b>, so this is radial flow':'<b>not flat</b>, so this is not radial flow'}.<br>`+
         `<b>Horner line:</b> slope ⟦m=${f2(m)}⟧ psi/cycle, which is ${f2(m/lv)} times the derivative level (the ratio is 2.303 in radial flow). ⟦k=162.6qB\\mu/(mh)⟧ = <b>${f1(k)}</b> md; from the level, ⟦k=70.6qB\\mu/(h\\,\\Delta p')⟧ = ${f1(kd)} md.<br>`+
         `<b>Skin:</b> the line gives ⟦p_{1hr}=${f1(p1)}⟧ psia at Δt = 1 hr, so ⟦S⟧ = <b>${f2(Sk)}</b>.${hor?` <b>Extrapolation:</b> ⟦p^*=${f1(f.a)}⟧ psia.`:''}`+
         (flat?'':'<br><span style="color:var(--warn)">The line through these points is not a radial-flow line. Move the window onto the flat part.</span>')}

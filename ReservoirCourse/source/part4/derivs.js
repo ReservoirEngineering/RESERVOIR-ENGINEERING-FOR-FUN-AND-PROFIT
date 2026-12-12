@@ -28,6 +28,7 @@ DER.dHorner={title:`The Horner plot as superposition`,predict:`what does a build
  [`At infinite shut-in time the ratio is one, so the line gives ⟦p^*=p_i⟧ in an infinite reservoir.`],
  [`For ⟦\\Delta t\\ll t_p⟧ the same two terms, taken as the buildup minus the flowing pressure, give ⟦\\Delta p=m[\\log\\dfrac{k\\Delta t}{\\phi\\mu c_tr_w^2}-3.2275+0.8686S]⟧.`,`This form keeps the skin. The full Horner form drops it, because skin appears in both terms.`]]};
 DER.dRadial={title:`Why the derivative level equals the Horner slope`,predict:`if the Horner plot is a straight line, what must the derivative do?`,steps:[
+ [`In dimensionless form radial flow is ⟦p_D=\\tfrac12[\\ln t_D+0.80907+2S]⟧, so ⟦p_D'=dp_D/d\\ln t_D=\\tfrac12⟧. Multiplying by ⟦141.2qB\\mu/(kh)⟧ gives ⟦\\Delta p'=70.6qB\\mu/(kh)⟧.`],
  [`Write the Horner line with natural logs: ⟦p_{ws}=p_i-m'\\ln\\dfrac{t_p+\\Delta t}{\\Delta t}⟧, where ⟦m'=m/2.303=70.6qB\\mu/(kh)⟧ psi per natural-log unit.`],
  [`The equivalent time is ⟦t_a=t_p\\Delta t/(t_p+\\Delta t)⟧, so ⟦\\ln t_a=\\ln t_p-\\ln[(t_p+\\Delta t)/\\Delta t]⟧.`],
  [`Therefore ⟦p_{ws}=p_i+m'\\ln t_a-m'\\ln t_p⟧, a straight line in ⟦\\ln t_a⟧, and ⟦dp_{ws}/d\\ln t_a=m'⟧: a flat derivative at ⟦70.6qB\\mu/(kh)⟧.`,`This holds for every ⟦\\Delta t⟧ in radial flow.`],
