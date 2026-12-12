@@ -1,0 +1,98 @@
+
+<!-- ================= M5 ================= -->
+<section class="mod" id="m5" data-nav="Bourdet derivative and type curves">
+  <p class="mod-meta">Module 5 · about 60 min</p>
+  <h2>Bourdet derivative and type curves</h2>
+  <p class="goal">Turn flow regimes into shapes you can recognise, and match data to a type curve to read permeability, storage and skin.</p>
+  <div class="prose">
+    <p>The <b>Bourdet derivative</b> is the slope of pressure against the natural logarithm of time. Each flow regime gives it a distinct signature, which makes it the main diagnostic tool.</p>
+    <div class="eq" data-sheet="Bourdet derivative"><span class="cap">Computed from points at least L apart in ln t (L = 0.1 to 0.2 is typical)</span>⟪\Delta p'=\dfrac{d\,\Delta p}{d\ln t}=t\,\dfrac{d\,\Delta p}{dt}⟫</div>
+    <table class="t"><thead><tr><th>Regime</th><th>Log–log signature</th><th>What it means</th></tr></thead><tbody>
+     <tr><td>Wellbore storage</td><td>Δp and Δp′ on a unit slope</td><td>Fluid in the wellbore supplies the rate</td></tr>
+     <tr><td>Infinite-acting radial flow</td><td>Δp′ flat at 70.6qBμ/kh</td><td>Rock around the well, no boundary yet</td></tr>
+     <tr><td>Linear flow (fracture)</td><td>Δp′ = ½ Δp, slope ½</td><td>Flow into a plane</td></tr>
+     <tr><td>Bilinear flow</td><td>Δp′ = ¼ Δp, slope ¼</td><td>Finite-conductivity fracture</td></tr>
+     <tr><td>Closed boundary</td><td>Δp′ rises on a unit slope</td><td>Pseudosteady state</td></tr>
+     <tr><td>Spherical flow</td><td>Δp′ falls with slope −½</td><td>Limited entry</td></tr>
+    </tbody></table>
+    <p class="note"><b>Quick example.</b> With ⟦q=409⟧ STB/D, ⟦B=1.35⟧, ⟦\mu=1.9⟧ cp, ⟦k=74⟧ md and ⟦h=50⟧ ft, the radial plateau is ⟦70.6\times409\times1.35\times1.9/(74\times50)≈20.0⟧ psi.</p>
+    <h3>Type curves</h3>
+    <p>A type curve is a plot of the dimensionless response for a model. Plot the data on the same log–log scale and slide them until they lie on one curve. Since ⟦p_D=kh\Delta p/(141.2qB\mu)⟧ and ⟦t_D/C_D=0.0002637kt/(\phi\mu c_tr_w^2C_D)⟧ are products of the data and constants, sliding changes only the scale of each axis.</p>
+    <div class="eq" data-sheet="Type-curve match"><span class="cap">Match values read from the overlay</span>⟪k=\dfrac{141.2\,qB\mu}{h}\left(\dfrac{p_D}{\Delta p}\right)_M,\quad C_D=\dfrac{0.0002637\,k}{\phi\mu c_tr_w^2}\left(\dfrac{t}{t_D/C_D}\right)_M,\quad S=\tfrac12\ln\dfrac{(C_De^{2S})_{curve}}{C_D}⟫</div>
+    <p>Matching the derivative together with the pressure makes the answer far less ambiguous. Lab 5 lets you slide the data yourself. Lab 6 shows how the derivative is computed and why a smoothing window is needed.</p>
+  </div>
+  <div class="supp"><span class="tag s">From the field</span>Add your own story here: a time when the derivative showed a feature the pressure plot hid.</div>
+  <div class="lab" id="lab5"></div>
+  <div class="lab" id="lab6"></div>
+  <div data-worked="wType"></div>
+  <div data-check="m5q1 m5n1 m5q2 m5n2 m5q3 m5n3 m5s" class="checks"></div>
+  <div data-review="m5"></div>
+</section>
+
+<!-- ================= M6 ================= -->
+<section class="mod" id="m6" data-nav="Boundaries">
+  <p class="mod-meta">Module 6 · about 50 min</p>
+  <h2>Boundaries</h2>
+  <p class="goal">Recognise a closed or constant-pressure boundary in a drawdown, and estimate the drainage area and pore volume it implies.</p>
+  <div class="prose">
+    <p>A long test lets the disturbance reach the edge of the drainage volume. A <b>closed</b> boundary stops flow, so the pressure falls faster. A <b>constant-pressure</b> boundary, such as an active aquifer or a gas cap, supplies fluid and the pressure steadies.</p>
+    <div class="eq" data-sheet="Pseudosteady-state decline"><span class="cap">Closed volume, constant rate; q in STB/D, V<sub>p</sub> in bbl, rate of fall in psi/hr</span>⟪\dfrac{dp}{dt}=-\dfrac{0.23395\,q\,B}{c_t\,V_p},\qquad V_p=\dfrac{\pi\,r_e^2\,h\,\phi}{5.615}⟫</div>
+    <p class="note"><b>Quick example.</b> For ⟦q=500⟧, ⟦B=1.2⟧, ⟦c_t=10^{-5}⟧ and ⟦V_p=2\times10^6⟧ bbl, the pressure falls at ⟦0.23395\times500\times1.2/(10^{-5}\times2\times10^6)=7.0⟧ psi/hr.</p>
+  </div>
+  <div data-deriv="dPSS"></div>
+  <div class="prose">
+    <h3>Reading the boundary</h3>
+    <p>On the derivative plot, a closed circle shows a rise toward a unit slope, while a constant-pressure circle shows a fall. A single sealing fault shows a doubling of the plateau (Module 7). In pseudosteady state, a plot of pressure against time is a straight line whose slope gives the pore volume, and with ⟦h⟧ and ⟦\phi⟧ known, the drainage area.</p>
+    <div class="eq" data-sheet="Rate in pseudosteady state"><span class="cap">Basis of the productivity index</span>⟪q=\dfrac{k\,h\,(\bar p-p_{wf})}{141.2\,\mu B\left[\ln(r_e/r_w)-0.75+S\right]}⟫</div>
+    <p>A test only proves the area it sees. If the boundary has not appeared, the pore volume is a lower bound.</p>
+  </div>
+  <div class="supp"><span class="tag s">Supplementary</span>The drainage shape matters: a rectangle or a well off centre gives a different constant than 0.75 in the rate equation. The circle is the simplest case and it is the one used in the lab.</div>
+  <div class="lab" id="lab7"></div>
+  <div data-worked="wBound"></div>
+  <div data-check="m6q1 m6n1 m6q2 m6n2 m6q3 m6n3 m6s" class="checks"></div>
+  <div data-review="m6"></div>
+</section>
+
+<!-- ================= M7 ================= -->
+<section class="mod" id="m7" data-nav="Superposition and image wells">
+  <p class="mod-meta">Module 7 · about 50 min</p>
+  <h2>Superposition and image wells</h2>
+  <p class="goal">Build the response to any rate history from single-rate solutions, and model a sealing fault with an image well.</p>
+  <div class="prose">
+    <p>The diffusion equation is linear in pressure for a slightly compressible fluid. That means the response to two causes is the sum of the responses to each. Every rate change is a new cause that starts at its own time.</p>
+    <div class="eq" data-sheet="Superposition in time"><span class="cap">Rate q<sub>j</sub> starting at t<sub>j</sub>; Δq<sub>j</sub> = q<sub>j</sub> − q<sub>j−1</sub></span>⟪p_{wf}(t)=p_i-\dfrac{141.2\,B\mu}{kh}\sum_j\Delta q_j\left[p_D(t-t_j)+S\right]⟫</div>
+    <p class="note"><b>Quick example.</b> A well flows at 400 STB/D and is shut in at 50 hr. The shut-in is a change of ⟦-400⟧, so after 50 hr the pressure is the sum of the 400 STB/D response for the full time and a −400 STB/D response started at 50 hr.</p>
+    <h3>Image wells</h3>
+    <p>A sealing fault stops flow across it. The same pressure pattern results if an identical well, the <b>image</b>, produces on the other side at the same distance. The image is at ⟦2L⟧ from the real well, so its effect reaches the well when ⟦r_{inv}\approx2L⟧, and the semilog slope then doubles. A constant-pressure boundary is an image of opposite sign. Two intersecting faults give more images.</p>
+    <div class="eq" data-sheet="Time at which a fault is felt"><span class="cap">Distance L from well to fault</span>⟪t_{fault}\approx\dfrac{948\,\phi\mu c_t\,(2L)^2}{k}⟫</div>
+  </div>
+  <div class="supp"><span class="tag s">From the field</span>Add your own story here: a fault found from a test and later confirmed by seismic.</div>
+  <div class="lab" id="lab8"></div>
+  <div data-worked="wSup"></div>
+  <div data-check="m7q1 m7n1 m7q2 m7n2 m7q3 m7n3 m7s" class="checks"></div>
+  <div data-review="m7"></div>
+</section>
+
+<!-- ================= M8 ================= -->
+<section class="mod" id="m8" data-nav="Pressure buildup">
+  <p class="mod-meta">Module 8 · about 55 min</p>
+  <h2>Pressure buildup</h2>
+  <p class="goal">Analyse a shut-in with the Horner and MDH plots, and use equivalent time to compare a buildup with a drawdown.</p>
+  <div class="prose">
+    <p>A <b>buildup</b> test shuts the well in and records the pressure as it recovers. It has a clean, constant rate of zero and avoids rate noise. It is also the usual way to measure the average pressure.</p>
+    <div class="eq" data-sheet="Horner plot"><span class="cap">t<sub>p</sub> = N<sub>p</sub>/q, the producing time before shut-in; slope m is positive psi/cycle</span>⟪p_{ws}=p^*-m\log\dfrac{t_p+\Delta t}{\Delta t},\qquad k=\dfrac{162.6\,qB\mu}{m\,h}⟫</div>
+    <div class="eq" data-sheet="Skin from a buildup"><span class="cap">p<sub>1hr</sub> is read on the Horner line at Δt = 1 hr</span>⟪S=1.151\left[\dfrac{p_{1hr}-p_{wf}}{|m|}-\log\dfrac{k}{\phi\mu c_tr_w^2}+3.2275\right]⟫</div>
+    <p class="note"><b>Quick example.</b> A well produced 12,000 STB and its last rate was 500 STB/D, so ⟦t_p=12000/500=24⟧ days, or 576 hr. At ⟦\Delta t=2⟧ hr the Horner ratio is ⟦(576+2)/2=289⟧.</p>
+  </div>
+  <div data-deriv="dHorner"></div>
+  <div class="prose">
+    <h3>MDH and equivalent time</h3>
+    <p>When ⟦\Delta t\ll t_p⟧, the ratio is nearly ⟦t_p/\Delta t⟧, and a plot against ⟦\log\Delta t⟧ is a line, the Miller–Dyes–Hutchinson form. For longer shut-ins, the <b>equivalent time</b> ⟦t_a=t_p\Delta t/(t_p+\Delta t)⟧ makes a buildup look like a drawdown, so drawdown type curves apply to it.</p>
+    <p>Late buildup data are distorted by boundaries. The slope drops and the apparent permeability rises, so choose the window with the derivative. Extrapolating the line to a ratio of 1 gives ⟦p^*⟧. It equals the initial pressure only in an infinite reservoir, and it overstates the average pressure in a bounded one.</p>
+  </div>
+  <div class="supp"><span class="tag s">Supplementary</span>The test data in Lab 9 are synthetic, supplied with the problem. Real tests add noise, changing storage and rate history before the test.</div>
+  <div class="lab" id="lab9"></div>
+  <div data-worked="wHorn"></div>
+  <div data-check="m8q1 m8n1 m8q2 m8n2 m8q3 m8n3 m8s" class="checks"></div>
+  <div data-review="m8"></div>
+</section>

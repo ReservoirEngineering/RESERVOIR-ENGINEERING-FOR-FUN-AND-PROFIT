@@ -1,0 +1,134 @@
+
+<!-- ================= M9 ================= -->
+<section class="mod" id="m9" data-nav="Fractures, limited entry and horizontal wells">
+  <p class="mod-meta">Module 9 · about 60 min</p>
+  <h2>Fractures, limited entry and horizontal wells</h2>
+  <p class="goal">Recognise a hydraulic fracture, a partial-penetration well and a horizontal well from the slopes on a derivative plot.</p>
+  <div class="prose">
+    <p>The well geometry sets the flow geometry. A fracture is a plane, so flow lines are parallel at first. A short perforated interval draws fluid from a sphere. A horizontal well passes through several regimes in turn.</p>
+    <h3>Hydraulic fractures</h3>
+    <p>A highly conductive fracture of half-length ⟦x_f⟧ gives <b>linear flow</b>, with a ½ slope on log–log and a straight line against ⟦\sqrt t⟧. A fracture with limited conductivity first shows <b>bilinear flow</b>, a ¼ slope, because pressure falls in the fracture and the formation together.</p>
+    <div class="eq" data-sheet="Linear flow into a fracture"><span class="cap">Δp against √Δt is a line of slope m<sub>f</sub></span>⟪\Delta p=\dfrac{4.06\,qB}{h\,x_f}\sqrt{\dfrac{\mu\,\Delta t}{k\,\phi\,c_t}}⟫</div>
+    <div class="eq" data-sheet="Fracture conductivity and skin"><span class="cap">Dimensionless conductivity and geometrical skin (infinite conductivity)</span>⟪F_{CD}=\dfrac{k_f w_f}{k\,x_f},\qquad S_G=-\ln\dfrac{x_f}{2.015\,r_w}⟫</div>
+    <p class="note"><b>Quick example.</b> A fracture with ⟦x_f=100⟧ ft in a well with ⟦r_w=0.3⟧ ft has ⟦S_G=-\ln(100/0.6045)=-5.1⟧. The well acts as if its radius were ⟦100/2.015≈50⟧ ft.</p>
+  </div>
+  <div data-deriv="dFrac"></div>
+  <div class="prose">
+    <p>Radial flow starts late in a fractured well, at about ⟦t_{Dxf}\approx2⟧, which is ⟦t=2\phi\mu c_tx_f^2/(0.0002637k)⟧ hr. In a tight rock this can be months. Lab 10 shows the curves for the infinite-conductivity and uniform-flux fracture models, together with the linear and bilinear asymptotes.</p>
+    <h3>Limited entry and horizontal wells</h3>
+    <p>If only part of the pay is open, flow is spherical near the well. Pressure drop follows ⟦\Delta p=a-m/\sqrt{\Delta t}⟧ and the derivative falls with slope −½. The spherical permeability is ⟦k_s=(k_r^2k_v)^{1/3}⟧. A horizontal well first shows radial flow in the vertical plane, with ⟦k_{rz}=\sqrt{k_vk_r}⟧, then linear flow to its length, and finally radial flow in the horizontal plane. The early permeability-thickness is ⟦(kh)_{early}=L\sqrt{k_vk_r}⟧.</p>
+    <p class="note"><b>Quick example.</b> For ⟦k_r=50⟧ md and ⟦k_v=5⟧ md, ⟦k_{rz}=\sqrt{5\times50}≈15.8⟧ md and ⟦k_s=(50^2\times5)^{1/3}≈23.2⟧ md.</p>
+  </div>
+  <div class="supp"><span class="tag s">Supplementary</span>The fracture curves in Lab 10 use a synthetic well. The lab shows infinite-conductivity and uniform-flux solutions and the asymptotes for finite conductivity. Spherical and horizontal-well models are covered in the text and the checks, not as separate labs.</div>
+  <div class="lab" id="lab10"></div>
+  <div data-worked="wFrac"></div>
+  <div data-check="m9q1 m9n1 m9q2 m9n2 m9q3 m9n3 m9s" class="checks"></div>
+  <div data-review="m9"></div>
+</section>
+
+<!-- ================= M10 ================= -->
+<section class="mod" id="m10" data-nav="Dual porosity and gas wells">
+  <p class="mod-meta">Module 10 · about 55 min</p>
+  <h2>Dual porosity and gas wells</h2>
+  <p class="goal">Explain the dip of a naturally fractured reservoir, and say when gas wells need pseudopressure.</p>
+  <div class="prose">
+    <h3>Dual porosity</h3>
+    <p>A naturally fractured reservoir has two systems: fractures that carry flow, and matrix blocks that hold most of the fluid. Two numbers describe it.</p>
+    <div class="eq" data-sheet="Dual-porosity parameters"><span class="cap">ω: share of storage in the fractures. λ: how easily the matrix feeds the fractures</span>⟪\omega=\dfrac{(\phi Vc_t)_f}{(\phi Vc_t)_f+(\phi Vc_t)_m},\qquad \Delta p_D\big|_{between\ lines}=\tfrac12\ln\dfrac1\omega⟫</div>
+    <p>At first the fractures alone respond and the derivative is flat. Then the matrix starts to feed the fractures, the pressure falls more slowly, and the derivative dips. Finally both systems act together and the derivative returns to the same plateau. The dip is centred near ⟦t_D\approx1/\lambda⟧.</p>
+    <p class="note"><b>Quick example.</b> For ⟦\omega=0.02⟧ the semilog lines are separated by ⟦\tfrac12\ln50≈1.96⟧ in ⟦p_D⟧. Smaller ω makes the dip deeper.</p>
+    <h3>Gas wells and pseudopressure</h3>
+    <p>For gas, the viscosity ⟦\mu⟧ and the z-factor vary with pressure, and the diffusion equation is not linear in ⟦p⟧.</p>
+    <div class="eq" data-sheet="Real-gas pseudopressure"><span class="cap">Units psi²/cP</span>⟪m(p)=\int_{p_0}^{p}\dfrac{2p'}{\mu(p')\,z(p')}\,dp'⟫</div>
+    <p>Using ⟦m(p)⟧ in place of ⟦p⟧ makes the equation linear, and all liquid methods apply. Where ⟦\mu z⟧ is nearly constant, at low pressure, ⟦m\propto p^2⟧ and the p² form is enough. Where ⟦\mu z/p⟧ is nearly constant, at high pressure, ⟦m\propto p⟧ and pressure itself is enough. Between these, use ⟦m(p)⟧.</p>
+  </div>
+  <div data-deriv="dPseudo"></div>
+  <div class="supp"><span class="tag s">From the field</span>Add your own story here: a naturally fractured field where an early test missed the dip.</div>
+  <div class="lab" id="lab11"></div>
+  <div class="lab" id="lab12"></div>
+  <div data-worked="wDual"></div>
+  <div data-check="m10q1 m10n1 m10q2 m10n2 m10q3 m10n3 m10s" class="checks"></div>
+  <div data-review="m10"></div>
+</section>
+
+<!-- ================= M11 ================= -->
+<section class="mod" id="m11" data-nav="Inflow performance and deliverability">
+  <p class="mod-meta">Module 11 · about 60 min</p>
+  <h2>Inflow performance and deliverability</h2>
+  <p class="goal">Build the oil IPR with a constant PI and Vogel's curve, and find the open-flow potential of a gas well.</p>
+  <div class="prose">
+    <h3>Oil wells</h3>
+    <p>The <b>productivity index</b> is the rate per unit drawdown. Above the bubble point it is constant, and the IPR is a straight line. Below it, free gas lowers the relative permeability to oil and the curve bends.</p>
+    <div class="eq" data-sheet="Productivity index"><span class="cap">Darcy form for pseudosteady flow in a circle</span>⟪PI=\dfrac{q}{\bar p-p_{wf}}=\dfrac{0.00708\,kh}{\mu B\left[\ln(r_e/r_w)-0.75+S\right]}⟫</div>
+    <div class="eq" data-sheet="Composite IPR"><span class="cap">p<sub>wf</sub> below p<sub>b</sub>: Vogel's curve added to the rate at the bubble point</span>⟪q=q_b+\dfrac{PI\,p_b}{1.8}\left[1-0.2\dfrac{p_{wf}}{p_b}-0.8\left(\dfrac{p_{wf}}{p_b}\right)^2\right],\quad q_b=PI(\bar p-p_b)⟫</div>
+    <p class="note"><b>Quick example.</b> For ⟦PI=1⟧, ⟦\bar p=3500⟧ and ⟦p_b=2500⟧ psia, ⟦q_b=1000⟧ STB/D and ⟦q_{max}=1000+2500/1.8=2389⟧ STB/D.</p>
+    <h3>Gas wells</h3>
+    <p>A back-pressure test measures rates at several flowing pressures and fits an empirical law.</p>
+    <div class="eq" data-sheet="Gas deliverability"><span class="cap">C and n from at least two rates. AOF is the rate at p<sub>wf</sub> = 14.7 psia</span>⟪q=C\left(\bar p^2-p_{wf}^2\right)^n,\qquad \bar p^2-p_{wf}^2=Aq+Bq^2⟫</div>
+    <p>The exponent ⟦n⟧ lies between 0.5 (fully non-Darcy flow) and 1 (fully Darcy). The second form (LIT, or Jones's equation in pressure) separates the Darcy term ⟦A⟧ from the non-Darcy term ⟦B⟧. A short test overstates deliverability because the drainage radius is still growing. An <b>isochronal</b> test uses equal-time flow periods to find ⟦n⟧, and one long extended flow to find the stabilised ⟦C⟧.</p>
+    <p class="note"><b>Quick example.</b> With ⟦C=0.0543⟧, ⟦n=0.78⟧ and ⟦\bar p=2204⟧ psia, ⟦p_{wf}=1500⟧ gives ⟦q≈0.0543(2204^2-1500^2)^{0.78}≈3{,}590⟧ Mscf/D (see the check on Carmen 11-1).</p>
+  </div>
+  <div class="supp"><span class="tag s">Supplementary</span>Lab 14 generates the isochronal data from a reservoir model. These data are synthetic. Carmen 11-1 and the example data are field-style data sets given with the problems.</div>
+  <div class="lab" id="lab13"></div>
+  <div class="lab" id="lab14"></div>
+  <div data-worked="wIPR"></div>
+  <div data-check="m11q1 m11n1 m11q2 m11n2 m11q3 m11n3 m11s" class="checks"></div>
+  <div data-review="m11"></div>
+</section>
+
+<!-- ================= M12 ================= -->
+<section class="mod" id="m12" data-nav="Rate-transient analysis">
+  <p class="mod-meta">Module 12 · about 55 min</p>
+  <h2>Rate-transient analysis</h2>
+  <p class="goal">Forecast the decline of a well at constant pressure, and use rate-normalised pressure and material-balance time on variable-rate data.</p>
+  <div class="prose">
+    <p>Many wells produce against a fixed flowing pressure, so the rate falls rather than the pressure. <b>Rate-transient analysis</b> reads the same physics from the rate. Early in life the rate follows the transient response and later it follows an exponential decline controlled by the drainage volume.</p>
+    <div class="eq" data-sheet="Decline-curve variables"><span class="cap">Fetkovich-style scaled time and rate for a closed circle at constant pressure</span>⟪t_{Dd}=\dfrac{t_D}{\tfrac12\left[r_{eD}^2-1\right]\left[\ln r_{eD}-\tfrac12\right]},\qquad q_{Dd}=q_D\left[\ln r_{eD}-\tfrac12\right],\quad q_D=\dfrac{141.2\,q\,\mu B}{kh\,(p_i-p_{wf})}⟫</div>
+    <div class="eq" data-sheet="Producible oil"><span class="cap">Expansion of the oil in the drainage volume over the drawdown</span>⟪N_{pi}=\dfrac{c_t\,V_p\,\Delta p}{B},\qquad q=q_ie^{-D\,t}⟫</div>
+    <p class="note"><b>Quick example.</b> A circle of radius 1,000 ft with ⟦h=40⟧ ft and ⟦\phi=0.18⟧ has ⟦V_p=\pi\times1000^2\times40\times0.18/5.615=4.03⟧ MMbbl. With ⟦c_t=1.2\times10^{-5}⟧, ⟦\Delta p=1500⟧ and ⟦B=1.25⟧, ⟦N_{pi}≈58{,}000⟧ STB.</p>
+    <h3>Variable rates</h3>
+    <p>Real wells do not hold a constant rate. Two tools convert the history to an equivalent constant-rate response. <b>Rate-normalised pressure</b> ⟦(p_i-p_{wf})/q⟧ removes the rate from the pressure drop. <b>Material-balance time</b> ⟦t_{mb}=N_p/q⟧ accounts for the depletion that occurred, so boundary-dominated data fall on a straight line against ⟦t_{mb}⟧. For gas, pseudopressure and pseudotime handle the change of ⟦\mu c_t⟧ with pressure.</p>
+  </div>
+  <div data-deriv="dFet"></div>
+  <div class="supp"><span class="tag s">From the field</span>Add your own story here: a shale or tight-gas well whose rate decline changed behaviour after a few months.</div>
+  <div class="lab" id="lab15"></div>
+  <div data-worked="wRTA"></div>
+  <div data-check="m12q1 m12n1 m12q2 m12n2 m12q3 m12n3 m12s" class="checks"></div>
+  <div data-review="m12"></div>
+</section>
+
+<section class="mod" id="rev" data-nav="Cumulative review">
+  <p class="mod-meta">Review · about 20 min</p>
+  <h2>Cumulative review</h2>
+  <p class="goal">Problems that mix diffusion, semilog analysis, derivative shapes, boundaries, buildup, special wells and deliverability, so each idea has to be recalled instead of read.</p>
+  <div data-check="rev1 rev2 rev3 rev4 rev5 rev6 rev7 rev8" class="checks"></div>
+  <div data-review="rev"></div>
+</section>
+
+<section class="mod" id="wrap" data-nav="Wrap-up">
+  <p class="mod-meta">Finish</p>
+  <h2>Wrap-up</h2>
+  <div class="prose"><p>Rate yourself honestly. A "5" means you could teach it to a classmate at a whiteboard. Anything below 3 tells you which module to reopen.</p></div>
+  <h3>Self-assessment</h3>
+  <div class="rating" id="rating"></div>
+  <h3>Your suggestions</h3>
+  <p class="note">Anything confusing, missing, or wrong? Write it here. It is included in the exported record, which you can paste into an email or an LMS box.</p>
+  <textarea class="exp" id="fbText" style="min-height:120px" aria-label="Suggestions for improving this module"></textarea>
+  <div class="foot">The labs use the equations named in each module. Where a lab generates its own data, it is labelled synthetic. Boxes marked Supplementary go beyond the core material.</div>
+</section>
+</main>
+</div>
+<aside class="drawer" id="drawer" hidden aria-label="Formula sheet and glossary">
+  <div class="dh"><b style="font:700 20px var(--f-head)">Formula sheet and glossary</b><button class="btn" id="dClose">Close</button></div>
+  <h3>Formulas</h3><div id="sheet"></div>
+  <h3>Glossary</h3>
+  <input type="text" id="gq" placeholder="Filter terms" aria-label="Filter glossary" style="width:100%">
+  <dl id="gloss"></dl>
+</aside>
+<aside class="drawer" id="exportBox" hidden aria-label="Export my record">
+  <div class="dh"><b style="font:700 20px var(--f-head)">My record</b><button class="btn" id="eClose">Close</button></div>
+  <p class="note">Copy this text into an email or your LMS. It reflects this browser only.</p>
+  <textarea class="exp" id="expText" readonly aria-label="Exported record"></textarea>
+  <div style="display:flex;gap:8px;margin-top:8px"><button class="btn pri" id="eCopy">Copy to clipboard</button></div>
+  <p class="note" id="eMsg"></p>
+</aside>
