@@ -6,6 +6,7 @@ function lab10(root){
   const S={...WF0,...WFPRE.table.v,mup:1,c:1000,Gm:20,KL:0.01,th:0.1};const out=h('div',{class:'out'});
   const pA=new Plot(plots,{title:'Fractional flow: water and polymer solution',xmin:0.2,xmax:0.8,ymin:0,ymax:1.05,xl:'water saturation S_w',yl:'f_w'});
   const pB=new Plot(plots,{title:'Polymer concentration at the producer',xmin:0,xmax:4,ymin:0,ymax:1.15,xl:'pore volumes injected',yl:'c / c_injected'});
+  const pC=new Plot(plots,{title:'Adsorption isotherm: chord and tangent',xmin:0,xmax:3000,ymin:0,ymax:60,xl:'polymer concentration, mg/L',yl:'adsorbed Γ, μg/g'});
   function upd(){
     const P0={...WF0,...WFPRE.table.v,muw:1},P1={...P0,muw:S.mup},w0=welge(P0),w1=welge(P1),Sw=1-POLY.Sor;
     const R=polyR(S.c,S.th,POLY.rb,POLY.phi,Sw,S.Gm,S.KL),tDc=Sw*R,fc0=floodCurve(P0),fc1=floodCurve(P1);
@@ -13,9 +14,14 @@ function lab10(root){
     pA.reset().line(T.map(s=>[s,fw(s,P0)]),{c:'ink2',w:1.8,dash:'5 4',noPin:1}).line(T.map(s=>[s,fw(s,P1)]),{c:'accent',w:2.6})
       .dots([[w0.Sf,w0.fwf]],{c:'ink2',r:4.5}).dots([[w1.Sf,w1.fwf]],{c:'warn',r:5.5})
       .text(0.62,0.78,'water',{c:'ink2',size:12}).text(0.40,0.9,'polymer',{c:'accent',size:12}).draw();
-    pB.reset().line([[0,0],[tDc,0],[tDc,1],[4,1]],{c:'accent',w:2.6}).vline(w1.tDbt,{c:'ink2',dash:'4 3'}).text(Math.min(2.4,w1.tDbt+0.15),0.5,'oil breakthrough',{c:'ink2',size:11}).draw();
+    pB.reset().line([[0,0],[tDc,0],[tDc,1],[4,1]],{c:'accent',w:2.6}).vline(w1.tDbt,{c:'ink2',dash:'4 3'}).text(Math.min(2.6,Math.max(w1.tDbt,tDc)+0.12),0.5,'oil breakthrough',{c:'ink2',size:11}).draw();
+    {const cs=linspace(0,3000,80),G=langmuir(S.c,S.Gm,S.KL),sl=dLang(S.c,S.Gm,S.KL);pC.set({ymax:Math.ceil(S.Gm*1.1/5)*5});
+     const ym=S.Gm*1.1,sc=G/S.c,xe=Math.min(3000,ym/sc),x1=sl>0?Math.min(3000,S.c+(ym-G)/sl):3000;
+     pC.reset().line(cs.map(x=>[x,langmuir(x,S.Gm,S.KL)]),{c:'accent',w:2.6}).line([[0,0],[xe,sc*xe]],{c:'warn',w:1.8,dash:'5 4'})
+      .line([[0,G-sl*S.c],[x1,G+sl*(x1-S.c)]],{c:'ink2',w:1.6,dash:'2 3',noPin:1}).dots([[S.c,G]],{c:'warn',r:5.5})
+      .text(2950,S.Gm*0.5,'isotherm',{c:'accent',size:11,anchor:'end'}).draw();}
     const np=(P,fc)=>npdAt(P,1,fc)/(1-P.Swi);
-    out.innerHTML=`Mobility ratio ⟦M=${f2(Mend(P1))}⟧ (water: ${f2(Mend(P0))}). Oil breakthrough at ⟦t_D=${f3(w1.tDbt)}⟧ (water: ${f3(w0.tDbt)}). Oil recovered at 1 pore volume: <b>${pc1(np(P1,fc1))}</b> (water: ${pc1(np(P0,fc0))}).<br>⟦R=${f2(1-S.th)}+${f2(POLY.rb/(POLY.phi*Sw))}\\times${f4(dLang(S.c,S.Gm,S.KL))}=${f3(R)}⟧, so the polymer front reaches the producer after ⟦S_wR=${f3(tDc)}⟧ pore volumes${tDc<w1.tDbt?', ahead of':', behind'} the oil bank.`;
+    out.innerHTML=`Mobility ratio ⟦M=${f2(Mend(P1))}⟧ (water: ${f2(Mend(P0))}). Oil breakthrough at ⟦t_D=${f3(w1.tDbt)}⟧ (water: ${f3(w0.tDbt)}). Oil recovered at 1 pore volume: <b>${pc1(np(P1,fc1))}</b> (water: ${pc1(np(P0,fc0))}).<br>⟦R=${f2(1-S.th)}+${f2(POLY.rb/(POLY.phi*Sw))}\\times${f4(langmuir(S.c,S.Gm,S.KL)/S.c)}=${f3(R)}⟧, so the polymer front reaches the producer after ⟦S_wR=${f3(tDc)}⟧ pore volumes${tDc<w1.tDbt?', ahead of':', behind'} the oil bank.`;
   }
   addSlider(ctl,S,'mup',{label:'Polymer solution viscosity μ_w',min:1,max:40,log:1,fmt:v=>f2(v)+' cp'},upd);
   addSlider(ctl,S,'c',{label:'Polymer concentration c',min:50,max:3000,log:1,fmt:v=>f0(v)+' mg/L'},upd);
