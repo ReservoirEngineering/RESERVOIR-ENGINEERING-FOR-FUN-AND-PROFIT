@@ -1,0 +1,144 @@
+<div class="shell">
+<aside class="rail" aria-label="Module navigation">
+  <p class="brand">Transient Flow and Well Testing Lab</p>
+  <p class="brand-sub">Part 4 · independent study · field units</p>
+  <div class="bar" role="progressbar" aria-label="Checkpoint progress" aria-valuemin="0" aria-valuemax="100"><i id="pbar"></i></div>
+  <div class="bar-lbl"><span id="plabel">0 / 0 checkpoints</span><span id="ppct">0%</span></div>
+  <ul class="nav" id="nav"></ul>
+  <div class="tools">
+    <button class="btn" id="bStep">Step mode</button>
+    <button class="btn" id="bSheet">Formula sheet and glossary</button>
+    <button class="btn" id="bExport">Export my record</button>
+  </div>
+</aside>
+<main>
+<section class="hero" id="start" data-nav="Start here">
+  <p class="eyebrow">Independent study · Part 4</p>
+  <h1>Transient Flow and Well Testing Lab</h1>
+  <p class="lede">What a well's pressure says about the rock around it. This part follows a pressure disturbance as it spreads from a producing well, then learns to read it: permeability and skin from straight lines, storage and boundaries from the shape of the derivative, fractures and dual porosity from their signatures. It finishes with inflow performance, gas deliverability and rate decline.</p>
+  <blockquote class="epi">The pressure transient is the reservoir talking. The skill is in listening to the right part of the signal.<cite>Well-testing proverb</cite></blockquote>
+  <p class="note">A well test is a controlled experiment: change the rate, record the pressure, and fit a model. Different models can fit one data set, so the work is to find the simplest model that explains every feature of the data.</p>
+  <div class="chips"><span class="chip">12 modules · about 10 h self-paced</span><span class="chip" id="nChecks">checkpoints</span><span class="chip">15 live labs</span><span class="chip">12 worked examples</span><span class="chip">field units</span></div>
+  <div class="callout"><p><b>How to work through a module.</b> Read, then run the lab and change <i>one</i> thing at a time. Predict what will happen before you move a slider. Then answer the checkpoints. Wrong answers explain themselves. Boxes tagged <span class="tag s">Supplementary</span> go beyond the core material. Where a lab uses made-up numbers, it says <b>synthetic</b>.</p></div>
+  <p>This part uses Darcy flow and compressibility from Parts 1 and 2 and the material balance of Part 3. Part 5 uses the permeability and skin found here to plan recovery.</p>
+  <h3>What you will be able to do</h3>
+  <ol class="outcomes">
+    <li>Explain how a pressure disturbance spreads and estimate its radius of investigation</li>
+    <li>Use the line-source solution and its semilog form to find permeability and skin</li>
+    <li>Recognise wellbore storage, radial flow and boundaries on a derivative plot</li>
+    <li>Match data to type curves and read permeability, storage and skin</li>
+    <li>Apply superposition and image wells to variable rates and faults</li>
+    <li>Analyse a buildup with Horner, MDH and equivalent time</li>
+    <li>Identify fractures, dual porosity and limited entry from their derivative signatures</li>
+    <li>Build oil IPR and gas deliverability curves and forecast constant-pressure decline</li>
+  </ol>
+  <h3>Roadmap</h3>
+  <table class="t"><thead><tr><th>Block</th><th>Modules</th><th>Question it answers</th></tr></thead><tbody>
+   <tr><td>The pressure signal</td><td>1 to 3</td><td>How does pressure spread, and how do permeability and skin come from a straight line?</td></tr>
+   <tr><td>Reading the shape</td><td>4 to 6</td><td>How do storage, type curves, the derivative and boundaries show up?</td></tr>
+   <tr><td>Rate histories and buildup</td><td>7 and 8</td><td>How do variable rates, faults and shut-ins fit one framework?</td></tr>
+   <tr><td>Special wells and reservoirs</td><td>9 and 10</td><td>What do fractures, limited entry, fissures and gas change?</td></tr>
+   <tr><td>Deliverability and decline</td><td>11 and 12</td><td>How much will the well produce, now and over its life?</td></tr>
+  </tbody></table>
+</section>
+
+<!-- ================= M1 ================= -->
+<section class="mod" id="m1" data-nav="Transient flow and diffusivity">
+  <p class="mod-meta">Module 1 · about 50 min</p>
+  <h2>Transient flow and diffusivity</h2>
+  <p class="goal">See how a pressure change spreads from a well, and estimate how far it has reached at any time.</p>
+  <div class="prose">
+    <p>Open a well and the rock next to it is the first to feel it. The fluid there expands slightly, flows toward the well, and the pressure drop passes to the next ring of rock, then the next. The disturbance does not travel at a fixed speed. It <b>diffuses</b>, quickly at first and then more slowly, in the same way that heat spreads through a metal bar.</p>
+    <div class="eq" data-sheet="Diffusivity"><span class="cap">Hydraulic diffusivity, field units (k in md, μ in cp, c<sub>t</sub> in 1/psi, t in hr, distance in ft)</span>⟪\eta=\dfrac{0.0002637\,k}{\phi\,\mu\,c_t}\quad(\text{ft}^2/\text{hr})⟫</div>
+    <p>Permeability in the numerator speeds the disturbance: fluid moves easily. Porosity, viscosity and total compressibility in the denominator slow it: more pore space to fill, thicker fluid to push, or more expansion to supply each psi.</p>
+    <div class="eq" data-sheet="Radius of investigation"><span class="cap">Distance a disturbance has reached after time t</span>⟪r_{inv}=\sqrt{\dfrac{k\,t}{948\,\phi\,\mu\,c_t}}⟫</div>
+    <p class="note"><b>Quick example.</b> With ⟦k=50⟧ md, ⟦\phi=0.19⟧, ⟦\mu=1.9⟧ cp and ⟦c_t=3.2\times10^{-5}⟧ psi⁻¹, after 10 hr the radius is ⟦\sqrt{50\times10/(948\times0.19\times1.9\times3.2\times10^{-5})}⟧ ≈ 214 ft. After 40 hr it is about 427 ft, twice as far, because four times the time gives twice the distance.</p>
+  </div>
+  <div data-deriv="dDiff"></div>
+  <div class="prose">
+    <h3>Why the pressure at the well keeps falling</h3>
+    <p>While the disturbance is still moving outward, the well sits in what looks like an infinite reservoir. A growing volume of rock expands to supply the same rate, so the pressure drop at the well grows with time. This is <b>transient</b> or <b>infinite-acting</b> flow. It ends when the disturbance meets a boundary, and Module 6 covers what follows.</p>
+    <p>The pressure drop at a distance has a different shape in time from the drop at the well. At first nothing happens, then the drop rises, and eventually it follows the same slope as the well pressure. Lab 1 shows both views.</p>
+  </div>
+  <div class="supp"><span class="tag s">From the field</span>Add your own story here: a time when a test ran longer than planned, or an interference test where an observation well first responded.</div>
+  <div class="lab" id="lab1"></div>
+  <div data-worked="wDiff"></div>
+  <div data-check="m1q1 m1n1 m1q2 m1n2 m1q3 m1n3 m1s" class="checks"></div>
+  <div data-review="m1"></div>
+</section>
+
+<!-- ================= M2 ================= -->
+<section class="mod" id="m2" data-nav="Dimensionless variables and the line source">
+  <p class="mod-meta">Module 2 · about 55 min</p>
+  <h2>Dimensionless variables and the line source</h2>
+  <p class="goal">Use dimensionless variables to describe every well with one curve, and see where the straight-line form of the solution comes from.</p>
+  <div class="prose">
+    <p>A well test has many numbers: rate, permeability, thickness, viscosity, compressibility and more. <b>Dimensionless variables</b> gather them into a few groups so that one curve serves all wells. Pressure and time are scaled as follows.</p>
+    <div class="eq" data-sheet="Dimensionless variables"><span class="cap">Oilfield units</span>⟪p_D=\dfrac{k\,h\,\Delta p}{141.2\,q\,B\,\mu},\qquad t_D=\dfrac{0.0002637\,k\,t}{\phi\,\mu\,c_t\,r_w^2},\qquad r_D=\dfrac{r}{r_w}⟫</div>
+    <p class="note"><b>Quick example.</b> For ⟦k=50⟧ md, ⟦t=10⟧ hr, ⟦\phi=0.19⟧, ⟦\mu=1.9⟧ cp, ⟦c_t=3.2\times10^{-5}⟧ psi⁻¹ and ⟦r_w=0.3⟧ ft, ⟦t_D≈1.27\times10^5⟧. The pressure factor ⟦141.2qB\mu/(kh)⟧ turns a value of ⟦p_D⟧ into psi.</p>
+    <h3>The line-source solution</h3>
+    <p>Treat the well as a line with no radius, producing at constant rate in an infinite reservoir. The solution uses the exponential integral Ei.</p>
+    <div class="eq" data-sheet="Line-source solution"><span class="cap">Pressure drop at distance r and time t</span>⟪p_D=-\tfrac12\,\mathrm{Ei}\!\left(-\dfrac{r_D^2}{4t_D}\right)⟫</div>
+  </div>
+  <div data-deriv="dLine"></div>
+  <div class="prose">
+    <h3>The logarithmic approximation and skin</h3>
+    <p>When ⟦t_D/r_D^2⟧ is large, Ei becomes a logarithm, and the pressure at the well becomes a straight line against the logarithm of time.</p>
+    <div class="eq" data-sheet="Semilog line with skin"><span class="cap">Drawdown at the well (log is base 10)</span>⟪\Delta p=m\left[\log t+\log\dfrac{k}{\phi\mu c_t r_w^2}-3.2275+0.8686\,S\right],\qquad m=\dfrac{162.6\,qB\mu}{kh}⟫</div>
+    <p>The slope ⟦m⟧ is in psi per log cycle. The skin factor ⟦S⟧ appears as a constant ⟦0.87\,mS⟧ in psi, so it moves the line without tilting it. The straight line begins at ⟦t_D≈100⟧ at the well, which is about ⟦379{,}200\phi\mu c_tr_w^2/k⟧ hours.</p>
+    <p class="note"><b>Quick example.</b> With ⟦q=500⟧ STB/D, ⟦B=1.2⟧, ⟦\mu=0.8⟧ cp, ⟦k=30⟧ md and ⟦h=40⟧ ft, ⟦m=162.6\times500\times1.2\times0.8/(30\times40)=65.0⟧ psi per cycle.</p>
+  </div>
+  <div class="supp"><span class="tag s">Supplementary</span>The log form fails at early time and also for points far from the well. In Lab 2 the left plot shows that the exact curve is below the straight line until ⟦t_D⟧ exceeds about ⟦25r_D^2⟧.</div>
+  <div class="lab" id="lab2"></div>
+  <div data-worked="wLS"></div>
+  <div data-check="m2q1 m2n1 m2q2 m2n2 m2q3 m2n3 m2s" class="checks"></div>
+  <div data-review="m2"></div>
+</section>
+
+<!-- ================= M3 ================= -->
+<section class="mod" id="m3" data-nav="Semilog analysis and skin">
+  <p class="mod-meta">Module 3 · about 50 min</p>
+  <h2>Semilog analysis and skin</h2>
+  <p class="goal">Pick the straight line in a drawdown, and use its slope and intercept to find permeability and skin.</p>
+  <div class="prose">
+    <p>Plot the pressure drop against the logarithm of time. Between the end of wellbore storage and the arrival of a boundary, the points fall on a line. The slope ⟦m⟧ gives the permeability and the height of the line at one hour gives the skin.</p>
+    <div class="eq" data-sheet="Permeability from the slope"><span class="cap">Drawdown or buildup, field units</span>⟪k=\dfrac{162.6\,qB\mu}{m\,h}⟫</div>
+    <div class="eq" data-sheet="Skin from the line"><span class="cap">Δp<sub>1hr</sub> is the value of the fitted line at t = 1 hr</span>⟪S=1.151\left[\dfrac{\Delta p_{1hr}}{m}-\log\dfrac{k}{\phi\mu c_t r_w^2}+3.2275\right]⟫</div>
+    <p class="note"><b>Quick example.</b> A slope of ⟦m=60⟧ psi per cycle at ⟦q=300⟧ STB/D, ⟦B=1.25⟧, ⟦\mu=1.5⟧ cp and ⟦h=30⟧ ft gives ⟦k=162.6\times300\times1.25\times1.5/(60\times30)=50.8⟧ md.</p>
+    <h3>What skin means</h3>
+    <p>A skin zone is a ring of altered permeability around the well, of radius ⟦r_s⟧ and permeability ⟦k_s⟧. It gives an extra pressure drop.</p>
+    <div class="eq" data-sheet="Skin and the extra pressure drop"><span class="cap">Hawkins skin and its pressure drop</span>⟪S=\left(\dfrac{k}{k_s}-1\right)\ln\dfrac{r_s}{r_w},\qquad \Delta p_{skin}=\dfrac{141.2\,qB\mu}{kh}\,S⟫</div>
+    <p>Damage has ⟦k_s\lt k⟧ and positive ⟦S⟧. Acid or a fracture gives negative ⟦S⟧, and values below −6 or −7 are rare. An equivalent wellbore radius ⟦r_{we}=r_we^{-S}⟧ turns skin into an effective hole size.</p>
+    <h3>Choosing the window</h3>
+    <p>The line is only as good as its window. Points at the start are bent by wellbore storage and the slope is too large, so ⟦k⟧ comes out too low. Points at the end may feel a boundary, and a bent line gives the wrong ⟦k⟧ as well. The derivative flattens over the right window, which is why this part uses it next to the semilog plot.</p>
+  </div>
+  <div class="supp"><span class="tag s">From the field</span>Add your own story here: a test where a poor window changed the answer.</div>
+  <div class="lab" id="lab3"></div>
+  <div data-worked="wSemi"></div>
+  <div data-check="m3q1 m3n1 m3q2 m3n2 m3q3 m3n3 m3s" class="checks"></div>
+  <div data-review="m3"></div>
+</section>
+
+<!-- ================= M4 ================= -->
+<section class="mod" id="m4" data-nav="Wellbore storage and skin">
+  <p class="mod-meta">Module 4 · about 50 min</p>
+  <h2>Wellbore storage and skin</h2>
+  <p class="goal">Explain why the first hours of a test are not the formation, and read storage and skin from a log–log plot.</p>
+  <div class="prose">
+    <p>When a well is opened at the surface, the first fluid to flow comes from the wellbore itself, as the fluid there expands and the level falls. The sandface rate starts at zero and takes time to build to the surface rate. The <b>wellbore storage coefficient</b> measures this.</p>
+    <div class="eq" data-sheet="Wellbore storage"><span class="cap">C in bbl/psi. For a liquid-filled well C = V<sub>w</sub> c<sub>l</sub></span>⟪\Delta p=\dfrac{q\,B\,t}{24\,C},\qquad C_D=\dfrac{0.8936\,C}{\phi\,c_t\,h\,r_w^2}⟫</div>
+    <p>On a log–log plot, ⟦\Delta p=qBt/(24C)⟧ is a straight line of slope one, and the derivative lies on it. When the formation takes over, the derivative drops to the radial plateau, with a hump whose size depends on ⟦C_De^{2S}⟧.</p>
+    <p class="note"><b>Quick example.</b> With ⟦C=0.01⟧ bbl/psi, ⟦\phi=0.19⟧, ⟦c_t=3.2\times10^{-5}⟧, ⟦h=50⟧ ft and ⟦r_w=0.3⟧ ft, ⟦C_D=0.8936\times0.01/(0.19\times3.2\times10^{-5}\times50\times0.09)≈327⟧.</p>
+  </div>
+  <div data-deriv="dStor"></div>
+  <div class="prose">
+    <h3>When does storage end?</h3>
+    <p>A rule of thumb puts the end of storage at ⟦t_D/C_D\approx60+3.5S⟧. A large coefficient or a positive skin both push the end to later times, so a test in a deep, damaged well loses more of its early data. Downhole shut-in valves reduce ⟦C⟧ and recover early data.</p>
+    <div class="eq" data-sheet="Derivative plateau"><span class="cap">Level of the infinite-acting radial flow on the derivative (psi, with the derivative taken against ln t)</span>⟪\Delta p'_{IARF}=\dfrac{70.6\,qB\mu}{kh}⟫</div>
+  </div>
+  <div class="supp"><span class="tag s">Supplementary</span>A storage coefficient that changes during a test, as when gas separates in the tubing or a liquid level falls, produces a hump that does not fit a constant-⟦C⟧ curve.</div>
+  <div class="lab" id="lab4"></div>
+  <div data-worked="wStor"></div>
+  <div data-check="m4q1 m4n1 m4q2 m4n2 m4q3 m4n3 m4s" class="checks"></div>
+  <div data-review="m4"></div>
+</section>

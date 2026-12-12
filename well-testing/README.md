@@ -21,3 +21,11 @@ Pressure-transient solutions and test data.
 - Chapter 13: `STEHFEST.py` (Eqs. 13.35-13.133; reproduces Figs. 13.4 and 13.6, see also Fig. 13.7).
 
 Run each script from inside this folder. The full index is in the [main README](../README.md).
+
+## ddbu_generate.py — synthetic drawdown and buildup
+
+`python ddbu_generate.py ddbu_input.txt` reads `name = value` lines (see `ddbu_input.txt`) and writes
+`*_drawdown.dat` (t, p_wf, Δp, Δp′), `*_buildup.dat` (Δt, p_ws, Δp shut-in, Δp′, Horner ratio, equivalent time),
+and four plots: drawdown semilog, drawdown log-log, Horner (with the IARF line, k, S and p*), buildup log-log.
+Log-log plots use whole decades with equal inches per decade. Stehfest N = 12; `re = 999999` gives the infinite
+reservoir; negative skin runs in the equivalent-wellbore frame r_we = r_w·e^(−S). All output is synthetic.

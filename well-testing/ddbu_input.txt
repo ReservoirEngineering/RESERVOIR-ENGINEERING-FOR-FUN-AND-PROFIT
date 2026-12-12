@@ -1,0 +1,25 @@
+# Input for ddbu_generate.py : synthetic drawdown and buildup (oilfield units)
+# name = value   (text after # is ignored)
+title        = Synthetic drawdown and buildup
+p_i          = 4250      # initial pressure, psia
+phi          = 0.19      # porosity, fraction
+k            = 74.2      # permeability, md
+skin         = 2.4       # skin factor (negative skin uses r_we = r_w exp(-S))
+re           = 1275      # drainage radius, ft  (999999 = infinite reservoir)
+rw           = 0.3       # wellbore radius, ft
+h            = 50        # net pay, ft
+ct           = 3.2e-5    # total compressibility, 1/psi
+Bo           = 1.35      # formation volume factor, RB/STB
+mu           = 1.9       # viscosity, cp
+C            = 0.0034    # wellbore storage, bbl/psi (0 = none)
+q            = 409       # constant rate, STB/D
+t_prod       = 500       # production (drawdown) time, hr
+t_shut       = 120       # shut-in time, hr
+# optional (defaults shown)
+boundary     = closed    # closed | constant_pressure  (ignored when re = 999999)
+npts         = 150       # output points per period (log spaced)
+t_first      = 0.001     # first time, hr
+L            = 0.1       # Bourdet smoothing window, ln-time units
+N            = 12        # Stehfest terms
+noise_psi    = 0         # gauge noise, psi (Gaussian, off by default)
+seed         = 1
