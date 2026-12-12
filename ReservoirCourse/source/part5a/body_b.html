@@ -1,0 +1,119 @@
+<section class="mod" id="m4" data-nav="Matching decline curves">
+  <p class="mod-meta">Module 4 · about 90 min</p>
+  <h2>Matching decline curves to data</h2>
+  <p class="goal">Turn monthly volumes into daily rates, fit a decline model, state reserves as of a date, and judge how much the fit can be trusted.</p>
+  <div class="prose">
+    <h3>Which flow regime is the data in?</h3>
+    <p>Every well starts in transient flow, while the pressure disturbance is still moving outward. The rate is high and falls steeply. When the disturbance reaches a boundary or the drainage area of a neighbour, boundary-dominated flow begins, and the Arps equations become defensible. In a conventional reservoir the transient period may last hours or days. In a low-permeability reservoir, and especially in a hydraulically fractured well, it can last months or years.</p>
+    <p>A straight line on a semilog plot of rate against time suggests exponential decline in boundary-dominated flow. A curve that bends downward suggests transient behaviour, or a changing flowing pressure. Log–log diagnostic plots with the rate derivative help separate the two. Once boundary-dominated flow is established and the flowing pressure is roughly constant, choose the model. Exponential decline suits a stable boundary-dominated well. Hyperbolic decline is more flexible and is widely used when the decline slows. Harmonic decline is an upper-end empirical form that should be used cautiously, since apparent harmonic behaviour often comes from transient flow.</p>
+    <p>A fit that returns ⟦b>1⟧ has tried to describe transient flow with a boundary-dominated model, and its reserves are unbounded. The remedies are to leave out the early data, to fit each segment of the history with its own model, or to impose a terminal decline once the decline flattens.</p>
+    <h3>What the data actually are</h3>
+    <p>Most government records give a monthly total, not a daily rate. A single-well lease that produces 1,400 STB in February is not necessarily at 50 STB/D (1,400 divided by 28 days). If it produced for only 14 days at 100 STB/D, the daily rate while on production was 100 STB/D, and the fall to 50 comes from downtime, not decline. Converting monthly volumes to daily rates with the days in the month is no different from working in monthly numbers. The producing days are what carry the information. Decline plots should show a daily rate derived from the reported volume and the days actually producing, whenever those are known.</p>
+    <div class="eq" data-sheet="Monthly volume to daily rate"><span class="cap">V monthly volume (STB), d days (calendar if producing days are unknown)</span>⟪q=\dfrac{V}{d}⟫</div>
+    <p>Other limits on the data deserve as much attention as the fit. In much of the United States only lease-level volumes are measured accurately, and individual well rates come from periodic well tests used to allocate the lease total. Wells commingle layers with age. Natural gas and oil volumes are measured well because taxes and royalties depend on them, while water, flared and vented volumes may not be. Flowing pressures are usually missing. Without them, a rate that falls may reflect a falling flowing pressure, and when surface pressure can fall no further the decline can suddenly steepen. Rate-transient methods divide rate by drawdown, ⟦q/\Delta p⟧, to account for that.</p>
+    <h3>Fitting and reserves</h3>
+    <p>A hyperbolic fit finds ⟦q_i⟧, ⟦D_i⟧ and ⟦b⟧ that minimise the squared difference between the model and the daily rates. Two fits of the same data show how much freedom that leaves. A <b>free fit</b> places the curve through the cloud of points. A <b>forced fit</b> makes the curve pass exactly through the last data point, which seems attractive because the forecast starts where the well is. The forced fit can distort the other parameters and with them the reserves, so the pair of fits is a sensitivity test.</p>
+    <p><b>Reserves as of a date</b> are the oil still to be produced after that date, to the economic limit: the cumulative production from the date to ⟦t_{ab}⟧. The minimum-decline variant of Module 2 gives a second, more conservative, number. The Parsifal 21-1 table (it is in the Units and constants page, under tables for example problems) gives 19 months of production. Lab 5 fits it, forecasts to an economic limit of 5 STB/D, and reports reserves as of 1 January 2018 for both forecasts.</p>
+    <p class="note"><b>Quick example.</b> March 2016 produced 49,579 STB in 31 days, so ⟦q=49{,}579/31=1{,}599⟧ STB/D. September 2017 produced 11,214 STB in 30 days, so ⟦q=374⟧ STB/D.</p>
+    <h3>When the history changes character</h3>
+    <p>Lab 6 uses a monthly rate history of 127 months. Over the first year the rate falls along a clean straight line on a semilog plot. A fit made then would give a confident exponential forecast. In the spring of the second year the rate jumps back up, and later it falls into another exponential-looking decline. Late in the fourth year it falls steeply for reasons the rate record cannot explain, recovers abruptly, and then declines shallowly with more scatter. The cause could be a stimulation, artificial lift, skin damage, a rising water cut or a surface facility problem. The raw numbers cannot say which. An engineer using decline curves has to know as many facts as possible about the well, its operating conditions and the reservoir before trusting a forecast.</p>
+  </div>
+  <div class="supp"><span class="tag s">From the field</span>Add your own story here: a decline that changed because of an operating decision, and what the records showed about it.</div>
+  <div class="lab" id="lab5"></div>
+  <div class="lab" id="lab6"></div>
+  <div data-worked="wPars"></div>
+  <div data-check="m4q1 m4n1 m4n2 m4q2 m4n3 m4q3 m4n4 m4s" class="checks"></div>
+  <div data-review="m4"></div>
+</section>
+
+<section class="mod" id="m5" data-nav="Gas well deliverability">
+  <p class="mod-meta">Module 5 · about 80 min</p>
+  <h2>Gas well deliverability and testing</h2>
+  <p class="goal">Relate a gas well's rate to its flowing pressure with the Houpeurt and Rawlins–Schellhardt equations, and read the coefficients and the absolute open flow from a multi-rate test.</p>
+  <div class="prose">
+    <h3>The deliverability equation</h3>
+    <p>For radial gas flow with a non-Darcy (Forchheimer) term and little variation of viscosity and compressibility factor, the pressure-squared form of the deliverability equation is</p>
+    <div class="eq" data-sheet="Houpeurt deliverability"><span class="cap">p in psia, q in Mscf/D. a laminar (Darcy) coefficient, psi²/(Mscf/D); b turbulence coefficient, psi²/(Mscf/D)²</span>⟪p_r^2-p_{wf}^2=a\,q+b\,q^2⟫</div>
+    <p>For real gas the same form holds with the pseudopressure ⟦m(p)=\int 2p'/(\mu z)\,dp'⟧ in place of ⟦p^2⟧, which is more accurate when the pressure is high or varies a lot. The first term is the pressure loss from viscous flow. The second is the extra loss from high velocity near the well, which grows with the square of the rate. Dividing by ⟦q⟧ turns the equation into a straight line, ⟦(p_r^2-p_{wf}^2)/q=a+bq⟧. A plot of that ratio against rate has the intercept ⟦a⟧ and the slope ⟦b⟧.</p>
+    <p>The laminar coefficient follows from the reservoir and the well. In field units, with ⟦T⟧ in °R, ⟦\mu⟧ in cP, ⟦k⟧ in md and ⟦h⟧, ⟦r_e⟧, ⟦r_w⟧ in feet,</p>
+    <div class="eq" data-sheet="Laminar coefficient"><span class="cap">Pseudo-steady-state radial flow, skin S</span>⟪a=\dfrac{1422\,\mu\,z\,T}{k\,h}\left[\ln\dfrac{0.472\,r_e}{r_w}+S\right]⟫</div>
+    <p class="note"><b>Quick example.</b> With ⟦k=15⟧ md, ⟦h=40⟧ ft, ⟦T=640⟧ °R, ⟦\mu=0.02⟧ cP, ⟦z=0.90⟧, ⟦r_e=1{,}500⟧ ft, ⟦r_w=0.3⟧ ft and ⟦S=0⟧, ⟦a=\dfrac{1422\times0.02\times0.90\times640}{15\times40}\ln(2360)=212.0⟧ psi²/(Mscf/D).</p>
+    <h3>The empirical form and the absolute open flow</h3>
+    <p>Rawlins and Schellhardt published a simpler equation from tests on more than 500 gas wells:</p>
+    <div class="eq" data-sheet="Rawlins–Schellhardt backpressure"><span class="cap">C flow coefficient; n deliverability exponent, 0.5 ≤ n ≤ 1</span>⟪q=C\left(p_r^2-p_{wf}^2\right)^n⟫</div>
+    <p>A straight line on log–log paper of rate against ⟦p_r^2-p_{wf}^2⟧ gives ⟦n⟧ as the slope and ⟦C⟧ from the intercept. With ⟦n=1⟧ the equation is pure Darcy flow, and smaller ⟦n⟧ means more turbulence. The <b>absolute open flow</b> (AOF) is the rate extrapolated to atmospheric pressure at the sandface, ⟦q_{AOF}=C\,(p_r^2-14.7^2)^n⟧. It is a theoretical extrapolation, not an operating rate. It ignores wellbore and surface limits, and at that drawdown non-Darcy flow, liquid loading, sand production and mechanical limits would dominate. It is still reported in some regulatory settings. In the Houpeurt form it is the positive root of the quadratic:</p>
+    <div class="eq" data-sheet="Absolute open flow (Houpeurt)"><span class="cap">Δ = p<sub>r</sub>² − 14.7²</span>⟪q_{AOF}=\dfrac{-a+\sqrt{a^2+4b\,\Delta}}{2b}⟫</div>
+    <p class="note"><b>Quick example.</b> With ⟦p_r=2{,}500⟧ psia, ⟦a=212.0⟧ and ⟦b=0.005625⟧, ⟦\Delta=6.25\times10^6-216=6.2498\times10^6⟧ and ⟦q_{AOF}=19{,}444⟧ Mscf/D. Setting ⟦b=0⟧ would give ⟦\Delta/a=29{,}478⟧ Mscf/D, which ignores the turbulence loss entirely.</p>
+    <div data-deriv="dAOF"></div>
+    <h3>Deliverability tests</h3>
+    <p>A <b>flow-after-flow</b> (four-point) test produces the well at several rates, each held until the flowing pressure stabilises, and then shuts in to find the average reservoir pressure. The data are fully stabilised and suit the equations above. Their weakness is time: a low-permeability well may need days or weeks at each rate to stabilise. The <b>isochronal</b> test, proposed by Cullender, flows the well at several rates for the same duration and shuts in between them long enough to return to reservoir pressure. The transient end-of-period points give the slope (the exponent ⟦n⟧), and a single extended flow period gives the stabilised point that sets the intercept. The <b>modified isochronal</b> test replaces the long shut-ins with shut-ins of the same length as the flow periods. This saves time and costs some accuracy because the shut-ins do not fully restore reservoir pressure. <b>Multiple modified isochronal</b> tests, for very tight formations, use transient data only and need an analysis that accounts for the drainage geometry and rock and fluid properties.</p>
+    <p>Once ⟦a⟧ and ⟦b⟧ (or ⟦C⟧ and ⟦n⟧) are known, plotting rate against flowing pressure gives the <b>inflow performance relationship</b>, which supports forecasting and the design of tubing and surface facilities. Lab 7 builds the test from a known well, so you can see how the measurement scatter and the choice of rates move the answers. The test data in the lab are synthetic.</p>
+  </div>
+  <div class="supp"><span class="tag s">From the field</span>Add your own story here: a four-point test that would not stabilise, or an AOF that was reported and never approached.</div>
+  <div class="lab" id="lab7"></div>
+  <div data-worked="wAOF"></div>
+  <div data-check="m5q1 m5n1 m5n2 m5q2 m5n3 m5q3 m5n4 m5s" class="checks"></div>
+  <div data-review="m5"></div>
+</section>
+
+<section class="mod" id="m6" data-nav="Gas well decline">
+  <p class="mod-meta">Module 6 · about 70 min</p>
+  <h2>Gas well decline from deliverability and material balance</h2>
+  <p class="goal">Combine the backpressure equation with a gas material balance to see when a gas well declines exponentially, and how the non-Darcy term holds the early rate up and bends the decline.</p>
+  <div class="prose">
+    <h3>Two equations, one decline</h3>
+    <p>For a volumetric gas well in boundary-dominated flow, the pseudopressure drawdown is</p>
+    <div class="eq" data-sheet="Backpressure in pseudopressure"><span class="cap">Δm = m(p<sub>r</sub>) − m(p<sub>wf</sub>)</span>⟪\Delta m=A\,q+B\,q^2⟫</div>
+    <p>The coefficient ⟦A⟧ is the linear, Darcy-flow resistance. It depends on permeability, viscosity and geometry, and its inverse behaves like a productivity index and controls the low-rate behaviour. The coefficient ⟦B⟧ is the non-Darcy resistance: inertial and turbulent loss near the well at high velocity. It depends on damage, perforation density and high-velocity flow paths, and it matters in high-rate wells.</p>
+    <p>Gas material balance for a volumetric reservoir states that ⟦p/z⟧ falls linearly with cumulative production, ⟦\dfrac{d(p/z)}{dt}=-\dfrac{p_i}{z_i}\dfrac{q}{G}⟧. Over the pressure range of interest ⟦m(p_r)⟧ is nearly linear in ⟦p_r/z⟧. At constant flowing pressure the drawdown therefore falls in proportion to cumulative production. Combining that with the backpressure equation and differentiating gives</p>
+    <div class="eq" data-sheet="Gas well decline equation"><span class="cap">C<sub>μ</sub> is a constant that carries the gas in place, the pseudopressure slope and the material balance terms</span>⟪(A+2Bq)\dfrac{dq}{dt}=-\dfrac{q}{C_\mu},\qquad A\ln q+2Bq=C_1-\dfrac{t}{C_\mu}⟫</div>
+    <p>If ⟦B=0⟧ this is exponential decline, ⟦q=q_ie^{-t/\tau}⟧ with ⟦\tau=AC_\mu⟧, in agreement with Fraim and Wattenbarger. The decline rate depends on the gas in place, the geometry and the formation properties. Exponential decline is the expected result for constant-pressure single-phase flow.</p>
+    <div data-deriv="dGas"></div>
+    <h3>What the non-Darcy term does</h3>
+    <p>Dividing the differential equation by ⟦q⟧ shows the nominal decline directly: ⟦D=-\dfrac1q\dfrac{dq}{dt}=\dfrac1{C_\mu\,(A+2Bq)}⟧. With ⟦B=0⟧ it is constant. With ⟦B>0⟧ it is smallest at the start, when the rate is high and the quadratic loss takes a large share of the drawdown, and it rises toward the Darcy value ⟦1/(C_\mu A)⟧ as the rate falls. The rate is held up early and the decline steepens later, so the curve on a semilog plot bends <i>downward</i>. A hyperbola does the opposite: its nominal decline falls with time and its curve flattens. A strongly non-Darcy gas well therefore cannot be matched by an Arps curve with a positive ⟦b⟧, and a fit to its early data gives a decline that is too shallow for the later life. Lab 8 uses the closed-form relation between time and rate to show this.</p>
+    <p>Two further cautions follow. First, hyperbolic-looking behaviour in a gas well can have other causes, such as strongly nonlinear relative permeability when the flow is two-phase, a falling flowing pressure, or layering, so a fitted ⟦b⟧ should not be read as a single physical property. Second, multiexponential behaviour is the natural result of layered or compartmentalised reservoirs, where several flow units drain on different time scales (Module 3). In both cases the empirical Arps equations can be tied to a physical picture instead of being treated as bare curve fits.</p>
+    <p class="note"><b>Quick example.</b> A well starts at ⟦q_i=10⟧ MMscf/D with a producible gas of 6 Bscf (⟦6{,}000⟧ MMscf) at constant flowing pressure. With ⟦B=0⟧ the decline is exponential with ⟦D=q_i/G=10/6000⟧ per day, which is 0.609 per year, and the rate reaches 1 MMscf/D after ⟦\tfrac{6000}{10}\ln10=1{,}382⟧ days, or 3.78 years. If 40 percent of the initial drawdown is non-Darcy, the nominal decline starts at ⟦0.609/1.4=0.435⟧ per year and rises toward ⟦0.609/0.6=1.015⟧ per year. With ⟦A=0.6/q_i=0.06⟧ and ⟦B=0.4/q_i^{2}=0.004⟧ (in units of the initial drawdown), the time to 1 MMscf/D is ⟦6000[0.06\ln10+2\times0.004\times9]=1{,}261⟧ days, or 3.45 years.</p>
+    <p>Practical use is the same as for oil. Decline equations give a forecast of rate and cumulative production, the economic limit sets the end, and a forecast should state its assumptions: constant flowing pressure, boundary-dominated flow and a volumetric reservoir. If the flowing pressure rises because of surface compression changes, or water influx supports the pressure, the decline will not follow these equations. Gas wells also face a rate floor from liquid loading, which often ends the life before the economic limit does.</p>
+  </div>
+  <div class="supp"><span class="tag s">From the field</span>Add your own story here: a gas well whose decline changed when compression was added, or a deliverability test that predicted its early rate.</div>
+  <div class="lab" id="lab8"></div>
+  <div data-worked="wGas"></div>
+  <div data-check="m6q1 m6n1 m6n2 m6q2 m6n3 m6q3 m6s" class="checks"></div>
+  <div data-review="m6"></div>
+</section>
+
+<section class="mod" id="rev" data-nav="Cumulative review">
+  <p class="mod-meta">Review · about 25 min</p>
+  <h2>Cumulative review</h2>
+  <p class="goal">Problems that mix the decline equations, terminal decline, layering, data and gas wells, so each idea has to be recalled.</p>
+  <div data-check="rev1 rev2 rev3 rev4 rev5 rev6" class="checks"></div>
+  <div data-review="rev"></div>
+</section>
+
+<section class="mod" id="wrap" data-nav="Wrap-up">
+  <p class="mod-meta">Finish</p>
+  <h2>Wrap-up</h2>
+  <div class="prose"><p>Rate yourself honestly. A "5" means you could teach it to a classmate at a whiteboard. Anything below 3 tells you which module to reopen.</p></div>
+  <h3>Self-assessment</h3>
+  <div class="rating" id="rating"></div>
+  <h3>Your suggestions</h3>
+  <p class="note">Anything confusing, missing, or wrong? Write it here. It is included in the exported record, which you can paste into an email or an LMS box.</p>
+  <textarea class="exp" id="fbText" style="min-height:120px" aria-label="Suggestions for improving this module"></textarea>
+  <div class="foot">The labs use the equations named in each module. Where a lab generates its own data, it is labelled synthetic or illustrative. Boxes marked Supplementary go beyond the core material.</div>
+</section>
+</main>
+</div>
+<aside class="drawer" id="drawer" hidden aria-label="Formula sheet and glossary">
+  <div class="dh"><b style="font:700 20px var(--f-head)">Formula sheet and glossary</b><button class="btn" id="dClose">Close</button></div>
+  <h3>Formulas</h3><div id="sheet"></div>
+  <h3>Glossary</h3>
+  <input type="text" id="gq" placeholder="Filter terms" aria-label="Filter glossary" style="width:100%">
+  <dl id="gloss"></dl>
+</aside>
+<aside class="drawer" id="exportBox" hidden aria-label="Export my record">
+  <div class="dh"><b style="font:700 20px var(--f-head)">My record</b><button class="btn" id="eClose">Close</button></div>
+  <p class="note">Copy this text into an email or your LMS. It reflects this browser only.</p>
+  <textarea class="exp" id="expText" readonly aria-label="Exported record"></textarea>
+  <div style="display:flex;gap:8px;margin-top:8px"><button class="btn pri" id="eCopy">Copy to clipboard</button></div>
+  <p class="note" id="eMsg"></p>
+</aside>
