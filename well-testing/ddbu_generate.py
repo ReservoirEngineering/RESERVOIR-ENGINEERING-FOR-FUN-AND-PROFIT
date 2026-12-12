@@ -109,13 +109,21 @@ def loglog_axes(ax, x, ys):
     return (y1 - y0) / (x1 - x0)
 
 
-def loglog_fig(t, dp, dpd, xl, title, path):
+def loglog_fig(t, dp, dpd, xl, title, path, dpd2=None, win=None, plateau=None, lab=(r"$\Delta p'$", r"$\Delta p'$ on equivalent time")):
     w = 8.0
     fig, ax = plt.subplots(figsize=(w, 6))
     ok = np.isfinite(dpd) & (dpd > 0)
     ax.plot(t, dp, "-", color="#1f4fd8", lw=2, label=r"$\Delta p$")
-    ax.plot(t[ok], dpd[ok], "-", color="#d62728", lw=2, label=r"$\Delta p'$")
-    asp = loglog_axes(ax, t, [dp, dpd])
+    ax.plot(t[ok], dpd[ok], "-", color="#d62728", lw=2, label=lab[0])
+    ys = [dp, dpd]
+    if dpd2 is not None:
+        ok2 = np.isfinite(dpd2) & (dpd2 > 0)
+        ax.plot(t[ok2], dpd2[ok2], "--", color="#e68a00", lw=2, label=lab[1]); ys.append(dpd2)
+    asp = loglog_axes(ax, t, ys)
+    if plateau is not None:
+        ax.axhline(plateau, color="gray", lw=1, ls=":", label=f"radial-flow level {plateau:.1f} psi")
+    if win is not None:
+        ax.axvspan(win[0], win[1], color="#2ca02c", alpha=0.15, label="radial-flow window (Horner line)")
     fig.set_size_inches(w, float(np.clip(1.2 + 0.85 * w * asp, 3.5, 10)))
     ax.set_xlabel(xl); ax.set_ylabel("pressure change (psi)"); ax.set_title(title + " (synthetic)")
     ax.legend(); fig.tight_layout(); fig.savefig(path, dpi=150); plt.close(fig)
@@ -163,15 +171,16 @@ def main():
     dpsd = bourdet(dt, dps, L)
     horner = (tp + dt) / dt
     teq = tp * dt / (tp + dt)
+    dpse = bourdet(teq, dps, L)                           # derivative on equivalent time = d(dp)/d ln(t_eq)
     hdr2 = [d["title"] + "  --  SYNTHETIC BUILDUP DATA",
             f"t_prod={tp} hr  shut-in {ts} hr  p_wf(shut-in)={pwf_s:.4f} psia  p_i={d['p_i']}",
-            "dp_shutin = p_ws - p_wf(dt=0); dp' = d(dp_shutin)/d(ln dt), Bourdet window L; Horner ratio=(t_prod+dt)/dt; teq=t_prod*dt/(t_prod+dt)"]
-    write_dat(f"{stem}_buildup.dat", hdr2, [dt, pws, dps, dpsd, horner, teq],
-              ["dt_hr", "pws_psia", "dp_shutin_psi", "dp_prime_psi", "horner_ratio", "t_equiv_hr"])
+            "dp_shutin = p_ws - p_wf(dt=0); dp' = d(dp_shutin)/d(ln dt); dp'_teq = d(dp_shutin)/d(ln t_eq) (its radial-flow plateau equals the Horner slope / 2.303); Bourdet window L; Horner ratio=(t_prod+dt)/dt; teq=t_prod*dt/(t_prod+dt)"]
+    write_dat(f"{stem}_buildup.dat", hdr2, [dt, pws, dps, dpsd, dpse, horner, teq],
+              ["dt_hr", "pws_psia", "dp_shutin_psi", "dp_prime_psi", "dp_prime_teq_psi", "horner_ratio", "t_equiv_hr"])
 
-    # ---- IARF line on the buildup: window where the derivative sits on the 70.6 q B mu/(k h) plateau ----
+    # ---- IARF line on the buildup: window where the equivalent-time derivative sits on the 70.6 q B mu/(k h) plateau ----
     plateau = 70.6 * d["q"] * d["Bo"] * d["mu"] / (d["k"] * d["h"])
-    ok = np.isfinite(dpsd) & (np.abs(dpsd / plateau - 1) < 0.06) & (dt < 0.2 * tp)
+    ok = np.isfinite(dpse) & (np.abs(dpse / plateau - 1) < 0.06)
     # keep only the longest contiguous run (the hump crossing the plateau is not IARF)
     best, start = (0, 0), None
     for i, v in enumerate(list(ok) + [False]):
@@ -190,7 +199,7 @@ def main():
         k_est = 162.6 * d["q"] * d["mu"] * d["Bo"] / (m_h * d["h"])
         p1 = a + b * np.log10((tp + 1) / 1.0)
         S_est = 1.151 * ((p1 - pwf_s) / m_h - np.log10(k_est / (d["phi"] * d["mu"] * d["ct"] * d["rw"] ** 2)) + 3.2275)
-        fit = dict(a=a, b=b, m=m_h, k=k_est, S=S_est, pstar=a, lo=dt[ok].min(), hi=dt[ok].max())
+        fit = dict(a=a, b=b, m=m_h, dp_plateau=float(np.mean(dpse[ok])), k=k_est, S=S_est, pstar=a, lo=dt[ok].min(), hi=dt[ok].max())
 
     # ---- plots ----
     # drawdown semilog (MDH-style): p_wf against log t
@@ -213,7 +222,9 @@ def main():
     ax.set_xlabel(r"Horner ratio $(t_p+\Delta t)/\Delta t$"); ax.set_ylabel("shut-in pressure $p_{ws}$ (psia)")
     ax.set_title(d["title"] + ": Horner plot (synthetic)"); ax.grid(True, which="both", alpha=0.3); ax.legend()
     fig.tight_layout(); fig.savefig(f"{stem}_horner.png", dpi=150); plt.close(fig)
-    loglog_fig(dt, dps, dpsd, r"shut-in time $\Delta t$ (hr)", d["title"] + ": buildup log-log", f"{stem}_bu_loglog.png")
+    loglog_fig(dt, dps, dpsd, r"shut-in time $\Delta t$ (hr)", d["title"] + ": buildup log-log", f"{stem}_bu_loglog.png",
+               dpd2=dpse, win=(fit["lo"], fit["hi"]) if fit else None, plateau=plateau,
+               lab=(r"$\Delta p'$ on $\Delta t$", r"$\Delta p'$ on equivalent time"))
 
     # ---- summary ----
     print(f"model: {'infinite' if d['re']>=INF_RE else d['boundary']}  C_D={0.8936*d['C']/(d['phi']*d['ct']*d['h']*d['rw']**2):.4g}")

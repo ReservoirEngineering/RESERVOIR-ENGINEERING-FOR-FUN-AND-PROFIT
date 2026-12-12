@@ -5,7 +5,22 @@ const f1=v=>f0(v,1),f2=v=>f0(v,2),f3=v=>f0(v,3);
 const RT={pi:4250,phi:0.19,ct:3.2e-5,h:50,q:409,rw:0.3,B:1.35,mu:1.9,tp:500};
 const DDN=DD.t.findIndex(v=>v>=500);                       /* index of the shut-in point */
 const DRAW={t:DD.t.slice(1,DDN+1),dp:DD.p.slice(1,DDN+1).map(p=>RT.pi-p)};
-const BUILD={dt:DD.t.slice(DDN+1).map(t=>t-500),p:DD.p.slice(DDN+1)};
+const BUILD={dt:BU.dt,p:BU.p,pwf0:BU.pwf0};                /* generated buildup (ddbu_generate.py), 500 hr at 409 STB/D then shut in */
+/* buildup analysis shared by Lab 9, the checks and the worked example */
+const buPts=()=>BUILD.dt.map((d,i)=>({d,p:BUILD.p[i],dp:BUILD.p[i]-BUILD.pwf0}));
+function buDeriv(tp=RT.tp){const P=buPts(),t=P.map(x=>x.d),dp=P.map(x=>x.dp),ta=t.map(d=>tp*d/(tp+d));
+  const a=bourdet(t,dp,0.1),b=bourdet(ta,dp,0.1);a[a.length-1]=NaN;b[b.length-1]=NaN;return{P,t,dp,ta,dT:a,dA:b}}
+function buFit(t1,t2,tp=RT.tp){const P=buPts().filter(x=>x.d>=t1&&x.d<=t2);
+  const f=linfit(P.map(x=>Math.log10((tp+x.d)/x.d)),P.map(x=>x.p)),m=Math.abs(f.b),k=162.6*RT.q*RT.mu*RT.B/(m*RT.h);
+  const p1=f.a+f.b*Math.log10(tp+1),S=1.151*((p1-BUILD.pwf0)/m-Math.log10(k/(RT.phi*RT.mu*RT.ct*RT.rw**2))+3.2275);
+  return{n:P.length,m,k,ps:f.a,p1,S}}
+/* flattest stretch of the equivalent-time derivative: longest window, at least one log cycle, with max/min within 10% */
+function buRadial(tp=RT.tp,tol=1.10){const D=buDeriv(tp),n=D.t.length;let best={span:0,i:0,j:0};
+  for(let i=2;i<n-2;i++){if(!(D.dA[i]>0))continue;let lo=D.dA[i],hi=D.dA[i],j=i;
+    for(let q=i+1;q<n-2;q++){const v=D.dA[q];if(!(v>0))break;lo=Math.min(lo,v);hi=Math.max(hi,v);if(hi/lo>tol)break;j=q}
+    const span=Math.log(D.t[j]/D.t[i]);if(span>best.span)best={span,i,j}}
+  const lv=D.dA.slice(best.i,best.j+1).reduce((a,b)=>a+b,0)/(best.j-best.i+1);
+  return{t1:D.t[best.i],t2:D.t[best.j],level:lv,cycles:best.span/Math.LN10}}
 const logT=n=>linspace(0,1,n);
 const lgs=(a,b,n)=>Array.from({length:n},(_,i)=>a*Math.pow(b/a,i/(n-1)));
 /* sampled model: returns arrays on a log time grid */

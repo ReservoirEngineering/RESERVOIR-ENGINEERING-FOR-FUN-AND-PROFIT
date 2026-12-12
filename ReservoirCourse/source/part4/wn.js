@@ -40,11 +40,11 @@ const WN={
   `Put a fault at 500 ft. The effect appears near ${f0(tf)} hr and the pressure at 300 hr falls to ${f1(spP(300,500))} psia.`,
   `Choose "Rate, then shut in". The model adds an injection of equal rate at the shut-in time and the pressure rises.`],
   eq:`p<sub>wf</sub>(t) = p<sub>i</sub> − (141.2 B μ / k h) Σ Δq<sub>j</sub> [ p<sub>D</sub>(t − t<sub>j</sub>) + S ];  image at 2L.`}},
- get lab9(){const g=fitBU(2,20),w=fitBU(5,100);return{notice:[
-  `The window 2 to 20 hr gives k = ${f1(g.k)} md and p* = ${f1(g.ps)} psia on the Horner plot.`,
-  `Widen the window to 5 to 100 hr. The slope falls to ${f1(w.m)} psi/cycle and k rises to ${f1(w.k)} md, which is a boundary effect.`,
-  `In the lower plot the derivative on equivalent time is flat for longer than the derivative on shut-in time.`],
-  eq:`p<sub>ws</sub> = p* − m log[(t<sub>p</sub>+Δt)/Δt];  k = 162.6 q B μ / (m h);  t<sub>a</sub> = t<sub>p</sub> Δt / (t<sub>p</sub> + Δt).`}},
+ get lab9(){const r=buRadial(),g=buFit(+r.t1.toPrecision(3),+r.t2.toPrecision(3)),w=buFit(5,100),e=buFit(0.01,0.3);return{notice:[
+  `Press "Snap to radial flow". The green band sits on the flat part of the dashed derivative, about ${f1(r.level)} psi. In dimensionless form that level is 0.5. The Horner slope is ${f1(g.m)} psi/cycle, which is 2.303 times it, and k = ${f1(g.k)} md with S = ${f2(g.S)}.`,
+  `Press "Storage part". The line through those points has no meaning: it gives k = ${f1(e.k)} md. Then press "Includes the late bend": the slope falls to ${f1(w.m)} psi/cycle and k rises to ${f1(w.k)} md.`,
+  `The two derivatives agree at small Δt and part company later. The one on equivalent time stays flat longer, and it is the one whose level equals the Horner slope divided by 2.303.`],
+  eq:`Horner line: p<sub>ws</sub> = p* − m log[(t<sub>p</sub> + Δt)/Δt]; radial-flow level of Δp′ on equivalent time = m/2.303 = 70.6 q B μ / (k h).`}},
  get lab10(){const tI=2*FZ.phi*FZ.mu*FZ.ct*250*250/(0.0002637*0.5);return{notice:[
   `At the defaults F<sub>CD</sub> = ${f1(200/(0.5*250))} and the geometrical skin is ${f2(-Math.log(250/(2.015*FZ.rw)))}. Radial flow starts after about ${fmtDur(tI)}.`,
   `Lower k<sub>f</sub>w<sub>f</sub> to 20. F<sub>CD</sub> falls to ${f2(20/(0.5*250))} and the bilinear line (¼ slope) shifts. The two model curves stay put, because they assume the fracture does not limit the flow. A well with F<sub>CD</sub> below about 1 would follow the bilinear line early.`,
@@ -84,7 +84,7 @@ const MODSUM={
  m5:[`The Bourdet derivative turns each flow regime into a visible shape.`,`Type-curve matching gives k from the pressure shift, C from the time shift, and S from the curve.`,`Noise grows in the derivative, so a smoothing window is needed.`],
  m6:[`A closed boundary makes the derivative rise; a constant-pressure boundary makes it fall.`,`In pseudosteady state pressure falls linearly in time, and the slope gives pore volume.`,`A test must run long enough to see the boundary before an area can be claimed.`],
  m7:[`Superposition builds any rate history from single-rate responses.`,`A sealing fault is an image well at twice the distance and doubles the slope.`,`It relies on linear equations.`],
- m8:[`Buildup is superposition of the production and an equal injection.`,`The Horner plot gives k from the slope and p* from the intercept.`,`Late data are bent by boundaries, so choose the window with the derivative.`],
+ m8:[`Buildup is superposition of the production and an equal injection.`,`Radial flow is the flat part of the derivative. Only those points belong in the Horner line, whose slope equals 2.303 times the derivative level.`,`The slope gives k, the pressure at 1 hr on the line gives S, and the intercept gives p*.`],
  m9:[`A fracture gives a ½ slope (linear) and sometimes a ¼ slope (bilinear) on the derivative.`,`Its geometrical skin is −ln[x<sub>f</sub>/(2.015 r<sub>w</sub>)] for infinite conductivity.`,`Spherical flow gives a −½ slope for limited entry; horizontal wells show several regimes in turn.`],
  m10:[`Dual porosity makes a dip in the derivative whose depth is set by ω and timing by λ.`,`Gas viscosity and z vary with pressure, so the diffusion equation needs pseudopressure.`,`The p² form works at moderate pressure and the pressure form at high pressure.`],
  m11:[`Oil IPR is linear above the bubble point and follows Vogel below it.`,`Gas deliverability follows q = C(p̄² − p<sub>wf</sub>²)<sup>n</sup>, with AOF at atmospheric pressure.`,`Short tests overstate deliverability; the isochronal test corrects it with an extended-flow point.`],

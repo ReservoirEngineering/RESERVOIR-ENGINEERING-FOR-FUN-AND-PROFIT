@@ -25,7 +25,14 @@ DER.dHorner={title:`The Horner plot as superposition`,predict:`what does a build
  [`Treat the shut-in as production at rate ⟦q⟧ for ⟦t_p+\\Delta t⟧ plus injection at ⟦q⟧ for ⟦\\Delta t⟧.`],
  [`In the log-linear regime, ⟦p_{ws}=p_i-m[\\log(t_p+\\Delta t)-\\log\\Delta t]⟧ for each term.`,`The skin and constant terms cancel between production and injection.`],
  [`So ⟦p_{ws}=p_i-m\\log[(t_p+\\Delta t)/\\Delta t]⟧, with ⟦m=162.6qB\\mu/(kh)⟧.`],
- [`At infinite shut-in time the ratio is one, so the line gives ⟦p^*=p_i⟧ in an infinite reservoir.`]]};
+ [`At infinite shut-in time the ratio is one, so the line gives ⟦p^*=p_i⟧ in an infinite reservoir.`],
+ [`For ⟦\\Delta t\\ll t_p⟧ the same two terms, taken as the buildup minus the flowing pressure, give ⟦\\Delta p=m[\\log\\dfrac{k\\Delta t}{\\phi\\mu c_tr_w^2}-3.2275+0.8686S]⟧.`,`This form keeps the skin. The full Horner form drops it, because skin appears in both terms.`]]};
+DER.dRadial={title:`Why the derivative level equals the Horner slope`,predict:`if the Horner plot is a straight line, what must the derivative do?`,steps:[
+ [`In dimensionless form radial flow is ⟦p_D=\\tfrac12[\\ln t_D+0.80907+2S]⟧, so ⟦p_D'=dp_D/d\\ln t_D=\\tfrac12⟧. Multiplying by ⟦141.2qB\\mu/(kh)⟧ gives ⟦\\Delta p'=70.6qB\\mu/(kh)⟧.`],
+ [`Write the Horner line with natural logs: ⟦p_{ws}=p_i-m'\\ln\\dfrac{t_p+\\Delta t}{\\Delta t}⟧, where ⟦m'=m/2.303=70.6qB\\mu/(kh)⟧ psi per natural-log unit.`],
+ [`The equivalent time is ⟦t_a=t_p\\Delta t/(t_p+\\Delta t)⟧, so ⟦\\ln t_a=\\ln t_p-\\ln[(t_p+\\Delta t)/\\Delta t]⟧.`],
+ [`Therefore ⟦p_{ws}=p_i+m'\\ln t_a-m'\\ln t_p⟧, a straight line in ⟦\\ln t_a⟧, and ⟦dp_{ws}/d\\ln t_a=m'⟧: a flat derivative at ⟦70.6qB\\mu/(kh)⟧.`,`This holds for every ⟦\\Delta t⟧ in radial flow.`],
+ [`The derivative on ⟦\\Delta t⟧ is ⟦d p_{ws}/d\\ln\\Delta t=m'\\,t_p/(t_p+\\Delta t)⟧, so it sits on the same level only while ⟦\\Delta t\\ll t_p⟧.`,`It droops by 10% when ⟦\\Delta t\\approx t_p/9⟧. Use the equivalent-time derivative to see where radial flow ends.`]]};
 DER.dFrac={title:`Linear and bilinear flow near a fracture`,predict:`what shape does flow take into a long thin plane?`,steps:[
  [`With a highly conductive fracture, the flow lines in the formation are almost parallel and normal to the fracture, so the flow is linear.`],
  [`The pressure drop in linear flow grows as ⟦\\sqrt t⟧: ⟦\\Delta p=4.06\\dfrac{qB}{hx_f}\\sqrt{\\dfrac{\\mu\\Delta t}{k\\phi c_t}}⟧.`,`On log–log the slope is ½, and the derivative is half of Δp.`],
@@ -53,7 +60,8 @@ const GLOSS=[
  ['Pseudosteady state','Boundary-dominated flow in a closed volume, when the pressure falls at the same rate everywhere.'],
  ['Superposition','Sum of single-rate responses to give the response to a rate history in a linear system.'],
  ['Image well','A fictitious well that represents a boundary in superposition.'],
- ['Horner plot','Shut-in pressure against ⟦\\log[(t_p+\\Delta t)/\\Delta t]⟧. The slope gives permeability.'],
+ ['Horner plot','Shut-in pressure against ⟦\\log[(t_p+\\Delta t)/\\Delta t]⟧. The straight line through the radial-flow points gives permeability from its slope and skin from its value at 1 hr.'],
+ ['Radial-flow window','The flat stretch of the derivative, after the storage hump and before any boundary bend. Only these points belong in the Horner or semilog line.'],
  ['Equivalent time','⟦t_a=t_p\\Delta t/(t_p+\\Delta t)⟧, used to compare a buildup with drawdown type curves.'],
  ['p* (false pressure)','Pressure at a Horner ratio of one. It equals initial pressure only for an infinite reservoir.'],
  ['Linear flow','Flow normal to a plane, such as a fracture. The derivative has slope ½.'],
@@ -70,4 +78,4 @@ const GLOSS=[
  ['Isochronal test','Series of equal-length flow periods with shut-ins between, plus an extended flow period.'],
  ['Material-balance time','⟦N_p/q⟧, used to turn variable-rate data into an equivalent constant-rate response.']
 ];
-const OUTCOMES=['Explain how a pressure disturbance spreads and estimate its radius of investigation','Use the line-source solution and its semilog form to find permeability and skin','Recognise wellbore storage, radial flow and boundaries on a derivative plot','Match data to type curves and read permeability, storage and skin','Apply superposition and image wells to variable rates and faults','Analyse a buildup with Horner, MDH and equivalent time','Identify fractures, dual porosity and limited entry from their derivative signatures','Build oil IPR and gas deliverability curves and forecast constant-pressure decline'];
+const OUTCOMES=['Explain how a pressure disturbance spreads and estimate its radius of investigation','Use the line-source solution and its semilog form to find permeability and skin','Recognise wellbore storage, radial flow and boundaries on a derivative plot','Match data to type curves and read permeability, storage and skin','Apply superposition and image wells to variable rates and faults','Pick the radial-flow window on the derivative, then analyse a buildup with Horner, MDH and equivalent time','Identify fractures, dual porosity and limited entry from their derivative signatures','Build oil IPR and gas deliverability curves and forecast constant-pressure decline'];

@@ -43,12 +43,13 @@ WK.wSup={mod:'m7',title:`Example 7: When does a sealing fault show up?`,
  inputs:[IN(`Time the fault is felt (hr)`,t,0.01),IN(`Ratio of the late slope to the early slope`,2,0.001)],
  steps:[`The image well is ⟦2L=${2*L}⟧ ft away.`,`⟦t=948\\phi\\mu c_t(2L)^2/k=948\\times0.19\\times1.9\\times3.2\\times10^{-5}\\times${(2*L)**2}/74=${f0(t)}⟧ hr.`,`After that two wells act, so the slope doubles: ratio 2.`],
  tip:`Try the fault slider in Lab 8 and compare the time with the readout.`};}
-{const g=fitBU(2,20),tp=24*500/500;const Npp=20000,q=800,tpp=Npp/q*24,mH=40,k=162.6*500*1.1*1.2/(mH*30);
-WK.wHorn={mod:'m8',title:`Example 8: Producing time and Horner permeability`,
- given:`<p>A well produced ⟦N_p=20{,}000⟧ STB at a last rate of ⟦q=800⟧ STB/D before shut-in. A second test on another well (⟦q=500⟧ STB/D, ⟦\\mu=1.1⟧ cp, ⟦B=1.2⟧, ⟦h=30⟧ ft) has a Horner slope of ⟦m=40⟧ psi/cycle. Find the producing time of the first well in hours and the permeability of the second.</p>`,
- inputs:[IN(`Producing time (hr)`,tpp,0.01),IN(`Permeability (md)`,k,0.01)],
- steps:[`⟦t_p=N_p/q=20000/800=25⟧ days, which is ${f0(tpp)} hr.`,`⟦k=162.6qB\\mu/(mh)=162.6\\times500\\times1.2\\times1.1/(40\\times30)=${f1(k)}⟧ md.`],
- tip:`The Horner ratio at Δt = 1 hr is ${f0(1+tpp)} for the first well, so its plot starts far to the right.`};}
+{const R=buRadial(),g=fitBU(+R.t1.toPrecision(3),+R.t2.toPrecision(3)),lv=+R.level.toFixed(1),m=2.303*lv,k=162.6*RT.q*RT.B*RT.mu/(m*RT.h),p1=+g.p1.toFixed(1),pw=+BUILD.pwf0.toFixed(1),
+ S=1.151*((p1-pw)/m-Math.log10(k/(RT.phi*RT.mu*RT.ct*RT.rw**2))+3.2275);
+WK.wHorn={mod:'m8',title:`Example 8: Radial-flow window, Horner slope, permeability and skin`,
+ given:`<p>A well produced for ⟦t_p=500⟧ hr at ⟦q=409⟧ STB/D (⟦B=1.35⟧, ⟦\\mu=1.9⟧ cp, ⟦h=50⟧ ft, ⟦\\phi=0.19⟧, ⟦c_t=3.2\\times10^{-5}⟧ 1/psi, ⟦r_w=0.3⟧ ft) and was shut in at ⟦p_{wf}=${f1(pw)}⟧ psia. On the log–log buildup plot the derivative on equivalent time is flat at about ⟦${f1(lv)}⟧ psi for ⟦\\Delta t⟧ from ${f1(R.t1)} to ${f0(R.t2)} hr. The Horner line through that window reads ⟦p_{1hr}=${f1(p1)}⟧ psia at ⟦\\Delta t=1⟧ hr. Find the Horner slope, the permeability and the skin.</p>`,
+ inputs:[IN(`Horner slope (psi/cycle)`,m,0.01),IN(`Permeability (md)`,k,0.01),IN(`Skin`,S,0.03)],
+ steps:[`In radial flow the derivative on equivalent time is the slope per natural log, so ⟦m=2.303\\times${f1(lv)}=${f2(m)}⟧ psi/cycle.`,`⟦k=162.6qB\\mu/(mh)=162.6\\times409\\times1.35\\times1.9/(${f2(m)}\\times50)=${f1(k)}⟧ md.`,`⟦S=1.151[(p_{1hr}-p_{wf})/m-\\log(k/\\phi\\mu c_tr_w^2)+3.2275]=1.151[(${f1(p1)}-${f1(pw)})/${f2(m)}-\\log(${f1(k)}/(0.19\\times1.9\\times3.2\\times10^{-5}\\times0.3^2))+3.2275]=${f2(S)}⟧.`],
+ tip:`Lab 9 gives the same values when you press "Snap to radial flow". Try the window that includes the late bend and watch the slope fall and k rise.`};}
 {const xf=150,rw=0.3,Sg=-Math.log(xf/(2.015*rw)),re=xf/2.015,F=1000/(0.2*xf);
 WK.wFrac={mod:'m9',title:`Example 9: Fracture skin and conductivity`,
  given:`<p>A fracture with half-length ⟦x_f=${xf}⟧ ft and conductivity ⟦k_fw_f=1{,}000⟧ md·ft in a rock with ⟦k=0.2⟧ md. The wellbore radius is ⟦r_w=${rw}⟧ ft. Treat it as infinite conductivity. Find the geometrical skin and the dimensionless conductivity.</p>`,
