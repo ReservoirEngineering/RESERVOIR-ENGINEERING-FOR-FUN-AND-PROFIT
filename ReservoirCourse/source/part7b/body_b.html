@@ -1,0 +1,146 @@
+<section class="mod" id="m5" data-nav="Decision trees and utility">
+  <p class="mod-meta">Module 5 · about 80 min</p>
+  <h2>Decision trees and utility</h2>
+  <p class="goal">Solve a decision tree by working backward, and see how a measure of risk tolerance can change a choice that expected value ranks differently.</p>
+  <div class="prose">
+    <h3>Decision trees</h3>
+    <p>A <b>decision tree</b> lays out the sequence of choices and chance events. Squares are decisions and circles are chance events. Each end of the tree has a payoff. To solve it, start at the right-hand end and work backward: at a chance event, take the probability-weighted average of what follows; at a decision, take the best option. The first choice is then the branch with the best value.</p>
+    <p>Take an appraisal decision, with all values in millions of dollars. The company may spend $20 million on an appraisal well first. The result is <i>high quality</i> with probability 0.45, and a development is then worth $300 million; or <i>marginal</i> with probability 0.55, and the development is worth $40 million. Or it may skip the appraisal and develop at once, which gives $220 million or −$30 million with equal probability.</p>
+    <div class="eq" data-sheet="Solving a tree backward"><span class="cap">Chance node: expected value of its branches. Decision node: the largest.</span>⟪V_{\text{chance}}=\sum p_iV_i,\qquad V_{\text{decision}}=\max_j V_j⟫</div>
+    <p class="note"><b>Quick example.</b> Appraise: high quality ⟦300-20=280⟧, marginal ⟦40-20=20⟧ (the development is still positive, so it goes ahead). ⟦EMV=0.45\times280+0.55\times20=137⟧. No appraisal: ⟦EMV=0.5\times220+0.5\times(-30)=95⟧. Appraising is worth $42 million more in expectation, even after paying for it. If the marginal result had been worth less than zero, the tree would stop there and the payoff would be the appraisal cost lost.</p>
+    <p>The value of the appraisal comes from the option it creates: with the information, the company can <i>decline</i> a bad development. This is the heart of module 6.</p>
+    <h3>When expected value is not enough</h3>
+    <p>Expected value treats a gain of $1 million and a loss of $1 million as exactly offsetting. A firm that could be ruined by a large loss does not. <b>Utility</b> is a way to score payoffs by how much the decision maker values them. A common choice is the exponential utility, which has one number, the <b>risk tolerance</b> ⟦R=1/a⟧:</p>
+    <div class="eq" data-sheet="Exponential utility and certain equivalent"><span class="cap">x in dollars; a in 1 per dollar; R = 1/a is the risk tolerance in dollars</span>⟪U(x)=1-e^{-ax},\qquad CE=-\dfrac1a\ln\left(1-E[U]\right)⟫</div>
+    <p>Compute the expected utility of the options, then convert it back into dollars with the formula for the <b>certain equivalent</b> (CE): the sure amount that the decision maker values the same as the risky option. The difference <b>EMV − CE</b> is the <b>risk premium</b>, the price of the spread. A large risk tolerance gives a small premium and results close to expected value. A small risk tolerance gives a large one.</p>
+    <p class="note"><b>Quick example.</b> A coin toss pays $100 million or $0 with equal probability, and ⟦R=100⟧ million ⟦(a=0.01\text{ per million})⟧. ⟦E[U]=0.5(1-e^{-1})+0.5(0)=0.316⟧ and ⟦CE=-100\ln(1-0.316)=38.0⟧ million. The expected value is 50, so the risk premium is 12 million.</p>
+    <p>In the appraisal example with a risk tolerance of $667 million (⟦a=1.5\times10^{-9}\text{ per dollar}⟧), the certain equivalents are 124.7 for appraising and 83.3 for not appraising. Both measures favour appraising. When the two measures disagree, the difference is a sign of how much the decision depends on the company's ability to carry the downside.</p>
+    <div class="supp"><span class="tag s">Supplementary</span>Large companies often act close to expected value on many projects, because the risk of any one is small against the whole firm. A small company drilling its only prospect cannot, and its risk tolerance may be only a fraction of one well. A risk tolerance is a feature of the firm and of the moment, not of the geology.</div>
+  </div>
+  <div class="supp"><span class="tag s">From the field</span>Add your own story here: a project that expected value supported but the company could not afford to lose, or the other way round.</div>
+  <div class="lab" id="lab5"></div>
+  <div data-worked="wTree"></div>
+  <div data-worked="wCE"></div>
+  <div data-check="m5q1 m5n1 m5n2 m5q2 m5n3 m5q3 m5s" class="checks"></div>
+  <div data-review="m5"></div>
+</section>
+
+<section class="mod" id="m6" data-nav="Bayes and the value of information">
+  <p class="mod-meta">Module 6 · about 80 min</p>
+  <h2>Bayes' rule and the value of information</h2>
+  <p class="goal">Update a probability after a test result, and compute what a test is worth before paying for it.</p>
+  <div class="prose">
+    <h3>Updating a probability</h3>
+    <p>Suppose the chance that a prospect holds a hydrocarbon-bearing reservoir (H) is 0.30. A seismic test is run. It gives a positive signal (S) 80 percent of the time when there is a reservoir, ⟦P(S|H)=0.80⟧, and also 25 percent of the time when there is not, ⟦P(S|\neg H)=0.25⟧. The test is informative and imperfect. <b>Bayes' rule</b> turns the probability of the signal given the reservoir into the probability of the reservoir given the signal.</p>
+    <div class="eq" data-sheet="Bayes' rule"><span class="cap">P(H) prior, P(S|H) detection rate, P(S|¬H) false positive rate</span>⟪P(H|S)=\dfrac{P(S|H)P(H)}{P(S|H)P(H)+P(S|\neg H)\,[1-P(H)]}⟫</div>
+    <div data-deriv="dBayes"></div>
+    <p class="note"><b>Quick example.</b> ⟦P(S)=0.80\times0.30+0.25\times0.70=0.415⟧. ⟦P(H|S)=\dfrac{0.24}{0.415}=0.578⟧. After a negative result, ⟦P(H|\neg S)=\dfrac{0.20\times0.30}{0.585}=0.103⟧. The signal moves the chance from 0.30 to 0.58 or 0.10, a large shift but not certainty.</p>
+    <h3>What is a test worth?</h3>
+    <p>Say a development is worth $260 million if the reservoir is there and −$50 million if it is not. Without a test, the expected value is ⟦0.30\times260+0.70\times(-50)=43⟧, so the company develops and expects 43. With the test, the company develops only after a positive result. After a positive result the development is worth ⟦0.578\times260-0.422\times50=129.3⟧. After a negative one it is worth ⟦0.103\times260-0.897\times50=-18.2⟧, so the company does not develop and gets zero.</p>
+    <div class="eq" data-sheet="Expected value of sample information"><span class="cap">Values after each result use the posterior; negative values are replaced by zero (no development)</span>⟪EVSI=\sum_{r}P(r)\,\max\bigl(EMV_r,0\bigr)-\max\bigl(EMV,0\bigr)⟫</div>
+    <p class="note"><b>Quick example.</b> ⟦EVSI=0.415\times129.3+0.585\times0-43=10.65⟧ million. At a test cost of $8 million, the net value is ⟦10.65-8=2.65⟧ million: worth buying, but not by much. A test that costs $12 million would not be worth buying.</p>
+    <p>The <b>value of perfect information</b> sets the most any test could be worth: ⟦EVPI=0.30\times260+0.70\times0-43=35⟧ million. A real test captures only part of it, here 10.65 of 35. A test is worth the most when the decision is close to even and the test is reliable, and little when the answer is already clear or the test says yes to everything.</p>
+    <div class="supp"><span class="tag s">Supplementary</span>When a quantity such as a mean porosity is itself uncertain and measured with normal error, the update has a closed form. With a prior mean ⟦\mu_0⟧ and standard deviation ⟦\sigma_0⟧, and a measurement ⟦y⟧ with error standard deviation ⟦\sigma_y⟧, the posterior is normal with ⟦\mu_1=\dfrac{\mu_0/\sigma_0^2+y/\sigma_y^2}{1/\sigma_0^2+1/\sigma_y^2}⟧ and ⟦1/\sigma_1^2=1/\sigma_0^2+1/\sigma_y^2⟧: a precision-weighted average, always narrower than either source.</div>
+  </div>
+  <div class="supp"><span class="tag s">From the field</span>Add your own story here: a test that was bought and changed the decision, or one that was bought and could not have.</div>
+  <div class="lab" id="lab6"></div>
+  <div data-worked="wBayes"></div>
+  <div data-worked="wEVSI"></div>
+  <div data-check="m6q1 m6n1 m6n2 m6q2 m6n3 m6q3 m6s" class="checks"></div>
+  <div data-review="m6"></div>
+</section>
+
+<section class="mod" id="m7" data-nav="Portfolios, options and mitigation">
+  <p class="mod-meta">Module 7 · about 70 min</p>
+  <h2>Portfolios, real options and risk mitigation</h2>
+  <p class="goal">Weigh several projects together, value the right to act later, and judge a farm-out by what it gives up and what it protects.</p>
+  <div class="prose">
+    <h3>A portfolio of projects</h3>
+    <p>A company rarely chooses one project. A mix of projects can have a smaller risk than its parts, because they do not all fail together. <b>Mean-variance</b> analysis picks the weights ⟦w_i⟧ (shares of capital, summing to one) that maximise expected value less a penalty on the variance. The penalty uses a <b>risk-aversion</b> factor ⟦\lambda⟧.</p>
+    <div class="eq" data-sheet="Mean-variance portfolio"><span class="cap">μ expected value, σ standard deviation, ρ correlation of projects i and j; λ ≥ 0</span>⟪\max_{w}\ \sum_i w_i\mu_i-\lambda\sum_i\sum_j w_iw_j\sigma_i\sigma_j\rho_{ij}⟫</div>
+    <p class="note"><b>Quick example.</b> Take two independent projects with expected values 5 and 4 and standard deviations 5 and 2 ($ million). An even split has expected value ⟦0.5\times5+0.5\times4=4.5⟧ and variance ⟦0.25\times25+0.25\times4=7.25⟧, a standard deviation of 2.69. That is far less risk than the first project alone (5.0) for a loss of only 0.5 in expected value.</p>
+    <p>The lab uses three synthetic projects with expected values 5, 4 and 2 and standard deviations 5, 2 and 1. With a small λ nearly all capital goes to the project with the highest expected value. As λ grows, capital shifts toward the steadier projects. Higher correlation between projects reduces the benefit of diversifying. The weights depend on how the variance penalty is scaled, so the lab's numbers are its own and belong to no other table.</p>
+    <h3>Real options</h3>
+    <p>A <b>real option</b> is the right, but not the obligation, to take an action later: to drill a lease after seeing a neighbour's well, to expand a field, or to abandon one. Because the holder can walk away from a bad outcome and keep a good one, an option is worth more than the same commitment made now. It is why leases and delays have value that a plain NPV leaves out.</p>
+    <p class="note"><b>Quick example.</b> A project turns out worth +$40 million or −$20 million with equal chance. If the company must commit now the expected value is ⟦0.5\times40+0.5\times(-20)=10⟧. If it can wait one year and drill only after a good result, ⟦0.5\times40+0.5\times0=20⟧. The right to wait is worth $10 million, ignoring discounting.</p>
+    <p>Real options can be valued with the binomial method used in finance, as in this example, or with the Black–Scholes equation, which treats the project like a call option. Both need a view of how uncertain the project value is, and both are sensitive to it.</p>
+    <h3>Farm-outs and other ways to reduce risk</h3>
+    <p>A <b>farm-out</b> transfers part of the working interest to a partner. The partner often pays more than its share of the cost, called a <b>carry</b>. The company then keeps a share ⟦f⟧ of the value and pays less of the cost. The lab uses a simple version: the company keeps ⟦f=0.5⟧, and the partner pays a fraction ⟦\kappa⟧ of the company's share of the cost, up to a cap.</p>
+    <div class="eq" data-sheet="Farm-out with a carry"><span class="cap">C well cost, V success value, f working interest kept, carry = min(κ f C, cap)</span>⟪\text{dry cost}=fC-\text{carry},\qquad \text{success}=fV+\text{carry}⟫</div>
+    <p class="note"><b>Quick example.</b> A well costs $30 million and succeeds with chance 0.25 for a value of $300 million. With no farm-out, the expected value is ⟦0.25\times300-0.75\times30=52.5⟧. Keeping half, with a partner carry of ⟦0.8\times15=12⟧ capped at 20, the company pays ⟦15-12=3⟧ if the well is dry and gains ⟦150+12=162⟧ if it succeeds. ⟦EMV=0.25\times162-0.75\times3=38.25⟧. The company gives up 14.25 of expected value and cuts the money it can lose from 30 to 3.</p>
+    <p>Is that a good trade? It depends on what the company can afford to lose, which links back to module 5. Technical mitigation works the same way: a program of ten wells over five years that spends $30 million on a better method lowers the chance of a $200 million loss from 0.30 to 0.10. The expected loss falls by ⟦0.20\times200=40⟧ million against a cost of 30, so it pays for itself with 10 to spare. The expected value and the largest possible loss should both appear in the comparison.</p>
+    <div class="supp"><span class="tag s">Supplementary</span>Other ways to cut risk include insurance, price hedges, staged commitments that let a project stop, and joint ventures. Each costs expected value and buys a smaller spread, and the right amount depends on the firm's tolerance for loss.</div>
+  </div>
+  <div class="supp"><span class="tag s">From the field</span>Add your own story here: a farm-out that paid off for the partner, or a lease held as an option that expired worthless or valuable.</div>
+  <div class="lab" id="lab7"></div>
+  <div data-worked="wPort"></div>
+  <div data-worked="wFarm"></div>
+  <div data-check="m7q1 m7n1 m7q2 m7n2 m7q3 m7s" class="checks"></div>
+  <div data-review="m7"></div>
+</section>
+
+<section class="mod" id="m8" data-nav="Reporting a risked development">
+  <p class="mod-meta">Module 8 · about 70 min</p>
+  <h2>Reporting a risked development</h2>
+  <p class="goal">Combine price and volume uncertainty into a distribution of value, and present it so that a decision maker can act on it.</p>
+  <div class="prose">
+    <h3>A risked development model</h3>
+    <p>A development turns a volume of oil and a price into a net present value. Both are uncertain and both are skewed, so they are modelled as <b>lognormal</b>: the logarithm is normal. A lognormal quantity is always positive and has a long upper tail. It is set by its median (P50) and by the standard deviation ⟦\sigma⟧ of its logarithm.</p>
+    <div class="eq" data-sheet="Lognormal quantity"><span class="cap">P50 median; σ standard deviation of the natural log; P90 to P10 ratio = e<sup>2×1.2816σ</sup></span>⟪X=P_{50}\,e^{\sigma z},\quad z\sim N(0,1),\qquad \dfrac{P_{10}}{P_{90}}=e^{2(1.2816)\sigma}⟫</div>
+    <p class="note"><b>Quick example.</b> A volume with ⟦P_{50}=20⟧ million bbl and a P10 to P90 ratio of 2 has ⟦\sigma=\dfrac{\ln2}{2\times1.2816}=0.270⟧. Then ⟦P_{90}=20e^{-1.2816\times0.270}=14.1⟧ and ⟦P_{10}=20e^{+0.346}=28.3⟧ million bbl, a ratio of 2.0.</p>
+    <p>The lab uses a synthetic model. A field of volume ⟦V⟧ is produced over ten years: 16 percent of ⟦V⟧ in each of years 1 to 5, and 4 percent in each of years 6 to 10. Each barrel earns the price less a lifting cost, and a capital cost is spent at time zero. The net present value is</p>
+    <div class="eq" data-sheet="Risked development value"><span class="cap">V in million bbl; P and c<sub>lift</sub> in $/bbl; s<sub>t</sub> the share of volume in year t; Capex in $ million</span>⟪NPV=V\,(P-c_{lift})\sum_{t=1}^{10}\dfrac{s_t}{(1+i)^t}-Capex⟫</div>
+    <p class="note"><b>Quick example.</b> At the central values (V = 20, P = 70, c = 12, Capex = 350, i = 10 percent) the discount sum is ⟦\sum s_t/(1+i)^t=0.7007⟧, so ⟦NPV=20\times58\times0.7007-350=463⟧ million. The Monte Carlo mean is higher, about 492, because both V and P are skewed.</p>
+    <h3>What to report</h3>
+    <ul>
+      <li>The <b>expected value</b> (mean) of NPV, the figure for ranking portfolios.</li>
+      <li><b>P90, P50 and P10</b>, in the reserves convention: P90 is the value exceeded with 90 percent probability, the conservative case. Say so in the report.</li>
+      <li>The <b>chance of a loss</b>, ⟦P(NPV<0)⟧. A project can have a large expected value and a real chance of losing money.</li>
+      <li>The <b>certain equivalent</b> at the company's risk tolerance, if the audience works with utility.</li>
+      <li>The <b>number of trials</b>, the distributions and their sources, and the dependence assumed.</li>
+    </ul>
+    <p>The mean exceeds the median here. A report that gives only the P50 understates the expected value, and one that gives only the mean hides the chance of a loss. Each number answers a question, and the report should show the ones the decision needs. Keep the order of the percentiles fixed from report to report, because a reader will assume it.</p>
+    <div class="supp"><span class="tag s">Supplementary</span>In a real study the price and volume are tied to other inputs: a high-price case may come with higher costs, and the profile of the field depends on the volume. The dependence slider in the lab shows how correlating price and volume changes the spread. A distribution that is quoted without its sources is a number with no way to check it.</div>
+  </div>
+  <div class="supp"><span class="tag s">From the field</span>Add your own story here: a report where the P50 and the mean told different stories, or a chance of loss that surprised the committee.</div>
+  <div class="lab" id="lab8"></div>
+  <div data-worked="wRisk"></div>
+  <div data-check="m8q1 m8n1 m8q2 m8n2 m8q3 m8s" class="checks"></div>
+  <div data-review="m8"></div>
+</section>
+
+<section class="mod" id="rev" data-nav="Cumulative review">
+  <p class="mod-meta">Review · about 25 min</p>
+  <h2>Cumulative review</h2>
+  <p class="goal">Problems that mix expected value, the three ranges, Monte Carlo, dependence, decision trees, the value of information, portfolios and reporting, so each idea has to be recalled.</p>
+  <div data-check="rev1 rev2 rev3 rev4 rev5 rev6" class="checks"></div>
+  <div data-review="rev"></div>
+</section>
+
+<section class="mod" id="wrap" data-nav="Wrap-up">
+  <p class="mod-meta">Finish</p>
+  <h2>Wrap-up</h2>
+  <div class="prose"><p>Rate yourself honestly. A "5" means you could teach it to a classmate at a whiteboard. Anything below 3 tells you which module to reopen.</p></div>
+  <h3>Self-assessment</h3>
+  <div class="rating" id="rating"></div>
+  <h3>Your suggestions</h3>
+  <p class="note">Anything confusing, missing, or wrong? Write it here. It is included in the exported record, which you can paste into an email or an LMS box.</p>
+  <textarea class="exp" id="fbText" style="min-height:120px" aria-label="Suggestions for improving this module"></textarea>
+  <div class="foot">The labs use the equations named in each module. Where a lab generates its own data, it is labelled synthetic or illustrative. Boxes marked Supplementary go beyond the core material.</div>
+</section>
+</main>
+</div>
+<aside class="drawer" id="drawer" hidden aria-label="Formula sheet and glossary">
+  <div class="dh"><b style="font:700 20px var(--f-head)">Formula sheet and glossary</b><button class="btn" id="dClose">Close</button></div>
+  <h3>Formulas</h3><div id="sheet"></div>
+  <h3>Glossary</h3>
+  <input type="text" id="gq" placeholder="Filter terms" aria-label="Filter glossary" style="width:100%">
+  <dl id="gloss"></dl>
+</aside>
+<aside class="drawer" id="exportBox" hidden aria-label="Export my record">
+  <div class="dh"><b style="font:700 20px var(--f-head)">My record</b><button class="btn" id="eClose">Close</button></div>
+  <p class="note">Copy this text into an email or your LMS. It reflects this browser only.</p>
+  <textarea class="exp" id="expText" readonly aria-label="Exported record"></textarea>
+  <div style="display:flex;gap:8px;margin-top:8px"><button class="btn pri" id="eCopy">Copy to clipboard</button></div>
+  <p class="note" id="eMsg"></p>
+</aside>

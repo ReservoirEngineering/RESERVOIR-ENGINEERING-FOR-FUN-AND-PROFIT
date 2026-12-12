@@ -1,0 +1,167 @@
+<div class="shell">
+<aside class="rail" aria-label="Module navigation">
+  <p class="brand">Risk and Decisions Lab</p>
+  <p class="brand-sub">Part 7B · independent study · field units</p>
+  <div class="bar" role="progressbar" aria-label="Checkpoint progress" aria-valuemin="0" aria-valuemax="100"><i id="pbar"></i></div>
+  <div class="bar-lbl"><span id="plabel">0 / 0 checkpoints</span><span id="ppct">0%</span></div>
+  <ul class="nav" id="nav"></ul>
+  <div class="tools">
+    <button class="btn" id="bStep">Step mode</button>
+    <button class="btn" id="bSheet">Formula sheet and glossary</button>
+    <button class="btn" id="bExport">Export my record</button>
+  </div>
+</aside>
+<main>
+<section class="hero" id="start" data-nav="Start here">
+  <p class="eyebrow">Independent study · Part 7B</p>
+  <h1>Risk and Decisions Lab</h1>
+  <p class="lede">How to make a good decision when the answer is not known. This part starts with the expected value of a drilling prospect, separates three kinds of range that are often confused, builds a Monte Carlo model of oil in place, and then adds dependence between inputs, decision trees, the value of buying information, portfolios and farm-outs. It ends with how to report a risked development so that a decision maker can use it.</p>
+  <p class="note">A single number answers a question that has a range of answers. The skill in this part is choosing which range to show, for which question, and being clear about what it means.</p>
+  <div class="chips"><span class="chip">8 modules · about 9 h self-paced</span><span class="chip" id="nChecks">checkpoints</span><span class="chip">8 live labs</span><span class="chip">10 worked examples</span><span class="chip">field units</span></div>
+  <div class="callout"><p><b>How to work through a module.</b> Read, then run the lab and change <i>one</i> thing at a time. Predict what will happen before you move a slider. Then answer the checkpoints. Wrong answers explain themselves. Boxes tagged <span class="tag s">Supplementary</span> go beyond the core material. Every data set in this part is <b>synthetic</b>: the distributions, probabilities and dollar values are made up to teach the method, and are not forecasts for any field. All money is in United States dollars. A random sample number in a lab picks a repeatable set of random draws, so the same setting always gives the same picture.</p></div>
+  <p>This part uses the discounted cash flow measures of Part 7A to put a value on each outcome. Professional conduct, which decides how a risk analysis may be presented, is in Part 7C.</p>
+  <h3>What you will be able to do</h3>
+  <ol class="outcomes">
+    <li>Compute the expected value and the break-even chance of success of a prospect, and build the chance of success from its factors</li>
+    <li>Tell a confidence interval, a prediction interval and a P90 to P10 range apart, and say what each describes</li>
+    <li>Run and read a Monte Carlo model of oil in place, with its percentiles and a tornado of the inputs</li>
+    <li>Explain how dependence between inputs changes the range of a result</li>
+    <li>Solve a decision tree by expected value and by certain equivalent, and read a risk premium</li>
+    <li>Update a probability with Bayes' rule and compute the value of a test</li>
+    <li>Weigh a portfolio and a farm-out by expected value and by the money at risk</li>
+    <li>Report a risked development with a mean, P90, P50, P10 and the chance of a loss</li>
+  </ol>
+  <h3>Roadmap</h3>
+  <table class="t"><thead><tr><th>Block</th><th>Modules</th><th>Question it answers</th></tr></thead><tbody>
+   <tr><td>Expected value and ranges</td><td>1 and 2</td><td>What is a risky prospect worth, and what do the different ranges mean?</td></tr>
+   <tr><td>Monte Carlo</td><td>3 and 4</td><td>How do uncertain inputs combine into a distribution of the result, and what if they move together?</td></tr>
+   <tr><td>Decisions</td><td>5 and 6</td><td>Which option to choose, and when is it worth paying to learn more first?</td></tr>
+   <tr><td>Portfolios and reporting</td><td>7 and 8</td><td>How to spread and reduce risk, and how to present the answer?</td></tr>
+  </tbody></table>
+</section>
+
+<section class="mod" id="m1" data-nav="Expected value and chance of success">
+  <p class="mod-meta">Module 1 · about 70 min</p>
+  <h2>Expected value and the chance of success</h2>
+  <p class="goal">Compute the expected value of a prospect, find the chance of success at which it breaks even, and build that chance from the geological factors that must all hold.</p>
+  <div class="prose">
+    <h3>Uncertainty and risk</h3>
+    <p><b>Uncertainty</b> is not knowing a value, such as the porosity of a reservoir the bit has not reached. <b>Risk</b> is the chance that the outcome will be worse than we can accept. A reservoir engineer quantifies uncertainty with a distribution, and a manager acts on risk by choosing among options. The two are linked: the same dry hole is an uncertainty to the geologist and a risk to the company that pays for it.</p>
+    <h3>Expected monetary value</h3>
+    <p>If an action has possible outcomes of value ⟦X_i⟧ with probabilities ⟦p_i⟧ that sum to one, its <b>expected monetary value</b> (EMV) is the probability-weighted average. It is the value you would earn on average if you could repeat the decision many times under the same conditions.</p>
+    <div class="eq" data-sheet="Expected monetary value"><span class="cap">p<sub>i</sub> probabilities sum to 1; X<sub>i</sub> in dollars</span>⟪EMV=\sum_i p_iX_i⟫</div>
+    <p>An exploration well has two outcomes. With chance of success ⟦P_s⟧, the well finds a commercial field worth ⟦V_s⟧ (a positive net present value, after the cost of the well). With chance ⟦1-P_s⟧ it is dry and loses its cost, ⟦V_f⟧, a negative number.</p>
+    <div class="eq" data-sheet="Two-outcome EMV"><span class="cap">V<sub>f</sub> is negative: the cost of a dry hole</span>⟪EMV=P_sV_s+(1-P_s)V_f⟫</div>
+    <p class="note"><b>Quick example.</b> A prospect has ⟦P_s=0.40⟧, a success value of $10 million and a dry-hole cost of $3 million. ⟦EMV=0.40\times10+0.60\times(-3)=\$2.2⟧ million. Any single well is either +$10 million or −$3 million, never +$2.2 million. The expected value is a property of the policy of drilling many such wells.</p>
+    <h3>The break-even chance of success</h3>
+    <p>Setting the expected value to zero and solving for the chance gives the lowest chance of success at which drilling adds value:</p>
+    <div class="eq" data-sheet="Break-even chance of success"><span class="cap">V<sub>f</sub> negative, so −V<sub>f</sub> is the cost of failure</span>⟪P_{s,be}=\dfrac{-V_f}{V_s-V_f}⟫</div>
+    <p class="note"><b>Quick example.</b> With the numbers above, ⟦P_{s,be}=\dfrac{3}{10+3}=0.231⟧. A chance of 25 percent clears the bar by a little. A chance of 20 percent does not. Equivalently, the program can absorb ⟦V_s/(-V_f)=3.3⟧ dry holes for each success at break-even.</p>
+    <p>The break-even chance depends on both the prize and the cost of failure. A cheap dry hole lowers it, which is why a company will drill a shallow exploration well on a prospect it would never drill at depth. For a well with a success value of $5.14 million and a dry-hole cost of $5.5 million, the break-even chance is ⟦5.5/(5.14+5.5)=0.52⟧: the well must succeed more often than not.</p>
+    <h3>Building the chance of success</h3>
+    <p>Exploration teams split the chance of success into factors that must <i>all</i> hold: a <b>trap</b> that closes, a <b>seal</b> that holds, a <b>reservoir</b> of useful rock, a <b>charge</b> of hydrocarbon, the right <b>timing</b> of migration against trap formation, and <b>retention</b> of the hydrocarbon since. When the factors are independent their chances multiply.</p>
+    <div class="eq" data-sheet="Chance of success from its factors"><span class="cap">Each factor is a probability between 0 and 1</span>⟪P_s=P_{trap}P_{seal}P_{reservoir}P_{charge}P_{timing}P_{retention}⟫</div>
+    <p class="note"><b>Quick example.</b> Chances of 0.90, 0.80, 0.90, 0.80, 0.90 and 0.95 multiply to ⟦P_s=0.443⟧. Six factors that each look comfortable leave a prospect below one chance in two. A factor of 0.50 anywhere caps the product at 0.50.</p>
+    <p>Two cautions. Factors are often not independent: a good seal and good retention share causes. And a team that is optimistic on every factor overstates the product. A calibrated chance is one for which, of all prospects given 30 percent, about three in ten succeed.</p>
+    <div class="supp"><span class="tag s">Supplementary</span>It is tempting to build risk into a project by raising the discount rate. This mixes two things. A discount rate reflects the time value of money and the market risk of cash flows. A dry hole is a loss that happens at time zero, and raising the rate later in the cash flow does nothing to it. Keep the chance of failure in the tree and the discount rate in the discounting.</div>
+    <h3>Sensitivity and scenarios</h3>
+    <p>Before assigning distributions it is common to vary one input at a time between a low and a high value and rank the effects in a <b>tornado diagram</b>, the longest bar first. This shows which inputs deserve effort. Scenarios change several inputs together into a coherent story, such as a low price with a high cost. Both are guides to where the uncertainty lives, and neither gives a probability. Module 3 builds one.</p>
+  </div>
+  <div class="supp"><span class="tag s">From the field</span>Add your own story here: a well drilled at odds that a team believed were 40 percent, or a program where the dry holes were more expensive than the plan assumed.</div>
+  <div class="lab" id="lab1"></div>
+  <div data-worked="wEMV"></div>
+  <div data-check="m1q1 m1n1 m1n2 m1q2 m1q3 m1s" class="checks"></div>
+  <div data-review="m1"></div>
+</section>
+
+<section class="mod" id="m2" data-nav="Distributions and three ranges">
+  <p class="mod-meta">Module 2 · about 80 min</p>
+  <h2>Distributions, and three ranges that are not the same</h2>
+  <p class="goal">Describe a distribution with its mean, median and mode, and keep three different ranges apart: a confidence interval, a prediction interval and a percentile range from P90 to P10.</p>
+  <div class="prose">
+    <h3>A first distribution: two dice</h3>
+    <p>Roll two fair dice. There are 36 equally likely pairs. The <b>sum</b> takes the values 2 to 12 and the most likely is 7 (6 of 36 pairs, or 16.7 percent). The mean, median and mode of the sum are all 7, because the distribution is symmetric and has one peak.</p>
+    <p>Now take the <b>product</b> of the two dice instead. The values are 1, 2, 3, 4, 5, 6, 8, 9, 10, 12, 15, 16, 18, 20, 24, 25, 30 and 36. Their mean is 12.25 and their median is 10, but the most likely values are 6 and 12, each with probability 4/36 = 11.1 percent. The three measures differ, and a value of 12.25 cannot even occur. Skewed products of uncertain inputs, such as oil in place, behave like this product.</p>
+    <p class="note"><b>Quick example.</b> The mean of the product is the sum of value × probability: ⟦E[X]=\sum x\,p(x)=12.25⟧, found by adding all 36 equally likely products and dividing by 36. For two independent dice it is also ⟦3.5\times3.5=12.25⟧.</p>
+    <h3>PMF, PDF and CDF</h3>
+    <p>A <b>probability mass function</b> (PMF) gives the probability of each value of a discrete variable. A <b>probability density function</b> (PDF) is for a continuous variable: its height is not a probability, but the area under it between two values is. The <b>cumulative distribution function</b> (CDF), ⟦F(x)=P(X\le x)⟧, is the probability of being at or below a value. In reserves work the complement, the probability of <i>exceeding</i> a value, is the more useful curve.</p>
+    <div class="eq" data-sheet="CDF and exceedance probability"><span class="cap">F(x) rises from 0 to 1; exceedance falls from 1 to 0</span>⟪F(x)=P(X\le x),\qquad P(X>x)=1-F(x)⟫</div>
+    <h3>The P90 to P10 convention</h3>
+    <p>In reserves and resource work, <b>P90</b> is the value that has a 90 percent probability of being <i>exceeded</i>, so it is the 10th percentile of the values. <b>P10</b> is exceeded with probability 10 percent, the 90th percentile. P90 is the conservative low case, P10 the optimistic high case, and P90 &lt; P50 &lt; P10 in the values. Check which convention a report uses before reading it: some fields name percentiles the opposite way round.</p>
+    <h3>Three ranges</h3>
+    <p>Three ranges appear in almost every uncertainty report, and they answer three different questions.</p>
+    <table class="t"><thead><tr><th>Range</th><th>Describes</th><th>Narrows with more data?</th></tr></thead><tbody>
+      <tr><td><b>Confidence interval</b></td><td>Where the <i>mean</i> (or another parameter) of the population is likely to lie, given the sample</td><td>Yes, as 1/√N</td></tr>
+      <tr><td><b>Prediction interval</b></td><td>Where a <i>single new observation</i> is likely to fall</td><td>No: it tends to a fixed width</td></tr>
+      <tr><td><b>Percentile range, P90 to P10</b></td><td>The spread of the <i>population</i> itself: the middle 80 percent of the values</td><td>No: more data only estimates it better</td></tr>
+    </tbody></table>
+    <div class="eq" data-sheet="Confidence and prediction intervals"><span class="cap">x̄ sample mean, s sample standard deviation, t from the t distribution with N − 1 degrees of freedom (about 2 for 95% and N near 30)</span>⟪\text{CI}=\bar x\pm t\dfrac{s}{\sqrt N},\qquad \text{PI}=\bar x\pm t\,s\sqrt{1+\dfrac1N}⟫</div>
+    <div data-deriv="dCI"></div>
+    <p class="note"><b>Quick example.</b> Thirty wells have a mean initial rate of 100 STB/D with a standard deviation of 40. With ⟦t=2.045⟧: the 95 percent confidence interval is ⟦100\pm2.045\times40/\sqrt{30}=100\pm14.9⟧, so 85 to 115. The 95 percent prediction interval for the next well is ⟦100\pm2.045\times40\times\sqrt{1+1/30}=100\pm83.2⟧, so about 17 to 183. For a normal population the P90 to P10 range is ⟦100\pm1.28\times40⟧, 49 to 151. Three ranges, three meanings.</p>
+    <p>Mixing them up is a common error. Saying "the average well makes 85 to 115" is a statement about the mean. A manager who reads it as the range for the next well will be badly surprised. Saying "P90 is 49" is a statement about the population, and it does not get closer to a different number when more wells are drilled; it only becomes better known.</p>
+    <div class="supp"><span class="tag s">Supplementary</span>The confidence interval above assumes the sample mean is nearly normal, which holds for moderately large samples. For small samples of a skewed variable, such as production rates, intervals are often computed on the logarithm of the data. The percentile range of a lognormal population is ⟦P_{50}\,e^{\pm1.2816\,\sigma}⟧, where ⟦\sigma⟧ is the standard deviation of the natural logarithm.</div>
+  </div>
+  <div class="supp"><span class="tag s">From the field</span>Add your own story here: a report that quoted a confidence interval as if it were a P90 to P10 range, or a forecast that was given as a single number.</div>
+  <div class="lab" id="lab2"></div>
+  <div data-worked="wRange"></div>
+  <div data-check="m2q1 m2q2 m2n1 m2n2 m2q3 m2q4 m2s" class="checks"></div>
+  <div data-review="m2"></div>
+</section>
+
+<section class="mod" id="m3" data-nav="Monte Carlo and oil in place">
+  <p class="mod-meta">Module 3 · about 80 min</p>
+  <h2>Monte Carlo simulation of oil in place</h2>
+  <p class="goal">Combine uncertain inputs into a distribution of the result, read its P90, P50 and P10, and rank the inputs by their effect.</p>
+  <div class="prose">
+    <h3>The idea</h3>
+    <p>Some results are products of several uncertain quantities, and the distribution of a product cannot be found by multiplying the distributions by hand. <b>Monte Carlo simulation</b> does it by trial: draw a value for every input from its distribution, compute the result for that draw, repeat thousands of times, and study the list of results. It needs only the model and the distributions.</p>
+    <h3>A workflow</h3>
+    <ol>
+      <li><b>State the decision</b> the result will inform. A model with no decision behind it has no way to say what matters.</li>
+      <li><b>Choose the uncertain inputs</b>, and leave out anything that is known or does not move the result.</li>
+      <li><b>Assign a distribution</b> to each. Use a uniform distribution when only the limits are known, a triangular one with a minimum, most likely value and maximum when a judgment is available, and a normal or lognormal one when there are data.</li>
+      <li><b>Model dependence</b> between inputs that move together (module 4).</li>
+      <li><b>Sample</b>. Stratified methods such as Latin hypercube sampling cover each input's range evenly and need fewer trials.</li>
+      <li><b>Check convergence</b>: the percentiles should stop moving when trials are added.</li>
+      <li><b>Report</b> the mean, P90, P50 and P10, the number of trials, and the inputs that matter most.</li>
+    </ol>
+    <h3>Oil in place</h3>
+    <p>The volumetric equation gives the original oil in place in stock tank barrels, with area ⟦A⟧ in acres, net thickness ⟦h⟧ in ft, porosity ⟦\phi⟧ and oil saturation ⟦S_o⟧ as fractions, and the formation volume factor ⟦B_o⟧ in reservoir barrels per stock tank barrel:</p>
+    <div class="eq" data-sheet="Volumetric oil in place"><span class="cap">7,758 bbl per acre-ft; N in STB</span>⟪N=\dfrac{7758\,A\,h\,\phi\,S_o}{B_o}⟫</div>
+    <p class="note"><b>Quick example.</b> With ⟦A=1000⟧ acres, ⟦h=15⟧ ft, ⟦\phi=0.21⟧, ⟦S_o=0.75⟧ and ⟦B_o=1.2⟧: ⟦N=\dfrac{7758\times1000\times15\times0.21\times0.75}{1.2}=15.3⟧ million STB. A model with one value per input gives one number and no range.</p>
+    <p>The lab uses these synthetic distributions: area uniform from 800 to 1,200 acres; net thickness triangular with minimum 10 ft, most likely 15 ft and maximum 25 ft; porosity normal with mean 0.21 and standard deviation 0.025; oil saturation normal with mean 0.75 and standard deviation 0.05, both cut off at 0 and 1; and ⟦B_o⟧ triangular with minimum 1.1, most likely 1.2 and maximum 1.3. They are illustrative and belong to no field.</p>
+    <h3>Reading the result</h3>
+    <p>The result is skewed to the right: a product of positive inputs can be large when several are high at once. So the <b>mean lies above the median (P50)</b>. The histogram shows the shape, and the exceedance curve is the one to read percentiles from: P90 is where the curve crosses 0.9, P50 at 0.5 and P10 at 0.1.</p>
+    <p>The <b>tornado</b> in the readout moves one input at a time from its own P90 to its P10 value with the others at their middle. It tells you where to spend effort on better data. It is not a substitute for the simulation, because it ignores how the inputs combine.</p>
+    <p>A sample of 200 trials is easy to run and gives rough percentiles; 5,000 is steady to about one decimal in million STB for these inputs. The lab's sample number changes the random draws, so you can see how much a percentile wanders at a small number of trials.</p>
+    <div class="supp"><span class="tag s">Supplementary</span>A Monte Carlo model reflects the quality of its distributions. A narrow range that comes from a single analogue gives a result that looks precise and is not. Ranges should be as wide as the evidence supports, and a range set after the result is known is a pretend range.</div>
+  </div>
+  <div class="supp"><span class="tag s">From the field</span>Add your own story here: a Monte Carlo result that changed a decision, or one whose range turned out far too narrow.</div>
+  <div class="lab" id="lab3"></div>
+  <div data-worked="wOIP"></div>
+  <div data-check="m3q1 m3n1 m3n2 m3q2 m3q3 m3s" class="checks"></div>
+  <div data-review="m3"></div>
+</section>
+
+<section class="mod" id="m4" data-nav="Dependence and copulas">
+  <p class="mod-meta">Module 4 · about 60 min</p>
+  <h2>Dependence between inputs</h2>
+  <p class="goal">See how inputs that move together change the range of a result, and generate correlated inputs with a Gaussian copula.</p>
+  <div class="prose">
+    <h3>Why independence is an assumption</h3>
+    <p>Sampling every input on its own assumes that knowing one tells you nothing about another. In a reservoir that is often false. Porosity and permeability rise together. A thick sand tends to be cleaner and carry more oil. Price and cost rise together in a boom. When inputs that multiply are positively related, extremes occur together, and the range of the product is wider than the independent calculation shows.</p>
+    <h3>Correlation</h3>
+    <p>The <b>correlation coefficient</b> ⟦\rho⟧ runs from −1 to +1. It measures how close the relationship is to a straight line: +1 is a perfect increasing line, 0 is no linear relation and −1 is a perfect decreasing line. It describes linear dependence only and says nothing about cause.</p>
+    <h3>A Gaussian copula</h3>
+    <p>A <b>copula</b> separates two jobs: giving each input its own distribution, and tying the inputs together. The Gaussian copula does it in three steps. Draw two independent standard normal numbers ⟦z_1⟧ and ⟦z_2⟧. Mix them so the second is correlated with the first. Convert each to a probability with the normal CDF ⟦\Phi⟧ and feed that probability to the inverse CDF of the input's own distribution.</p>
+    <div class="eq" data-sheet="Gaussian copula for two inputs"><span class="cap">z<sub>1</sub>, z<sub>2</sub> independent standard normals; ρ target correlation of the normals</span>⟪z_a=z_1,\quad z_b=\rho z_1+\sqrt{1-\rho^2}\,z_2,\quad u=\Phi(z)⟫</div>
+    <p class="note"><b>Quick example.</b> Take ⟦\rho=0.6⟧, ⟦z_1=1.0⟧ and ⟦z_2=0.5⟧. Then ⟦z_b=0.6\times1.0+0.8\times0.5=1.0⟧. Both normals are one standard deviation high, so the porosity draw ⟦\Phi(1.0)=0.84⟧ is at its 84th percentile and so is the saturation draw. With ⟦\rho=0⟧ the second would have been 0.5, only the 69th percentile.</p>
+    <p>The lab uses this on porosity and oil saturation with the same marginal distributions as module 3. The dependence changes the spread of the result a good deal and the mean very little. Positive dependence widens it. Negative dependence narrows it.</p>
+    <p>Other tools exist. <b>Rank correlation</b> methods such as Iman and Conover impose a target correlation on already drawn samples without changing the marginals. <b>Latin hypercube sampling</b> stratifies each input before applying the dependence. For many inputs a correlation matrix must be consistent: not every set of pairwise correlations can occur together.</p>
+    <div class="supp"><span class="tag s">Supplementary</span>A Gaussian copula has no extra dependence in the tails: very high values of both inputs are not more likely together than the correlation implies. If extremes cluster, as in a financial crisis or a field with a bad fault, other copulas such as the Student t are used. The size of ⟦\rho⟧ needs evidence from data or analogues, and ⟦\rho=0⟧ is also an assumption.</div>
+  </div>
+  <div class="supp"><span class="tag s">From the field</span>Add your own story here: a simulation that ignored dependence between two inputs, and what happened to the range.</div>
+  <div class="lab" id="lab4"></div>
+  <div data-check="m4q1 m4n1 m4q2 m4n2 m4q3 m4s" class="checks"></div>
+  <div data-review="m4"></div>
+</section>
