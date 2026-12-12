@@ -1,7 +1,7 @@
 /* ============ CHECKS: modules 7-12 and review ============ */
 const _sched=(mode,S)=>mode==='single'?[[0,S.q1]]:mode==='bu'?[[0,S.q1],[S.t1,-S.q1]]:[[0,S.q1],[S.t1,S.q2-S.q1],[S.t2,S.q3-S.q2]];
 const spP=(t,L,mode='steps',S={k:74,S:2,q1:400,q2:600,q3:0,t1:50,t2:100})=>{let s=0;for(const[tj,dq]of _sched(mode,S))if(t>tj){const tD=KF.tD(S.k,t-tj,RT.phi,RT.mu,RT.ct,RT.rw);s+=dq*(pDLine(tD,1)+S.S+(L>0?pDLine(tD,2*L/RT.rw):0))}return RT.pi-KF.dp(1,RT.B,RT.mu,S.k,RT.h)*s};
-const fitBU=(t1,t2,tp=500)=>{const pts=BUILD.dt.map((d,i)=>({d,p:BUILD.p[i]})).filter(x=>x.d>0&&x.d>=t1&&x.d<=t2);const f=linfit(pts.map(x=>Math.log10((tp+x.d)/x.d)),pts.map(x=>x.p));const m=Math.abs(f.b);return{m,k:162.6*RT.q*RT.mu*RT.B/(m*RT.h),ps:f.a}};
+const fitBU=(t1,t2,tp=500)=>buFit(t1,t2,tp);
 /* ---------------- M7 ---------------- */
 {const w=1000,t=948*RT.phi*RT.mu*RT.ct*w*w/74;
 CK.m7q1=Q('m7',`In Lab 8 choose "Rate, then shut in". How does superposition treat the shut-in at 50 hr?`,
@@ -41,25 +41,31 @@ CK.m7s=MS('m7',`Which statements about superposition and images are correct?`,
   [`An image well changes the early-time pressure at the well`,false,`The image acts only after the disturbance has gone to it and returned.`]],
  `Superposition builds complex histories out of one simple response.`);
 /* ---------------- M8 ---------------- */
-{const g=fitBU(2,20),w=fitBU(5,100);
-CK.m8q1=Q('m8',`In Lab 9 move the window from 2 to 20 hr to 5 to 100 hr (Horner plot, ⟦t_p=500⟧). What happens to the permeability?`,
+{const R=buRadial(),t1=+R.t1.toPrecision(3),t2=+R.t2.toPrecision(3),g=fitBU(t1,t2),w=fitBU(5,100),e=fitBU(0.01,0.3);
+CK.m8q1=Q('m8',`In Lab 9, press "Includes the late bend" (window 5 to 100 hr, Horner plot). How does the permeability compare with the radial-flow window?`,
  `It rises from about ${f0(g.k)} md to about ${f0(w.k)} md, since late points bend`,
- [[`It falls to about ${f0(0.8*g.k)} md, since more points average out the noise`,`The late points are smooth. The change comes from physics, not noise.`],
+ [[`It falls to about ${f0(0.8*g.k)} md, since more points average out the noise`,`The data are smooth. The change comes from physics, not noise.`],
   [`It stays at ${f0(g.k)} md, since the Horner line is a property of the data`,`The line fitted depends on the window, and later points no longer follow it.`],
   [`It becomes negative, since the late slope reverses in sign after the boundary`,`The slope keeps its sign. It becomes smaller, which raises k.`]],0,
- `Boundary effects flatten the late buildup, so the fitted slope shrinks and the apparent ⟦k⟧ rises (${f1(g.m)} to ${f1(w.m)} psi/cycle).`,1);}
+ `Boundary effects flatten the late buildup, so the fitted slope shrinks and the apparent ⟦k⟧ rises (${f1(g.m)} to ${f1(w.m)} psi/cycle). The derivative has already left its plateau there.`,1);
 CK.m8q2=Q('m8',`What does extrapolating the Horner line to a ratio of 1 give?`,
  `The pressure ⟦p^*⟧, which equals initial pressure only in an infinite reservoir`,
  [[`The average reservoir pressure, whatever the boundaries are in this reservoir`,`The average pressure needs a correction when boundaries are felt.`],
   [`The flowing pressure at the instant of shut-in, ⟦p_{wf}⟧, read from the line`,`The ratio of 1 corresponds to infinite shut-in time, not zero.`],
   [`The skin factor, read from the vertical position of the line on the plot`,`Skin uses the pressure at 1 hr and the slope, not the extrapolated value.`]],2,
  `A ratio of 1 means ⟦\\Delta t\\to\\infty⟧.`);
-CK.m8q3=Q('m8',`Why is the derivative plotted against the equivalent time ⟦t_a=t_p\\Delta t/(t_p+\\Delta t)⟧ rather than shut-in time?`,
- `Equivalent time makes a buildup look like a drawdown, so type curves apply`,
+CK.m8q3=Q('m8',`Why is the derivative plotted against the equivalent time ⟦t_a=t_p\\Delta t/(t_p+\\Delta t)⟧ the right one to compare with the Horner slope?`,
+ `In radial flow it is exactly flat, at the Horner slope divided by 2.303`,
  [[`Equivalent time removes wellbore storage, so the early data are clean`,`Storage is still present and shows in the early data.`],
   [`Equivalent time doubles the length of the test, so more data are available`,`It is a transform of the same data.`],
-  [`Equivalent time is needed only when the rate before shut-in was constant`,`It corrects for the production time, and it is most useful when that time is short.`]],3,
- `For ⟦\\Delta t\\ll t_p⟧, ⟦t_a\\approx\\Delta t⟧. For longer shut-in the two differ, and equivalent time matches a drawdown better.`);
+  [`Equivalent time is needed only when the rate before shut-in was constant`,`The transform uses the producing time, and it matters most when Δt is not small against that time.`]],3,
+ `For ⟦\\Delta t\\ll t_p⟧, ⟦t_a\\approx\\Delta t⟧. For longer shut-in the derivative on Δt droops by the factor ⟦t_p/(t_p+\\Delta t)⟧, but the derivative on ⟦t_a⟧ stays at ⟦70.6qB\\mu/(kh)⟧.`);
+CK.m8q4=Q('m8',`On the log–log plot of a buildup, which part of the derivative do you use to choose the points for the Horner line?`,
+ `The flat part, after the early hump and before any late bend`,
+ [[`The unit-slope part at the start, where Δp and Δp′ lie on one line`,`That is wellbore storage. The points there are not radial flow.`],
+  [`The peak of the early hump, where the derivative is largest of all`,`The peak is the end of the storage transition. The derivative is still falling toward the plateau.`],
+  [`The last few points, since a line can be drawn through any few points`,`A line through a few points says nothing about the flow regime. Late points are often bent by boundaries.`]],2,
+ `A flat derivative means pressure is linear in ⟦\\ln t⟧, which is what the Horner line assumes. In Lab 9 the flat stretch is ${f1(R.level)} psi, from about ${f1(R.t1)} to ${f0(R.t2)} hr.`,1);
 {const k=162.6*300*0.9*1.3/(35*45);
 CK.m8n1=NUM('m8',`A Horner slope is ⟦m=35⟧ psi/cycle at ⟦q=300⟧ STB/D, ⟦\\mu=0.9⟧ cp, ⟦B=1.3⟧ and ⟦h=45⟧ ft. Find the permeability.`,`md`,k,0.01,
  `⟦k=162.6qB\\mu/(mh)⟧.`,
@@ -67,17 +73,21 @@ CK.m8n1=NUM('m8',`A Horner slope is ⟦m=35⟧ psi/cycle at ⟦q=300⟧ STB/D, �
 CK.m8n2=NUM('m8',`A well produced 12,000 STB before shut-in and its last stable rate was 500 STB/D. What producing time ⟦t_p=N_p/q⟧ do you use, in hours?`,`hr`,12000/500*24,0.01,
  `Divide cumulative oil by the rate, then convert days to hours.`,
  `⟦t_p=12000/500=24⟧ days, which is ${24*24} hr.`);
-{const g=fitBU(2,20);
-CK.m8n3=LAB(NUM('m8',`In Lab 9 keep the defaults (Horner plot, window 2 to 20 hr). What permeability does the lab report?`,`md`,g.k,0.02,
+{const k=70.6*300*1.3*0.9/(45*25);
+CK.m8n4=NUM('m8',`The derivative on equivalent time is flat at ⟦\\Delta p'=25⟧ psi in the radial-flow window. The well made ⟦q=300⟧ STB/D with ⟦\\mu=0.9⟧ cp, ⟦B=1.3⟧ and ⟦h=45⟧ ft. Find the permeability without drawing the Horner line.`,`md`,k,0.01,
+ `The Horner slope in psi per log cycle is 2.303 times the flat derivative level.`,
+ `⟦m=2.303\\times25=57.6⟧ psi/cycle, so ⟦k=162.6qB\\mu/(mh)=70.6qB\\mu/(h\\,\\Delta p')=${f1(k)}⟧ md.`);}
+CK.m8n3=LAB(NUM('m8',`In Lab 9 press "Snap to radial flow" (Horner plot, ⟦t_p=500⟧). What permeability does the lab report?`,`md`,g.k,0.02,
  `The value is in the readout under the plots.`,
- `The window gives ⟦m=${f1(g.m)}⟧ psi/cycle and ⟦k=${f1(g.k)}⟧ md, with ⟦p^*=${f1(g.ps)}⟧ psia.`));}
+ `The window gives ⟦m=${f1(g.m)}⟧ psi/cycle and ⟦k=${f1(g.k)}⟧ md, with ⟦S=${f2(g.S)}⟧ and ⟦p^*=${f1(g.ps)}⟧ psia.`));
 CK.m8s=MS('m8',`Which statements about buildup analysis are correct?`,
  [[`The Horner plot uses the ratio ⟦(t_p+\\Delta t)/\\Delta t⟧ to account for the production history`,true,`Correct. It treats the buildup as a superposition.`],
   [`The MDH plot is a good approximation when ⟦\\Delta t\\ll t_p⟧`,true,`Correct. The ratio is then close to ⟦t_p/\\Delta t⟧.`],
-  [`A late buildup window may give a wrong permeability when boundaries are felt`,true,`Correct. The line is bent.`],
-  [`The Horner slope gives skin directly`,false,`The slope gives permeability. Skin comes from the pressure at 1 hr.`],
-  [`The buildup should be analysed only on the Horner plot, with no derivative`,false,`The derivative shows which window is valid.`]],
- `Lab 9 lets you see the Horner and MDH plots, and the derivative against Δt and equivalent time.`);
+  [`The points for the Horner line come from the flat part of the derivative plot`,true,`Correct. A flat derivative is radial flow, and the line assumes radial flow.`],
+  [`The Horner slope gives skin directly`,false,`The slope gives permeability. Skin comes from the pressure at 1 hr on the line.`],
+  [`Three or four late points that fall on a line confirm radial flow`,false,`A few points can be fitted by a line whatever the regime. The derivative plot is the check.`]],
+ `Lab 9 shows the derivative on Δt and on equivalent time next to the Horner or MDH plot.`);
+}
 /* ---------------- M9 ---------------- */
 {const FZ_=FZ,tI=(xf,k)=>2*FZ_.phi*FZ_.mu*FZ_.ct*xf*xf/(0.0002637*k);
 CK.m9q1=Q('m9',`In Lab 10 double the half-length from 250 ft to 500 ft with the other defaults. What happens to the time at which radial flow begins?`,

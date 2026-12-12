@@ -85,7 +85,7 @@ class Plot{
   }
   draw(){
     const o=this.o,cw=Math.round(this.host.getBoundingClientRect().width);
-    if(cw>150){o.w=cw;o.h=Math.max(230,Math.round(cw*0.56));this.last=cw}
+    if(cw>150){o.w=cw;o.h=Math.max(230,Math.round(cw*(o.hr||0.56)));this.last=cw}
     const L=o.l,R=o.w-o.r,T=o.t,B=o.h-o.b;
     const xt=niceTicks(o.xmin,o.xmax,o.xlog),yt=niceTicks(o.ymin,o.ymax,o.ylog);
     let s=`<svg viewBox="0 0 ${o.w} ${o.h}" role="img" aria-label="${esc(o.title||o.yl)}"><defs><clipPath id="${this.id}"><rect x="${L}" y="${T}" width="${R-L}" height="${B-T}"/></clipPath></defs>`;
@@ -115,7 +115,8 @@ class Plot{
     s+=`<text class="lbl" x="${(L+R)/2}" y="${o.h-6}" text-anchor="middle">${esc(o.xl)}</text>`;
     if(o.yl&&!o.noy)s+=`<text class="lbl" transform="translate(13 ${(T+B)/2}) rotate(-90)" text-anchor="middle">${esc(o.yl)}</text>`;
     const cols=o.w>560?3:o.w>400?2:1;
-    this.lg.forEach((g,j)=>{const x=L+10+(j%cols)*((R-L-20)/cols),y=T+12+Math.floor(j/cols)*14;
+    const rows=Math.ceil(this.lg.length/cols),lx=o.lgb&&cols===1?Math.max(L+10,R-200):L+10,lw=o.lgb&&cols===1?R-lx-10:R-L-20;
+    this.lg.forEach((g,j)=>{const x=lx+(j%cols)*(lw/cols),y=(o.lgb?B-8-(rows-1)*14:T+12)+Math.floor(j/cols)*14;
       s+=`<line x1="${x}" y1="${y-3.5}" x2="${x+16}" y2="${y-3.5}" style="stroke:${col(g.c)};stroke-width:2.4;${g.dash?'stroke-dasharray:'+g.dash:''}"/><text class="in" x="${x+20}" y="${y}">${esc(g.l)}</text>`});
     s+='</svg>';this.host.innerHTML=s;this.drawn=true;this.dodge(T,B);this.hover();return this;
   }

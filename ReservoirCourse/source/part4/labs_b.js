@@ -61,37 +61,49 @@ function lab8(root){
 }
 /* ---- Lab 9: buildup analysis ---- */
 function lab9(root){
-  const{ctl,plots}=shell(root,'Lab 9','Buildup analysis: Horner, MDH and equivalent time');plots.classList.add('two');
-  const S={tp:500,t1:2,t2:20,plot:'horner'};const out=h('div',{class:'out'});
-  const pwf0=BUILD.p[0],DP=BUILD.p.map(p=>p-pwf0);
-  const pA=new Plot(plots,{title:'Shut-in pressure (synthetic test data)',xlog:1,xmin:1,xmax:1e4,ymin:3800,ymax:4300,xl:'Horner ratio (t_p + Δt) / Δt',yl:'p_ws (psia)'});
-  const pB=new Plot(plots,{title:'Log–log: Δp and derivative against equivalent time',xlog:1,ylog:1,xmin:0.001,xmax:200,ymin:1,ymax:1000,xl:'shut-in time Δt (hr)',yl:'Δp and Δp′ (psi)'});
-  const pts=BUILD.dt.map((d,i)=>({d,p:BUILD.p[i],dp:DP[i]})).filter(x=>x.d>0);
+  const{ctl,plots}=shell(root,'Lab 9','Buildup analysis: find the radial-flow window, then fit the Horner line');plots.classList.add('two');
+  const R0=buRadial(),S={tp:RT.tp,t1:+R0.t1.toPrecision(3),t2:+R0.t2.toPrecision(3),plot:'horner'};const out=h('div',{class:'out'});
+  const pA=new Plot(plots,{title:'Log–log: Δp and derivatives (synthetic data)',xlog:1,ylog:1,xmin:0.001,xmax:1000,ymin:0.1,ymax:1000,lgb:1,hr:0.85,xl:'shut-in time Δt (hr)',yl:'Δp and Δp′ (psi)'});
+  const pB=new Plot(plots,{title:'Horner plot',xlog:1,xmin:1,xmax:1e6,xrev:1,hr:0.85,ymin:3800,ymax:4300,xl:'Horner ratio (t_p + Δt) / Δt',yl:'p_ws (psia)'});
+  let s1,s2;
   function upd(){
     if(S.t2<S.t1*1.4)S.t2=S.t1*1.4;
-    const X=S.plot==='horner'?d=>(S.tp+d)/d:d=>d;
-    pA.set(S.plot==='horner'?{xmin:1,xmax:1e4,xrev:0,xl:'Horner ratio (t_p + Δt) / Δt',title:'Horner plot'}:{xmin:0.01,xmax:200,xl:'shut-in time Δt (hr)',title:'MDH plot'}).reset();
-    const win=pts.filter(x=>x.d>=S.t1&&x.d<=S.t2);
-    pA.dots(pts.filter((x,i)=>i%2===0).map(x=>[X(x.d),x.p]),{c:'ink2',r:2.2}).dots(win.map(x=>[X(x.d),x.p]),{c:'accent',r:3});
-    let txt='Too few points in the window.',m=0;
-    if(win.length>3){
-      const f=linfit(win.map(x=>Math.log10(X(x.d))),win.map(x=>x.p));m=Math.abs(f.b);
-      const k=162.6*RT.q*RT.mu*RT.B/(m*RT.h),sign=S.plot==='horner'?1:-1;
-      const lo=S.plot==='horner'?1:0.01,hi=S.plot==='horner'?1e4:200;
-      pA.line([[lo,f.a+f.b*Math.log10(lo)],[hi,f.a+f.b*Math.log10(hi)]],{c:'warn',w:1.8,dash:'5 4'});
-      const p1=f.a+f.b*Math.log10(X(1)),ps=S.plot==='horner'?f.a:null,Sk=1.151*((p1-pwf0)/m-Math.log10(k/(RT.phi*RT.mu*RT.ct*RT.rw**2))+3.2275);
-      txt=`Window ${fmtDur(S.t1)} to ${fmtDur(S.t2)}. Slope <b>${f2(m)}</b> psi/cycle gives ⟦k=162.6qB\\mu/(mh)⟧ = <b>${f1(k)}</b> md. The line gives ⟦p_{1hr}=${f1(p1)}⟧ psia, so ⟦S=1.151[(p_{1hr}-p_{wf})/m-\\log(k/\\phi\\mu c_tr_w^2)+3.2275]⟧ = <b>${f2(Sk)}</b>.${ps!==null?` Extrapolating to a ratio of 1 gives ⟦p^*=${f1(ps)}⟧ psia.`:''}`}
-    pA.legend([{c:'accent',l:'points in window'},{c:'warn',l:'straight line',dash:'5 4'}]).draw();
-    const ta=pts.map(x=>S.tp*x.d/(S.tp+x.d)),dd=bourdet(pts.map(x=>x.d),pts.map(x=>x.dp),0.15),da=bourdet(ta,pts.map(x=>x.dp),0.15);
-    pB.reset().line(pts.map(x=>[x.d,x.dp]),{c:'accent',w:2.2}).line(pts.map((x,i)=>[x.d,dd[i]]).filter(p=>p[1]>0),{c:'ink2',w:1.6,dash:'3 3'}).line(pts.map((x,i)=>[x.d,da[i]]).filter(p=>p[1]>0),{c:'warn',w:2.2,dash:'5 3'})
-      .legend([{c:'accent',l:'Δp'},{c:'ink2',l:'derivative on Δt',dash:'3 3'},{c:'warn',l:'derivative on equivalent time',dash:'5 3'}]).draw();
+    const D=buDeriv(S.tp),P=D.P,hor=S.plot==='horner',X=d=>hor?(S.tp+d)/d:d;
+    const win=P.filter(x=>x.d>=S.t1&&x.d<=S.t2),idx=P.map((x,i)=>i).filter(i=>P[i].d>=S.t1&&P[i].d<=S.t2);
+    /* left: log-log */
+    pA.reset().band(S.t1,S.t2,null,null,{c:'ok',op:0.16}).line(P.map(x=>[x.d,x.dp]),{c:'accent',w:2.2})
+      .line(P.map((x,i)=>[x.d,D.dT[i]]),{c:'ink2',w:1.6,dash:'3 3'}).line(P.map((x,i)=>[x.d,D.dA[i]]),{c:'warn',w:2.2,dash:'5 3'});
+    const dv=idx.map(i=>hor?D.dA[i]:D.dT[i]).filter(v=>v>0),lv=dv.length>2?dv.reduce((a,b)=>a+b,0)/dv.length:NaN;
+    if(isFinite(lv))pA.hline(lv,{c:'ok',w:1.2,dash:'2 3'});
+    pA.text(0.0013,3,'storage: unit slope',{c:'ink2',size:10.5}).text(1.2,45,'flat = radial flow',{c:'ink2',size:10.5})
+      .legend([{c:'accent',l:'Δp'},{c:'ink2',l:'Δp′ on Δt',dash:'3 3'},{c:'warn',l:'Δp′ on equivalent time',dash:'5 3'},{c:'ok',l:'your window'}]).draw();
+    /* right: Horner or MDH */
+    if(hor)pB.set({xlog:1,xmin:1,xmax:1e6,xrev:1,xl:'Horner ratio (t_p + Δt) / Δt',title:'Horner plot'});else pB.set({xlog:1,xmin:0.001,xmax:200,xrev:0,xl:'shut-in time Δt (hr)',title:'MDH plot'});
+    pB.reset().dots(P.filter((x,i)=>i%2===0).map(x=>[X(x.d),x.p]),{c:'ink2',r:2.2}).dots(win.map(x=>[X(x.d),x.p]),{c:'ok',r:3.4});
+    let txt='Too few points in the window. Widen it.';
+    if(win.length>3&&isFinite(lv)){
+      const f=linfit(win.map(x=>Math.log10(X(x.d))),win.map(x=>x.p)),m=Math.abs(f.b),k=162.6*RT.q*RT.mu*RT.B/(m*RT.h);
+      const lo=hor?1:0.001,hi=hor?1e6:200;
+      pB.line([[lo,f.a+f.b*Math.log10(lo)],[hi,f.a+f.b*Math.log10(hi)]],{c:'warn',w:1.8,dash:'5 4'});
+      const p1=f.a+f.b*Math.log10(X(1)),Sk=1.151*((p1-BUILD.pwf0)/m-Math.log10(k/(RT.phi*RT.mu*RT.ct*RT.rw**2))+3.2275);
+      const vals=idx.map(i=>hor?D.dA[i]:D.dT[i]).filter(v=>v>0),spread=Math.max(...vals)/Math.min(...vals),kd=70.6*RT.q*RT.mu*RT.B/(RT.h*lv);
+      const flat=spread<=1.12;
+      if(hor)pB.text(1.25,f.a+4,'p*',{c:'warn',size:11,anchor:'end'});
+      txt=`<b>Derivative in your window:</b> ${f2(lv)} psi on average, high to low ${f2(spread)}× — ${flat?'<b>flat</b>, so this is radial flow':'<b>not flat</b>, so this is not radial flow'}.<br>`+
+        `<b>Horner line:</b> slope ⟦m=${f2(m)}⟧ psi/cycle, which is ${f2(m/lv)} times the derivative level (the ratio is 2.303 in radial flow). ⟦k=162.6qB\\mu/(mh)⟧ = <b>${f1(k)}</b> md; from the level, ⟦k=70.6qB\\mu/(h\\,\\Delta p')⟧ = ${f1(kd)} md.<br>`+
+        `<b>Skin:</b> the line gives ⟦p_{1hr}=${f1(p1)}⟧ psia at Δt = 1 hr, so ⟦S⟧ = <b>${f2(Sk)}</b>.${hor?` <b>Extrapolation:</b> ⟦p^*=${f1(f.a)}⟧ psia.`:''}`+
+        (flat?'':'<br><span style="color:var(--warn)">The line through these points is not a radial-flow line. Move the window onto the flat part.</span>')}
+    pB.legend([{c:'ok',l:'points in your window'},{c:'warn',l:'straight line',dash:'5 4'}]).draw();
     out.innerHTML=txt;
   }
-  ctl.append(h('p',{class:'note',style:'margin:0'},'Data: 120 hr of buildup after 500 hr at 409 STB/D. Last flowing pressure 3,809.0 psia.'));
+  ctl.append(h('p',{class:'note',style:'margin:0'},'Synthetic data: 500 hr at 409 STB/D, then 120 hr of buildup. Last flowing pressure 3,809.0 psia.'));
   addSelect(ctl,'bu-plot','Plot',[['horner','Horner'],['mdh','Miller–Dyes–Hutchinson']],S.plot,v=>{S.plot=v;upd()});
-  addSlider(ctl,S,'tp',{label:'Producing time t_p',min:50,max:3000,step:10,fmt:v=>f0(v)+' hr'},upd);
-  addSlider(ctl,S,'t1',{label:'Window starts at Δt =',min:0.05,max:60,log:1,fmt:v=>(+v.toPrecision(3))+' hr'},upd);
-  addSlider(ctl,S,'t2',{label:'Window ends at Δt =',min:0.1,max:120,log:1,fmt:v=>(+v.toPrecision(3))+' hr'},upd);
+  addSlider(ctl,S,'tp',{label:'Producing time used in the plot, t_p',min:50,max:3000,step:10,fmt:v=>f0(v)+' hr'},()=>upd());
+  s1=addSlider(ctl,S,'t1',{label:'Window starts at Δt =',min:0.001,max:60,log:1,fmt:v=>(+v.toPrecision(3))+' hr'},upd);
+  s2=addSlider(ctl,S,'t2',{label:'Window ends at Δt =',min:0.002,max:120,log:1,fmt:v=>(+v.toPrecision(3))+' hr'},upd);
+  addPresets(ctl,[{name:'Snap to radial flow',r:1},{name:'Storage part',a:0.01,b:0.3},{name:'Includes the late bend',a:5,b:100},{name:'Last few points',a:90,b:120}],p=>{
+    if(p.r){const r=buRadial(S.tp);p={a:+r.t1.toPrecision(3),b:+r.t2.toPrecision(3)}}
+    S.t1=p.a;S.t2=p.b;s1.set(p.a);s2.set(p.b);upd()});
   ctl.append(out);upd();root._u=upd;
 }
 /* ---- Lab 10: fractured wells ---- */

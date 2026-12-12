@@ -75,24 +75,59 @@
 
 <!-- ================= M8 ================= -->
 <section class="mod" id="m8" data-nav="Pressure buildup">
-  <p class="mod-meta">Module 8 · about 55 min</p>
+  <p class="mod-meta">Module 8 · about 70 min</p>
   <h2>Pressure buildup</h2>
-  <p class="goal">Analyse a shut-in with the Horner and MDH plots, and use equivalent time to compare a buildup with a drawdown.</p>
+  <p class="goal">Find the radial-flow part of a buildup on the log–log derivative plot, use exactly those points for the Horner line, and read permeability, skin and p* from it.</p>
   <div class="prose">
-    <p>A <b>buildup</b> test shuts the well in and records the pressure as it recovers. It has a clean, constant rate of zero and avoids rate noise. It is also the usual way to measure the average pressure.</p>
-    <div class="eq" data-sheet="Horner plot"><span class="cap">t<sub>p</sub> = N<sub>p</sub>/q, the producing time before shut-in; slope m is positive psi/cycle</span>⟪p_{ws}=p^*-m\log\dfrac{t_p+\Delta t}{\Delta t},\qquad k=\dfrac{162.6\,qB\mu}{m\,h}⟫</div>
-    <div class="eq" data-sheet="Skin from a buildup"><span class="cap">p<sub>1hr</sub> is read on the Horner line at Δt = 1 hr</span>⟪S=1.151\left[\dfrac{p_{1hr}-p_{wf}}{|m|}-\log\dfrac{k}{\phi\mu c_tr_w^2}+3.2275\right]⟫</div>
-    <p class="note"><b>Quick example.</b> A well produced 12,000 STB and its last rate was 500 STB/D, so ⟦t_p=12000/500=24⟧ days, or 576 hr. At ⟦\Delta t=2⟧ hr the Horner ratio is ⟦(576+2)/2=289⟧.</p>
+    <h3>What a buildup measures</h3>
+    <p>A <b>buildup</b> test shuts the well in and records the pressure as it recovers. The rate is a clean zero, which avoids rate noise, and the recovery points toward the average pressure. A buildup is analysed with <b>superposition</b>: the shut-in is the original production continuing at rate ⟦q⟧, plus an injection at the same rate starting at shut-in.</p>
+    <div class="eq" data-sheet="Buildup superposition"><span class="cap">t<sub>p</sub> is the producing time before shut-in, Δt the time since shut-in, field units</span>⟦p_{ws}(\Delta t)=p_i-\dfrac{162.6\,qB\mu}{kh}\log\dfrac{t_p+\Delta t}{\Delta t}⟧</div>
+    <p>The change since shut-in is ⟦\Delta p_{buildup}\equiv p_{ws}(\Delta t)-p_{wf}(\Delta t=0)⟧. While ⟦\Delta t\ll t_p⟧ the buildup mirrors a drawdown, so this difference keeps the skin:</p>
+    <div class="eq" data-sheet="Early buildup"><span class="cap">infinite-acting radial flow, Δt much smaller than t<sub>p</sub></span>⟦\Delta p_{buildup}=\dfrac{162.6\,qB\mu}{kh}\left[\log\dfrac{k\,\Delta t}{\phi\mu c_tr_w^2}-3.2275+0.8686\,S\right]⟧</div>
+    <p>For longer shut-in times the approximation ⟦\ln[(t_p+\Delta t)/\Delta t]\approx\ln(t_p/\Delta t)⟧ fails, and the full form above is used. In the full form the skin cancels, which is why skin is found afterwards from the pressure at 1 hr.</p>
   </div>
   <div data-deriv="dHorner"></div>
   <div class="prose">
-    <h3>MDH and equivalent time</h3>
-    <p>When ⟦\Delta t\ll t_p⟧, the ratio is nearly ⟦t_p/\Delta t⟧, and a plot against ⟦\log\Delta t⟧ is a line, the Miller–Dyes–Hutchinson form. For longer shut-ins, the <b>equivalent time</b> ⟦t_a=t_p\Delta t/(t_p+\Delta t)⟧ makes a buildup look like a drawdown, so drawdown type curves apply to it.</p>
-    <p>Late buildup data are distorted by boundaries. The slope drops and the apparent permeability rises, so choose the window with the derivative. Extrapolating the line to a ratio of 1 gives ⟦p^*⟧. It equals the initial pressure only in an infinite reservoir, and it overstates the average pressure in a bounded one.</p>
+    <h3>The producing time</h3>
+    <p>Strictly, ⟦t_p⟧ is the length of one flow period at constant rate, which is rare. Engineers usually approximate it as cumulative oil over the most recent stabilised rate. Treat that with caution when the rate varied much; superposition in time handles a variable history more consistently (Module 7).</p>
+    <div class="eq" data-sheet="Producing time"><span class="cap">N<sub>p</sub> in STB, q in STB/D, t<sub>p</sub> in days (multiply by 24 for hours)</span>⟦t_p\approx\dfrac{N_p}{q}⟧</div>
+    <p class="note"><b>Quick example.</b> A well produced 12,000 STB and its last rate was 500 STB/D, so ⟦t_p=12000/500=24⟧ days, or 576 hr. At ⟦\Delta t=2⟧ hr the Horner ratio is ⟦(576+2)/2=289⟧.</p>
+    <h3>The Horner plot, permeability, skin and p*</h3>
+    <p>The <b>Horner ratio</b> is ⟦(t_p+\Delta t)/\Delta t⟧. It is large at the start of the shut-in and falls to one as ⟦\Delta t\to\infty⟧. Plot ⟦p_{ws}⟧ against the logarithm of the ratio. In radial flow the points form a straight line, and the line gives ⟦k⟧, ⟦S⟧ and ⟦p^*⟧. The first part of the plot is nonlinear because wellbore storage and skin dominate the early data.</p>
+    <div class="eq" data-sheet="Horner plot"><span class="cap">slope m is positive psi/cycle; the line extrapolates to p* at a ratio of 1</span>⟦p_{ws}=p^*-m\log\dfrac{t_p+\Delta t}{\Delta t},\qquad k=\dfrac{162.6\,qB\mu}{m\,h}⟧</div>
+    <div class="eq" data-sheet="Skin from a buildup"><span class="cap">p<sub>1hr</sub> is the value ON THE STRAIGHT LINE at Δt = 1 hr, not the measured p<sub>ws</sub> at 1 hr</span>⟦S=1.151\left[\dfrac{p_{1hr}-p_{wf}(\Delta t=0)}{|m|}-\log\dfrac{k}{\phi\mu c_tr_w^2}+3.2275\right]⟧</div>
+    <p>These equations assume a stabilised buildup and infinite-acting radial flow. Both words matter: the line is valid only for the points that are in radial flow, and the next section shows how to find them.</p>
   </div>
-  <div class="supp"><span class="tag s">Supplementary</span>The test data in Lab 9 are synthetic, supplied with the problem. Real tests add noise, changing storage and rate history before the test.</div>
+  <div class="prose">
+    <h3>Which part of the derivative is radial flow?</h3>
+    <p>A straight line can be drawn through any few points, and the last points of a buildup form a line whatever the flow regime. So the <b>log–log plot of Δp and Δp′ against Δt is used to confirm radial flow</b> before any line is fitted. A buildup shows up to three zones on that plot:</p>
+    <table class="t"><thead><tr><th>Zone</th><th>What Δp′ does</th><th>What it means</th><th>Use for the Horner line?</th></tr></thead><tbody>
+      <tr><td>Early</td><td>Δp and Δp′ lie on one unit-slope line, then Δp′ makes a hump and falls</td><td>Wellbore storage, then the transition out of it</td><td>No. The points are dominated by the well.</td></tr>
+      <tr><td>Middle</td><td>Δp′ is flat</td><td>Infinite-acting radial flow</td><td><b>Yes. Only these points.</b></td></tr>
+      <tr><td>Late</td><td>Δp′ leaves the plateau; a buildup in a closed region bends down as the pressure levels out</td><td>A boundary is felt</td><td>No. The slope shrinks and k reads too high.</td></tr>
+    </tbody></table>
+    <div class="eq" data-sheet="Radial-flow level"><span class="cap">the flat level of Δp′ in psi, and the Horner slope in psi per log cycle</span>⟦\Delta p'_{radial}=\dfrac{70.6\,qB\mu}{kh},\qquad m=2.303\,\Delta p'_{radial}⟧</div>
+    <p>So the flat level is the Horner slope, expressed per natural-log unit. It gives a permeability estimate before any line is drawn, and it is a cross-check on the line. Pick the window this way:</p>
+    <ul>
+      <li><b>Start</b> after the hump has fallen and the derivative has flattened, typically a cycle or two after the hump peak.</li>
+      <li><b>End</b> where the derivative leaves the plateau by more than about 5 to 10%.</li>
+      <li><b>Length</b> of at least one log cycle, so the slope is well determined. If no flat stretch is long enough, the test did not reach radial flow, and a line through it is a guess.</li>
+    </ul>
+    <p>In a drawdown a sealing boundary lifts the derivative toward twice the plateau and a constant-pressure boundary pulls it down. A linear flow region gives a ½ slope. A buildup shows the late departure in its own way, so the rule is the same: use the flat part and stop where it stops.</p>
+  </div>
+  <div data-deriv="dRadial"></div>
+  <div class="prose">
+    <h3>Use the derivative on equivalent time</h3>
+    <p>The <b>equivalent time</b> ⟦t_a=t_p\Delta t/(t_p+\Delta t)⟧ makes a buildup look like a drawdown. Plotted against ⟦t_a⟧, the radial-flow derivative is flat at ⟦70.6qB\mu/(kh)⟧ at every ⟦\Delta t⟧. The derivative against ⟦\Delta t⟧ itself is smaller by the factor ⟦t_p/(t_p+\Delta t)⟧, so it droops as ⟦\Delta t⟧ approaches ⟦t_p⟧ even in an infinite reservoir. The two curves coincide for ⟦\Delta t\ll t_p⟧; the drop of the Δt curve near the end of the window is a time-scale effect, and the equivalent-time curve is the one that shows where the boundary begins.</p>
+    <h3>MDH and p*</h3>
+    <p>When ⟦\Delta t\ll t_p⟧, the ratio is nearly ⟦t_p/\Delta t⟧, and a plot of ⟦p_{ws}⟧ against ⟦\log\Delta t⟧ is a line, the Miller–Dyes–Hutchinson form. Its window comes from the derivative on ⟦\Delta t⟧.</p>
+    <p>Extrapolating the Horner line to a ratio of 1 gives ⟦p^*⟧. It equals the initial pressure only in an infinite reservoir. In a bounded reservoir that has produced, ⟦p^*⟧ lies between the average pressure and the initial pressure and overstates the average pressure.</p>
+    <h3>Limits of the method</h3>
+    <p>Results depend on the accuracy of the rate measurement, on departures from radial symmetry, on multiphase flow and relative-permeability effects, on pressure-dependent fluid and rock properties, and on non-Darcy flow and skin near the well. Deconvolution, the derivative and type-curve matching (Module 5) reduce these problems but do not remove them.</p>
+  </div>
+  <div class="supp"><span class="tag s">Supplementary</span>The test data in Lab 9 are synthetic. They come from a radial model with wellbore storage, skin and a closed boundary, shut in after 500 hr of constant rate. Real tests add noise, changing storage and rate history before the test.</div>
   <div class="lab" id="lab9"></div>
   <div data-worked="wHorn"></div>
-  <div data-check="m8q1 m8n1 m8q2 m8n2 m8q3 m8n3 m8s" class="checks"></div>
+  <div data-check="m8q1 m8q4 m8n1 m8n4 m8q2 m8n2 m8q3 m8n3 m8s" class="checks"></div>
   <div data-review="m8"></div>
 </section>
