@@ -27,6 +27,7 @@ wFill:[`Concept: the water needed is the gas pore volume to be replaced, convert
 wCap:[`Concept: the capillary number is the ratio of viscous to capillary forces, and the desaturation curve turns it into a residual oil saturation.`,`Formula check: use consistent oilfield units (cp, ft/D, dyn/cm). Divide ⟦C_a⟧ by ⟦C_a^*⟧ before raising it to the power ⟦m⟧.`,`Similar problem: ⟦\\mu=1⟧ cp, ⟦u=1⟧ ft/D, ⟦\\sigma=0.1⟧ dyn/cm, with the same curve parameters. Find ⟦C_a⟧ and ⟦S_{or}⟧.`]
 
 };
+Object.assign(F,FC);Object.assign(H,HC);
 for(const id of Object.keys(WK)){
   const w=WK[id];
   w.sol=w.steps.map(s=>'<p>'+s+'</p>').join('');
