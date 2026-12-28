@@ -135,7 +135,7 @@ All inputs are plain-text files (`name = value` lines, or tables with a header r
 
 ### utilities
 - `textinput.py` - reads the plain-text input files (`name = value` parameter files and tables with a header row) used by the codes, with clear messages for missing or misspelled names.
-- `weights.py` - mean-variance portfolio weights from expected values, standard deviations and a correlation matrix, for several risk-aversion levels. The weights sum to 1 and are not negative.
+- `weights.py` - mean-variance portfolio weights from expected values, standard deviations and a correlation matrix, for several risk-aversion levels. The weights sum to 1 and are not negative. Reads `weights_input.txt` and `weights_projects.txt`.
 
 ## Old file names
 
@@ -161,9 +161,13 @@ The files used to sit together in the top folder. Where each one went:
 | `newmanhall.py` | `rock-properties/` (same name) |
 | `MBE.py` | replaced by `material-balance/forc.py` (forecast) and `material-balance/matbal.py` (history analysis) |
 | `STEHFEST.py`, `ptadata1.txt` | `well-testing/` (same name) |
-| `isochron.py`, `isochron.dat` | `isochronal-gas-well-test/` (same name) |
+| `isochron.py` | `isochronal-gas-well-test/` (same name) |
+| `isochron.dat`, `trueisochronal.py` | replaced by `isochronal-gas-well-test/isochron_input.txt` and `trueisochron_input.txt`; `isochron.py` now runs both tests |
 | `isochronal_output.dat`, `isochron.png`, `isochronAOF.png` | replaced by `isochronal-gas-well-test/results/` (output of the updated code) |
-| `stream.py`, `streamline.py` | `streamlines/` (same name) |
+| `stream.py` | `streamlines/` (same name) |
+| `streamline.py` | merged into `streamlines/stream.py` |
 | `weights.py` | `utilities/` (same name) |
+
+The course's [Units and Constants page](https://reservoirengineering.github.io/RESERVOIR-ENGINEERING-FOR-FUN-AND-PROFIT/ReservoirCourse/units-constants.html#github-files) lists every file named in the book's appendix with its place here now.
 | `Unconventional Reservoirs.html` | removed (course draft, not a book file) |
 | `reservoir_lab_kit.zip` | removed (copy of `ReservoirCourse/kit/`) |

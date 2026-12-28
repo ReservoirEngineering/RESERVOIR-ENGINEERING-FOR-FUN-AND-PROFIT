@@ -1,0 +1,4 @@
+# Inputs for weights.py (mean-variance portfolio weights)
+projects     = weights_projects.txt   # project, mean, sd
+correlations =                        # blank = independent; e.g. weights_correlations_example.txt
+lambdas      = 0.01, 0.03, 0.07, 0.12 # risk-aversion factors

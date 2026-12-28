@@ -1,0 +1,5 @@
+# Projects for weights.py: expected value and standard deviation ($ million)
+project  mean  sd
+A        5.0   5.0
+B        4.0   2.0
+C        2.0   1.0

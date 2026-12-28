@@ -136,6 +136,15 @@ Every material-balance code now reads plain-text input files: parameter files wi
 | `requirements.txt` | `numpy-financial` marked optional. | |
 | `economics-and-decision-analysis/farmout.py` | Unchanged: its inputs are typed into its window. | |
 
+## December 2026, utilities and the course's file list
+
+| File | What changed | How it was checked |
+|---|---|---|
+| `utilities/weights.py`, `weights_input.txt`, `weights_projects.txt`, `weights_correlations_example.txt` (new) | The projects (mean, SD), an optional correlation matrix and the risk-aversion factors move to plain-text files. Correlation matrices that are not symmetric or cannot occur together are rejected. | Identical weights. New `utilities/tests/`: 4 checks, including a brute-force grid search for the best weights and checks of `textinput.py`. |
+| `ReservoirCourse/units-constants.html` | The two tables of files named in the book's appendix gain a column giving each file's place in the repository now (for example `OIP.py` is `economics-and-decision-analysis/OIPCALC.py`, `RESDAT1.txt` is `material-balance/RESDAT.txt`). The garbled introduction and the `\ fbox` residue in the captions are fixed. `Type_Curve_Matching.mp4` is marked as not in the repository yet. | Every linked path exists. |
+| `README.md` | The old-file-name table updated for `streamline.py`, `trueisochronal.py` and `isochron.dat`. | |
+| `flow-fundamentals/`, `introduction/` | No change: figures and PDFs only, no code. | |
+
 ## How to run
 
 Python 3.10 or newer. Install the packages once with `pip install -r requirements.txt`, then run each code from inside its folder, as described in `README.md`.
