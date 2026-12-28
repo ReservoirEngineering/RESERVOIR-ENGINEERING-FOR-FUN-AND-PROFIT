@@ -27,8 +27,7 @@ material-balance/gaspz_results.txt
 material-balance/gaspz_table.txt
 
 # streamlines
-streamlines/stream_generalized_output/
-streamlines/streamline_results/
+streamlines/stream_output/
 
 # economics-and-decision-analysis
 economics-and-decision-analysis/oip_results/

@@ -133,12 +133,14 @@ def read_parameters(path, spec: dict[str, Param]) -> dict:
     return out
 
 
-def read_table(path, required, optional=()) -> dict[str, np.ndarray]:
+def read_table(path, required, optional=(), text=()) -> dict:
     """Read a table with a header row. Returns {column name: array}.
 
     required  column names that must be present (matched ignoring case)
     optional  column names that may be present
-    Columns not named in either list are ignored.
+    text      names (among the above) of columns that hold words, such as
+              well names; they come back as lists of strings
+    Columns not named in any list are ignored.
     """
     path = Path(path)
     if not path.exists():
@@ -156,14 +158,11 @@ def read_table(path, required, optional=()) -> dict[str, np.ndarray]:
         if len(parts) != len(header):
             raise InputError(f"{path.name}, line {n}: {len(parts)} values but the header has "
                              f"{len(header)} columns ({' '.join(header)})")
-        try:
-            rows.append([float(s) for s in parts])
-        except ValueError:
-            raise InputError(f"{path.name}, line {n}: every value must be a number, found '{raw.strip()}'") from None
+        rows.append((n, raw.strip(), parts))
     if header is None or not rows:
         raise InputError(f"{path.name}: no header row and data found")
-    data = np.array(rows)
     index = {h.lower(): i for i, h in enumerate(header)}
+    text_lower = {t.lower() for t in text}
     out = {}
     for name in list(required) + list(optional):
         i = index.get(name.lower())
@@ -172,7 +171,17 @@ def read_table(path, required, optional=()) -> dict[str, np.ndarray]:
                 raise InputError(f"{path.name}: missing column '{name}'.{_suggest(name, header)}"
                                  f" Columns found: {' '.join(header)}")
             continue
-        out[name] = data[:, i]
+        if name.lower() in text_lower:
+            out[name] = [parts[i] for _, _, parts in rows]
+            continue
+        values = []
+        for n, raw, parts in rows:
+            try:
+                values.append(float(parts[i]))
+            except ValueError:
+                raise InputError(f"{path.name}, line {n}: column '{header[i]}' must be a number, "
+                                 f"found '{parts[i]}'") from None
+        out[name] = np.array(values)
     return out
 
 

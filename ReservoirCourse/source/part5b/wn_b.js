@@ -5,6 +5,11 @@ def('lab5',()=>({notice:[
  `Raise the ratio to 4 and then to 8. The gains stay the same size for each doubling, but each costs twice the water of the one before.`,
  `Raise ⟦E_{A,bt}⟧ to 0.80. The sweep reaches 1 sooner, at a ratio of ${f2(Math.exp(0.2/0.2749))}.`],
  eq:`E<sub>A</sub> ≈ E<sub>A,bt</sub> + 0.2749 ln(W<sub>i</sub>/W<sub>i,bt</sub>), capped at 1.`}));
+def('lab5s',()=>({notice:[
+ `At the book settings the first particle reaches the producer at about 181 days, but 30 of the 36 take until about 1,590 days. The long paths swing out toward the walls and the far corner.`,
+ `Choose no walls. Breakthrough comes later, about 218 days, because the injected fluid can spread in every direction instead of being held in the quarter-plane next to the producer, and several particles never arrive.`,
+ `Double the rate. Every time halves and every path stays the same: rate sets the clock, geometry sets the pattern.`],
+ eq:`v = Σ ± q<sub>i</sub>·5.615/(2π h φ) · (r − r<sub>i</sub>)/|r − r<sub>i</sub>|², summed over the wells and their images (+ injector, − producer).`}));
 def('lab6',()=>{const D=dpStats(PERMS);return{notice:[
  `The core data have a median of ${f2(D.k50)} md and a 84.1 percentile of ${f2(D.k841)} md, so the Dykstra–Parsons coefficient is ${f3(D.V)}.`,
  `The points lie close to a straight line on this scale, which is why a log-normal description works. The line fitted to all points gives ${f3(D.Vfit)}.`,

@@ -174,6 +174,14 @@ textarea.exp{width:100%;min-height:260px;font:12px/1.5 var(--f-mono);background:
 .fig.sm{max-width:340px}
 .fig figcaption{font-size:13px;color:var(--ink2);margin-top:6px}
 .sheetwrap{display:flex;flex-wrap:wrap;gap:14px;align-items:flex-start}
+.runit{border:1px solid var(--line);border-left:3px solid var(--ok);background:var(--surface);padding:12px 16px;border-radius:0 6px 6px 0;margin:16px 0;max-width:68ch}
+.runit>p{margin:8px 0}
+.runit pre{font:12.5px/1.45 var(--f-mono);background:var(--tint);color:var(--ink);padding:10px 12px;border-radius:6px;overflow-x:auto;margin:8px 0;white-space:pre}
+.runit code{font-family:var(--f-mono);font-size:.92em}
+.runit details{margin:6px 0}.runit summary{cursor:pointer;color:var(--accent)}
+.runit-link{font-size:.92em;color:var(--ink2)}
+.runit math{font-size:1.08em}
+.tag.c{background:var(--ok);color:var(--bg)}
 .tag.i{background:var(--oil);color:var(--bg)}
 .kv{display:grid;grid-template-columns:auto 1fr;gap:2px 14px;font:13px var(--f-mono);margin:6px 0}
 .kv b{color:var(--ink2);font-weight:500}
@@ -428,6 +436,13 @@ blockquote.epi cite::before{content:"— "}
       <li><b>Five-spot.</b> Square drilling with one injector for every producer. It is flexible: the same wells can be converted to line drive or nine-spot later.</li>
       <li><b>Seven-spot and nine-spot.</b> Different injector-to-producer ratios, normal or inverted, to match injectivity and productivity.</li>
     </ul>
+    <h3>Streamlines between two wells</h3>
+    <p>For single-phase incompressible flow in a uniform reservoir each well acts as a line source (injector) or sink (producer), and the velocity anywhere is the sum of the radial velocities of all the wells (Eq. 13.144). A straight no-flow boundary is made by placing an image well of the same sign on the other side, as in well testing. Following particles released around the injector traces the streamlines and the shape of the injected fluid's front. The book's Example 13.0 puts one injector and one producer, 484 ft apart, near the corner of two sealing faults.</p>
+    <div class="eq" data-sheet="Streamline velocity"><span class="cap">Velocity at position r from wells and images at r<sub>i</sub> (+ injector, − producer); q in bbl/day</span><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mover accent="true"><mi>v</mi><mo>⃗</mo></mover><mo>=</mo><munder><mo>∑</mo><mi>i</mi></munder><mo>±</mo><mfrac><mrow><mn>5.615</mn><mtext> </mtext><msub><mi>q</mi><mi>i</mi></msub></mrow><mrow><mn>2</mn><mi>π</mi><mi>h</mi><mi>ϕ</mi></mrow></mfrac><mtext> </mtext><mfrac><mrow><mover accent="true"><mi>r</mi><mo>⃗</mo></mover><mo>−</mo><msub><mover accent="true"><mi>r</mi><mo>⃗</mo></mover><mi>i</mi></msub></mrow><mrow><mi mathvariant="normal">∣</mi><mover accent="true"><mi>r</mi><mo>⃗</mo></mover><mo>−</mo><msub><mover accent="true"><mi>r</mi><mo>⃗</mo></mover><mi>i</mi></msub><msup><mi mathvariant="normal">∣</mi><mn>2</mn></msup></mrow></mfrac></mrow></math></span></div>
+    <p>The first particle arrives along the short path in a matter of months, but the particles that swing out toward the walls take years. That spread of arrival times is the areal sweep problem in its simplest form, before mobility ratio is added.</p>
+  </div>
+  <div class="lab" id="lab5s"></div>
+  <div class="prose">
     <h3>Mobility ratio sets the sweep at breakthrough</h3>
     <p>For a given pattern the areal sweep at breakthrough, <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mi>E</mi><mrow><mi>A</mi><mo separator="true">,</mo><mi>b</mi><mi>t</mi></mrow></msub></mrow></math></span>, falls as the mobility ratio <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>M</mi></mrow></math></span> rises. At <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>M</mi><mo>=</mo><mn>1</mn></mrow></math></span> a developed five-spot reaches about 0.7 at breakthrough. Published correlations give <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mi>E</mi><mrow><mi>A</mi><mo separator="true">,</mo><mi>b</mi><mi>t</mi></mrow></msub></mrow></math></span> against <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>M</mi></mrow></math></span> for each pattern. In a developed pattern <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mi>E</mi><mi>A</mi></msub><mo>≤</mo><mn>1</mn></mrow></math></span>. A single isolated pattern can show an apparent <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mi>E</mi><mi>A</mi></msub><mo>&gt;</mo><mn>1</mn></mrow></math></span> because it pulls oil in from outside its own boundary.</p>
     <h3>Sweep after breakthrough</h3>
@@ -441,6 +456,25 @@ blockquote.epi cite::before{content:"— "}
   <div class="supp"><span class="tag s">From the field</span>Add your own story here: a pattern that was converted from five-spot to line drive, or an infill injector that changed the water cut.</div>
   <div class="lab" id="lab5"></div>
   <div data-worked="wAreal"></div>
+  <div class="runit"><span class="tag c">Run it yourself</span><b><code>stream.py</code>: streamlines for any well layout</b>
+    <p>The Python code traces the same streamlines and fronts for any number of injectors and producers, each with its own rate, with no walls, one wall or a corner. It reports breakthrough, the arrival time of every particle and which producer caught it, and compares the fronts with and without the walls. It can also save an animation.</p>
+    <pre>python stream.py   # reads stream_input.txt and stream_wells.txt</pre>
+    <details><summary>Input files</summary><pre># stream_input.txt (part)
+thickness_ft  = 25
+porosity      = 0.20
+boundary      = corner      # none, vertical, horizontal or corner
+particles_per_injector = 36
+stop_mode      = capture
+target_percent = 83.3333333333   # 30 of 36 particles
+animate       = no          # yes = also save stream_animation.gif
+
+# stream_wells.txt
+name  type  x_ft   y_ft   rate_bpd
+I1    I     467    125    1000
+P1    P     125    467    1000</pre></details>
+    <p><b>Result.</b> Example 13.0: breakthrough at 180.9 days and 30 of 36 particles captured at 1,589.3 days. Without walls, and with 72 particles so that one starts on the line between the wells, breakthrough comes at 218.1 days, within 0.01% of the exact value for an isolated pair, <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mi>t</mi><mrow><mi>b</mi><mi>t</mi></mrow></msub><mo>=</mo><mi>π</mi><mi>ϕ</mi><mi>h</mi><msup><mi>d</mi><mn>2</mn></msup><mi mathvariant="normal">/</mi><mo stretchy="false">(</mo><mn>3</mn><mo>×</mo><mn>5.615</mn><mtext> </mtext><mi>q</mi><mo stretchy="false">)</mo></mrow></math></span>. Add rows to the wells table for a pattern.</p>
+    <p class="runit-link"><a href="https://github.com/ReservoirEngineering/RESERVOIR-ENGINEERING-FOR-FUN-AND-PROFIT/tree/main/streamlines" target="_blank" rel="noopener">Code and input files on GitHub</a> (folder <code>streamlines</code>). Run it from that folder with Python 3.10 or newer, NumPy, SciPy and Matplotlib.</p>
+  </div>
   <div data-check="m5q1 m5n1 m5q2 m5n2 m5q3 m5n3 m5s" class="checks"></div>
   <div data-review="m5"></div>
 </section>
@@ -805,6 +839,31 @@ function sim1d(P,N,tDend,opt){
   return{S:Array.from(S),x:Array.from({length:N},(_,i)=>(i+0.5)*dx),steps,Nout}
 }
 function dfwMax(P){let m=0;for(let i=0;i<=400;i++){const s=P.Swi+(1-P.Swi-P.Sor)*i/400;m=Math.max(m,dfw(s,P))}return m}
+/* ---- Streamline engine (book Eq. 13.144), used by Lab 5S ---- */
+function slWells(C){ /* C: {inj:[[x,y,q]], prod:[[x,y,q]], walls:'none'|'vertical'|'horizontal'|'corner', h, phi} */
+  const W=[],refl=(x,y)=>{const o=[[x,y]];if(C.walls==='vertical'||C.walls==='corner')o.push([-x,y]);if(C.walls==='horizontal'||C.walls==='corner')o.push([x,-y]);if(C.walls==='corner')o.push([-x,-y]);return o};
+  const k=5.615/(2*Math.PI*C.h*C.phi);
+  C.inj.forEach(w=>refl(w[0],w[1]).forEach(p=>W.push([p[0],p[1],k*w[2]])));
+  C.prod.forEach(w=>refl(w[0],w[1]).forEach(p=>W.push([p[0],p[1],-k*w[2]])));
+  return W;
+}
+function slVel(W,x,y){let u=0,v=0,dmin=1e30;for(const w of W){const dx=x-w[0],dy=y-w[1],r2=dx*dx+dy*dy;u+=w[2]*dx/r2;v+=w[2]*dy/r2;if(r2<dmin)dmin=r2}return[u,v,Math.sqrt(dmin)]}
+function slTrace(C){ /* returns {paths:[[[t,x,y],...]], cap:[time or null]} for particles on a ring around each injector */
+  const W=slWells(C),n=C.n,out=[],cap=[],tmax=C.tmax,r0=C.r0||1,rc=C.rc||2;
+  C.inj.forEach(w=>{for(let j=0;j<n;j++){const a=2*Math.PI*j/n+Math.PI/2;let x=w[0]+r0*Math.cos(a),y=w[1]+r0*Math.sin(a),t=0;const P=[[0,x,y]];let tc=null,last=0;
+    while(t<tmax){const f=(px,py)=>slVel(W,px,py);const k1=f(x,y),sp=Math.hypot(k1[0],k1[1]);
+      let hh=Math.min(C.dtmax||1,0.01*k1[2]/Math.max(sp,1e-12),tmax-t);
+      const k2=f(x+.5*hh*k1[0],y+.5*hh*k1[1]),k3=f(x+.5*hh*k2[0],y+.5*hh*k2[1]),k4=f(x+hh*k3[0],y+hh*k3[1]);
+      const nx=x+hh/6*(k1[0]+2*k2[0]+2*k3[0]+k4[0]),ny=y+hh/6*(k1[1]+2*k2[1]+2*k3[1]+k4[1]);
+      let hit=null;for(const p of C.prod){const d0=Math.hypot(x-p[0],y-p[1]),d1=Math.hypot(nx-p[0],ny-p[1]);if(d1<=rc){const fr=d0>rc?(d0-rc)/(d0-d1):0;hit=t+fr*hh;break}}
+      if(hit!==null){tc=hit;P.push([hit,nx,ny]);break}
+      x=nx;y=ny;t+=hh;if(t-last>=(C.rec||2)){P.push([t,x,y]);last=t}}
+    if(tc===null)P.push([t,x,y]);out.push(P);cap.push(tc)}});
+  return{paths:out,cap};
+}
+function slAt(P,t){ /* position on a recorded path at time t (null after capture) */
+  if(t>=P[P.length-1][0])return null;let i=1;while(i<P.length&&P[i][0]<t)i++;const a=P[i-1],b=P[i],f=(t-a[0])/((b[0]-a[0])||1);return[a[1]+f*(b[1]-a[1]),a[2]+f*(b[2]-a[2])];
+}
 
 /* ---- data5b.js ---- */
 /* generated by mkdata.js from waterflooding/PERMS.txt (core permeabilities, md) */
@@ -1037,6 +1096,11 @@ def('lab5',()=>({notice:[
  `Raise the ratio to 4 and then to 8. The gains stay the same size for each doubling, but each costs twice the water of the one before.`,
  `Raise <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mi>E</mi><mrow><mi>A</mi><mo separator="true">,</mo><mi>b</mi><mi>t</mi></mrow></msub></mrow></math></span> to 0.80. The sweep reaches 1 sooner, at a ratio of ${f2(Math.exp(0.2/0.2749))}.`],
  eq:`E<sub>A</sub> ≈ E<sub>A,bt</sub> + 0.2749 ln(W<sub>i</sub>/W<sub>i,bt</sub>), capped at 1.`}));
+def('lab5s',()=>({notice:[
+ `At the book settings the first particle reaches the producer at about 181 days, but 30 of the 36 take until about 1,590 days. The long paths swing out toward the walls and the far corner.`,
+ `Choose no walls. Breakthrough comes later, about 218 days, because the injected fluid can spread in every direction instead of being held in the quarter-plane next to the producer, and several particles never arrive.`,
+ `Double the rate. Every time halves and every path stays the same: rate sets the clock, geometry sets the pattern.`],
+ eq:`v = Σ ± q<sub>i</sub>·5.615/(2π h φ) · (r − r<sub>i</sub>)/|r − r<sub>i</sub>|², summed over the wells and their images (+ injector, − producer).`}));
 def('lab6',()=>{const D=dpStats(PERMS);return{notice:[
  `The core data have a median of ${f2(D.k50)} md and a 84.1 percentile of ${f2(D.k841)} md, so the Dykstra–Parsons coefficient is ${f3(D.V)}.`,
  `The points lie close to a straight line on this scale, which is why a log-normal description works. The line fitted to all points gives ${f3(D.Vfit)}.`,
@@ -1482,6 +1546,47 @@ function lab5(root){
   addSlider(ctl,S,'EAbt',{label:'Areal sweep at breakthrough E_A,bt',min:0.3,max:0.9,step:0.01,fmt:v=>f2(v)},upd);
   addSlider(ctl,S,'r',{label:'Water injected relative to breakthrough W_i / W_i,bt',min:1,max:10,step:0.05,fmt:v=>f2(v)},upd);
   ctl.append(out);upd();root._u=upd;root._S=S;
+}
+/* ---- Lab 5S: streamlines between an injector and a producer (book Example 13.0) ---- */
+function lab5s(root){
+  const{ctl,plots}=shell(root,'Lab 5S','Streamlines and fronts between an injector and a producer');plots.classList.add('two');
+  const S={walls:'corner',q:1000,t:182,n:36};const out=h('div',{class:'out'});let R=null,key='';
+  const pA=new Plot(plots,{title:'Streamlines and the front at the chosen time',w:460,h:460,l:52,xmin:-50,xmax:750,ymin:-50,ymax:750,xl:'x, ft',yl:'y, ft'});
+  const pB=new Plot(plots,{title:'Particles captured by the producer',xmin:0,xmax:2000,ymin:0,ymax:100,xl:'time, days',yl:'percent captured'});
+  const INJ=[467,125],PRD=[125,467];
+  function run(){const k=S.walls+'|'+S.q+'|'+S.n;if(k===key)return;key=k;
+    R=slTrace({inj:[[INJ[0],INJ[1],S.q]],prod:[[PRD[0],PRD[1],S.q]],walls:S.walls,h:25,phi:0.2,n:Math.round(S.n),tmax:2000*1000/S.q,r0:1,rc:2,dtmax:1000/S.q,rec:2*1000/S.q});
+    R.sorted=R.cap.filter(x=>x!==null).sort((a,b)=>a-b);}
+  function upd(){
+    run();const n=R.paths.length,tm=2000*1000/S.q,t=Math.min(S.t,tm),walled=S.walls!=='none';
+    const lo=walled?-50:-350,hi=walled?750:1050;
+    pA.set({xmin:S.walls==='vertical'||S.walls==='corner'?-50:lo,ymin:S.walls==='horizontal'||S.walls==='corner'?-50:lo,xmax:hi,ymax:hi}).reset();
+    if(S.walls==='vertical'||S.walls==='corner')pA.band(-50,0,pA.o.ymin,hi,{c:'ink2',op:.12});
+    if(S.walls==='horizontal'||S.walls==='corner')pA.band(pA.o.xmin,hi,-50,0,{c:'ink2',op:.12});
+    R.paths.forEach(P=>pA.line(P.map(p=>[p[1],p[2]]),{c:'accent',w:1,op:.45,noPin:1}));
+    const pos=R.paths.map((P,i)=>{const p=slAt(P,t);return p?p:(R.cap[i]!==null&&R.cap[i]<=t?[PRD[0],PRD[1]]:[P[P.length-1][1],P[P.length-1][2]])});
+    const cx=pos.reduce((a,p)=>a+p[0],0)/n,cy=pos.reduce((a,p)=>a+p[1],0)/n;
+    const ring=pos.map(p=>[p[0],p[1],Math.atan2(p[1]-cy,p[0]-cx)]).sort((a,b)=>a[2]-b[2]).map(p=>[p[0],p[1]]);ring.push(ring[0]);
+    pA.line(ring,{c:'warn',w:2.4}).dots(pos,{c:'warn',r:2.6}).dots([INJ],{c:'ok',r:6}).dots([PRD],{c:'oil',r:6})
+      .text(INJ[0]+18,INJ[1]-30,'injector').text(PRD[0]+18,PRD[1]+22,'producer').draw();
+    const cs=R.sorted,curve=[[0,0]];cs.forEach((c,i)=>{curve.push([c,100*i/n],[c,100*(i+1)/n])});curve.push([tm,100*cs.length/n]);
+    const bt=cs.length?cs[0]:null,i30=Math.ceil(n*30/36)-1,t30=cs.length>i30?cs[i30]:null,now=cs.filter(c=>c<=t).length;
+    pB.set({xmax:tm}).reset().line(curve,{c:'accent',w:2.4}).vline(t,{c:'warn',dash:'4 3',w:1.4});
+    if(bt!==null)pB.dots([[bt,100/n]],{c:'ink',r:4.5});pB.hline(100*30/36,{c:'ink2',dash:'2 3',w:1}).draw();
+    const wl={none:'no walls',vertical:'a vertical no-flow wall at x = 0',horizontal:'a horizontal no-flow wall at y = 0',corner:'no-flow walls along x = 0 and y = 0 (the book case)'}[S.walls];
+    out.innerHTML=`Injector at (467, 125) ft and producer at (125, 467) ft, ${f0(S.q)} bbl/day each, <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>h</mi><mo>=</mo><mn>25</mn></mrow></math></span> ft, <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>ϕ</mi><mo>=</mo><mn>0.20</mn></mrow></math></span>, with ${wl}. `+
+      (bt!==null?`Breakthrough at <b>${f1(bt)}</b> days. `:'No breakthrough in this run. ')+
+      (t30!==null?`${Math.round(n*30/36)} of ${n} particles (83%) are captured by <b>${f0(t30)}</b> days. `:'')+
+      `At ${f0(t)} days, ${now} of ${n} particles (${f0(100*now/n)}%) have arrived. The book's Example 13.0 (corner walls, 1,000 bbl/day) gives 180.9 and 1,589 days.`;
+  }
+  addPresets(ctl,[{name:'Book Example 13.0',o:{walls:'corner',q:1000,t:182,n:36}},{name:'Same wells, no walls',o:{walls:'none',q:1000,t:220,n:36}},{name:'Double the rate',o:{walls:'corner',q:2000,t:91,n:36}}],p=>{Object.assign(S,p.o);sel.value=S.walls;Object.entries(hs).forEach(([k,c])=>c.set(S[k]));upd()});
+  const hs={};
+  const sel=addSelect(ctl,'lab5s-walls','No-flow walls (made with image wells)',[['corner','x = 0 and y = 0 (book)'],['vertical','vertical wall x = 0'],['horizontal','horizontal wall y = 0'],['none','none']],S.walls,v=>{S.walls=v;upd()});
+  hs.t=addSlider(ctl,S,'t',{label:'Time shown, days',min:0,max:2000,step:1,fmt:v=>f0(v)},upd);
+  hs.q=addSlider(ctl,S,'q',{label:'Injection = production rate, bbl/day',min:250,max:4000,step:50,fmt:v=>f0(v)},upd);
+  hs.n=addSlider(ctl,S,'n',{label:'Particles around the injector',min:12,max:72,step:4,fmt:v=>f0(v)},upd);
+  ctl.append(out,h('p',{class:'note'},'Each well is a line source or sink in a uniform reservoir with incompressible single-phase flow (Eq. 13.144). Particles start on a 1-ft circle around the injector and count as captured inside 2 ft of the producer. "Captured" is a fraction of particles, not oil recovery. The Python version, stream.py, also handles several injectors and producers.'));
+  upd();root._u=upd;root._S=S;
 }
 /* ---- Lab 6: Dykstra-Parsons and Lorenz from the core permeabilities ---- */
 function dpLayers(k,n){const s=[...k].sort((a,b)=>b-a),N=s.length,o=[];for(let i=0;i<n;i++){const a=Math.floor(i*N/n),b=Math.floor((i+1)*N/n),g=s.slice(a,b);o.push(g.reduce((x,y)=>x+y,0)/g.length)}return o}
@@ -2400,7 +2505,7 @@ function initStepper(){
 /* ============ PAGE WIRING ============ */
 function boot(){
   initNav();initChecks();
-  const labs={lab1,lab2,lab3,lab4,lab5,lab6,lab7,lab8,lab9,lab10,lab11,lab12,lab13,lab14};
+  const labs={lab1,lab2,lab3,lab4,lab5,lab5s,lab6,lab7,lab8,lab9,lab10,lab11,lab12,lab13,lab14};
   for(const[id,fn]of Object.entries(labs)){const el=document.getElementById(id);if(el){try{fn(el)}catch(err){console.error(id,err);el.append(h('p',{class:'note'},'This lab could not start: '+err.message))}}}
   initRating();initDrawer();initExport();initStepper();
   $('#nChecks').textContent=ALLIDS().length+' checkpoints';

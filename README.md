@@ -15,7 +15,7 @@ Several codes were replaced with improved versions in December 2026. `UPDATES.md
 | [`material-balance/`](material-balance) | Material balance: oil and gas in place and gas cap size from production history, aquifer influx, oil forecast |
 | [`well-testing/`](well-testing) | Pressure-transient solutions and test data |
 | [`isochronal-gas-well-test/`](isochronal-gas-well-test) | Isochronal gas well test analysis, with its input, output and plots |
-| [`streamlines/`](streamlines) | Streamline plots for an injector and producer pair |
+| [`streamlines/`](streamlines) | Streamlines and fronts between injectors and producers |
 | [`waterflooding/`](waterflooding) | Buckley-Leverett waterflood and Dykstra-Parsons heterogeneity |
 | [`flow-fundamentals/`](flow-fundamentals) | Reference figures and notes on flow geometry, vector calculus and drainage shape |
 | [`production-data-analysis/`](production-data-analysis) | Decline-curve analysis of production data |
@@ -98,8 +98,7 @@ All inputs are plain-text files (`name = value` lines, or tables with a header r
 - `trueisochron.dat` - input for `trueisochronal.py`, one value per line: initial pressure, k, h, porosity, Sw, temperature (F), skin, re, rw, rates q1 to q5 and times t1, t2.
 
 ### streamlines
-- `stream.py` - streamlines and fluid movement between an injector and a producer, using image wells for no-flow boundaries, with optional animation. `python stream.py --book --no-show` runs the book case; with no options it opens a menu for custom cases. Writes `stream_generalized_output/`.
-- `streamline.py` - streamline plot for several injectors and producers, with the injection front and the fraction of injected fluid captured. Writes `streamline_results/`.
+- `stream.py` - streamlines, fronts and particle arrival times for any number of injectors and producers, with no-flow walls made by image wells (book Example 13.0, Eq. 13.144). Reads `stream_input.txt` and `stream_wells.txt`; each run writes a folder under `stream_output/`.
 
 ### flow-fundamentals
 - `linear-1d-flow-block.png` - linear flow geometry: cross-section A, length L, rate q.

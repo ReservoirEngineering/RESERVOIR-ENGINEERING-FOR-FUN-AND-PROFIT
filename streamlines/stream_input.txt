@@ -1,0 +1,34 @@
+# Inputs for stream.py: the book's Example 13.0 (sweep example).
+# One 'name = value' per line; '#' starts a comment. The wells are in stream_wells.txt.
+
+name          = Example 13.0 - Sweep Example
+wells_file    = stream_wells.txt   # columns: name type x_ft y_ft rate_bpd (type I or P)
+
+# Reservoir
+thickness_ft  = 25        # net thickness, ft
+porosity      = 0.20      # fraction
+
+# No-flow walls: none, vertical (flow stays to the RIGHT of x = boundary_x_ft),
+# horizontal (flow stays ABOVE y = boundary_y_ft) or corner (both)
+boundary      = corner
+boundary_x_ft = 0
+boundary_y_ft = 0
+
+# Particles
+particles_per_injector = 36
+initial_radius_ft = 1.0   # starting circle around each injector, ft
+capture_radius_ft = 2.0   # capture circle around each producer, ft
+
+# When to stop: capture (a percentage of particles reaches a producer) or time
+stop_mode      = capture
+target_percent = 83.3333333333   # 30 of 36 particles
+duration_days  = 1000            # used when stop_mode = time
+
+# Output
+animate       = no        # yes = also save stream_animation.gif (slow)
+show_plots    = no        # yes = also open the plot windows
+output_dir    = stream_output
+
+# Numerical settings (normally leave alone; halve dt_days and max_step_fraction to check convergence)
+# dt_days = 0.05
+# max_step_fraction = 0.0005

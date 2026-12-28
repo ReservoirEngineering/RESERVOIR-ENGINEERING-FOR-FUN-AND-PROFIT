@@ -69,6 +69,12 @@
   <div class="supp"><span class="tag s">From the field</span>Add your own story here: a fault found from a test and later confirmed by seismic.</div>
   <div class="lab" id="lab8"></div>
   <div data-worked="wSup"></div>
+  <div class="runit"><span class="tag c">Run it yourself</span><b><code>stream.py</code>: image wells for no-flow walls</b>
+    <p>The same image construction keeps fluid inside sealing boundaries when the flow is steady. <code>stream.py</code> traces streamlines between injectors and producers, and for a vertical wall, a horizontal wall or a corner it adds the mirror-image wells automatically: one image per wall and a third for the corner. Part 5B, module 5, has a live version of the book's Example 13.0.</p>
+    <pre>python stream.py   # boundary = none, vertical, horizontal or corner</pre>
+    <p><b>Result.</b> With the corner walls of Example 13.0 the first injected fluid reaches the producer in 180.9 days; without them it takes about 218 days. The walls hold the injected fluid in the quarter-plane next to the producer instead of letting it spread in every direction.</p>
+    <p class="runit-link"><a href="https://github.com/ReservoirEngineering/RESERVOIR-ENGINEERING-FOR-FUN-AND-PROFIT/tree/main/streamlines" target="_blank" rel="noopener">Code and input files on GitHub</a> (folder <code>streamlines</code>). Run it from that folder with Python 3.10 or newer, NumPy, SciPy and Matplotlib.</p>
+  </div>
   <div data-check="m7q1 m7n1 m7q2 m7n2 m7q3 m7n3 m7s" class="checks"></div>
   <div data-review="m7"></div>
 </section>

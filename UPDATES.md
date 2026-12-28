@@ -85,6 +85,14 @@ Every material-balance code now reads plain-text input files: parameter files wi
 | `pvt-and-fluid-properties/tpcppc.py` | The Standing curve is labelled as his gas-condensate correlation; the docstring gives his natural-gas version too. | Runs. |
 | `pvt-and-fluid-properties/bors_input.txt` | Gas gravity 0.895, the book's example crude (was 0.898). | Bubble point 1,682 psia, Bob 1.2646 RB/STB. |
 
+## December 2026, streamlines
+
+| File | What changed | How it was checked |
+|---|---|---|
+| `streamlines/stream.py`, `stream_input.txt`, `stream_wells.txt` (new) | Reads plain-text inputs instead of a console menu and JSON settings. Now handles any number of injectors and producers with their own rates (from a wells table), so it replaces `streamline.py`. Fronts are drawn per injector; arrival times and the capturing producer are written to `capture_times.txt`; the animation is saved as a GIF; at most about 40 front outlines are drawn on long runs. | Example 13.0 unchanged: breakthrough 180.9106 days, 30 of 36 captured at 1589.3048 days; every particle's arrival time within 5e-5 days of the previous version. New `streamlines/tests/`: 6 checks, including flux around each well equal to its rate, no flow across the walls, and the exact breakthrough of an isolated pair (218.14 days; computed 218.12). |
+| `streamlines/streamline.py` | Removed: merged into `stream.py`. It stopped at a fixed 1,000 days, before the 30-of-36 target of Example 13.0 is reached, and used fixed steps near the wells. | Breakthrough agreed with `stream.py` (180.66 vs 180.91 days). |
+| `utilities/textinput.py` | Tables may have text columns (such as well names). | All test suites pass. |
+
 ## How to run
 
 Python 3.10 or newer. Install the packages once with `pip install -r requirements.txt`, then run each code from inside its folder, as described in `README.md`.
