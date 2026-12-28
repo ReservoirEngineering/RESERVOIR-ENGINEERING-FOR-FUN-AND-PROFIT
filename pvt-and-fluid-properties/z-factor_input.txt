@@ -1,0 +1,13 @@
+# Inputs for z-factor.py
+T_F      = 200      # temperature, degF
+gamma_g  = 0.65     # gas specific gravity of the whole gas, air = 1
+yH2S     = 0.0      # mole fraction H2S
+yCO2     = 0.0      # mole fraction CO2
+yN2      = 0.0      # mole fraction N2
+
+# One pressure ...
+p        = 2000     # psia
+# ... and/or a table (leave p_min and p_max blank to skip it)
+p_min    = 100      # psia
+p_max    = 6000     # psia
+n_points = 60

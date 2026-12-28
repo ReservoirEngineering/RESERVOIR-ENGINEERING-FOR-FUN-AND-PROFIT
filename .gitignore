@@ -6,6 +6,9 @@ pvt-and-fluid-properties/OGPVT_output.csv
 pvt-and-fluid-properties/OGPVT_plots.png
 pvt-and-fluid-properties/HYout.csv
 pvt-and-fluid-properties/HYout.png
+pvt-and-fluid-properties/z-factor_table.txt
+pvt-and-fluid-properties/tpcppc.png
+pvt-and-fluid-properties/Standing_rs_bo_vs_pressure.png
 
 # well-testing (STEHFEST.py writes into the folder it is run from)
 well-testing/pd_vs_td_bounded.csv

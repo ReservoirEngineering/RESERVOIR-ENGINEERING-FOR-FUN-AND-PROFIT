@@ -1,3 +1,14 @@
+"""Gas z-factor: Dranchuk-Abou-Kassem (DAK), with Sutton pseudocriticals for the
+hydrocarbons, Kay's rule for N2, CO2 and H2S, and the Wichert-Aziz sour-gas
+correction.
+
+Usage (from this folder):
+    python z-factor.py [z-factor_input.txt]   # z at one pressure, or a table
+    python z-factor.py --check                 # benchmark values
+The input file gives temperature, gas gravity and the non-hydrocarbon mole
+fractions, and either one pressure (p) or a range (p_min, p_max, n_points).
+A range writes z-factor_table.txt.
+"""
 import math
 from math import exp
 from typing import Tuple
@@ -141,60 +152,66 @@ def Z_DAK(Tpr: float, Ppr: float, coeffs: DAKCoeffs = DAKCoeffs()) -> float:
     return 0.27 * Ppr / (rho * Tpr)
 
 # --------------------------
-# Main interactive routine
+# Main routine
 # --------------------------
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "utilities"))
+from textinput import InputError, Param, read_parameters, write_table  # noqa: E402
+
+SPEC = {
+    'T_F': Param('temperature, degF'),
+    'gamma_g': Param('gas specific gravity of the whole gas, air = 1', min=0.0),
+    'yH2S': Param('mole fraction H2S', 0.0, min=0.0, max=1.0),
+    'yCO2': Param('mole fraction CO2', 0.0, min=0.0, max=1.0),
+    'yN2': Param('mole fraction N2', 0.0, min=0.0, max=1.0),
+    'p': Param('pressure, psia (for a single value)', None, min=0.0),
+    'p_min': Param('lowest pressure of a table, psia', None, min=0.0),
+    'p_max': Param('highest pressure of a table, psia', None, min=0.0),
+    'n_points': Param('number of pressures in the table', 20, kind=int, min=2),
+}
+
+
+def z_at(p_psia, T_F, Tpc, Ppc):
+    """z-factor at one pressure, given (sour-corrected) pseudocriticals."""
+    return Z_DAK(F_to_R(T_F) / Tpc, p_psia / Ppc)
+
 
 def main():
-    print("Z-factor via Sutton + Wichert–Aziz + DAK")
+    path = Path(sys.argv[1]) if len(sys.argv) > 1 else Path('z-factor_input.txt')
     try:
-        P_psia = float(input("Enter pressure, psia: ").strip())
-        T_F    = float(input("Enter temperature, F: ").strip())
-        gg     = float(input("Enter gas gravity (air=1): ").strip())
-        yH2S   = float(input("Enter mole fraction H2S: ").strip())
-        yCO2   = float(input("Enter mole fraction CO2: ").strip())
-        yN2    = float(input("Enter mole fraction N2: ").strip())
-    except Exception as e:
-        print("Invalid input.", e)
-        return
+        d = read_parameters(path, SPEC)
+        if d['yH2S'] + d['yCO2'] + d['yN2'] > 1.0 + 1e-9:
+            raise InputError(f"{path.name}: yH2S + yCO2 + yN2 cannot exceed 1")
+        single = d['p'] is not None
+        table = d['p_min'] is not None and d['p_max'] is not None
+        if not single and not table:
+            raise InputError(f"{path.name}: give p, or p_min and p_max")
+        Tpc_R, Ppc_psia = mixture_pseudocriticals(d['gamma_g'], d['yH2S'], d['yCO2'], d['yN2'])
+    except (InputError, ValueError) as e:
+        sys.exit(f"Input error: {e}")
 
-    # Basic checks
-    if gg <= 0:
-        print("Gas gravity must be positive.")
-        return
-    if any(v < 0 for v in [yH2S, yCO2, yN2]):
-        print("Mole fractions must be nonnegative.")
-        return
-    if yH2S + yCO2 + yN2 > 1.0 + 1e-9:
-        print("Sum of H2S+CO2+N2 cannot exceed 1.0.")
-        return
-
-    # Pseudocriticals of the whole gas: Sutton for the hydrocarbons, Kay's rule for N2, CO2, H2S
-    try:
-        Tpc_R, Ppc_psia = mixture_pseudocriticals(gg, yH2S, yCO2, yN2)
-    except ValueError as e:
-        print(e)
-        return
-
-    # Wichert–Aziz correction for sour gas
-    Tpc_corr_R, Ppc_corr_psia, eps_R = wichert_aziz_correction(Tpc_R, Ppc_psia, yH2S, yCO2)
-
-    # Pseudoreduced properties with corrected pseudocriticals
-    TR = F_to_R(T_F)
-    Tpr = TR / Tpc_corr_R
-    Ppr = P_psia / Ppc_corr_psia
-
-    # Z-factor from DAK
-    Z = Z_DAK(Tpr, Ppr)
-
-    # Report
-    print("\n--- Results ---")
-    print(f"Inputs: P = {P_psia:.3f} psia, T = {T_F:.3f} F ({TR:.3f} R), gg = {gg:.5f}, "
-          f"yH2S={yH2S:.5f}, yCO2={yCO2:.5f}, yN2={yN2:.5f}")
-    print(f"Pseudocriticals (before W-A):      Tpc = {Tpc_R:.3f} R,  Ppc = {Ppc_psia:.3f} psia")
-    print(f"Wichert–Aziz epsilon:              eps = {eps_R:.3f} R")
-    print(f"Pseudocriticals (sour corrected):  Tpc' = {Tpc_corr_R:.3f} R,  Ppc' = {Ppc_corr_psia:.3f} psia")
-    print(f"Pseudoreduced properties:          Tpr = {Tpr:.6f},  Ppr = {Ppr:.6f}")
-    print(f"Z-factor (DAK):                    Z   = {Z:.6f}")
+    Tpc_c, Ppc_c, eps_R = wichert_aziz_correction(Tpc_R, Ppc_psia, d['yH2S'], d['yCO2'])
+    TR = F_to_R(d['T_F'])
+    print("Z-factor via Sutton + Kay + Wichert-Aziz + DAK")
+    print(f"T = {d['T_F']:.2f} F ({TR:.2f} R), gas gravity = {d['gamma_g']:.4f}, "
+          f"yH2S = {d['yH2S']:.4f}, yCO2 = {d['yCO2']:.4f}, yN2 = {d['yN2']:.4f}")
+    print(f"Pseudocriticals before Wichert-Aziz: Tpc = {Tpc_R:.2f} R, Ppc = {Ppc_psia:.2f} psia")
+    print(f"Wichert-Aziz epsilon = {eps_R:.2f} R; corrected Tpc = {Tpc_c:.2f} R, Ppc = {Ppc_c:.2f} psia")
+    print(f"Pseudoreduced temperature Tpr = {TR / Tpc_c:.4f}")
+    if single:
+        z = z_at(d['p'], d['T_F'], Tpc_c, Ppc_c)
+        print(f"At p = {d['p']:.1f} psia: Ppr = {d['p'] / Ppc_c:.4f}, z = {z:.5f}")
+    if table:
+        import numpy as np
+        ps = np.linspace(d['p_min'], d['p_max'], d['n_points'])
+        zs = [z_at(p, d['T_F'], Tpc_c, Ppc_c) for p in ps]
+        write_table('z-factor_table.txt', {'p_psia': ps, 'Ppr': ps / Ppc_c, 'z': zs},
+                    {'p_psia': '{:.1f}', 'Ppr': '{:.4f}', 'z': '{:.5f}'},
+                    comment=f"z-factor (DAK) at {d['T_F']} F, gas gravity {d['gamma_g']}, "
+                            f"yH2S {d['yH2S']}, yCO2 {d['yCO2']}, yN2 {d['yN2']}")
+        print(f"Wrote z-factor_table.txt ({len(ps)} pressures, z from {min(zs):.4f} to {max(zs):.4f})")
 
 def check():
     """Benchmarks: python z-factor.py --check"""
@@ -206,8 +223,7 @@ def check():
     print(f"Wichert-Aziz epsilon for yH2S 0.20, yCO2 0.10: {eps:.1f} R (expected about 29.8)")
 
 if __name__ == "__main__":
-    import sys
     if "--check" in sys.argv:
         check()
     else:
-        main()
+        main()

@@ -402,6 +402,18 @@
   </div>
   <div class="lab" id="lab10"></div>
   <div data-worked="wGas"></div>
+  <div class="runit"><span class="tag c">Run it yourself</span><b><code>hermite.py</code>: an equation for m(p)</b>
+    <p>Pseudopressure is usually a table. <code>hermite.py</code> fits it with three cubic Hermite (PCHIP) pieces, so m(p) becomes a smooth formula with continuous slope. It writes the three polynomials and a single Excel formula that can be pasted into a worksheet. <code>REALGAS.xlsm</code> in the same folder builds the m(p) table itself from z and viscosity.</p>
+    <pre>python hermite.py   # reads mofp.dat</pre>
+    <details><summary>Input file</summary><pre># mofp.dat (first rows)
+p_psia  m_psia2_cp
+14.7    0.00E+00
+100     7.57E+05
+200     3.09E+06
+300     6.98E+06</pre></details>
+    <p><b>Result.</b> For the 14.7–7,000 psia table, knots at 2,333 and 4,667 psia give a fit within 1.2% of the largest m(p) value everywhere, good enough for the ⟦\Delta m⟧ differences that gas well calculations use.</p>
+    <p class="runit-link"><a href="https://github.com/ReservoirEngineering/RESERVOIR-ENGINEERING-FOR-FUN-AND-PROFIT/tree/main/pvt-and-fluid-properties" target="_blank" rel="noopener">Code and input files on GitHub</a> (folder <code>pvt-and-fluid-properties</code>). Run it from that folder with Python 3.10 or newer, NumPy, SciPy and Matplotlib.</p>
+  </div>
   <div data-check="m10n1 m10n2 m10q1 m10n3 m10q2 m10q3 m10n4 m10s" class="checks"></div>
   <div data-review="m10"></div>
 </section>

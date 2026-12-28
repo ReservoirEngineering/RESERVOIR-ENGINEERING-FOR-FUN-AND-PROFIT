@@ -3,7 +3,8 @@
 # =============================================================================
 # Format:  name = value   # comment
 #   - One parameter per line. Blank lines and text after '#' are ignored.
-#   - Names are not case sensitive. Order does not matter.
+#   - Names are case-sensitive. Order does not matter. Leave an optional
+#     value blank to skip it.
 #   - Oilfield units throughout.
 #
 # Default values are Example Problem 12.1, Table 12.1 (Reveille Field) in
@@ -43,4 +44,4 @@ Tsc       = 60        # standard temperature, deg F
 # ---- Output ------------------------------------------------------------------
 out_csv   = OGPVT_output.csv   # PVT table written here
 out_plot  = OGPVT_plots.png    # 2x3 plot of properties vs pressure
-show_plot = yes                # yes = open the plot window after running
+show_plot = no                 # yes = also open the plot window after running

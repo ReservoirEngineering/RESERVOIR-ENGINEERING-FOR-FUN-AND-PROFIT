@@ -9,3 +9,5 @@ Files: `body.html` (12 modules plus cumulative review), `M*.js` and `checks_*.js
 Relative permeability data use the appendix SCAL set (Example 8). Storage key: `ucrl-p2-v2`.
 
 Checks (run from this folder against the built `index.html`): `node tools/quiz_audit.js`, `node tools/qa_p1.js index.html`, `node tools/qa2.js`, `node tools/qa_steps.js index.html`.
+
+"Run it yourself" boxes (class `runit`) describe the matching Python codes in the repository's `pvt-and-fluid-properties/` folder, with their input files and results (Part 1: modules 9 and 11; Part 2: module 10). Keep their numbers in step with those codes.

@@ -1,3 +1,10 @@
+"""Pseudocritical temperature and pressure versus gas gravity: three correlations
+compared. No inputs; writes tpcppc.png (the comparison figure).
+
+Usage (from this folder):  python tpcppc.py
+"""
+import matplotlib
+matplotlib.use("Agg")
 import numpy as np
 import matplotlib.pyplot as plt
 
@@ -55,8 +62,5 @@ ax1.legend(loc='center right') # <-- THE CHANGE IS HERE
 ax1.grid(True, which='both', linestyle=':', linewidth=0.5, color='gray')
 
 plt.tight_layout()
-plt.show()
-
-# To save the figure for your book:
-# fig.savefig('pseudocritical_correlations.png', dpi=300, bbox_inches='tight')
-# fig.savefig('pseudocritical_correlations.pdf', bbox_inches='tight')
+fig.savefig('tpcppc.png', dpi=300, bbox_inches='tight')
+print('Wrote tpcppc.png')

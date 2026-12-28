@@ -9,3 +9,5 @@ Files: `body_*.html` (modules), `checks_*.js` (numeric items, derivations, worke
 Storage key: `ucrl-p1-v2`. Change it if progress should reset.
 
 Checks (Node plus Playwright, run from this folder against the built `index.html`): `node tools/quiz_audit.js`, `node tools/qa_p1.js index.html` (checks, labs, themes, overflow), `node tools/qa2.js` (label overlap, images, storage blocked), `node tools/qa_steps.js index.html` (walks every step at desktop and phone width).
+
+"Run it yourself" boxes (class `runit`) describe the matching Python codes in the repository's `pvt-and-fluid-properties/` folder, with their input files and results (Part 1: modules 9 and 11; Part 2: module 10). Keep their numbers in step with those codes.

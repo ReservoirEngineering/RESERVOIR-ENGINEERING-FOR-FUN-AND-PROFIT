@@ -60,6 +60,21 @@ Every material-balance code now reads plain-text input files: parameter files wi
 | `material-balance/pot.py`, `pot_input.txt`, `pot_pressure.txt` (new) | Inputs read from `pot_input.txt`; accepts a measured pressure table as well as a linear decline; writes `pot_output.txt` and `pot_aquifer.png` instead of opening a window. | Same influx as before: 3.4616 MMRB at 200 days. Matches a hand calculation. |
 | `material-balance/` package removed (`src/`, `examples/mbe/`, `pyproject.toml`, old `tests/`) | Its forecast duplicated `forc.py` (Np at 400 psia 9.07 vs 9.22 MMSTB) and its JSON inputs did not match the rest of the repository. Its DAK and conservation check were carried over. | New `tests/test_material_balance.py`: 14 checks pass. |
 
+## December 2026, PVT codes with plain-text inputs
+
+| File | What changed | How it was checked |
+|---|---|---|
+| `pvt-and-fluid-properties/z-factor.py`, `z-factor_input.txt` (new) | Inputs come from `z-factor_input.txt` instead of being typed at the keyboard. Gives z at one pressure, or a table over a pressure range (`z-factor_table.txt`). | `--check`: z = 0.8974 and epsilon = 29.8 R, as before. Same z as `material-balance/blackoil.py` to 6 decimals. |
+| `pvt-and-fluid-properties/bors.py`, `bors_input.txt` (new) | Inputs moved from the top of the script to `bors_input.txt`; the two plots are saved to `Standing_rs_bo_vs_pressure.png` instead of opening windows. | Identical CSV. |
+| `pvt-and-fluid-properties/valko.py`, `valko_input.txt` (new) | Inputs moved from the last lines of the script to `valko_input.txt`. Coefficients checked against Valko and McCain (2003). | Same bubble point, 2155.3 psia. |
+| `pvt-and-fluid-properties/OGPVT.py`, `OGPVT.inp` | Uses the shared reader `utilities/textinput.py` (names are now case-sensitive; blank optional values still allowed). `show_plot` now defaults to no. | Identical output and CSV. |
+| `pvt-and-fluid-properties/hermite.py`, `mofp.dat` | `mofp.dat` has a header row (`p_psia`, `m_psia2_cp`) and is read with the shared table reader; the plot is saved, not shown. | Identical fit. |
+| `pvt-and-fluid-properties/tpcppc.py` | Saves `tpcppc.png` instead of opening a window. | Runs. |
+| `utilities/textinput.py` | A blank value (`name =`) means "not given", for optional inputs. | Test added. |
+| `material-balance/blackoil.py`, `PVT.txt`, `FORC.txt` | Beggs-Robinson dead-oil constant written in its published form, 10^(3.0324 - 0.02023 API), and gas constant 10.7316, so the fluid properties match `OGPVT.py`. | Forecast unchanged at the reported precision (Np 9.593 MMSTB at 200 psia). New `pvt-and-fluid-properties/tests/`: 7 checks pass, including OGPVT against blackoil. |
+
+`HY.ipynb` keeps its inputs in its first cell, as notebooks usually do. `muz.dat` keeps its format until the isochronal codes that read it are updated.
+
 ## How to run
 
 Python 3.10 or newer. Install the packages once with `pip install -r requirements.txt`, then run each code from inside its folder, as described in `README.md`.

@@ -49,42 +49,37 @@ ACREFT_TO_BBL = 7758.0  # barrels per acre-ft
 # =============================================================================
 # 1. INPUT
 # =============================================================================
-REQUIRED = ["Pi", "Pab", "dP", "T", "API", "gamma_g", "Rsi",
-            "phi", "h", "A", "Swi"]
-DEFAULTS = {"Pb_meas": None, "co_fixed": None, "psc": 14.7, "Tsc": 60.0,
-            "out_csv": "OGPVT_output.csv", "out_plot": "OGPVT_plots.png",
-            "show_plot": "yes"}
-TEXT_KEYS = {"out_csv", "out_plot", "show_plot"}
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "utilities"))
+from textinput import InputError, Param, read_parameters  # noqa: E402
+
+SPEC = {
+    "Pi": Param("initial reservoir pressure, psia"),
+    "Pab": Param("abandonment pressure (low end of the table), psia"),
+    "dP": Param("pressure step for the table, psi"),
+    "Pb_meas": Param("measured bubble point for comparison, psia (blank = none)", None),
+    "T": Param("reservoir temperature, degF"),
+    "API": Param("stock-tank oil gravity, degAPI"),
+    "gamma_g": Param("solution gas specific gravity, air = 1"),
+    "Rsi": Param("initial solution GOR, scf/STB"),
+    "co_fixed": Param("oil compressibility above Pb, 1/psi (blank = Vasquez-Beggs)", None),
+    "phi": Param("porosity, fraction"),
+    "h": Param("net pay, ft"),
+    "A": Param("area, acres"),
+    "Swi": Param("initial water saturation, fraction"),
+    "psc": Param("standard pressure, psia", 14.7),
+    "Tsc": Param("standard temperature, degF", 60.0),
+    "out_csv": Param("table file to write", "OGPVT_output.csv", kind=str),
+    "out_plot": Param("plot file to write", "OGPVT_plots.png", kind=str),
+    "show_plot": Param("yes = also open the plot window", "no", kind=str),
+}
 
 
 def read_input(path):
-    """Read 'name = value  # comment' lines into a dict of floats/strings."""
-    lookup = {k.lower(): k for k in REQUIRED + list(DEFAULTS)}
-    inp = dict(DEFAULTS)
-    with open(path, "r") as f:
-        for n, raw in enumerate(f, start=1):
-            line = raw.split("#", 1)[0].strip()
-            if not line:
-                continue
-            if "=" not in line:
-                sys.exit(f"{path}, line {n}: expected 'name = value', got '{raw.strip()}'")
-            name, value = (s.strip() for s in line.split("=", 1))
-            key = lookup.get(name.lower())
-            if key is None:
-                sys.exit(f"{path}, line {n}: unknown input '{name}'")
-            if value == "":
-                inp[key] = None
-            elif key in TEXT_KEYS:
-                inp[key] = value
-            else:
-                try:
-                    inp[key] = float(value)
-                except ValueError:
-                    sys.exit(f"{path}, line {n}: '{name}' must be a number, got '{value}'")
-
-    missing = [k for k in REQUIRED if inp.get(k) is None]
-    if missing:
-        sys.exit(f"{path}: missing required input(s): {', '.join(missing)}")
+    """Read the 'name = value  # comment' input file (see utilities/textinput.py)."""
+    try:
+        inp = read_parameters(path, SPEC)
+    except InputError as e:
+        sys.exit(f"Input error: {e}")
     check_input(inp)
     return inp
 

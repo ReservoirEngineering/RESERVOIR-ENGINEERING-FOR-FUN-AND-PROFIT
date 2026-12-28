@@ -1,11 +1,12 @@
 # Integrated Reservoir Engineering: companion site
 
 Files:
-index.html, units-constants.html, pricing-notes.html, part1-fundamentals.html, part2-fluid-flow.html,
-part3-material-balance.html, part4-transient-well-testing.html,
-part5-recovery-optimization.html (Part 5 landing page, no modules yet),
-part6-unconventional.html (Part 6 landing page), part6-1-unconventional.html (module 6.1),
-part7-economics-ethics.html
+index.html (the hub, edited directly), units-constants.html, pricing-notes.html,
+part1-fundamentals.html, part2-fluid-flow.html, part3-material-balance.html, part4-transient-well-testing.html,
+part5-1-forecasting-primary-recovery.html (5A), part5-2-waterflooding-eor-simulation.html (5B),
+part6-1-unconventional.html (6.1, the only Part 6 module),
+part7-1-project-economics.html (7A), part7-2-risk-and-decisions.html (7B), part7-3-professionalism-and-ethics.html (7C).
+part5-recovery-optimization.html, part6-unconventional.html and part7-economics-ethics.html are short landing pages that list each part's module pages; the hub links straight to the module pages.
 
 source/part1/ holds the source and build for part1-fundamentals.html (see its README).
 
