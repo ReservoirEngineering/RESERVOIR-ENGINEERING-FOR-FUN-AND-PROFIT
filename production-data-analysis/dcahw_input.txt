@@ -1,0 +1,5 @@
+# Inputs for dcahw.py (decline-curve analysis homework)
+data_file     = dcahw_data.txt   # monthly production: month (Mon-YY), oil_bbl
+qel           = 5.0              # economic limit, BOPD
+min_decline   = 0.10             # minimum effective decline for the hybrid forecast, per year
+reserves_date = 2018-01-01       # reserves are estimated from this date

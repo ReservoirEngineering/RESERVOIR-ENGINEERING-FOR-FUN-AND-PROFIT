@@ -1,3 +1,17 @@
+"""Fits seven decline-curve models to monthly production data and forecasts each
+to a chosen date: exponential, harmonic, hyperbolic, power-law exponential,
+stretched exponential, Duong and logistic growth.
+
+Usage (from this folder):  python compare.py [compare_input.txt]
+The input file names the monthly rate table (columns month, rate_bopd), the
+smallest rate used in the fits and the forecast end date. Writes
+compare_production.png and compare_forecast.png.
+"""
+import sys
+from pathlib import Path
+
+import matplotlib
+matplotlib.use('Agg')
 import numpy as np
 import pandas as pd
 import matplotlib.pyplot as plt
@@ -5,39 +19,30 @@ from scipy.optimize import curve_fit, differential_evolution
 import warnings
 warnings.filterwarnings('ignore')
 
-# Create the dataset
-data = {
-    'Date': ['Aug-10', 'Sep-10', 'Oct-10', 'Nov-10', 'Dec-10', 'Jan-11', 'Feb-11', 'Mar-11',
-             'Apr-11', 'May-11', 'Jun-11', 'Jul-11', 'Aug-11', 'Sep-11', 'Oct-11', 'Nov-11',
-             'Dec-11', 'Jan-12', 'Feb-12', 'Mar-12', 'Apr-12', 'May-12', 'Jun-12', 'Jul-12',
-             'Aug-12', 'Sep-12', 'Oct-12', 'Nov-12', 'Dec-12', 'Jan-13', 'Feb-13', 'Mar-13',
-             'Apr-13', 'May-13', 'Jun-13', 'Jul-13', 'Aug-13', 'Sep-13', 'Oct-13', 'Nov-13',
-             'Dec-13', 'Jan-14', 'Feb-14', 'Mar-14', 'Apr-14', 'May-14', 'Jun-14', 'Jul-14',
-             'Aug-14', 'Sep-14', 'Oct-14', 'Nov-14', 'Dec-14', 'Jan-15', 'Feb-15', 'Mar-15',
-             'Apr-15', 'May-15', 'Jun-15', 'Jul-15', 'Aug-15', 'Sep-15', 'Oct-15', 'Nov-15',
-             'Dec-15', 'Jan-16', 'Feb-16'],
-    'Rate_BOPD': [781.854, 1067.488, 434.714, 766.3051, 612.0644, 375.2794, 352.7285, 357.3307,
-                  230.6049, 231.0322, 157.8567, 248.2249, 183.169, 203.9776, 169.5595, 155.2268,
-                  132.38, 59.73044, 178.9283, 152.1039, 106.476, 116.9625, 87.67258, 93.49112,
-                  60.09204, 10.58514, 41.38725, 29.88166, 71.17028, 11.2426, 5.161078, 0,
-                  30.01315, 90.49967, 45.56213, 102.7942, 84.31953, 68.7048, 64.03682, 58.11966,
-                  80.57199, 50.06575, 38.36292, 83.82643, 86.35766, 42.07758, 48.84944, 61.93294,
-                  63.31361, 56.01578, 57.4622, 6.640368, 77.71203, 70.74293, 46.21959, 53.9119,
-                  53.02433, 56.87048, 63.21499, 51.11769, 66.5023, 40.20381, 50.62459, 42.5378,
-                  56.37738, 55.39119, 49.57265]
-}
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "utilities"))
+from textinput import InputError, Param, read_parameters, read_table  # noqa: E402
 
-# Create DataFrame
-df = pd.DataFrame(data)
+SPEC = {
+    'data_file': Param('monthly rate table (month Mon-YY, rate_bopd)', 'compare_data.txt', kind=str),
+    'min_rate': Param('rates at or below this are left out of the fits, BOPD', 1.0, min=0),
+    'forecast_end': Param('forecast end date, YYYY-MM-DD', '2029-12-31', kind=str),
+}
+_path = Path(sys.argv[1]) if len(sys.argv) > 1 else Path('compare_input.txt')
+try:
+    _in = read_parameters(_path, SPEC)
+    _tab = read_table(_path.parent / _in['data_file'], ['month', 'rate_bopd'], text=['month'])
+except InputError as e:
+    sys.exit(f"Input error: {e}")
+df = pd.DataFrame({'Date': _tab['month'], 'Rate_BOPD': _tab['rate_bopd']})
 df['Date'] = pd.to_datetime(df['Date'], format='%b-%y')
 df = df.sort_values('Date')
 df['Time_months'] = (df['Date'] - df['Date'].iloc[0]).dt.days / 30.44
 
 # Filter data for fitting (remove zero and very low values)
-df_fit = df[df['Rate_BOPD'] > 1.0].copy()
+df_fit = df[df['Rate_BOPD'] > _in['min_rate']].copy()
 
 # Calculate forecast end time (Dec 31, 2029)
-forecast_end = pd.to_datetime('2029-12-31')
+forecast_end = pd.to_datetime(_in['forecast_end'])
 max_time = (forecast_end - df['Date'].iloc[0]).days / 30.44
 
 # Define decline curve models
@@ -244,7 +249,7 @@ plt.legend(fontsize=9)
 plt.ylim(1, None)
 plt.xlim(0, df['Time_months'].max() * 1.1)
 plt.tight_layout()
-plt.show()
+plt.savefig('compare_production.png', dpi=150)
 
 # Plot 2: Full forecast period
 plt.figure(figsize=(14, 8))
@@ -263,10 +268,11 @@ plt.axvline(x=df['Time_months'].max(), color='red', linestyle=':', alpha=0.7,
 
 plt.xlabel('Time (months)', fontsize=12)
 plt.ylabel('Oil Rate (BOPD)', fontsize=12)
-plt.title('Decline Curve Analysis - Full Forecast to Dec 2029', fontsize=14, fontweight='bold')
+plt.title(f'Decline Curve Analysis - Full Forecast to {forecast_end:%b %Y}', fontsize=14, fontweight='bold')
 plt.grid(True, alpha=0.3)
 plt.legend(fontsize=9)
 plt.ylim(1, None)
 plt.xlim(0, max_time)
 plt.tight_layout()
-plt.show()
+plt.savefig('compare_forecast.png', dpi=150)
+print('Wrote compare_production.png and compare_forecast.png')

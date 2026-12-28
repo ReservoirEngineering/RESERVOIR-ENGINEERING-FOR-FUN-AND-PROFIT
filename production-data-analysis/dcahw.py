@@ -1,17 +1,34 @@
+"""Decline-curve analysis workflow for one well: free and forced hyperbolic fits,
+forecast to the economic limit, a hybrid decline with a minimum decline rate,
+reserves at a chosen date and producing life.
+
+Usage (from this folder):  python dcahw.py [dcahw_input.txt]
+The input file names the monthly production table (columns month, oil_bbl) and
+gives the economic limit, the minimum decline and the reserves date.
+"""
+import sys
+from pathlib import Path
+
 import numpy as np
 import pandas as pd
-import matplotlib.pyplot as plt
 from scipy.optimize import curve_fit
 
-# --- DATA INPUT ---
-data = [
-    ['Mar-16', 49579], ['Apr-16', 40280], ['May-16', 36570], ['Jun-16', 32597],
-    ['Jul-16', 28208], ['Aug-16', 27316], ['Sep-16', 23326], ['Oct-16', 22268],
-    ['Nov-16', 19102], ['Dec-16', 18497], ['Jan-17', 17325], ['Feb-17', 14863],
-    ['Mar-17', 14110], ['Apr-17', 13384], ['May-17', 12807], ['Jun-17', 11062],
-    ['Jul-17', 10754], ['Aug-17', 10712], ['Sep-17', 11214]
-]
-df = pd.DataFrame(data, columns=['Month', 'BBL'])
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "utilities"))
+from textinput import InputError, Param, read_parameters, read_table  # noqa: E402
+
+SPEC = {
+    'data_file': Param('monthly production table (month Mon-YY, oil_bbl)', 'dcahw_data.txt', kind=str),
+    'qel': Param('economic limit, BOPD', 5.0, min=0),
+    'min_decline': Param('minimum effective decline for the hybrid forecast, fraction per year', 0.10, min=0, max=0.99),
+    'reserves_date': Param('date for the reserves estimate, YYYY-MM-DD', '2018-01-01', kind=str),
+}
+_path = Path(sys.argv[1]) if len(sys.argv) > 1 else Path('dcahw_input.txt')
+try:
+    _in = read_parameters(_path, SPEC)
+    _tab = read_table(_path.parent / _in['data_file'], ['month', 'oil_bbl'], text=['month'])
+except InputError as e:
+    sys.exit(f"Input error: {e}")
+df = pd.DataFrame({'Month': _tab['month'], 'BBL': _tab['oil_bbl']})
 df['Date'] = pd.to_datetime('01-' + df['Month'], format='%d-%b-%y')
 # days in each PRODUCING month (current month length, not the diff lag)
 df['Days'] = df['Date'].dt.days_in_month
@@ -61,11 +78,11 @@ def hyp_forced(t, Di, b):
 qif = q_last * (1 + bf*Dif*t_last)**(1.0/bf)
 
 # --- (5) FORECAST TO ECONOMIC LIMIT (preferred = free fit) ---
-qel = 5.0
+qel = _in['qel']
 t_econ = time_to_econ_limit(qi, Di, b, qel)
 
 # --- (7) MINIMUM EFFECTIVE DECLINE 10%/yr ---
-a_min        = 0.10
+a_min        = _in['min_decline']
 Dmin_yr      = -np.log(1 - a_min)          # 0.10536 /yr
 Dmin_day     = Dmin_yr / 365.25            # 2.884e-4 /day
 t_switch     = (Di / Dmin_day - 1) / (b * Di)
@@ -75,7 +92,7 @@ life_hyp     = t_econ / 365.25
 life_hyb     = (t_switch + t_after) / 365.25
 
 # --- (6,8) RESERVES AS OF 1/1/2018 ---
-cutoff   = pd.to_datetime("2018-01-01")
+cutoff   = pd.to_datetime(_in["reserves_date"])
 t_cut    = (cutoff - df['Date'].iloc[0]).days
 Np_data  = df.loc[df['Date'] <= cutoff, 'BBL'].sum()
 
@@ -90,7 +107,7 @@ res_hyb  = cum_hyperbolic(qi, Di, b, t_cut, t_switch) \
 print(f"Free fit:   qi={qi:.1f} BOPD, Di={Di*365.25:.3f}/yr, b={b:.3f}")
 print(f"Forced fit: qi={qif:.1f} BOPD, Di={Dif*365.25:.3f}/yr, b={bf:.3f}")
 print(f"Cum through last data point      : {Np_data:,.0f} BBL")
-print(f"Reserves 1/1/2018  (hyperbolic)  : {res_hyp:,.0f} BBL")
-print(f"Reserves 1/1/2018  (hybrid 10%)  : {res_hyb:,.0f} BBL")
+print(f"Reserves {cutoff:%m/%d/%Y} (hyperbolic) : {res_hyp:,.0f} BBL")
+print(f"Reserves {cutoff:%m/%d/%Y} (hybrid {a_min:.0%}) : {res_hyb:,.0f} BBL")
 print(f"t_switch={t_switch/365.25:.2f} yr, q_switch={q_switch:.1f} BOPD")
 print(f"Producing life: hyperbolic={life_hyp:.1f} yr, hybrid={life_hyb:.1f} yr")

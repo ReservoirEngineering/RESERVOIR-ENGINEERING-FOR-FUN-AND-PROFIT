@@ -22,6 +22,12 @@
   <div class="lab" id="lab5"></div>
   <div class="lab" id="lab6"></div>
   <div data-worked="wPars"></div>
+  <div class="runit"><span class="tag c">Run it yourself</span><b><code>compare.py</code>: seven decline models on the same well</b>
+    <p>The code fits exponential, harmonic and hyperbolic declines and four models built for tight wells (power-law exponential, stretched exponential, Duong and logistic growth) to 67 months of noisy production, and forecasts each to 2029.</p>
+    <pre>python compare.py   # reads compare_input.txt and compare_data.txt</pre>
+    <p><b>Results.</b> ⟦R^2⟧ ranges only from 0.853 (exponential) to 0.915 (Duong), but the rate forecast for the end of 2029 ranges from zero (exponential) to 14 BOPD (harmonic). A good match to history does not pick the forecast.</p>
+    <p class="runit-link"><a href="https://github.com/ReservoirEngineering/RESERVOIR-ENGINEERING-FOR-FUN-AND-PROFIT/tree/main/production-data-analysis" target="_blank" rel="noopener">Code and input files on GitHub</a> (folder <code>production-data-analysis</code>). Run it from that folder with Python 3.10 or newer, NumPy, SciPy and Matplotlib.</p>
+  </div>
   <div data-check="m4q1 m4n1 m4n2 m4q2 m4n3 m4q3 m4n4 m4s" class="checks"></div>
   <div data-review="m4"></div>
 </section>

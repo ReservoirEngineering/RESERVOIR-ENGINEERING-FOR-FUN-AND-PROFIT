@@ -9,3 +9,5 @@ Single-file module built with `node build.js` (needs KaTeX at /opt/npm-tools/nod
 - `tools/` QA scripts (console and NaN sweep, overlap, steps, quiz audit, screenshots). Run from this folder with `NODE_PATH=$(npm root -g)`.
 
 Synthetic or illustrative inputs are labelled in the labs: Lab 2, Lab 4 layers, Lab 7 test data, Lab 8 inputs. Parsifal 21-1 monthly volumes and the example well history are the supplied data.
+
+"Run it yourself" boxes (class `runit`) describe the matching Python codes in the repository (module 2: `production-data-analysis/dcahw.py`; module 4: `production-data-analysis/compare.py`).

@@ -1,0 +1,22 @@
+# Monthly oil production for dcahw.py (decline-curve homework well)
+# month: Mon-YY; oil_bbl: oil produced in that month, bbl
+month   oil_bbl
+Mar-16  49579
+Apr-16  40280
+May-16  36570
+Jun-16  32597
+Jul-16  28208
+Aug-16  27316
+Sep-16  23326
+Oct-16  22268
+Nov-16  19102
+Dec-16  18497
+Jan-17  17325
+Feb-17  14863
+Mar-17  14110
+Apr-17  13384
+May-17  12807
+Jun-17  11062
+Jul-17  10754
+Aug-17  10712
+Sep-17  11214

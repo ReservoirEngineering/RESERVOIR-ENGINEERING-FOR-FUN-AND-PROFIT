@@ -1,13 +1,20 @@
 #!/usr/bin/env python3
-import argparse
+import sys
+from pathlib import Path
+from types import SimpleNamespace
 import os
 import numpy as np
 import pandas as pd
+import matplotlib
+matplotlib.use('Agg')
 import matplotlib.pyplot as plt
 
 # ----------------------------
 # Data reading and preparation
 # ----------------------------
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "utilities"))
+from textinput import InputError, Param, read_parameters  # noqa: E402
+
 def read_and_prepare(path,
                      time_col='Time (Days)',
                      oil_col='Oil Volume',
@@ -258,36 +265,42 @@ def plot_blasingame(actual_df, calc_df, outdir, phase, tag):
 # ----
 # Main
 # ----
+SPEC = {
+    'actual_file': Param('measured data table (tab-separated, units row)', 'actual.csv', kind=str),
+    'calculated_file': Param('calculated data table (blank = none)', 'calculated.csv', kind=str),
+    'outdir': Param('output folder', 'blasingame_output', kind=str),
+    'p_res': Param('initial reservoir pressure, psia', min=0),
+    'phase': Param('liquid or gas', 'liquid', kind=str),
+    'use_total_liquid': Param('yes = oil + water for the liquid rate; no = oil only', 'no', kind=str),
+    'use_cumulative': Param('yes = material-balance time from the cumulative column', 'no', kind=str),
+    'gas_mu_z': Param('gas: average viscosity (cp) times z, for m(p) ~ p^2/(mu z)', 1.0, min=0),
+    'gas_pseudopressure': Param('gas: yes = pseudopressure, no = linear pressure drop', 'yes', kind=str),
+    'time_col': Param('time column name', 'Time (Days)', kind=str),
+    'oil_col': Param('oil volume column name', 'Oil Volume', kind=str),
+    'water_col': Param('water volume column name', 'Water Volume', kind=str),
+    'gas_col': Param('gas volume column name', 'Gas Volume', kind=str),
+    'pwf_col': Param('sandface pressure column name', 'Calculated Sandface Pressure', kind=str),
+    'cum_oil_col': Param('cumulative oil column name', 'Oil Production', kind=str),
+    'cum_gas_col': Param('cumulative gas column name', 'Gas Production', kind=str),
+}
+
+
 def main():
-    parser = argparse.ArgumentParser(description="Build Blasingame plots for actual and calculated datasets.")
-    parser.add_argument('--actual', required=True, help='Path to actual data file')
-    parser.add_argument('--calculated', default=None, help='Path to calculated data file (optional)')
-    parser.add_argument('--outdir', default='blasingame_output', help='Output directory')
-
-    parser.add_argument('--phase', choices=['liquid', 'gas'], default='liquid', help='Phase for analysis')
-    parser.add_argument('--use-total-liquid', action='store_true',
-                        help='Use oil+water for liquid analysis; if not set, uses oil only')
-    parser.add_argument('--use-cumulative', action='store_true',
-                        help='Use cumulative column (Oil Production or Gas Production) for t_mb')
-
-    parser.add_argument('--p-res', type=float, required=True, help='Reservoir/initial pressure (psi)')
-    parser.add_argument('--gas-mu-z', type=float, default=1.0,
-                        help='For gas: average product of viscosity (cp) and z-factor; m(p) ~ p^2/(mu z)')
-    parser.add_argument('--no-gas-pseudo', action='store_true',
-                        help='For gas, use linear Δp instead of pseudo-pressure')
-
-    # Column names (defaults match your files)
-    parser.add_argument('--time-col', default='Time (Days)')
-    parser.add_argument('--oil-col', default='Oil Volume')
-    parser.add_argument('--water-col', default='Water Volume')
-    parser.add_argument('--gas-col', default='Gas Volume')
-    parser.add_argument('--pwf-col', default='Calculated Sandface Pressure')
-    parser.add_argument('--cum-oil-col', default='Oil Production',
-                        help='Cumulative oil column name if --use-cumulative')
-    parser.add_argument('--cum-gas-col', default='Gas Production',
-                        help='Cumulative gas column name if --use-cumulative')
-
-    args = parser.parse_args()
+    path = Path(sys.argv[1]) if len(sys.argv) > 1 else Path('blasingame_input.txt')
+    try:
+        d = read_parameters(path, SPEC)
+        if d['phase'] not in ('liquid', 'gas'):
+            raise InputError(f"{path.name}: phase must be liquid or gas")
+    except InputError as e:
+        sys.exit(f"Input error: {e}")
+    folder = path.parent
+    yes = lambda v: str(v).strip().lower() in ('yes', 'y', 'true', '1')
+    args = SimpleNamespace(**d)
+    args.actual = str(folder / d['actual_file'])
+    args.calculated = str(folder / d['calculated_file']) if d['calculated_file'] else None
+    args.use_total_liquid = yes(d['use_total_liquid'])
+    args.use_cumulative = yes(d['use_cumulative'])
+    args.no_gas_pseudo = not yes(d['gas_pseudopressure'])
     os.makedirs(args.outdir, exist_ok=True)
 
     # Read actual
@@ -337,4 +350,4 @@ def main():
         print(f'Wrote CSV:  {out_c_csv}')
 
 if __name__ == '__main__':
-    main()
+    main()

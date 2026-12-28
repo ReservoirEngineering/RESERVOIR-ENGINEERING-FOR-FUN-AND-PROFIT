@@ -1,0 +1,14 @@
+# Inputs for blasingame.py (Blasingame rate-transient plots of the EAGLE well)
+actual_file     = actual.csv
+calculated_file = calculated.csv   # blank = none
+outdir          = blasingame_output
+p_res           = 5000             # initial reservoir pressure, psia (the SPE workbook's estimate)
+phase           = liquid           # liquid or gas
+use_total_liquid = no              # yes = oil + water; no = oil only
+use_cumulative  = no               # yes = material-balance time from the cumulative column
+# Gas only:
+gas_mu_z        = 1.0              # average viscosity (cp) times z
+gas_pseudopressure = yes           # no = use the linear pressure drop
+# Column names, if your files differ (these match the supplied files):
+# time_col = Time (Days)
+# pwf_col = Calculated Sandface Pressure
