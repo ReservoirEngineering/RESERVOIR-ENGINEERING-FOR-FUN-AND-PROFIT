@@ -49,11 +49,16 @@ class DecisionTrees(unittest.TestCase):
         self.assertAlmostEqual(ce["Appraise_CE"], expect, places=9)
         self.assertLess(ce["Appraise_CE"], emv["Appraise_EMV"])   # risk aversion lowers value
 
-    def test_bayes_reads_file(self):
+    def test_bayes_reads_both_files(self):
         import BAYES
-        r = BAYES.run_example(HERE / "BAYES_input.txt")
+        r = BAYES.run_example(HERE / "BAYES_input.txt")            # prior 0.35
         self.assertAlmostEqual(r.value_without_test, 58.5)
         self.assertAlmostEqual(r.gross_value_with_test, 64.675)
+        self.assertLess(r.net_value_of_testing, 0)
+        r = BAYES.run_example(HERE / "BAYES_input_030.txt")        # prior 0.30, Part 7B module 6
+        self.assertAlmostEqual(r.gross_evsi, 10.65)
+        self.assertAlmostEqual(r.net_value_of_testing, 2.65)
+        self.assertAlmostEqual(r.evpi, 35.0)
 
 
 class MonteCarlo(unittest.TestCase):
@@ -163,6 +168,29 @@ class OilInPlace(unittest.TestCase):
         (d / "t.txt").write_text("name kind parameters\nArea uniform 1 2\n")
         with self.assertRaises(InputError):
             OIPCALC.read_distribution_table(d / "t.txt")
+
+
+class PortfolioWeights(unittest.TestCase):
+    def test_matches_brute_force_grid(self):
+        import weights
+        names, m, sd, Sigma, lams = weights.read_inputs(HERE / "weights_input.txt")
+        g = np.linspace(0, 1, 201)
+        W = np.array([(a, b, 1 - a - b) for a in g for b in g if a + b <= 1 + 1e-12])
+        for lam in lams:
+            w = weights.mean_variance_weights(m, Sigma, lam)
+            obj = W @ m - lam * np.einsum("ij,jk,ik->i", W, Sigma, W)
+            self.assertAlmostEqual(w.sum(), 1.0)
+            self.assertGreaterEqual(w @ m - lam * w @ Sigma @ w, obj.max() - 1e-9)
+
+    def test_rejects_impossible_correlations(self):
+        import weights
+        from textinput import InputError
+        d = Path(tempfile.mkdtemp())
+        (d / "p.txt").write_text("project mean sd\nA 1 1\nB 1 1\nC 1 1\n")
+        (d / "c.txt").write_text("project A B C\nA 1 0.9 -0.9\nB 0.9 1 0.9\nC -0.9 0.9 1\n")
+        (d / "in.txt").write_text("projects = p.txt\ncorrelations = c.txt\n")
+        with self.assertRaises(InputError):
+            weights.read_inputs(d / "in.txt")
 
 
 if __name__ == "__main__":

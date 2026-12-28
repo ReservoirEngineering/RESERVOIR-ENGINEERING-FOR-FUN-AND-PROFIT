@@ -1,4 +1,5 @@
 # Inputs for BAYES.py (value of a test before a development decision). Money in $MM.
+# Prior 0.35: the test is NOT worth its cost. Compare BAYES_input_030.txt (prior 0.30, worth buying).
 probability_high    = 0.35    # prior chance the reservoir is high
 sensitivity         = 0.80    # P(positive test | high)
 false_positive_rate = 0.25    # P(positive test | not high)

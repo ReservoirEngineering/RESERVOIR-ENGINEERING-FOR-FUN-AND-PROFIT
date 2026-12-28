@@ -83,7 +83,7 @@ All inputs are plain-text files (`name = value` lines, or tables with a header r
 - `bourdet-example.py` - Bourdet pressure derivative of a drawdown. Reads `bourdet-example_input.txt` and `TP1.txt`; writes `TP1.CSV` (time, pressure, derivative) and a plot.
 - `TP1.txt` - input for `bourdet-example.py`. `TP1.CSV` is its output.
 - `DDBUdata.txt` - drawdown and buildup test data (time in hours, flowing pressure).
-- `TYPE_CURVE_EXAMPLE_DD.txt` - drawdown data for the type-curve-matching example.
+- `TYPE_CURVE_EXAMPLE_DD.txt` - drawdown data for the type-curve-matching example. The book's screencast of the match is on YouTube: https://youtu.be/_HuxedBiotI
 - `EI.txt` - Excel VBA functions for the exponential integral.
 - `Laplace_theorems.pdf` - properties of Laplace transforms, with notes on their use in well testing, Stehfest inversion and the line-source solution.
 - `PE281.pdf` - one-page link to Rosalind Archer's PE281 lecture notes, Applied Mathematics in Reservoir Engineering (Stanford University, 2000), published at https://web.stanford.edu/class/energy281/ArcherLectureNotes
@@ -117,7 +117,7 @@ All inputs are plain-text files (`name = value` lines, or tables with a header r
 ### economics-and-decision-analysis
 - `EMV.py` - appraise-or-not decision tree with expected monetary value and exponential utility (certainty equivalent). Reads `EMV_input.txt`.
 - `emvlog.py` - Monte Carlo project NPV using lognormal inputs and exponential utility. P90 is the low case and P10 the high case, for the inputs and the results. Reads `emvlog_input.txt`.
-- `BAYES.py` - Bayesian update after a test, value of the test (gross and net) and value of perfect information. Reads `BAYES_input.txt`.
+- `BAYES.py` - Bayesian update after a test, value of the test (gross and net) and value of perfect information. Reads `BAYES_input.txt` (prior 0.35) or `BAYES_input_030.txt` (prior 0.30, the course example).
 - `DICE_CODE.py` - two-dice simulation compared with the exact probabilities, as a first Monte Carlo example. Reads `DICE_CODE_input.txt`.
 - `correlated.py` - correlated random variables from a Gaussian copula with lognormal and beta marginals (the book's example). Reads `correlated_input.txt`.
 - `correlated_realistic.py` - the same code with realistic porosity and oil-saturation inputs (`correlated_realistic_input.txt`).
@@ -125,6 +125,7 @@ All inputs are plain-text files (`name = value` lines, or tables with a header r
 - `farmout.py` - expected value of a farmout with a carry, for the farmor, the farminee and the no-farmout case, in a small window with input checks (inputs are typed into the window). Needs tkinter.
 - `OIPCALC.py` - Monte Carlo oil-in-place volumetrics from distributions for area, thickness, porosity, saturation and Bo, with Sobol or Latin hypercube sampling and convergence and sensitivity checks. Reads `OIPCALC_input.txt` and the distribution table `OIPCALC_distributions.txt`; writes `oip_results/` (including `report.html`). Needs SciPy 1.15 or newer.
 - `real_option_deferral.py` - binomial-tree value of the option to defer a development. Reads `real_option_deferral_input.txt`.
+- `weights.py` - mean-variance portfolio weights for several risk-aversion levels (weights sum to 1, none negative). Reads `weights_input.txt` and `weights_projects.txt`.
 - `payout.xlsx` - decline-curve payout economics: rate, revenue after taxes and royalty, costs, cumulative cash flow and payout.
 - `rate_accel.xlsx` - gas spacing and rate-acceleration economics, with cumulative gas for 40 to 640 acre spacing and monthly cash flow. Large file (about 19 MB).
 - `econexample.py` - single-well economics example: monthly cash flow, NPV, IRR and payout. Reads `econexample_input.txt`; writes three `economic_forecast_*.csv` files and a rate plot.
@@ -135,7 +136,6 @@ All inputs are plain-text files (`name = value` lines, or tables with a header r
 
 ### utilities
 - `textinput.py` - reads the plain-text input files (`name = value` parameter files and tables with a header row) used by the codes, with clear messages for missing or misspelled names.
-- `weights.py` - mean-variance portfolio weights from expected values, standard deviations and a correlation matrix, for several risk-aversion levels. The weights sum to 1 and are not negative. Reads `weights_input.txt` and `weights_projects.txt`.
 
 ## Old file names
 
@@ -166,7 +166,7 @@ The files used to sit together in the top folder. Where each one went:
 | `isochronal_output.dat`, `isochron.png`, `isochronAOF.png` | replaced by `isochronal-gas-well-test/results/` (output of the updated code) |
 | `stream.py` | `streamlines/` (same name) |
 | `streamline.py` | merged into `streamlines/stream.py` |
-| `weights.py` | `utilities/` (same name) |
+| `weights.py` | `economics-and-decision-analysis/` (same name; it was in `utilities/` until December 2026) |
 
 The course's [Units and Constants page](https://reservoirengineering.github.io/RESERVOIR-ENGINEERING-FOR-FUN-AND-PROFIT/ReservoirCourse/units-constants.html#github-files) lists every file named in the book's appendix with its place here now.
 | `Unconventional Reservoirs.html` | removed (course draft, not a book file) |
