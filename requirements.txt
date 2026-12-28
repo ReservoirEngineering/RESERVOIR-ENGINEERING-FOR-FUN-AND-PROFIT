@@ -2,6 +2,6 @@
 numpy
 scipy>=1.15        # needed by economics-and-decision-analysis/OIPCALC.py
 matplotlib
-numpy-financial    # needed by economics-and-decision-analysis/econexample.py
+numpy-financial    # optional: backup IRR solver in economics-and-decision-analysis/econexample.py
 pandas
 # economics-and-decision-analysis/farmout.py also needs tkinter, which ships with most Python installers

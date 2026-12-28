@@ -174,6 +174,14 @@ textarea.exp{width:100%;min-height:260px;font:12px/1.5 var(--f-mono);background:
 .fig.sm{max-width:340px}
 .fig figcaption{font-size:13px;color:var(--ink2);margin-top:6px}
 .sheetwrap{display:flex;flex-wrap:wrap;gap:14px;align-items:flex-start}
+.runit{border:1px solid var(--line);border-left:3px solid var(--ok);background:var(--surface);padding:12px 16px;border-radius:0 6px 6px 0;margin:16px 0;max-width:68ch}
+.runit>p{margin:8px 0}
+.runit pre{font:12.5px/1.45 var(--f-mono);background:var(--tint);color:var(--ink);padding:10px 12px;border-radius:6px;overflow-x:auto;margin:8px 0;white-space:pre}
+.runit code{font-family:var(--f-mono);font-size:.92em}
+.runit details{margin:6px 0}.runit summary{cursor:pointer;color:var(--accent)}
+.runit-link{font-size:.92em;color:var(--ink2)}
+.runit math{font-size:1.08em}
+.tag.c{background:var(--ok);color:var(--bg)}
 .tag.i{background:var(--oil);color:var(--bg)}
 .kv{display:grid;grid-template-columns:auto 1fr;gap:2px 14px;font:13px var(--f-mono);margin:6px 0}
 .kv b{color:var(--ink2);font-weight:500}
@@ -481,6 +489,23 @@ blockquote.epi cite::before{content:"— "}
   <div class="supp"><span class="tag s">From the field</span>Add your own story here: a well whose actual first-year cash flow differed from the forecast because of a facilities delay or a gas price differential.</div>
   <div class="lab" id="lab5"></div>
   <div data-worked="wWell"></div>
+  <div class="runit"><span class="tag c">Run it yourself</span><b><code>econexample.py</code>: the single-well cash flow of this module</b>
+    <p>The code builds the monthly cash flow above, row by row as in the spreadsheet <code>econexample.xlsx</code>, and writes it to <code>economic_forecast_cashflow.csv</code> with a summary of NPV, IRR and payout. Change a price or a cost in the input file and run it again to see how the answers move.</p>
+    <pre>python econexample.py   # reads econexample_input.txt</pre>
+    <details><summary>Input file (part)</summary><pre># econexample_input.txt
+oil_price            = 55.0      # $/bbl
+gas_price            = 2.9       # $/MMBtu
+drilling_cost        = 9200000   # $
+facilities_costs     = 875000    # $
+royalty              = 0.1667
+initial_oil_rate     = 900       # BOPD
+di                   = 1.45      # nominal, 1/yr
+b                    = 0.62
+min_exp_decline_rate = 0.08      # terminal effective decline, 1/yr
+npv_rates            = 0, 0.05, 0.2, 0.3, 0.4, 0.5</pre></details>
+    <p><b>Results.</b> NPV at 10% $5,139,401, IRR 48.6%, undiscounted cash flow $8,799,963, the same as the table. The script reports payout as the first whole month with a positive cumulative cash flow (month 19, against 18.1 by interpolation) and the economic limit as the first month with a negative cash flow (month 261, so 260 is the last producing month).</p>
+    <p class="runit-link"><a href="https://github.com/ReservoirEngineering/RESERVOIR-ENGINEERING-FOR-FUN-AND-PROFIT/tree/main/economics-and-decision-analysis" target="_blank" rel="noopener">Code and input files on GitHub</a> (folder <code>economics-and-decision-analysis</code>). Run it from that folder with Python 3.10 or newer, NumPy, SciPy and Matplotlib.</p>
+  </div>
   <div data-check="m5q1 m5n1 m5n2 m5q2 m5n3 m5q3 m5s" class="checks"></div>
   <div data-review="m5"></div>
 </section>

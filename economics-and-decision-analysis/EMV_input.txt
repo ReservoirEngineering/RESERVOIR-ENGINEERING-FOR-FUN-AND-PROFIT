@@ -1,0 +1,9 @@
+# Inputs for EMV.py (appraise-or-not decision tree). Money in $MM.
+p_good         = 0.45     # probability the appraisal is good
+value_good     = 300.0    # development value after a good result, $MM
+value_poor     = 40.0     # development value after a poor result, $MM
+appraisal_cost = 20.0     # $MM, subtracted from both appraisal outcomes
+p_up           = 0.50     # probability of the up case if we develop without appraisal
+value_up       = 220.0    # $MM
+value_down     = -30.0    # $MM
+risk_aversion  = 1.5e-9   # exponential-utility coefficient a, 1/$ (0 = EMV only)

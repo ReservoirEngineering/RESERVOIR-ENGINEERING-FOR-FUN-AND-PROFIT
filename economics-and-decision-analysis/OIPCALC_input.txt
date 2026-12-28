@@ -1,0 +1,13 @@
+# Settings for OIPCALC.py (Monte Carlo volumetric oil in place). Book Sec. 22.13.1.
+project_name           = Example reservoir
+n_sim                  = 16384      # samples per run; Sobol needs a power of two (1024, 4096, 16384, ...)
+seed                   = 42         # blank = new seed each run (the seed used is saved)
+sampling               = sobol      # sobol, lhs or random
+unit_system            = field      # field: A in acres, h in ft; metric: m2 and m
+thickness_basis        = net        # net, or gross (then add an NTG row to the table)
+distributions          = OIPCALC_distributions.txt
+correlations           =            # optional table var1 var2 rho, e.g. OIPCALC_correlations.txt
+target_oip_mmstb       =            # e.g. 20 to report P(OIP >= 20 MMSTB)
+precision_replicates   = 8          # 0 = off; otherwise at least 2 independent runs
+sensitivity_n          = 4096       # points per sensitivity design (power of two)
+sensitivity_replicates = 4          # 0 = off

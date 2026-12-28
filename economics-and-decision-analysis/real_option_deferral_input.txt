@@ -1,0 +1,7 @@
+# Inputs for real_option_deferral.py (option to defer a development). Money in $MM.
+V0    = 320.0   # present value of the developed project today
+I     = 300.0   # development cost
+sigma = 0.35    # annual volatility of project value
+r     = 0.05    # risk-free rate per year
+T     = 2       # periods the decision can be deferred
+dt    = 1.0     # years per period

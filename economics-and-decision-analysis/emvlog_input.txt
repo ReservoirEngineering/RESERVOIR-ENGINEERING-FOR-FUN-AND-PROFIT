@@ -1,0 +1,13 @@
+# Inputs for emvlog.py (Monte Carlo NPV with exponential utility). Money in $MM.
+n_trials          = 20000
+seed              = 42        # blank = new random draw each run
+price_p50         = 70.0      # $/bbl, median of a lognormal
+price_sigma       = 0.30      # standard deviation of ln(price)
+reserves_p50      = 20.0      # MMbbl, median of a lognormal
+reserves_p10_p90  = 2.0       # P10/P90 ratio (high case over low case)
+produced_fraction = 0.8       # share of reserves produced in the evaluation period
+years             = 5         # years of level production
+capex             = 350.0     # $MM at time zero
+lifting_cost      = 12.0      # $/bbl
+discount_rate     = 0.10      # per year
+risk_aversion     = 1.5e-9    # exponential-utility coefficient a, 1/$

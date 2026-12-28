@@ -1,0 +1,13 @@
+# Inputs for correlated.py: the book's example (Sec. 22.13.3, p. 378; Fig. 22.11).
+# Illustrative values, not physical ones: about half of the phi samples are above 1.0
+# (median = 1), and the mean So is about 0.29.
+n         = 10000
+rho       = 0.6        # Gaussian-copula correlation
+seed      =            # blank = new random draw each run; set e.g. 42 to repeat a run
+# Porosity, lognormal: give phi_s and phi_scale, or phi_mean and phi_sd
+phi_s     = 0.2        # standard deviation of ln(phi)
+phi_scale = 1.0        # median
+# Oil saturation, beta: give So_a and So_b, or So_mean and So_sd
+So_a      = 2
+So_b      = 5
+plot_file = correlated.png

@@ -1,0 +1,11 @@
+# Inputs for correlated_realistic.py: same method as correlated.py, physical values.
+# Means and SDs are the book's oil-in-place example, Sec. 22.13.1 (p. 376), where the
+# book uses truncated normals; here a lognormal (phi) and a beta (So) match them.
+n         = 10000
+rho       = 0.6
+seed      =                 # blank = new random draw each run
+phi_mean  = 0.21            # porosity, fraction
+phi_sd    = 0.025
+So_mean   = 0.75            # oil saturation, fraction
+So_sd     = 0.05
+plot_file = correlated_realistic.png

@@ -1,89 +1,96 @@
 """Correlated porosity and oil saturation via a Gaussian copula, and their effect on OOIP.
 
+Run: python correlated_with_oip.py [input file]   (default correlated_with_oip_input.txt)
+
 Extends correlated.py to the oil-in-place calculation of OIPCALC.py (course version of the
 book's OIP.py; Meehan, Integrated Reservoir Engineering (RESBOOK), Sec. 22.13.1: inputs
 p. 376, OIP.py listing p. 377):
     OOIP = 7758 * A * h * phi * So / Bo   (STB)
-A ~ U(800, 1200) acres, h ~ Tri(10, 15, 25) ft and Bo ~ Tri(1.1, 1.2, 1.3) rb/STB, as in
-OIPCALC.py. phi and So are a lognormal and a beta here, linked by a Gaussian copula;
-OIPCALC.py samples them independently from normals (truncated normals in the book) with
-the same means and SDs (phi 0.21 +/- 0.025, So 0.75 +/- 0.05).
+A is uniform, h and Bo are triangular, as in OIPCALC.py. phi and So are a lognormal and a
+beta here, linked by a Gaussian copula; OIPCALC.py samples them independently from normals
+(truncated normals in the book) with the same means and SDs.
 
-The model runs with rho = 0 and rho = 0.6 using the same seed, so the correlation is the
-only difference. Copula steps:
-    1. draw correlated normals Z1, Z2 with correlation rho
-    2. U = Phi(Z)        -> correlated uniforms
-    3. X = F^-1(U)       -> any marginal distribution we like
-The rank (Spearman) correlation of the output is (6/pi)*arcsin(rho/2), about 0.58 for rho = 0.6.
+The model runs with rho = 0 and with the input rho using the same seed, so the correlation
+is the only difference. Saves correlated_with_oip.png.
 """
-import numpy as np
+import sys
+
 import matplotlib.pyplot as plt
-from scipy.stats import norm, lognorm, beta, spearmanr
+import numpy as np
+from scipy.stats import spearmanr
 
-N = 10000
-RHO = 0.6
-SEED = 42
+from correlated import DIST_SPEC, InputError, Param, correlated_samples, marginals, read_parameters
 
-
-def lognormal_from_mean_sd(mean, sd):
-    """Frozen lognormal with the given arithmetic mean and standard deviation."""
-    s = np.sqrt(np.log(1 + (sd / mean) ** 2))
-    return lognorm(s=s, scale=mean * np.exp(-s**2 / 2))
-
-
-def beta_from_mean_sd(mean, sd):
-    """Frozen beta (bounded 0-1) with the given mean and standard deviation."""
-    k = mean * (1 - mean) / sd**2 - 1
-    return beta(mean * k, (1 - mean) * k)
-
-
-# Marginals: same means and SDs as OIPCALC.py and Sec. 22.13.1
-PHI_DIST = lognormal_from_mean_sd(0.21, 0.025)
-SO_DIST = beta_from_mean_sd(0.75, 0.05)
+SPEC = {
+    "n": Param("number of samples", 10000, kind=int, min=10),
+    "rho": Param("Gaussian-copula correlation between phi and So", min=-1, max=1),
+    "seed": Param("random seed; the same seed is used for both runs", 42, kind=int),
+    "A_min": Param("area, uniform minimum, acres", min=0),
+    "A_max": Param("area, uniform maximum, acres", min=0),
+    "h_min": Param("net thickness, triangular minimum, ft", min=0),
+    "h_mode": Param("net thickness, triangular most likely, ft", min=0),
+    "h_max": Param("net thickness, triangular maximum, ft", min=0),
+    "Bo_min": Param("oil FVF, triangular minimum, rb/STB", min=0),
+    "Bo_mode": Param("oil FVF, triangular most likely, rb/STB", min=0),
+    "Bo_max": Param("oil FVF, triangular maximum, rb/STB", min=0),
+    **DIST_SPEC,
+    "plot_file": Param("output plot", "correlated_with_oip.png", kind=str),
+}
 
 
-def correlated_samples(n, rho, dist_x, dist_y, rng):
-    """Return n paired samples from dist_x and dist_y with Gaussian-copula correlation rho."""
-    z1, e = rng.standard_normal((2, n))
-    z2 = rho * z1 + np.sqrt(1 - rho**2) * e      # corr(z1, z2) = rho
-    return dist_x.ppf(norm.cdf(z1)), dist_y.ppf(norm.cdf(z2))
+def check(c):
+    if not c["A_min"] < c["A_max"]:
+        raise InputError("A_min must be less than A_max")
+    for v in ("h", "Bo"):
+        if not c[f"{v}_min"] <= c[f"{v}_mode"] <= c[f"{v}_max"] or c[f"{v}_min"] == c[f"{v}_max"]:
+            raise InputError(f"{v}: need {v}_min <= {v}_mode <= {v}_max with {v}_min < {v}_max")
 
 
-def simulate_oip(rho, n=N, seed=SEED):
-    """OOIP (STB) with OIPCALC.py inputs. Same seed -> same A, h, Bo, so only rho differs."""
-    rng = np.random.default_rng(seed)
-    phi, So = correlated_samples(n, rho, PHI_DIST, SO_DIST, rng)
-    A = rng.uniform(800, 1200, n)                 # acres
-    h = rng.triangular(10, 15, 25, n)             # ft
-    Bo = rng.triangular(1.1, 1.2, 1.3, n)         # rb/STB
+def simulate_oip(c, rho, phi_dist, so_dist):
+    """phi, So and OOIP (STB). Same seed -> same A, h, Bo, so only rho differs."""
+    n = c["n"]
+    rng = np.random.default_rng(c["seed"])
+    phi, So = correlated_samples(n, rho, phi_dist, so_dist, rng)
+    A = rng.uniform(c["A_min"], c["A_max"], n)                       # acres
+    h = rng.triangular(c["h_min"], c["h_mode"], c["h_max"], n)       # ft
+    Bo = rng.triangular(c["Bo_min"], c["Bo_mode"], c["Bo_max"], n)   # rb/STB
     return phi, So, 7758 * A * h * phi * So / Bo
 
 
-def main():
+def main(path="correlated_with_oip_input.txt"):
+    c = read_parameters(path, SPEC)
+    check(c)
+    phi_dist, so_dist = marginals(c)
+    rho_in, n = c["rho"], c["n"]
     results = {}
-    for rho in (0.0, RHO):
-        phi, So, oip = simulate_oip(rho)
+    for rho in (0.0, rho_in):
+        phi, So, oip = simulate_oip(c, rho, phi_dist, so_dist)
         p90, p50, p10 = np.percentile(oip, [10, 50, 90]) / 1e6
         results[rho] = (phi, So, oip)
         print(f"rho={rho:.1f}: Spearman(phi,So)={spearmanr(phi, So)[0]:.3f}  "
               f"OIP P90={p90:.2f} P50={p50:.2f} P10={p10:.2f} MMSTB  P10/P90={p10 / p90:.3f}")
 
-    phi, So, _ = results[RHO]
+    phi, So, _ = results[rho_in]
     fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(11, 5))
     ax1.scatter(phi, So, s=2, alpha=0.4)
     ax1.set(xlabel="Porosity, phi (lognormal)", ylabel="Oil saturation, So (beta)",
-            title=f"Correlated samples (rho = {RHO})")
+            title=f"Correlated samples (rho = {rho_in})")
     for rho, (_, _, oip) in results.items():
-        ax2.plot(np.sort(oip) / 1e6, np.arange(1, N + 1) / N, lw=2, label=f"rho = {rho}")
+        ax2.plot(np.sort(oip) / 1e6, np.arange(1, n + 1) / n, lw=2, label=f"rho = {rho}")
     ax2.set(xlabel="OIP (MMSTB)", ylabel="Cumulative probability",
             title="OIP CDF: independent vs correlated")
     ax2.legend()
     for ax in (ax1, ax2):
         ax.grid(True, alpha=0.3)
     fig.tight_layout()
-    fig.savefig("correlated_with_oip.png")
-    plt.show()
+    fig.savefig(c["plot_file"])
+    plt.close(fig)
+    print("Saved", c["plot_file"])
+    return results
 
 
 if __name__ == "__main__":
-    main()
+    try:
+        main(sys.argv[1] if len(sys.argv) > 1 else "correlated_with_oip_input.txt")
+    except InputError as exc:
+        sys.exit(f"Input error: {exc}")
