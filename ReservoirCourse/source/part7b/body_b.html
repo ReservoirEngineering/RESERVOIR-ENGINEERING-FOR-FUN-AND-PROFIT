@@ -62,15 +62,16 @@ risk_aversion  = 1.5e-9   # a, 1 per dollar</pre></details>
   <div data-worked="wBayes"></div>
   <div data-worked="wEVSI"></div>
   <div class="runit"><span class="tag c">Run it yourself</span><b><code>BAYES.py</code>: is the test worth buying?</b>
-    <p>The code applies Bayes' rule after a positive and a negative test, and compares developing without the test, with the test (before and after its cost) and with perfect information.</p>
-    <pre>python BAYES.py   # reads BAYES_input.txt</pre>
-    <details><summary>Input file</summary><pre>probability_high    = 0.35    # set 0.30 for this module's example
+    <p>The code applies Bayes' rule after a positive and a negative test, and compares developing without the test, with the test (before and after its cost) and with perfect information. Two input files differ only in the prior chance of a reservoir, and they reach opposite answers.</p>
+    <pre>python BAYES.py BAYES_input_030.txt   # prior 0.30, this module's example
+python BAYES.py                       # BAYES_input.txt, prior 0.35</pre>
+    <details><summary>Input file (BAYES_input_030.txt)</summary><pre>probability_high    = 0.30    # prior P(H)
 sensitivity         = 0.80    # P(S|H)
 false_positive_rate = 0.25    # P(S|not H)
 value_high          = 260.0   # $ million
 value_other         = -50.0
 test_cost           = 8.0</pre></details>
-    <p><b>Results.</b> With <code>probability_high = 0.30</code>: EVSI 10.65, net value of testing 2.65 and EVPI 35.0 ($ million), so buy the test, as above. The file as supplied uses 0.35: the value without a test rises to 58.5, EVSI falls to 6.2 and the net value of testing becomes −1.8, so the same test is no longer worth buying. A test is worth most when the decision is close.</p>
+    <p><b>Results.</b> Prior 0.30: EVSI 10.65, net value of testing 2.65 and EVPI 35.0 ($ million), so buy the test, as above. Prior 0.35: the value without a test rises to 58.5, EVSI falls to 6.2 and the net value of testing becomes −1.8, so the same test is no longer worth buying. A higher prior makes developing without the test safer, and the test has less to change. A test is worth most when the decision is close.</p>
     <p class="runit-link"><a href="https://github.com/ReservoirEngineering/RESERVOIR-ENGINEERING-FOR-FUN-AND-PROFIT/tree/main/economics-and-decision-analysis" target="_blank" rel="noopener">Code and input files on GitHub</a> (folder <code>economics-and-decision-analysis</code>). Run it from that folder with Python 3.10 or newer, NumPy, SciPy and Matplotlib.</p>
   </div>
   <div data-check="m6q1 m6n1 m6n2 m6q2 m6n3 m6q3 m6s" class="checks"></div>
@@ -102,6 +103,22 @@ test_cost           = 8.0</pre></details>
   <div class="lab" id="lab7"></div>
   <div data-worked="wPort"></div>
   <div data-worked="wFarm"></div>
+  <div class="runit"><span class="tag c">Run it yourself</span><b><code>weights.py</code>: the best mix of projects</b>
+    <p>The code finds the weights that maximise ⟦\sum w_i\mu_i-\lambda\sum\sum w_iw_j\sigma_i\sigma_j\rho_{ij}⟧ with the weights adding to one and none negative, for several values of ⟦\lambda⟧. It solves the problem exactly, not on a grid. The projects table holds the lab's three projects; an optional table gives the correlation of each pair.</p>
+    <pre>python weights.py   # reads weights_input.txt and weights_projects.txt</pre>
+    <details><summary>Input files</summary><pre># weights_input.txt
+projects     = weights_projects.txt
+correlations =                  # blank = independent projects
+lambdas      = 0.01, 0.03, 0.07, 0.12
+
+# weights_projects.txt
+project  mean  sd
+A        5.0   5.0
+B        4.0   2.0
+C        2.0   1.0</pre></details>
+    <p><b>Results.</b> At ⟦\lambda=0.01⟧ all the capital goes to A. At 0.03 the split is 71% A and 29% B, and at 0.12 it is 28% A and 72% B, with the standard deviation down from 5.0 to 2.0 for an expected value that falls only from 5.0 to 4.3. These match the lab with independent projects. C never enters: its expected value is too low for these values of ⟦\lambda⟧. With A and B correlated at 0.5 (<code>weights_correlations_example.txt</code>), diversifying helps less and the split at 0.12 is 17% A and 83% B.</p>
+    <p class="runit-link"><a href="https://github.com/ReservoirEngineering/RESERVOIR-ENGINEERING-FOR-FUN-AND-PROFIT/tree/main/economics-and-decision-analysis" target="_blank" rel="noopener">Code and input files on GitHub</a> (folder <code>economics-and-decision-analysis</code>). Run it from that folder with Python 3.10 or newer, NumPy, SciPy and Matplotlib.</p>
+  </div>
   <div class="runit"><span class="tag c">Run it yourself</span><b><code>real_option_deferral.py</code>: the value of waiting</b>
     <p>The code values the right to defer a development with a binomial tree: the project value moves up by ⟦u=e^{\sigma\sqrt{\Delta t}}⟧ or down by ⟦1/u⟧ each year, and at every node the owner develops if that is worth more than waiting. It prints the decision at each node.</p>
     <pre>python real_option_deferral.py   # reads real_option_deferral_input.txt</pre>

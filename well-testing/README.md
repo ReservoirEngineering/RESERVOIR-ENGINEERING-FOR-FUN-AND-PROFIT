@@ -12,7 +12,7 @@ Run each code from this folder. Inputs are plain-text files already set up with 
 - `bourdet-example_input.txt` - input for `bourdet-example.py`.
 - `TP1.txt` - drawdown data for `bourdet-example.py` (columns `Time_hr`, `Pwf_psi`); also used by the course's Part 4, Lab 6. `TP1.CSV` is the script's output.
 - `DDBUdata.txt` - drawdown and buildup test data (time in hours, flowing pressure).
-- `TYPE_CURVE_EXAMPLE_DD.txt` - drawdown data for the type-curve-matching example.
+- `TYPE_CURVE_EXAMPLE_DD.txt` - drawdown data for the type-curve-matching example. The book's screencast of the match is on YouTube: https://youtu.be/_HuxedBiotI
 - `EI.txt` - Excel VBA functions for the exponential integral.
 - `Laplace_theorems.pdf` - properties of Laplace transforms, with notes on their use in well testing, Stehfest inversion and the line-source solution.
 - `PE281.pdf` - one-page link to Rosalind Archer's PE281 lecture notes, Applied Mathematics in Reservoir Engineering (Stanford University, 2000), published at https://web.stanford.edu/class/energy281/ArcherLectureNotes

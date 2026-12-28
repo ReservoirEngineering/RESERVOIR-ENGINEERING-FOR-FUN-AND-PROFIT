@@ -145,6 +145,14 @@ Every material-balance code now reads plain-text input files: parameter files wi
 | `README.md` | The old-file-name table updated for `streamline.py`, `trueisochronal.py` and `isochron.dat`. | |
 | `flow-fundamentals/`, `introduction/` | No change: figures and PDFs only, no code. | |
 
+## December 2026, type-curve video, two Bayes cases, weights.py moved
+
+| File | What changed | How it was checked |
+|---|---|---|
+| `ReservoirCourse/source/part4/body_b.html` (Part 4, module 5), `units-constants.html`, `well-testing/README.md`, `README.md` | Link to the book's type-curve-matching screencast on YouTube (https://youtu.be/_HuxedBiotI), which replaces `Type_Curve_Matching.mp4`. | Page QA: no errors. |
+| `economics-and-decision-analysis/BAYES_input_030.txt` (new) | The course's example (prior 0.30), next to `BAYES_input.txt` (prior 0.35). The test is worth buying at 0.30 (net +2.65) and not at 0.35 (net −1.8); the Part 7B module 6 box shows both. | New test checks both files. |
+| `economics-and-decision-analysis/weights.py`, `weights_input.txt`, `weights_projects.txt`, `weights_correlations_example.txt` | Moved from `utilities/`, since it is a portfolio-economics code. New "Run it yourself" box in Part 7B module 7. | Identical weights; they match the Part 7B lab with independent projects. Its tests moved to `tests/test_economics.py` (22 checks pass); `utilities/tests/` keeps 2 checks of `textinput.py`. |
+
 ## How to run
 
 Python 3.10 or newer. Install the packages once with `pip install -r requirements.txt`, then run each code from inside its folder, as described in `README.md`.
