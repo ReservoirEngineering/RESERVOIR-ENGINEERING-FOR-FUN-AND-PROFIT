@@ -1,6 +1,23 @@
+"""Rock (pore-volume) compressibility versus porosity: Newman's correlations for
+consolidated limestone and sandstone, cf = a/(1 + b c phi)^(1/b), and Hall's curve.
+
+Usage (from this folder):  python newmanhall.py [newmanhall_input.txt]
+Prints each correlation at the porosity in the input file and writes
+newmanhall.png (the comparison figure, each curve over its valid porosity range).
+"""
+import sys
+from pathlib import Path
 
 import numpy as np
+import matplotlib
+matplotlib.use("Agg")
 import matplotlib.pyplot as plt
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "utilities"))
+from textinput import InputError, Param, read_parameters  # noqa: E402
+
+SPEC = {'phi': Param('porosity at which to report each correlation, fraction', 0.20, min=0.0, max=1.0)}
+
 
 # Correlation parameters and valid porosity ranges
 correlations = {
@@ -84,8 +101,24 @@ def plot_compressibility(correlations, points=200):
     plt.legend(loc="upper right")
 
     plt.tight_layout()
-    plt.show()
+    plt.savefig("newmanhall.png", dpi=300)
 
 
-# Run program
-plot_compressibility(correlations)
+def main():
+    path = Path(sys.argv[1]) if len(sys.argv) > 1 else Path('newmanhall_input.txt')
+    try:
+        phi = read_parameters(path, SPEC)['phi']
+    except InputError as e:
+        sys.exit(f"Input error: {e}")
+    print(f"Rock compressibility at porosity {phi:.3f}:")
+    for name, parameters in correlations.items():
+        lo, hi = parameters["range"]
+        cf = calculate_compressibility(phi, parameters)
+        note = "" if lo <= phi <= hi else f"  (outside its range {lo:.2f}-{hi:.2f})"
+        print(f"  {name:18s} {cf * 1e6:7.3f} x 10^-6 1/psi{note}")
+    plot_compressibility(correlations)
+    print("Wrote newmanhall.png")
+
+
+if __name__ == "__main__":
+    main()

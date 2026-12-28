@@ -1,6 +1,10 @@
 """Pseudocritical temperature and pressure versus gas gravity: three correlations
 compared. No inputs; writes tpcppc.png (the comparison figure).
 
+The Standing curve is his correlation for gas-condensate fluids,
+Tpc = 187 + 330 g - 71.5 g^2 and Ppc = 706 - 51.7 g - 11.1 g^2. His natural-gas
+version is Tpc = 168 + 325 g - 12.5 g^2 and Ppc = 677 + 15 g - 37.5 g^2.
+
 Usage (from this folder):  python tpcppc.py
 """
 import matplotlib
@@ -10,6 +14,7 @@ import matplotlib.pyplot as plt
 
 # --- Correlation Functions (Unchanged) ---
 def standing_correlation_new(gamma_g):
+    """Standing pseudocriticals for gas-condensate fluids (R, psia)."""
     T_pc = 187 + 330 * gamma_g - 71.5 * gamma_g**2
     P_pc = 706 - 51.7 * gamma_g - 11.1 * gamma_g**2
     return T_pc, P_pc
@@ -38,7 +43,7 @@ fig.patch.set_facecolor('white')
 ax1.set_xlabel('Gas Specific Gravity, γg (air=1)')
 ax1.set_ylabel('Pseudo-Critical Pressure, P_pc (psia)', color='k')
 ax1.set_ylim(620, 700)
-line1 = ax1.plot(gamma_g_range, standing_results[:, 1], color='k', linestyle='-', label='Standing (1947)')
+line1 = ax1.plot(gamma_g_range, standing_results[:, 1], color='k', linestyle='-', label='Standing (1947), gas-condensate fluids')
 line2 = ax1.plot(gamma_g_range, sutton_results[:, 1], color='k', linestyle='--', label='Sutton (1985)')
 line3 = ax1.plot(gamma_g_range, elsharkawy_1996_results[:, 1], color='k', linestyle=':', label='El-Sharkawy (1996)')
 ax1.tick_params(axis='y', labelcolor='k')

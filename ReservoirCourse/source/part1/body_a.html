@@ -167,6 +167,18 @@
     <p>Clay-bearing rock presents a second hazard. Fresh water swells some clays and blocks pores, and the effect depends on salinity and is partly reversible by flushing with brine. Test with representative brine.</p>
     <p><b>Error sources</b> to keep in your head: non-representative core, damage from cutting, cleaning or drying, residual fluid, flow regime (laminar, slip or turbulent) and incomplete stress correction. For high-confidence data use multi-rate tests and the Klinkenberg correction, especially for tight gas.</p>
   </div>
+  <div class="runit"><span class="tag c">Run it yourself</span><b><code>klink.py</code>: the Klinkenberg correction</b>
+    <p>The code fits a straight line of measured gas permeability against reciprocal mean pressure for each sample in the table and reports the liquid-equivalent permeability ⟦k_L⟧ (the intercept) and the slip factor ⟦b_K⟧ (slope over intercept). Add or remove sample columns freely. The example data are the three samples in the lab above.</p>
+    <pre>python klink.py   # reads data/klink.dat</pre>
+    <details><summary>Input file</summary><pre># data/klink.dat (first rows)
+X            A         B         C
+4.16667E-06  1.42E-19  1.91E-19  2.22E-19
+4.56621E-06  1.53E-19  2.05E-19  2.31E-19
+4.9505E-06   1.66E-19  2.24E-19  2.58E-19
+# X = 2/(p_in + p_out) in 1/Pa; permeabilities in m^2</pre></details>
+    <p><b>Result.</b> ⟦k_L⟧ = 16.5, 31.2 and 37.7 nD for samples A, B and C, with ⟦b_K⟧ = 269, 183 and 172 psi. The tightest sample slips most, as the theory predicts.</p>
+    <p class="runit-link"><a href="https://github.com/ReservoirEngineering/RESERVOIR-ENGINEERING-FOR-FUN-AND-PROFIT/tree/main/rock-properties" target="_blank" rel="noopener">Code and input files on GitHub</a> (folder <code>rock-properties</code>). Run it from that folder with Python 3.10 or newer, NumPy, SciPy and Matplotlib.</p>
+  </div>
   <div data-check="m3q1 m3n1 m3q2 m3n2 m3q3 m3n3 m3q4 m3s" class="checks"></div>
   <div data-review="m3"></div>
 </section>

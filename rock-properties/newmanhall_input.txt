@@ -1,0 +1,2 @@
+# Inputs for newmanhall.py (rock compressibility correlations)
+phi = 0.20     # porosity at which to report each correlation, fraction

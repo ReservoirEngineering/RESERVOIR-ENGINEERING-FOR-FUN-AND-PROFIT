@@ -60,9 +60,9 @@ Codes not in this table have no chapter reference in their source yet. Add a row
 - `HALL-Y_EXCEL_MACROS.txt` - Excel VBA for the Hall-Yarborough z-factor (with Sutton pseudocriticals and the Wichert-Aziz correction) and gas Bg, with instructions for use in a worksheet.
 
 ### rock-properties
-- `newmanhall.py` - rock (pore volume) compressibility versus porosity using Newman's correlations for limestone and sandstone, plotted with Hall's curve.
+- `newmanhall.py` - rock (pore volume) compressibility versus porosity using Newman's correlations for limestone and sandstone, plotted with Hall's curve. Reads `newmanhall_input.txt`; writes `newmanhall.png`.
 - `sphere-packing-*.png` - illustrations of packed spheres (three spheres from above and in a cylinder, stacked spheres, and a unit cell), used to explain porosity.
-- `klink.py` - Klinkenberg correction of gas permeability. Reads `data/klink.dat` and writes `klinkenberg_plot_bw.png`.
+- `klink.py` - Klinkenberg correction of gas permeability (k_L and slip factor for each sample). Reads `data/klink.dat` and writes `klinkenberg_results.txt` and `klinkenberg_plot_bw.png`.
 - `data/klink.dat` - input for `klink.py`: 1/mean pressure (X) and measured gas permeability for three samples (A, B, C), with a header row.
 - `pore_example_3_spheres.xlsx` - porosity calculation for the three-sphere packing example.
 

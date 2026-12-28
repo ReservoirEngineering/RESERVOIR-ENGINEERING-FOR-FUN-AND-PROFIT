@@ -28,6 +28,14 @@
     <p>In oilfield units that is about 1 psi/ft, since ⟦\rho_r\approx2.3\text{ to }2.5⟧ g/cm³. Hydrostatic pore pressure, for brine, is ⟦p\approx\rho_wgz⟧, about 0.433 to 0.5 psi/ft. So in a normally pressured basin, effective stress rises with depth at about half the overburden gradient. In overpressured rock it can <i>fall</i> with depth, which raises the risk of failure, faulting and hydraulic fracturing.</p>
     <p>Three things follow for engineers: (1) <b>wellbore stability</b>, because low effective stress around the borehole can lead to collapse or breakout; (2) <b>fracturing</b>, because lowering effective stress helps fractures start and grow; and (3) <b>depletion</b>, since a pressure drop raises effective stress, compacts the rock, and can cause subsidence and fault reactivation, with consequences for caprock integrity, which matters most for unconventional reservoirs and storage projects.</p>
   </div>
+  <div class="runit"><span class="tag c">Run it yourself</span><b><code>newmanhall.py</code>: rock compressibility correlations</b>
+    <p>The code evaluates Newman's limestone and sandstone correlations and the Hall correlation in this module at a porosity you choose, and draws all three over their valid porosity ranges.</p>
+    <pre>python newmanhall.py   # reads newmanhall_input.txt</pre>
+    <details><summary>Input file</summary><pre># newmanhall_input.txt
+phi = 0.20     # porosity, fraction</pre></details>
+    <p><b>Result.</b> At 20% porosity: Newman limestone ⟦4.32\times10^{-6}⟧, Newman sandstone ⟦2.74\times10^{-6}⟧ and Hall ⟦3.65\times10^{-6}⟧ psi⁻¹. The spread between them is the reason to measure compressibility on core when it matters.</p>
+    <p class="runit-link"><a href="https://github.com/ReservoirEngineering/RESERVOIR-ENGINEERING-FOR-FUN-AND-PROFIT/tree/main/rock-properties" target="_blank" rel="noopener">Code and input files on GitHub</a> (folder <code>rock-properties</code>). Run it from that folder with Python 3.10 or newer, NumPy, SciPy and Matplotlib.</p>
+  </div>
   <div data-check="m5q1 m5n1 m5q2 m5n2 m5q3 m5s" class="checks"></div>
   <div data-review="m5"></div>
 </section>

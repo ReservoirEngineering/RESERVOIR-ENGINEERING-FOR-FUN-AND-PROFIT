@@ -75,6 +75,16 @@ Every material-balance code now reads plain-text input files: parameter files wi
 
 `HY.ipynb` keeps its inputs in its first cell, as notebooks usually do. `muz.dat` keeps its format until the isochronal codes that read it are updated.
 
+## December 2026, rock properties with plain-text inputs
+
+| File | What changed | How it was checked |
+|---|---|---|
+| `rock-properties/klink.py`, `data/klink.dat` | Reads the table with the shared reader (any number of sample columns); reports the slip factor b_K and k_L in nD as well as m², and writes `klinkenberg_results.txt`; plot saved, not shown; axis range follows the data. | Same intercepts as before (A 1.6290e-20 m², 16.5 nD). |
+| `rock-properties/newmanhall.py`, `newmanhall_input.txt` (new) | Prints each correlation at the porosity in `newmanhall_input.txt`; saves `newmanhall.png` instead of opening a window. | Hall 3.65e-6 and Newman sandstone 2.74e-6 1/psi at 20% porosity, as in the course. New `rock-properties/tests/`: 4 checks pass. |
+| `utilities/textinput.py` | `read_table_all` reads every column of a table. | Used by `klink.py`. |
+| `pvt-and-fluid-properties/tpcppc.py` | The Standing curve is labelled as his gas-condensate correlation; the docstring gives his natural-gas version too. | Runs. |
+| `pvt-and-fluid-properties/bors_input.txt` | Gas gravity 0.895, the book's example crude (was 0.898). | Bubble point 1,682 psia, Bob 1.2646 RB/STB. |
+
 ## How to run
 
 Python 3.10 or newer. Install the packages once with `pip install -r requirements.txt`, then run each code from inside its folder, as described in `README.md`.

@@ -1,3 +1,6 @@
+# Klinkenberg data for klink.py
+# X: reciprocal mean pressure 2/(p_in + p_out), 1/Pa
+# A, B, C: measured gas permeability of three samples, m^2 (add or remove sample columns freely)
 X	A	B	C
 4.16667E-06	1.42E-19	1.91E-19	2.22E-19
 4.56621E-06	1.53E-19	2.05E-19	2.31E-19
