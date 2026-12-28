@@ -1,0 +1,26 @@
+# Inputs for isochron.py: a MODIFIED isochronal test (shut-ins as long as the flows).
+# One 'name = value' per line; '#' starts a comment.
+
+# Reservoir
+p_i   = 2500     # initial reservoir pressure, psia
+k     = 5        # permeability, md
+h     = 38       # net pay, ft
+phi   = 0.21     # porosity
+Sw    = 0.32     # water saturation
+T_F   = 195      # reservoir temperature, degF
+skin  = 4
+rw    = 0.365    # wellbore radius, ft
+re    = 833      # drainage radius, ft (reported only: the model is infinite-acting)
+
+# Gas properties: a table of p, z and viscosity (or give assumed_z and assumed_mu instead)
+pvt_file = ../pvt-and-fluid-properties/muz.dat
+
+# Test
+test          = modified            # modified, true or stages
+rates_file    = isochron_rates.txt  # isochronal rates, Mscf/day
+flow_hr       = 2                   # each isochronal flow, hr
+shutin_hr     = 2                   # each shut-in, hr
+extended_rate = 1400                # extended (stabilized) flow, Mscf/day
+extended_hr   = 24                  # hr
+
+output_dir    = results

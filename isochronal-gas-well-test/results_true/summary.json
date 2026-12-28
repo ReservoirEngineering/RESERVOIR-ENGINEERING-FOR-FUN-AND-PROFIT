@@ -1,0 +1,122 @@
+{
+  "reservoir": {
+    "initial_pressure_psia": 2500.0,
+    "permeability_md": 15.0,
+    "net_pay_ft": 43.0,
+    "porosity": 0.21,
+    "water_saturation": 0.32,
+    "temperature_f": 195.0,
+    "skin": 1.0,
+    "wellbore_radius_ft": 0.365,
+    "drainage_radius_ft": 833.0,
+    "water_compressibility_psi_inv": 0.0,
+    "formation_compressibility_psi_inv": 0.0
+  },
+  "settings": {
+    "time_step_hr": 0.1,
+    "pvt_grid_points": 5000,
+    "atmospheric_pressure_psia": 14.7,
+    "pressure_out_of_range": "error",
+    "earliest_time_hr": 0.01,
+    "min_dimensionless_time": 25.0,
+    "save_plots": true
+  },
+  "pvt_properties_at_initial_pressure": {
+    "mu_cp": 0.019885774,
+    "gas_compressibility_psi_inv": 0.0003767566939896125,
+    "total_compressibility_psi_inv": 0.0002561945519129365
+  },
+  "total_duration_hr": 57.400000000000155,
+  "early_time_warning_samples": 0,
+  "gas_property_source": "TABULATED PVT: muz.dat",
+  "clipped_pressure_samples": 0,
+  "schedule": [
+    {
+      "name": "Flow 1",
+      "role": "isochronal",
+      "rate_mscfd": 1250.0,
+      "start_hr": 0.0,
+      "end_hr": 2.0
+    },
+    {
+      "name": "Shut-in 1",
+      "role": "shutin",
+      "rate_mscfd": 0.0,
+      "start_hr": 2.0,
+      "end_hr": 8.399999999999986
+    },
+    {
+      "name": "Flow 2",
+      "role": "isochronal",
+      "rate_mscfd": 1750.0,
+      "start_hr": 8.399999999999986,
+      "end_hr": 10.399999999999986
+    },
+    {
+      "name": "Shut-in 2",
+      "role": "shutin",
+      "rate_mscfd": 0.0,
+      "start_hr": 10.399999999999986,
+      "end_hr": 19.400000000000013
+    },
+    {
+      "name": "Flow 3",
+      "role": "isochronal",
+      "rate_mscfd": 2500.0,
+      "start_hr": 19.400000000000013,
+      "end_hr": 21.400000000000013
+    },
+    {
+      "name": "Shut-in 3",
+      "role": "shutin",
+      "rate_mscfd": 0.0,
+      "start_hr": 21.400000000000013,
+      "end_hr": 31.400000000000155
+    },
+    {
+      "name": "Flow 4",
+      "role": "isochronal",
+      "rate_mscfd": 3250.0,
+      "start_hr": 31.400000000000155,
+      "end_hr": 33.400000000000155
+    },
+    {
+      "name": "Extended flow",
+      "role": "extended",
+      "rate_mscfd": 1400.0,
+      "start_hr": 33.400000000000155,
+      "end_hr": 57.400000000000155
+    }
+  ],
+  "deliverability": {
+    "n": 0.9964588989715978,
+    "c_isochronal": 0.006800461250115696,
+    "c_stabilized": 0.005665800034216673,
+    "r_squared": 0.9999349472638397,
+    "aof_mscfd": 33501.279930697354,
+    "aof_pressure_psia": 14.7,
+    "aof_dp2_psi2": 6249783.91,
+    "iso_q_mscfd": [
+      1250.0,
+      1750.0,
+      2500.0,
+      3250.0
+    ],
+    "iso_dp2_psi2": [
+      191318.07335063443,
+      270184.99189022835,
+      385027.72886774316,
+      499578.9601719249
+    ],
+    "extended_rate_mscfd": 1400.0,
+    "extended_dp2_psi2": 258244.65573318582,
+    "warnings": []
+  },
+  "caveats": [
+    "Infinite-acting radial-flow asymptote; no wellbore storage or boundary effects",
+    "Average viscosity/compressibility evaluated at initial pressure",
+    "Some outputs may be invalid immediately after rate changes",
+    "AOF is an empirical extrapolation, not a guaranteed achievable rate",
+    "Assumed constant properties are hypothetical inputs, not field PVT measurements"
+  ]
+}

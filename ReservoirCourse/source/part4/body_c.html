@@ -72,6 +72,35 @@
   <div class="lab" id="lab13"></div>
   <div class="lab" id="lab14"></div>
   <div data-worked="wIPR"></div>
+  <div class="runit"><span class="tag c">Run it yourself</span><b><code>isochron.py</code>: simulate an isochronal test and find C, n and the AOF</b>
+    <p>The code simulates the bottomhole pressure of a gas well through a test schedule, using superposition of the radial-flow solution in pseudopressure with the z-factor and viscosity table, and then fits the back-pressure equation to the end-of-flow points. It runs a <b>modified</b> isochronal test (shut-ins as long as the flows), a <b>true</b> isochronal test (each shut-in lasts until the pressure has recovered to within 2% of the drawdown), or any schedule from a table.</p>
+    <pre>python isochron.py                          # modified test: isochron_input.txt
+python isochron.py trueisochron_input.txt   # true test</pre>
+    <details><summary>Input files (part)</summary><pre># isochron_input.txt
+p_i   = 2500     # psia
+k     = 5        # md
+h     = 38       # ft
+phi   = 0.21
+Sw    = 0.32
+T_F   = 195      # degF
+skin  = 4
+rw    = 0.365    # ft
+pvt_file      = ../pvt-and-fluid-properties/muz.dat
+test          = modified     # modified, true or stages
+flow_hr       = 2
+shutin_hr     = 2
+extended_rate = 1400         # Mscf/day
+extended_hr   = 24
+
+# isochron_rates.txt
+rate_mscfd
+1250
+1750
+2500
+3250</pre></details>
+    <p><b>Results.</b> Modified test (5 md, skin 4): ⟦n=1.018⟧ and AOF 8,120 Mscf/D. True test (15 md, skin 1): the shut-ins take 6.4, 9.0 and 10.0 hr, ⟦n=0.996⟧ and AOF 33,500 Mscf/D. The model has Darcy flow only, so ⟦n⟧ stays near 1; real wells with turbulence give smaller values. The data are <b>synthetic</b>.</p>
+    <p class="runit-link"><a href="https://github.com/ReservoirEngineering/RESERVOIR-ENGINEERING-FOR-FUN-AND-PROFIT/tree/main/isochronal-gas-well-test" target="_blank" rel="noopener">Code and input files on GitHub</a> (folder <code>isochronal-gas-well-test</code>). Run it from that folder with Python 3.10 or newer, NumPy, SciPy and Matplotlib.</p>
+  </div>
   <div data-check="m11q1 m11n1 m11q2 m11n2 m11q3 m11n3 m11s" class="checks"></div>
   <div data-review="m11"></div>
 </section>

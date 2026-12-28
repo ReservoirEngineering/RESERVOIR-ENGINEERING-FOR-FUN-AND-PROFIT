@@ -1,0 +1,6 @@
+# Isochronal flow rates for isochron.py, in Mscf/day, in the order they are run
+rate_mscfd
+1250
+1750
+2500
+3250

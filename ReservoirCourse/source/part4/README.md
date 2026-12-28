@@ -10,4 +10,4 @@ Data: the drawdown and buildup test (`DDBUdata.txt`), the type-curve test, the T
 
 Checks (run from this folder against the built `index.html`): `node tools/quiz_audit.js`, `node tools/qa_p1.js`, `node tools/qa_steps.js`. `tools/dump_checks.js` loads the Part 4 files.
 
-"Run it yourself" boxes (class `runit`) describe the matching Python codes in the repository (module 4: `well-testing/STEHFEST.py`; module 5: `well-testing/bourdet-example.py`; module 7: `streamlines/stream.py`, image wells for no-flow walls; module 8: `well-testing/ddbu_generate.py`).
+"Run it yourself" boxes (class `runit`) describe the matching Python codes in the repository (module 4: `well-testing/STEHFEST.py`; module 5: `well-testing/bourdet-example.py`; module 7: `streamlines/stream.py`, image wells for no-flow walls; module 8: `well-testing/ddbu_generate.py`; module 11: `isochronal-gas-well-test/isochron.py`).

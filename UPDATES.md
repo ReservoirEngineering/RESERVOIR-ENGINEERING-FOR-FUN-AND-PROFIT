@@ -108,6 +108,14 @@ Every material-balance code now reads plain-text input files: parameter files wi
 | `well-testing/ddbu_generate.py` | Uses the shared reader, so a misspelled or missing name is reported with the file and line; checks `boundary` and that `N` is even. | Identical drawdown and buildup files. The Horner fit recovers k = 74.1 md and S = 2.36 (inputs 74.2 and 2.4). |
 | `well-testing/STEHFEST.py` | Unchanged: it has no case inputs (it reproduces the book's figures, with command-line options). | New `well-testing/tests/`: 4 checks pass, including its 21 Chapter 13 checks. |
 
+## December 2026, isochronal gas well test
+
+| File | What changed | How it was checked |
+|---|---|---|
+| `isochronal-gas-well-test/isochron.py`, `isochron_input.txt`, `trueisochron_input.txt`, `isochron_rates.txt` (new) | Reads one plain-text case file (`name = value`) and a rates table instead of the 16-number `isochron.dat` or a JSON file. New `test = true`: each shut-in lasts until the pressure has recovered to within a set fraction of the drawdown, so `isochron.py` now also does what `trueisochronal.py` did. `test = stages` takes any schedule from a table. | Modified example unchanged: n = 1.01755, AOF = 8,123.26 Mscf/day. True example: same schedule as `trueisochronal.py` (flows end at 2.0, 10.4, 21.4, 33.4 and 57.4 hr) and the same pressures within 0.04 psi. New `isochronal-gas-well-test/tests/`: 4 checks, including n = 1 for constant z and viscosity. |
+| `isochronal-gas-well-test/trueisochronal.py`, `isochron.dat`, `trueisochron.dat` | Removed: merged into `isochron.py`. `trueisochronal.py` fitted n from only the first and fourth points and clipped it to 0.5-1; `isochron.py` regresses all isochronal points (n = 0.99646 instead of 0.99551 for the same pressures; AOF 33,501 instead of 33,385 Mscf/day). | Regression through the old code's own points gives 0.99646. |
+| `pvt-and-fluid-properties/muz.dat` | Header row `p_psia z mu_cp`. | The course data generated from it is unchanged. |
+
 ## How to run
 
 Python 3.10 or newer. Install the packages once with `pip install -r requirements.txt`, then run each code from inside its folder, as described in `README.md`.

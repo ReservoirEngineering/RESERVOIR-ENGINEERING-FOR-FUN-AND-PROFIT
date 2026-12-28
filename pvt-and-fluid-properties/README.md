@@ -10,7 +10,7 @@ Run every code from this folder. Inputs are plain-text files already set up with
 - `OGPVT.inp` - inputs for `OGPVT.py`; the default values are those of Table 12.1.
 - `z-factor.py` - gas z-factor from the Dranchuk-Abou-Kassem (DAK) correlation, with Sutton pseudocriticals for the hydrocarbons, Kay's rule for N2, CO2 and H2S, and the Wichert-Aziz sour-gas correction. Reads temperature, gas gravity, composition and one pressure or a pressure range from `z-factor_input.txt`; a range writes `z-factor_table.txt`. `python z-factor.py --check` prints benchmark values.
 - `HY.ipynb` - gas z-factor using Sutton pseudocriticals, the Wichert-Aziz sour-gas correction and the Hall-Yarborough correlation, as a Jupyter/Colab notebook. Its inputs are in the first cell (the usual place for a notebook). Run all cells; it writes `HYout.png` and `HYout.csv`.
-- `muz.dat` - table of pressure, z-factor and gas viscosity (no header row). Read by the codes in `isochronal-gas-well-test/`.
+- `muz.dat` - table of pressure (psia), z-factor and gas viscosity (cp), with the header row `p_psia z mu_cp`. Read by `isochronal-gas-well-test/isochron.py` and the course's Part 4.
 - `VDW.xlsx` - ideal-gas pressure compared with van der Waals pressure at different volumes.
 - `phase-envelope-single-component.pdf` - pressure-temperature phase diagram for a single component.
 - `bors.py` - solution gas-oil ratio (Rs) and oil formation volume factor (Bo) versus pressure from Standing's correlations, with the bubble point solved from Rsi. Reads `bors_input.txt`; writes `Standing_rs_bo_vs_pressure.csv` and `.png`.
