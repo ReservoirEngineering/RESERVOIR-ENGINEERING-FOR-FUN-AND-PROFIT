@@ -1,26 +1,37 @@
 #!/usr/bin/env python3
-"""Generalized isochronal gas-well test simulator and deliverability analyzer.
+"""Isochronal gas-well test simulator and deliverability analyzer.
 
-The program extends the original isochron.py workflow while preserving its
-pressure-pseudopressure superposition equation and backpressure deliverability
-method. See README.md in this folder for how to run it.
+Simulates the bottomhole pressure of a gas well through a schedule of flow and
+shut-in stages (superposition of the radial-flow solution in pseudopressure),
+then fits the backpressure equation q = C (p_i^2 - p_wf^2)^n to the end-of-flow
+points and extrapolates the absolute open flow (AOF).
 
-Python >= 3.10; dependencies: numpy, scipy, matplotlib.
+Three kinds of test, chosen with 'test' in the input file:
+  modified  each shut-in lasts shutin_hr (usually equal to the flow periods)
+  true      each shut-in lasts until the pressure has recovered to within
+            'stabilization' (a fraction) of the drawdown, as in a true
+            isochronal test; replaces the former trueisochronal.py
+  stages    any schedule, from a table of stages (stages_file)
+The isochronal flows are followed by one extended (stabilized) flow, which
+fixes the stabilized C at the isochronal n.
 
-Run:
-    python isochron.py --legacy isochron.dat --pvt ../pvt-and-fluid-properties/muz.dat
-    python isochron.py --config my_case.json
+Usage (from this folder):  python isochron.py [isochron_input.txt]
+  isochron_input.txt   reservoir, gas properties, test and settings ('name = value')
+  isochron_rates.txt   the isochronal flow rates (column rate_mscfd)
+  muz.dat              pressure, z and gas viscosity (../pvt-and-fluid-properties)
+Writes summary.json, time_history.csv, stage_endpoints.csv,
+pressure_and_rate.png and deliverability.png to output_dir.
 
 This is an educational radial-flow model, not a full well-test interpretation
 package or a substitute for a validated reservoir simulator.
 """
 from __future__ import annotations
 
-import argparse
 import csv
 import json
 import logging
 import math
+import sys
 from dataclasses import asdict, dataclass, field
 from pathlib import Path
 from typing import Literal
@@ -292,57 +303,136 @@ def generate_isochronal_stages(rates_mscfd: list[float], flow_durations_hr: floa
     return stages
 
 
-def load_legacy(path: str | Path) -> tuple[Reservoir, list[Stage]]:
-    """Import original 16-value isochron.dat format (one value per line)."""
-    values = []
-    for raw_line in Path(path).read_text().splitlines():
-        raw_line = raw_line.split("#", 1)[0].strip()
-        if raw_line:
-            values.append(float(raw_line))
-    if len(values) != 16:
-        raise ValueError(f"legacy isochron.dat needs exactly 16 numbers, got {len(values)}")
-    pi, k, h, phi, sw, temp, skin, re, rw, q1, q2, q3, q4, q5, t1, t2 = values
-    reservoir = Reservoir(pi, k, h, phi, sw, temp, skin, rw, re)
-    stages = generate_isochronal_stages([q1, q2, q3, q4], t1, t1,
-                                        extended_rate_mscfd=q5, extended_duration_hr=t2)
-    return reservoir, stages
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "utilities"))
+from textinput import InputError, Param, read_parameters, read_table  # noqa: E402
+
+SPEC = {
+    # reservoir
+    "p_i": Param("initial reservoir pressure, psia", min=0),
+    "k": Param("permeability, md", min=0),
+    "h": Param("net pay, ft", min=0),
+    "phi": Param("porosity, fraction", min=0, max=1),
+    "Sw": Param("water saturation, fraction", min=0, max=1),
+    "T_F": Param("reservoir temperature, degF"),
+    "skin": Param("skin factor"),
+    "rw": Param("wellbore radius, ft", min=0),
+    "re": Param("drainage radius, ft (reported only; the model is infinite-acting)", None, min=0),
+    "cw": Param("water compressibility, 1/psi", 0.0, min=0),
+    "cf": Param("formation compressibility, 1/psi", 0.0, min=0),
+    # gas properties: a PVT table, or assumed constant z and viscosity
+    "pvt_file": Param("table of p_psia, z, mu_cp", "", kind=str),
+    "assumed_z": Param("constant z-factor if there is no PVT table", None, min=0),
+    "assumed_mu": Param("constant gas viscosity, cp, if there is no PVT table", None, min=0),
+    # test
+    "test": Param("modified, true or stages", "modified", kind=str),
+    "rates_file": Param("table of isochronal rates (column rate_mscfd)", "isochron_rates.txt", kind=str),
+    "flow_hr": Param("duration of each isochronal flow, hr", None, min=0),
+    "shutin_hr": Param("duration of each shut-in (modified test), hr", None, min=0),
+    "stabilization": Param("true test: shut in until within this fraction of the drawdown", 0.02, min=0, max=1),
+    "extended_rate": Param("extended (stabilized) flow rate, Mscf/day", None, min=0),
+    "extended_hr": Param("extended flow duration, hr", None, min=0),
+    "stages_file": Param("table name duration_hr rate_mscfd role (test = stages)", "", kind=str),
+    # settings
+    "time_step_hr": Param("time step for the pressure history, hr", 0.1, min=0),
+    "pvt_grid_points": Param("points in the pseudopressure table", 5000, kind=int, min=100),
+    "atmospheric_pressure_psia": Param("pressure for the AOF, psia", 14.7, min=0),
+    "pressure_out_of_range": Param("error or clip (diagnostic only)", "error", kind=str),
+    "earliest_time_hr": Param("flag points closer than this to a rate change, hr", 0.01, min=0),
+    "min_dimensionless_time": Param("flag points with smaller t_D after a rate change", 25.0, min=0),
+    "save_plots": Param("yes or no", "yes", kind=str),
+    "deliverability": Param("yes = fit C, n and AOF", "yes", kind=str),
+    "output_dir": Param("folder for the results", "results", kind=str),
+}
 
 
-def load_config(path: str | Path) -> tuple[Reservoir, list[Stage], Settings, dict]:
-    """Load JSON with 'reservoir', 'pvt_file', optional 'settings', and a test definition.
+def _yes(v: str) -> bool:
+    return str(v).strip().lower() in ("yes", "y", "true", "1")
 
-    Choose EITHER a 'stages' array OR a 'test' object. Paths are relative to
-    the config's location, not the current working directory.
-    """
-    config_path = Path(path).resolve()
-    raw = json.loads(config_path.read_text(encoding="utf-8"))
-    reservoir = Reservoir(**raw["reservoir"])
-    settings = Settings(**raw.get("settings", {}))
-    if ("stages" in raw) == ("test" in raw):
-        raise ValueError("configuration must specify exactly one of 'stages' or 'test'")
-    if "stages" in raw:
-        stages = [Stage(**stage) for stage in raw["stages"]]
+
+def read_case(path: str | Path) -> dict:
+    """Read the plain-text case. Returns a dict with reservoir, settings, gas source,
+    the test definition and the output folder (stages are built later for 'true')."""
+    path = Path(path)
+    d = read_parameters(path, SPEC)
+    folder = path.parent
+    reservoir = Reservoir(d["p_i"], d["k"], d["h"], d["phi"], d["Sw"], d["T_F"], d["skin"], d["rw"], d["re"],
+                          d["cw"], d["cf"])
+    settings = Settings(d["time_step_hr"], d["pvt_grid_points"], d["atmospheric_pressure_psia"],
+                        d["pressure_out_of_range"], d["earliest_time_hr"], d["min_dimensionless_time"],
+                        _yes(d["save_plots"]))
+    if bool(d["pvt_file"]) == (d["assumed_z"] is not None or d["assumed_mu"] is not None):
+        raise InputError(f"{path.name}: give either pvt_file or both assumed_z and assumed_mu")
+    if d["pvt_file"]:
+        gas = {"mode": "measured_pvt", "path": (folder / d["pvt_file"]).resolve()}
     else:
-        test = raw["test"]
-        stages = generate_isochronal_stages(
-            test["rates_mscfd"], test["flow_durations_hr"],
-            test["shutin_durations_hr"],
-            extended_rate_mscfd=test.get("extended_rate_mscfd"),
-            extended_duration_hr=test.get("extended_duration_hr"),
-            shutin_after_final=test.get("shutin_after_final", False),
-        )
-    if ("pvt_file" in raw) == ("assumed_gas_properties" in raw):
-        raise ValueError("specify exactly one of 'pvt_file' or 'assumed_gas_properties'")
-    if "pvt_file" in raw:
-        gas_source = {"mode": "measured_pvt", "path": (config_path.parent / raw["pvt_file"]).resolve()}
-    else:
-        props = raw["assumed_gas_properties"]
-        if set(props) - {"z_factor", "viscosity_cp", "minimum_pressure_psia", "maximum_pressure_psia"}:
-            raise ValueError("unknown assumed_gas_properties fields")
-        if "z_factor" not in props or "viscosity_cp" not in props:
-            raise ValueError("assumed_gas_properties needs z_factor and viscosity_cp")
-        gas_source = {"mode": "assumed_constant", "properties": props}
-    return reservoir, stages, settings, gas_source
+        if d["assumed_z"] is None or d["assumed_mu"] is None:
+            raise InputError(f"{path.name}: assumed gas properties need both assumed_z and assumed_mu")
+        gas = {"mode": "assumed_constant", "properties": {"z_factor": d["assumed_z"], "viscosity_cp": d["assumed_mu"]}}
+    test = d["test"].lower()
+    if test not in ("modified", "true", "stages"):
+        raise InputError(f"{path.name}: test must be modified, true or stages")
+    case = dict(reservoir=reservoir, settings=settings, gas=gas, test=test, output=folder / d["output_dir"],
+                deliverability=_yes(d["deliverability"]), stabilization=d["stabilization"])
+    if test == "stages":
+        if not d["stages_file"]:
+            raise InputError(f"{path.name}: test = stages needs stages_file")
+        t = read_table(folder / d["stages_file"], ["name", "duration_hr", "rate_mscfd", "role"], text=["name", "role"])
+        case["stages"] = [Stage(n, float(dur), float(q), r.lower())
+                          for n, dur, q, r in zip(t["name"], t["duration_hr"], t["rate_mscfd"], t["role"])]
+        return case
+    for key in ("flow_hr", "extended_rate", "extended_hr") + (("shutin_hr",) if test == "modified" else ()):
+        if d[key] is None:
+            raise InputError(f"{path.name}: test = {test} needs {key}")
+    case["rates"] = [float(q) for q in read_table(folder / d["rates_file"], ["rate_mscfd"])["rate_mscfd"]]
+    case.update(flow_hr=d["flow_hr"], shutin_hr=d["shutin_hr"], extended_rate=d["extended_rate"],
+                extended_hr=d["extended_hr"])
+    if test == "modified":
+        case["stages"] = generate_isochronal_stages(case["rates"], d["flow_hr"], d["shutin_hr"],
+                                                    extended_rate_mscfd=d["extended_rate"],
+                                                    extended_duration_hr=d["extended_hr"])
+    return case
+
+
+def true_isochronal_stages(reservoir: Reservoir, pvt: PVT, settings: Settings, rates: list[float],
+                           flow_hr: float, extended_rate: float, extended_hr: float,
+                           stabilization: float = 0.02) -> list[Stage]:
+    """Flow periods of equal length, each (but the last) followed by a shut-in that lasts
+    until p_ws has recovered to p_i - stabilization*(p_i - p_wf at the end of that flow),
+    found in steps of time_step_hr; then the extended flow."""
+    gas = GasProperties(pvt, settings.pvt_grid_points)
+    pi = reservoir.initial_pressure_psia
+    mu = float(gas.mu_of_p(pi))
+    ct = (reservoir.gas_saturation * float(gas.compressibility_at(pi))
+          + reservoir.water_saturation * reservoir.water_compressibility_psi_inv
+          + reservoir.formation_compressibility_psi_inv)
+    conv = 0.0002637 * reservoir.permeability_md / (reservoir.porosity * mu * ct * reservoir.wellbore_radius_ft ** 2)
+    coef = 1422.0 * reservoir.temperature_r / (reservoir.permeability_md * reservoir.net_pay_ft)
+    m_i = float(gas.m_of_p(pi))
+    events: list[tuple[float, float]] = []
+
+    def pressure(t: float) -> float:
+        dm = sum(dq * (0.5 * (math.log(conv * (t - tj)) + 0.80907) + reservoir.skin)
+                 for tj, dq in events if t - tj > 1e-9)
+        return float(gas.p_of_m(m_i - coef * dm))
+
+    stages: list[Stage] = []
+    t = 0.0
+    for i, q in enumerate(rates):
+        events.append((t, q))
+        stages.append(Stage(f"Flow {i + 1}", flow_hr, float(q), "isochronal"))
+        t += flow_hr
+        if i == len(rates) - 1:
+            break
+        target = pi - stabilization * (pi - pressure(t))
+        events.append((t, -q))
+        t0 = t
+        while pressure(t) < target:
+            t += settings.time_step_hr
+            if t - t0 > 1e5:
+                raise ValueError("shut-in did not stabilize within 100,000 hr; raise 'stabilization'")
+        stages.append(Stage(f"Shut-in {i + 1}", t - t0, 0.0, "shutin"))
+    stages.append(Stage("Extended flow", float(extended_hr), float(extended_rate), "extended"))
+    return stages
 
 
 def compile_schedule(stages: list[Stage]) -> tuple[list[Interval], np.ndarray, np.ndarray]:
@@ -632,83 +722,36 @@ def plot_outputs(sim: Simulation, analysis: dict | None, output_dir: Path) -> No
 
 
 def main(argv: list[str] | None = None) -> int:
-    parser = argparse.ArgumentParser(
-        description="Simulate an arbitrary schedule of gas-well flow/shut-in stages and optional deliverability analysis.")
-    input_group = parser.add_mutually_exclusive_group(required=True)
-    input_group.add_argument("--config", type=Path, help="Modern JSON configuration")
-    input_group.add_argument("--legacy", type=Path, help="Original 16-number isochron.dat file")
-    parser.add_argument("--pvt", type=Path, help="PVT pressure,z,viscosity file (legacy mode)")
-    parser.add_argument("--assumed-z", type=float, help="Hypothetical constant Z when PVT is missing (legacy mode)")
-    parser.add_argument("--assumed-mu", type=float, help="Hypothetical constant gas viscosity, cp (legacy mode)")
-    parser.add_argument("--schedule-only", action="store_true", help="Export rate schedule without PVT or running pressure model")
-    parser.add_argument("--output", type=Path, default=Path("results"), help="Output directory (default results)")
-    parser.add_argument("--dt", type=float, help="Override JSON/legacy time step (hours)")
-    parser.add_argument("--clip", action="store_true", help="Clip out-of-range PVT results with warnings (diagnostic only)")
-    parser.add_argument("--skip-deliverability", action="store_true", help="Skip C, n, AOF fitting")
-    parser.add_argument("--no-plots", action="store_true", help="Do not save PNG figures")
-    parser.add_argument("--verbose", action="store_true", help="Show detailed logging")
-    args = parser.parse_args(argv)
-    logging.basicConfig(level=logging.INFO if args.verbose else logging.WARNING, format="%(levelname)s: %(message)s")
+    argv = sys.argv[1:] if argv is None else argv
+    path = Path(argv[0]) if argv else Path("isochron_input.txt")
+    logging.basicConfig(level=logging.WARNING, format="%(levelname)s: %(message)s")
     try:
-        if args.config:
-            reservoir, stages, settings, gas_source = load_config(args.config)
-            if args.pvt is not None or args.assumed_z is not None or args.assumed_mu is not None:
-                parser.error("with --config, choose gas properties inside the JSON")
-        else:
-            reservoir, stages = load_legacy(args.legacy)
-            settings = Settings()
-            if args.pvt is not None and (args.assumed_z is not None or args.assumed_mu is not None):
-                parser.error("use either --pvt OR --assumed-z and --assumed-mu")
-            if args.pvt is not None:
-                gas_source = {"mode": "measured_pvt", "path": args.pvt}
-            elif args.assumed_z is not None and args.assumed_mu is not None:
-                gas_source = {"mode": "assumed_constant", "properties": {
-                    "z_factor": args.assumed_z, "viscosity_cp": args.assumed_mu}}
-            elif args.schedule_only:
-                gas_source = None
-            else:
-                parser.error("with --legacy provide --pvt or BOTH --assumed-z and --assumed-mu; "
-                             "or use --schedule-only")
-        overrides = asdict(settings)
-        if args.dt is not None:
-            overrides["time_step_hr"] = args.dt
-        if args.clip:
-            overrides["pressure_out_of_range"] = "clip"
-        if args.no_plots:
-            overrides["save_plots"] = False
-        settings = Settings(**overrides)
-        if args.schedule_only:
-            intervals, _, _ = compile_schedule(stages)
-            args.output.mkdir(parents=True, exist_ok=True)
-            schedule = [{"stage": a.stage.name, "role": a.stage.role,
-                         "start_hr": a.start_hr, "end_hr": a.end_hr,
-                         "rate_mscfd": a.stage.rate_mscfd} for a in intervals]
-            with (args.output / "schedule.csv").open("w", newline="") as f:
-                writer = csv.DictWriter(f, fieldnames=list(schedule[0]))
-                writer.writeheader()
-                writer.writerows(schedule)
-            print(f"Saved schedule ({len(schedule)} stages) to {args.output / 'schedule.csv'}")
-            return 0
+        case = read_case(path)
+        reservoir, settings, gas_source = case["reservoir"], case["settings"], case["gas"]
         if gas_source["mode"] == "measured_pvt":
             pvt = PVT.from_file(gas_source["path"])
-            source_label = f"TABULATED PVT: {gas_source['path']}"
+            source_label = f"TABULATED PVT: {gas_source['path'].name}"
         else:
-            pvt = PVT.constant_properties(reservoir.initial_pressure_psia,
-                                          **gas_source["properties"])
+            pvt = PVT.constant_properties(reservoir.initial_pressure_psia, **gas_source["properties"])
             source_label = ("ASSUMED constant gas properties; NOT measured PVT: "
                             f"Z={gas_source['properties']['z_factor']}, "
                             f"mu={gas_source['properties']['viscosity_cp']} cp")
             LOG.warning(source_label)
-        sim = run_simulation(reservoir, stages, pvt, settings)
+        if case["test"] == "true":
+            case["stages"] = true_isochronal_stages(reservoir, pvt, settings, case["rates"], case["flow_hr"],
+                                                    case["extended_rate"], case["extended_hr"],
+                                                    case["stabilization"])
+        sim = run_simulation(reservoir, case["stages"], pvt, settings)
         sim.gas_property_source = source_label
-        analysis = None if args.skip_deliverability else analyze_deliverability(sim)
-        write_outputs(sim, analysis, args.output)
-    except (OSError, ValueError, KeyError, TypeError, json.JSONDecodeError) as exc:
-        parser.exit(2, f"ERROR: {exc}\n")
+        analysis = analyze_deliverability(sim) if case["deliverability"] else None
+        write_outputs(sim, analysis, case["output"])
+    except (InputError, OSError, ValueError, KeyError, TypeError) as exc:
+        print(f"ERROR: {exc}", file=sys.stderr)
+        return 2
 
-    print(f"Simulation complete: {len(sim.time_hr)} time points over {sim.time_hr[-1]:g} hr")
+    print(f"{case['test'].capitalize()} test: {len(sim.time_hr)} time points over {sim.time_hr[-1]:g} hr")
     print("Gas properties:", sim.gas_property_source)
-    print(f"Properties at initial pressure: μ={sim.mean_viscosity_cp:.5g} cp, "
+    print(f"Properties at initial pressure: mu={sim.mean_viscosity_cp:.5g} cp, "
           f"cg={sim.gas_compressibility_psi_inv:.5g} psi^-1, "
           f"ct={sim.total_compressibility_psi_inv:.5g} psi^-1")
     print("\nStage endpoints (before the next rate change):")
@@ -719,8 +762,8 @@ def main(argv: list[str] | None = None) -> int:
         print(f"\nDeliverability: n={analysis['n']:.5f}, "
               f"C_iso={analysis['c_isochronal']:.6g}, "
               f"C_stab={analysis['c_stabilized']:.6g}, "
-              f"R²={analysis['r_squared']:.5f}, AOF={analysis['aof_mscfd']:.2f} Mscf/day")
-    print(f"\nOutputs: {args.output.resolve()}")
+              f"R^2={analysis['r_squared']:.5f}, AOF={analysis['aof_mscfd']:.2f} Mscf/day")
+    print(f"\nOutputs: {case['output']}")
     return 0
 
 

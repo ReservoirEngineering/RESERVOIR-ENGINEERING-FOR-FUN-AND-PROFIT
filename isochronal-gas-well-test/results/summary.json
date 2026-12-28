@@ -28,7 +28,7 @@
   },
   "total_duration_hr": 38.0,
   "early_time_warning_samples": 0,
-  "gas_property_source": "TABULATED PVT: ../pvt-and-fluid-properties/muz.dat",
+  "gas_property_source": "TABULATED PVT: muz.dat",
   "clipped_pressure_samples": 0,
   "schedule": [
     {
@@ -89,11 +89,11 @@
     }
   ],
   "deliverability": {
-    "n": 1.0175515444810832,
-    "c_isochronal": 0.0011335708923230707,
-    "c_stabilized": 0.0009876149362547445,
-    "r_squared": 0.9998514494462846,
-    "aof_mscfd": 8123.264189962231,
+    "n": 1.0175515444810834,
+    "c_isochronal": 0.0011335708923230683,
+    "c_stabilized": 0.0009876149362547414,
+    "r_squared": 0.9998514494462848,
+    "aof_mscfd": 8123.264189962235,
     "aof_pressure_psia": 14.7,
     "aof_dp2_psi2": 6249783.91,
     "iso_q_mscfd": [
@@ -106,7 +106,7 @@
       863605.1731968774,
       1214694.625716881,
       1717929.6225945856,
-      2210127.7690873174
+      2210127.7690873183
     ],
     "extended_rate_mscfd": 1400.0,
     "extended_dp2_psi2": 1110282.9943832504,

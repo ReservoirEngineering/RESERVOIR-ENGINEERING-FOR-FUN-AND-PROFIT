@@ -45,7 +45,7 @@ Codes not in this table have no chapter reference in their source yet. Add a row
 - `OGPVT.inp` - inputs for `OGPVT.py`; the default values are those of Table 12.1.
 - `z-factor.py` - gas z-factor from the Dranchuk-Abou-Kassem (DAK) correlation, with Sutton pseudocriticals for the hydrocarbons, Kay's rule for N2, CO2 and H2S, and the Wichert-Aziz sour-gas correction. Reads its inputs from `z-factor_input.txt` (one pressure or a range); `python z-factor.py --check` prints benchmark values.
 - `HY.ipynb` - gas z-factor using Sutton pseudocriticals, the Wichert-Aziz sour-gas correction and the Hall-Yarborough correlation, as a Jupyter/Colab notebook. Run all cells; it writes `HYout.png` and `HYout.csv`.
-- `muz.dat` - table of pressure, z-factor and gas viscosity. Read by `isochronal-gas-well-test/isochron.py`.
+- `muz.dat` - table of pressure, z-factor and gas viscosity (header `p_psia z mu_cp`). Read by `isochronal-gas-well-test/isochron.py` and the course's Part 4.
 - `VDW.xlsx` - ideal-gas pressure compared with van der Waals pressure at different volumes.
 - `phase-envelope-single-component.pdf` - pressure-temperature phase diagram for a single component.
 - `bors.py` - solution gas-oil ratio (Rs) and oil formation volume factor (Bo) versus pressure from Standing's correlations, with the bubble point solved from Rsi. Reads `bors_input.txt`; writes `Standing_rs_bo_vs_pressure.csv`.
@@ -91,11 +91,7 @@ All inputs are plain-text files (`name = value` lines, or tables with a header r
 - `type_curve_match.xlsx` - spreadsheet showing type-curve matching for the data in `TYPE_CURVE_EXAMPLE_DD.txt`.
 
 ### isochronal-gas-well-test
-- `isochron.py` - isochronal gas well test analysis. Run it with `python isochron.py --legacy isochron.dat --pvt ../pvt-and-fluid-properties/muz.dat` (or `--config` with a JSON file). Writes its results to `results/`.
-- `isochron.dat` - input: reservoir and test parameters.
-- `results/` - example output from `isochron.py`: `summary.json` (C, n, AOF and fit), `time_history.csv`, `stage_endpoints.csv`, and the plots `deliverability.png` (with the AOF) and `pressure_and_rate.png`.
-- `trueisochronal.py` - true isochronal gas well test: simulates the test and finds C, n and the AOF. Reads `trueisochron.dat` and `../pvt-and-fluid-properties/muz.dat`; writes `isochron_results.csv`.
-- `trueisochron.dat` - input for `trueisochronal.py`, one value per line: initial pressure, k, h, porosity, Sw, temperature (F), skin, re, rw, rates q1 to q5 and times t1, t2.
+- `isochron.py` - simulates a modified or true isochronal gas well test (or any flow and shut-in schedule) and finds C, n and the AOF. Reads `isochron_input.txt` (or `trueisochron_input.txt`), `isochron_rates.txt` and `../pvt-and-fluid-properties/muz.dat`; writes its results to `results/` (or `results_true/`).
 
 ### streamlines
 - `stream.py` - streamlines, fronts and particle arrival times for any number of injectors and producers, with no-flow walls made by image wells (book Example 13.0, Eq. 13.144). Reads `stream_input.txt` and `stream_wells.txt`; each run writes a folder under `stream_output/`.
