@@ -21,6 +21,21 @@
   <div class="lab" id="lab5"></div>
   <div data-worked="wTree"></div>
   <div data-worked="wCE"></div>
+  <div class="runit"><span class="tag c">Run it yourself</span><b><code>EMV.py</code> and <code>emvlog.py</code>: decision tree and utility</b>
+    <p><code>EMV.py</code> solves the appraisal tree of this module and converts expected utility back to a certain equivalent. <code>emvlog.py</code> does the same for a whole distribution: it draws a lognormal oil price and a lognormal reserves volume 20,000 times, computes the NPV of each draw, and reports the EMV, the P90, P50 and P10, the chance of a loss and the certain equivalent.</p>
+    <pre>python EMV.py      # reads EMV_input.txt
+python emvlog.py   # reads emvlog_input.txt</pre>
+    <details><summary>Input file (EMV_input.txt)</summary><pre>p_good         = 0.45     # probability the appraisal is good
+value_good     = 300.0    # $ million
+value_poor     = 40.0
+appraisal_cost = 20.0
+p_up           = 0.50     # without appraisal
+value_up       = 220.0
+value_down     = -30.0
+risk_aversion  = 1.5e-9   # a, 1 per dollar</pre></details>
+    <p><b>Results.</b> <code>EMV.py</code>: EMV 137.0 and 95.0, CE 124.7 and 83.3 ($ million), as above. <code>emvlog.py</code>: EMV $422.6 million, P90 $37.2 million, P50 $352.1 million, P10 $898.7 million, a 7% chance of a loss and a CE of $341.9 million, so the risk premium is about $81 million. Lower <code>risk_aversion</code> to 1e-10 and the CE moves close to the EMV.</p>
+    <p class="runit-link"><a href="https://github.com/ReservoirEngineering/RESERVOIR-ENGINEERING-FOR-FUN-AND-PROFIT/tree/main/economics-and-decision-analysis" target="_blank" rel="noopener">Code and input files on GitHub</a> (folder <code>economics-and-decision-analysis</code>). Run it from that folder with Python 3.10 or newer, NumPy, SciPy and Matplotlib.</p>
+  </div>
   <div data-check="m5q1 m5n1 m5n2 m5q2 m5n3 m5q3 m5s" class="checks"></div>
   <div data-review="m5"></div>
 </section>
@@ -46,6 +61,18 @@
   <div class="lab" id="lab6"></div>
   <div data-worked="wBayes"></div>
   <div data-worked="wEVSI"></div>
+  <div class="runit"><span class="tag c">Run it yourself</span><b><code>BAYES.py</code>: is the test worth buying?</b>
+    <p>The code applies Bayes' rule after a positive and a negative test, and compares developing without the test, with the test (before and after its cost) and with perfect information.</p>
+    <pre>python BAYES.py   # reads BAYES_input.txt</pre>
+    <details><summary>Input file</summary><pre>probability_high    = 0.35    # set 0.30 for this module's example
+sensitivity         = 0.80    # P(S|H)
+false_positive_rate = 0.25    # P(S|not H)
+value_high          = 260.0   # $ million
+value_other         = -50.0
+test_cost           = 8.0</pre></details>
+    <p><b>Results.</b> With <code>probability_high = 0.30</code>: EVSI 10.65, net value of testing 2.65 and EVPI 35.0 ($ million), so buy the test, as above. The file as supplied uses 0.35: the value without a test rises to 58.5, EVSI falls to 6.2 and the net value of testing becomes −1.8, so the same test is no longer worth buying. A test is worth most when the decision is close.</p>
+    <p class="runit-link"><a href="https://github.com/ReservoirEngineering/RESERVOIR-ENGINEERING-FOR-FUN-AND-PROFIT/tree/main/economics-and-decision-analysis" target="_blank" rel="noopener">Code and input files on GitHub</a> (folder <code>economics-and-decision-analysis</code>). Run it from that folder with Python 3.10 or newer, NumPy, SciPy and Matplotlib.</p>
+  </div>
   <div data-check="m6q1 m6n1 m6n2 m6q2 m6n3 m6q3 m6s" class="checks"></div>
   <div data-review="m6"></div>
 </section>
@@ -75,6 +102,18 @@
   <div class="lab" id="lab7"></div>
   <div data-worked="wPort"></div>
   <div data-worked="wFarm"></div>
+  <div class="runit"><span class="tag c">Run it yourself</span><b><code>real_option_deferral.py</code>: the value of waiting</b>
+    <p>The code values the right to defer a development with a binomial tree: the project value moves up by ⟦u=e^{\sigma\sqrt{\Delta t}}⟧ or down by ⟦1/u⟧ each year, and at every node the owner develops if that is worth more than waiting. It prints the decision at each node.</p>
+    <pre>python real_option_deferral.py   # reads real_option_deferral_input.txt</pre>
+    <details><summary>Input file</summary><pre>V0    = 320.0   # project value today, $ million
+I     = 300.0   # development cost
+sigma = 0.35    # annual volatility of project value
+r     = 0.05    # risk-free rate
+T     = 2       # years the decision can be deferred
+dt    = 1.0</pre></details>
+    <p><b>Results.</b> Developing now is worth ⟦320-300=20⟧ million; the right to wait two years is worth 82.4 million, so waiting is worth 62.4 million. With ⟦V_0=280⟧ the project is not worth doing today, yet the option is still worth 56.2 million. The value rises with ⟦\sigma⟧, which is why both methods need a view of the uncertainty.</p>
+    <p class="runit-link"><a href="https://github.com/ReservoirEngineering/RESERVOIR-ENGINEERING-FOR-FUN-AND-PROFIT/tree/main/economics-and-decision-analysis" target="_blank" rel="noopener">Code and input files on GitHub</a> (folder <code>economics-and-decision-analysis</code>). Run it from that folder with Python 3.10 or newer, NumPy, SciPy and Matplotlib.</p>
+  </div>
   <div data-check="m7q1 m7n1 m7q2 m7n2 m7q3 m7s" class="checks"></div>
   <div data-review="m7"></div>
 </section>

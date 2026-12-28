@@ -1,0 +1,18 @@
+# Inputs for correlated_with_oip.py: OIPCALC.py's reservoir, with phi and So correlated.
+n         = 10000
+rho       = 0.6        # the run is repeated with rho = 0 for comparison
+seed      = 42         # same seed for both runs, so rho is the only difference
+A_min     = 800        # area, uniform, acres
+A_max     = 1200
+h_min     = 10         # net thickness, triangular, ft
+h_mode    = 15
+h_max     = 25
+Bo_min    = 1.1        # oil FVF, triangular, rb/STB
+Bo_mode   = 1.2
+Bo_max    = 1.3
+# Porosity (lognormal) and oil saturation (beta): same means and SDs as OIPCALC.py
+phi_mean  = 0.21
+phi_sd    = 0.025
+So_mean   = 0.75
+So_sd     = 0.05
+plot_file = correlated_with_oip.png

@@ -1,0 +1,18 @@
+# Input distributions for OIPCALC.py: one row per input, parameters after the kind.
+#   constant    value
+#   uniform     low high
+#   triangular  low mode high
+#   normal      mean sd [low high]       truncated to physical limits
+#   lognormal   median log_sigma [low high]
+#   beta        alpha beta low high
+#   pert        low mode high [lambda]
+#   empirical   file                     one-column table of observed values
+# Inputs: A (acres or m2), h (ft or m), phi, So or Sw, Bo (rb/STB), optional NTG and RF.
+name  kind        parameters
+A     uniform     800 1200
+h     triangular  10 15 25
+phi   normal      0.21 0.025
+So    normal      0.75 0.05
+Bo    triangular  1.1 1.2 1.3
+# NTG beta        5 2 0 1          only with thickness_basis = gross
+# RF  triangular  0.15 0.25 0.40   optional assumed recovery factor

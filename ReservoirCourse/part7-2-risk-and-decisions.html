@@ -174,6 +174,14 @@ textarea.exp{width:100%;min-height:260px;font:12px/1.5 var(--f-mono);background:
 .fig.sm{max-width:340px}
 .fig figcaption{font-size:13px;color:var(--ink2);margin-top:6px}
 .sheetwrap{display:flex;flex-wrap:wrap;gap:14px;align-items:flex-start}
+.runit{border:1px solid var(--line);border-left:3px solid var(--ok);background:var(--surface);padding:12px 16px;border-radius:0 6px 6px 0;margin:16px 0;max-width:68ch}
+.runit>p{margin:8px 0}
+.runit pre{font:12.5px/1.45 var(--f-mono);background:var(--tint);color:var(--ink);padding:10px 12px;border-radius:6px;overflow-x:auto;margin:8px 0;white-space:pre}
+.runit code{font-family:var(--f-mono);font-size:.92em}
+.runit details{margin:6px 0}.runit summary{cursor:pointer;color:var(--accent)}
+.runit-link{font-size:.92em;color:var(--ink2)}
+.runit math{font-size:1.08em}
+.tag.c{background:var(--ok);color:var(--bg)}
 .tag.i{background:var(--oil);color:var(--bg)}
 .kv{display:grid;grid-template-columns:auto 1fr;gap:2px 14px;font:13px var(--f-mono);margin:6px 0}
 .kv b{color:var(--ink2);font-weight:500}
@@ -356,6 +364,16 @@ blockquote.epi cite::before{content:"— "}
   <div class="supp"><span class="tag s">From the field</span>Add your own story here: a report that quoted a confidence interval as if it were a P90 to P10 range, or a forecast that was given as a single number.</div>
   <div class="lab" id="lab2"></div>
   <div data-worked="wRange"></div>
+  <div class="runit"><span class="tag c">Run it yourself</span><b><code>DICE_CODE.py</code>: two dice by Monte Carlo</b>
+    <p>The code rolls two dice many times and compares the frequency of each sum with the exact probabilities <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mn>1</mn><mi mathvariant="normal">/</mi><mn>36</mn><mo separator="true">,</mo><mn>2</mn><mi mathvariant="normal">/</mi><mn>36</mn><mo separator="true">,</mo><mo>…</mo><mo separator="true">,</mo><mn>6</mn><mi mathvariant="normal">/</mi><mn>36</mn><mo separator="true">,</mo><mo>…</mo><mo separator="true">,</mo><mn>1</mn><mi mathvariant="normal">/</mi><mn>36</mn></mrow></math></span>, as a first Monte Carlo example. Run it with 100, 3,000 and 100,000 rolls to see the histogram settle; the error shrinks roughly as <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mn>1</mn><mi mathvariant="normal">/</mi><msqrt><mi>N</mi></msqrt></mrow></math></span>.</p>
+    <pre>python DICE_CODE.py   # reads DICE_CODE_input.txt; saves DICE_CODE.png</pre>
+    <details><summary>Input file</summary><pre># DICE_CODE_input.txt
+n_rolls   = 3000      # try 100, 3000 and 100000
+seed      =           # blank = new draw each run
+plot_file = DICE_CODE.png</pre></details>
+    <p><b>Results.</b> With 3,000 rolls the largest difference from the exact probabilities is usually about 0.01; with 200,000 rolls it is below 0.004.</p>
+    <p class="runit-link"><a href="https://github.com/ReservoirEngineering/RESERVOIR-ENGINEERING-FOR-FUN-AND-PROFIT/tree/main/economics-and-decision-analysis" target="_blank" rel="noopener">Code and input files on GitHub</a> (folder <code>economics-and-decision-analysis</code>). Run it from that folder with Python 3.10 or newer, NumPy, SciPy and Matplotlib.</p>
+  </div>
   <div data-check="m2q1 m2q2 m2n1 m2n2 m2q3 m2q4 m2s" class="checks"></div>
   <div data-review="m2"></div>
 </section>
@@ -391,6 +409,20 @@ blockquote.epi cite::before{content:"— "}
   <div class="supp"><span class="tag s">From the field</span>Add your own story here: a Monte Carlo result that changed a decision, or one whose range turned out far too narrow.</div>
   <div class="lab" id="lab3"></div>
   <div data-worked="wOIP"></div>
+  <div class="runit"><span class="tag c">Run it yourself</span><b><code>OIPCALC.py</code>: Monte Carlo oil in place</b>
+    <p>The code samples the five distributions of this module, computes <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>N</mi></mrow></math></span> for every draw, and reports the mean, P90, P50 and P10 with a convergence check and a variance-based ranking of the inputs. It uses Sobol sampling, a stratified method like Latin hypercube sampling, so it needs fewer draws than plain random sampling for steady percentiles. The book prints this code as <code>OIP.py</code> (Sec. 22.13.1).</p>
+    <pre>python OIPCALC.py   # reads OIPCALC_input.txt and OIPCALC_distributions.txt
+                    # writes oip_results/, including report.html</pre>
+    <details><summary>Distribution table</summary><pre># OIPCALC_distributions.txt
+name  kind        parameters
+A     uniform     800 1200
+h     triangular  10 15 25
+phi   normal      0.21 0.025
+So    normal      0.75 0.05
+Bo    triangular  1.1 1.2 1.3</pre></details>
+    <p><b>Results.</b> Mean 17.0, P90 11.7, P50 16.5 and P10 23.1 million STB. The mean is above the P50 and above the 15.3 million STB of the single-value calculation, because the product is skewed to the right. An input can also be <code>empirical</code> data from a file, and an optional table of rank correlations links inputs (module 4).</p>
+    <p class="runit-link"><a href="https://github.com/ReservoirEngineering/RESERVOIR-ENGINEERING-FOR-FUN-AND-PROFIT/tree/main/economics-and-decision-analysis" target="_blank" rel="noopener">Code and input files on GitHub</a> (folder <code>economics-and-decision-analysis</code>). Run it from that folder with Python 3.10 or newer, NumPy, SciPy and Matplotlib.</p>
+  </div>
   <div data-check="m3q1 m3n1 m3n2 m3q2 m3q3 m3s" class="checks"></div>
   <div data-review="m3"></div>
 </section>
@@ -414,6 +446,21 @@ blockquote.epi cite::before{content:"— "}
   </div>
   <div class="supp"><span class="tag s">From the field</span>Add your own story here: a simulation that ignored dependence between two inputs, and what happened to the range.</div>
   <div class="lab" id="lab4"></div>
+  <div class="runit"><span class="tag c">Run it yourself</span><b><code>correlated.py</code> and <code>correlated_with_oip.py</code>: a Gaussian copula</b>
+    <p><code>correlated.py</code> carries out the three copula steps above for a lognormal porosity and a beta oil saturation with <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>ρ</mi><mo>=</mo><mn>0.6</mn></mrow></math></span> and plots the pairs; it reproduces the book's example (Sec. 22.13.3, Fig. 22.11). <code>correlated_realistic.py</code> runs the same code with the means and standard deviations of module 3. <code>correlated_with_oip.py</code> then puts the correlated pair into the oil-in-place calculation, once with <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>ρ</mi><mo>=</mo><mn>0.6</mn></mrow></math></span> and once with <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>ρ</mi><mo>=</mo><mn>0</mn></mrow></math></span> for comparison, using the same random numbers so the correlation is the only difference.</p>
+    <pre>python correlated.py            # correlated_input.txt (the book's inputs)
+python correlated_realistic.py  # correlated_realistic_input.txt
+python correlated_with_oip.py   # correlated_with_oip_input.txt</pre>
+    <details><summary>Input file (correlated_realistic_input.txt)</summary><pre>n         = 10000
+rho       = 0.6
+seed      =             # blank = new draw each run
+phi_mean  = 0.21        # or phi_s and phi_scale
+phi_sd    = 0.025
+So_mean   = 0.75        # or So_a and So_b
+So_sd     = 0.05</pre></details>
+    <p><b>Results.</b> The rank correlation of the output is 0.58, close to <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mo stretchy="false">(</mo><mn>6</mn><mi mathvariant="normal">/</mi><mi>π</mi><mo stretchy="false">)</mo><mi>arcsin</mi><mo>⁡</mo><mo stretchy="false">(</mo><mi>ρ</mi><mi mathvariant="normal">/</mi><mn>2</mn><mo stretchy="false">)</mo><mo>=</mo><mn>0.58</mn></mrow></math></span>. In the oil-in-place run the P50 stays at 16.5 million STB, while P90 falls from 11.7 to 11.4 and P10 rises from 23.1 to 23.7: the ratio P10/P90 grows from 1.98 to 2.08. The book's inputs in <code>correlated_input.txt</code> are illustrative, and about half of their porosity values are above 1.</p>
+    <p class="runit-link"><a href="https://github.com/ReservoirEngineering/RESERVOIR-ENGINEERING-FOR-FUN-AND-PROFIT/tree/main/economics-and-decision-analysis" target="_blank" rel="noopener">Code and input files on GitHub</a> (folder <code>economics-and-decision-analysis</code>). Run it from that folder with Python 3.10 or newer, NumPy, SciPy and Matplotlib.</p>
+  </div>
   <div data-check="m4q1 m4n1 m4q2 m4n2 m4q3 m4s" class="checks"></div>
   <div data-review="m4"></div>
 </section>
@@ -441,6 +488,21 @@ blockquote.epi cite::before{content:"— "}
   <div class="lab" id="lab5"></div>
   <div data-worked="wTree"></div>
   <div data-worked="wCE"></div>
+  <div class="runit"><span class="tag c">Run it yourself</span><b><code>EMV.py</code> and <code>emvlog.py</code>: decision tree and utility</b>
+    <p><code>EMV.py</code> solves the appraisal tree of this module and converts expected utility back to a certain equivalent. <code>emvlog.py</code> does the same for a whole distribution: it draws a lognormal oil price and a lognormal reserves volume 20,000 times, computes the NPV of each draw, and reports the EMV, the P90, P50 and P10, the chance of a loss and the certain equivalent.</p>
+    <pre>python EMV.py      # reads EMV_input.txt
+python emvlog.py   # reads emvlog_input.txt</pre>
+    <details><summary>Input file (EMV_input.txt)</summary><pre>p_good         = 0.45     # probability the appraisal is good
+value_good     = 300.0    # $ million
+value_poor     = 40.0
+appraisal_cost = 20.0
+p_up           = 0.50     # without appraisal
+value_up       = 220.0
+value_down     = -30.0
+risk_aversion  = 1.5e-9   # a, 1 per dollar</pre></details>
+    <p><b>Results.</b> <code>EMV.py</code>: EMV 137.0 and 95.0, CE 124.7 and 83.3 ($ million), as above. <code>emvlog.py</code>: EMV $422.6 million, P90 $37.2 million, P50 $352.1 million, P10 $898.7 million, a 7% chance of a loss and a CE of $341.9 million, so the risk premium is about $81 million. Lower <code>risk_aversion</code> to 1e-10 and the CE moves close to the EMV.</p>
+    <p class="runit-link"><a href="https://github.com/ReservoirEngineering/RESERVOIR-ENGINEERING-FOR-FUN-AND-PROFIT/tree/main/economics-and-decision-analysis" target="_blank" rel="noopener">Code and input files on GitHub</a> (folder <code>economics-and-decision-analysis</code>). Run it from that folder with Python 3.10 or newer, NumPy, SciPy and Matplotlib.</p>
+  </div>
   <div data-check="m5q1 m5n1 m5n2 m5q2 m5n3 m5q3 m5s" class="checks"></div>
   <div data-review="m5"></div>
 </section>
@@ -466,6 +528,18 @@ blockquote.epi cite::before{content:"— "}
   <div class="lab" id="lab6"></div>
   <div data-worked="wBayes"></div>
   <div data-worked="wEVSI"></div>
+  <div class="runit"><span class="tag c">Run it yourself</span><b><code>BAYES.py</code>: is the test worth buying?</b>
+    <p>The code applies Bayes' rule after a positive and a negative test, and compares developing without the test, with the test (before and after its cost) and with perfect information.</p>
+    <pre>python BAYES.py   # reads BAYES_input.txt</pre>
+    <details><summary>Input file</summary><pre>probability_high    = 0.35    # set 0.30 for this module's example
+sensitivity         = 0.80    # P(S|H)
+false_positive_rate = 0.25    # P(S|not H)
+value_high          = 260.0   # $ million
+value_other         = -50.0
+test_cost           = 8.0</pre></details>
+    <p><b>Results.</b> With <code>probability_high = 0.30</code>: EVSI 10.65, net value of testing 2.65 and EVPI 35.0 ($ million), so buy the test, as above. The file as supplied uses 0.35: the value without a test rises to 58.5, EVSI falls to 6.2 and the net value of testing becomes −1.8, so the same test is no longer worth buying. A test is worth most when the decision is close.</p>
+    <p class="runit-link"><a href="https://github.com/ReservoirEngineering/RESERVOIR-ENGINEERING-FOR-FUN-AND-PROFIT/tree/main/economics-and-decision-analysis" target="_blank" rel="noopener">Code and input files on GitHub</a> (folder <code>economics-and-decision-analysis</code>). Run it from that folder with Python 3.10 or newer, NumPy, SciPy and Matplotlib.</p>
+  </div>
   <div data-check="m6q1 m6n1 m6n2 m6q2 m6n3 m6q3 m6s" class="checks"></div>
   <div data-review="m6"></div>
 </section>
@@ -495,6 +569,18 @@ blockquote.epi cite::before{content:"— "}
   <div class="lab" id="lab7"></div>
   <div data-worked="wPort"></div>
   <div data-worked="wFarm"></div>
+  <div class="runit"><span class="tag c">Run it yourself</span><b><code>real_option_deferral.py</code>: the value of waiting</b>
+    <p>The code values the right to defer a development with a binomial tree: the project value moves up by <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>u</mi><mo>=</mo><msup><mi>e</mi><mrow><mi>σ</mi><msqrt><mrow><mi mathvariant="normal">Δ</mi><mi>t</mi></mrow></msqrt></mrow></msup></mrow></math></span> or down by <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mn>1</mn><mi mathvariant="normal">/</mi><mi>u</mi></mrow></math></span> each year, and at every node the owner develops if that is worth more than waiting. It prints the decision at each node.</p>
+    <pre>python real_option_deferral.py   # reads real_option_deferral_input.txt</pre>
+    <details><summary>Input file</summary><pre>V0    = 320.0   # project value today, $ million
+I     = 300.0   # development cost
+sigma = 0.35    # annual volatility of project value
+r     = 0.05    # risk-free rate
+T     = 2       # years the decision can be deferred
+dt    = 1.0</pre></details>
+    <p><b>Results.</b> Developing now is worth <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mn>320</mn><mo>−</mo><mn>300</mn><mo>=</mo><mn>20</mn></mrow></math></span> million; the right to wait two years is worth 82.4 million, so waiting is worth 62.4 million. With <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mi>V</mi><mn>0</mn></msub><mo>=</mo><mn>280</mn></mrow></math></span> the project is not worth doing today, yet the option is still worth 56.2 million. The value rises with <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>σ</mi></mrow></math></span>, which is why both methods need a view of the uncertainty.</p>
+    <p class="runit-link"><a href="https://github.com/ReservoirEngineering/RESERVOIR-ENGINEERING-FOR-FUN-AND-PROFIT/tree/main/economics-and-decision-analysis" target="_blank" rel="noopener">Code and input files on GitHub</a> (folder <code>economics-and-decision-analysis</code>). Run it from that folder with Python 3.10 or newer, NumPy, SciPy and Matplotlib.</p>
+  </div>
   <div data-check="m7q1 m7n1 m7q2 m7n2 m7q3 m7s" class="checks"></div>
   <div data-review="m7"></div>
 </section>

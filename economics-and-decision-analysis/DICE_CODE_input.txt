@@ -1,0 +1,4 @@
+# Inputs for DICE_CODE.py (two-dice Monte Carlo)
+n_rolls   = 3000            # try 100, 3000 and 100000 to watch the histogram converge
+seed      =                 # blank = new random draw each run; set e.g. 42 to repeat a run
+plot_file = DICE_CODE.png

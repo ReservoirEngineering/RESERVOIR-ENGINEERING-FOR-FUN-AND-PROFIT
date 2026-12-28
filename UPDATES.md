@@ -124,6 +124,18 @@ Every material-balance code now reads plain-text input files: parameter files wi
 | `production-data-analysis/compare.py`, `compare_input.txt`, `compare_data.txt` (new) | The production data, the smallest rate used and the forecast end date move to an input file and a data table; the two plots are saved (`compare_production.png`, `compare_forecast.png`) instead of opening windows. | Identical fits and summary table. |
 | `production-data-analysis/basicplots.py`, `blasingame.py`, `basicplots_input.txt`, `blasingame_input.txt` (new) | Settings move from command-line options to input files; `blasingame_input.txt` gives the initial pressure from the SPE workbook (5,000 psi). | Identical Blasingame tables. New `production-data-analysis/tests/`: 4 checks pass. |
 
+## December 2026, economics with plain-text inputs
+
+| File | What changed | How it was checked |
+|---|---|---|
+| `economics-and-decision-analysis/EMV.py`, `emvlog.py`, `BAYES.py`, `real_option_deferral.py` and their `_input.txt` files (new) | The probabilities, values, costs and risk-aversion coefficient move from the scripts to `name = value` files. `real_option_deferral.py` also prints the value of waiting and the develop-or-wait decision at each node, and stops if the risk-neutral probability falls outside 0-1. | Identical results: EMV 137.0 and 95.0, CE 124.69 and 83.35; emvlog EMV 422.6 (seed 42); option value 82.389; BAYES output unchanged and `tests/test_bayes.py` passes. |
+| `economics-and-decision-analysis/DICE_CODE.py`, `DICE_CODE_input.txt` (new) | Number of rolls and seed in an input file; prints simulated against exact probabilities and saves `DICE_CODE.png` instead of opening a window. | Simulated frequencies within 0.004 of the exact values for 200,000 rolls. |
+| `economics-and-decision-analysis/correlated.py`, `correlated_realistic.py`, `correlated_with_oip.py` and their `_input.txt` files (new) | Inputs move to files; each distribution is given by its shape parameters or by its mean and SD. `correlated_realistic.py` now runs `correlated.py`'s code with its own input file, so the method lives in one place. The plots are saved, not shown. | With the same seed, the same samples, means and Spearman correlations as before; `correlated_with_oip.py` gives the same P90/P50/P10. |
+| `economics-and-decision-analysis/econexample.py`, `econexample_input.txt` (new) | The 18 Excel inputs (each noting its cell) and the NPV rates move to an input file; the rate plot is saved as `economic_forecast_rate.png`. `numpy-financial` is now imported only if the main IRR solver fails. | Identical summary and inputs CSV files; the cash-flow CSV differs only in writing 8600 as 8600.0. |
+| `economics-and-decision-analysis/OIPCALC.py`, `OIPCALC_input.txt`, `OIPCALC_distributions.txt`, `OIPCALC_correlations_example.txt` (new) | Reads plain-text settings and a distribution table (`name kind parameters`, including `empirical <file>`) and an optional correlation table, by default `OIPCALC_input.txt` or `--input <file>`. The JSON `--config` still works. | Same OIP statistics as the built-in defaults (seed 42). The mean agrees within 0.5% with the exact mean of the product of independent inputs. New `tests/test_economics.py`: 12 checks; 20 in the folder pass. |
+| `requirements.txt` | `numpy-financial` marked optional. | |
+| `economics-and-decision-analysis/farmout.py` | Unchanged: its inputs are typed into its window. | |
+
 ## How to run
 
 Python 3.10 or newer. Install the packages once with `pip install -r requirements.txt`, then run each code from inside its folder, as described in `README.md`.

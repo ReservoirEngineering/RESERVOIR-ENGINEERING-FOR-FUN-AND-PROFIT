@@ -1,11 +1,18 @@
 """Reusable volumetric oil-in-place uncertainty model.
 
-Run: python OIPCALC.py
+Run: python OIPCALC.py                      (reads OIPCALC_input.txt if it is present)
+     python OIPCALC.py --input my_field.txt  (another settings file)
 Help: python OIPCALC.py --help
 Requires Python 3.10+, NumPy, SciPy 1.15+, and Matplotlib.
 
-Edit the settings below or load a JSON configuration. All original example
-reservoir values are retained. Optional features do not add reservoir facts.
+Inputs are plain text: OIPCALC_input.txt holds the settings (name = value) and names
+the distribution table, OIPCALC_distributions.txt, with one row per input:
+    name  kind        parameters
+    A     uniform     800 1200
+    h     triangular  10 15 25
+An optional correlation table (var1 var2 rho) adds rank correlations. The settings
+below are the defaults used when a name is left out. A JSON configuration (--config)
+is still accepted for compatibility.
 """
 
 from __future__ import annotations
@@ -30,7 +37,7 @@ from scipy import special, stats
 from scipy.stats import qmc
 
 
-# ======================= EDIT RESERVOIR SETTINGS HERE =======================
+# ============ DEFAULT SETTINGS (normally set in OIPCALC_input.txt) ============
 PROJECT_NAME = "Example reservoir"
 N_SIM = 16384              # Sobol requires a power of two: 1024, 4096, 16384, ...
 SEED = 42                  # None gives a new seed; the resolved seed is saved.
@@ -93,6 +100,82 @@ def default_config() -> dict:
         "sensitivity_n": SENSITIVITY_N,
         "sensitivity_replicates": SENSITIVITY_REPLICATES,
     })
+
+
+# ----------------------------- plain-text input -----------------------------
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "utilities"))
+from textinput import InputError, Param, read_parameters, read_table, read_table_all  # noqa: E402
+
+TEXT_SPEC = {
+    "project_name": Param("project name shown in the report", PROJECT_NAME, kind=str),
+    "n_sim": Param("samples per run (a power of two for Sobol)", N_SIM, kind=int, min=1),
+    "seed": Param("random seed (blank = new seed, saved in the outputs)", SEED, kind=int, min=0),
+    "sampling": Param("sobol, lhs or random", SAMPLING, kind=str),
+    "unit_system": Param("field (acres, ft) or metric (m2, m)", UNIT_SYSTEM, kind=str),
+    "thickness_basis": Param("net, or gross with an NTG row", THICKNESS_BASIS, kind=str),
+    "distributions": Param("distribution table: name kind parameters", "OIPCALC_distributions.txt", kind=str),
+    "correlations": Param("optional rank-correlation table: var1 var2 rho (blank = independent)", None, kind=str),
+    "target_oip_mmstb": Param("target OIP, MMSTB, for P(OIP >= target) (blank = none)", TARGET_OIP_MMSTB, min=0),
+    "precision_replicates": Param("independent runs for the precision check (0 = off)", PRECISION_REPLICATES, kind=int, min=0),
+    "sensitivity_n": Param("points per sensitivity design (power of two)", SENSITIVITY_N, kind=int, min=2),
+    "sensitivity_replicates": Param("sensitivity replicates (0 = off)", SENSITIVITY_REPLICATES, kind=int, min=0),
+}
+
+
+def read_distribution_table(path) -> dict:
+    """Read rows of 'name kind parameters'. 'empirical file' reads the file's first column."""
+    path = Path(path)
+    if not path.exists():
+        raise InputError(f"{path}: file not found")
+    inputs, header = {}, None
+    for n, raw in enumerate(path.read_text(encoding="utf-8-sig").splitlines(), start=1):
+        line = raw.split("#", 1)[0].strip()
+        if not line:
+            continue
+        parts = line.replace(",", " ").split()
+        if header is None:
+            header = parts
+            if [h.lower() for h in parts[:2]] != ["name", "kind"]:
+                raise InputError(f"{path.name}, line {n}: the header row must start 'name kind', found '{line}'")
+            continue
+        if len(parts) < 2:
+            raise InputError(f"{path.name}, line {n}: expected 'name kind parameters', found '{line}'")
+        name, kind = parts[0], parts[1].lower()
+        if name not in ORDER:
+            raise InputError(f"{path.name}, line {n}: unknown input '{name}'. Use {', '.join(ORDER)}")
+        if name in inputs:
+            raise InputError(f"{path.name}, line {n}: '{name}' is given twice")
+        if kind == "empirical":
+            if len(parts) != 3:
+                raise InputError(f"{path.name}, line {n}: write 'empirical <file>' (a one-column table)")
+            data_file = path.parent / parts[2]
+            columns, data = read_table_all(data_file)
+            inputs[name] = ("empirical", data[columns[0]].tolist())
+            continue
+        try:
+            inputs[name] = (kind, *[float(x) for x in parts[2:]])
+        except ValueError:
+            raise InputError(f"{path.name}, line {n}: parameters must be numbers, found '{line}'") from None
+    if not inputs:
+        raise InputError(f"{path.name}: no distributions found")
+    return inputs
+
+
+def load_text_config(path) -> dict:
+    """Build a configuration dict from a plain-text settings file and its tables."""
+    path = Path(path)
+    p = read_parameters(path, TEXT_SPEC)
+    c = default_config()
+    for key in ("project_name", "n_sim", "seed", "sampling", "unit_system", "thickness_basis",
+                "target_oip_mmstb", "precision_replicates", "sensitivity_n", "sensitivity_replicates"):
+        c[key] = p[key]
+    c["inputs"] = read_distribution_table(path.parent / p["distributions"])
+    c["correlations"] = {}
+    if p["correlations"]:
+        t = read_table(path.parent / p["correlations"], ["var1", "var2", "rho"], text=["var1", "var2"])
+        for a, b, rho in zip(t["var1"], t["var2"], t["rho"]):
+            c["correlations"][f"{a},{b}"] = float(rho)
+    return c
 
 
 def _integer(value, label, minimum=0) -> int:
@@ -976,13 +1059,13 @@ def print_summary(result):
 
 
 def interactive_config(config):
-    """Simple optional prompts. Advanced dependence settings stay in JSON."""
+    """Simple optional prompts. Correlations and empirical data stay in the input files."""
     c = default_config()
     c.update(copy.deepcopy(config))
     print("Enter to keep each current setting. All porosity/saturation values are fractions.")
     print("Distribution examples: constant 1000 | uniform 800 1200 | triangular 10 15 25 | normal .21 .025")
     print("Other formats: lognormal median log_sigma | beta alpha beta low high | pert low mode high")
-    print("Use a JSON configuration for empirical data, correlations, or changing units/input names.")
+    print("Use OIPCALC_input.txt and its tables for empirical data, correlations, or units.")
     c["project_name"] = input(f"Project name [{c['project_name']}]: ").strip() or c["project_name"]
     units = _units(c)
     for name in list(c["inputs"]):
@@ -1015,7 +1098,8 @@ def interactive_config(config):
 
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    parser.add_argument("--config", type=Path, help="JSON configuration file")
+    parser.add_argument("--input", type=Path, help="plain-text settings file (default OIPCALC_input.txt if present)")
+    parser.add_argument("--config", type=Path, help="JSON configuration file (older format)")
     parser.add_argument("--interactive", action="store_true", help="Prompt for reservoir inputs")
     parser.add_argument("--n-sim", type=int, help="Override samples per run")
     parser.add_argument("--seed", type=int, help="Override reproducible seed")
@@ -1029,6 +1113,14 @@ def main(argv=None):
     args = parser.parse_args(argv)
     try:
         c = default_config()
+        default_text = Path(__file__).resolve().parent / "OIPCALC_input.txt"
+        if args.input and args.config:
+            raise ValueError("Use --input or --config, not both.")
+        if args.input:
+            c = load_text_config(args.input)
+        elif not args.config and default_text.exists():
+            c = load_text_config(default_text)
+            print(f"Settings: {default_text.name}")
         if args.config:
             loaded = json.loads(args.config.read_text(encoding="utf-8"))
             if not isinstance(loaded, dict):

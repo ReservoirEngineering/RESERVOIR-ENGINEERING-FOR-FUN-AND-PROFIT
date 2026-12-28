@@ -1,10 +1,34 @@
-"""Bayesian economics for a two-state reservoir development decision."""
+"""Bayesian economics for a two-state reservoir development decision.
+
+Run: python BAYES.py [input file]      (default BAYES_input.txt)
+
+The reservoir is either "high" (probability_high) or not. A test (seismic, a well
+test, an appraisal well) reads positive with probability sensitivity when the
+reservoir is high and false_positive_rate when it is not. Bayes' rule updates
+P(high) after each test result; the script compares developing without the test,
+with the test (gross and net of its cost) and with perfect information.
+Money values are in $MM.
+"""
 
 from __future__ import annotations
 
+import sys
 from dataclasses import dataclass
 from math import isfinite
+from pathlib import Path
 from typing import Optional
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "utilities"))
+from textinput import InputError, Param, read_parameters  # noqa: E402
+
+SPEC = {
+    "probability_high": Param("prior probability the reservoir is high", min=0, max=1),
+    "sensitivity": Param("P(positive test | high)", min=0, max=1),
+    "false_positive_rate": Param("P(positive test | not high)", min=0, max=1),
+    "value_high": Param("value of developing a high reservoir, $MM"),
+    "value_other": Param("value of developing otherwise, $MM"),
+    "test_cost": Param("cost of the test, $MM", 0.0, min=0),
+}
 
 
 @dataclass(frozen=True)
@@ -254,15 +278,9 @@ def analyze_test_decision(
     )
 
 
-def run_example() -> DecisionAnalysis:
-    result = analyze_test_decision(
-        probability_high=0.35,
-        sensitivity=0.80,
-        false_positive_rate=0.25,
-        value_high=260.0,
-        value_other=-50.0,
-        test_cost=8.0,
-    )
+def run_example(path="BAYES_input.txt") -> DecisionAnalysis:
+    """Read the inputs from path, print the analysis and return it."""
+    result = analyze_test_decision(**read_parameters(path, SPEC))
 
     print(f"EV without test: {result.value_without_test:.3f}")
     print(f"EV with test (before test cost): {result.gross_value_with_test:.3f}")
@@ -278,4 +296,7 @@ def run_example() -> DecisionAnalysis:
 
 
 if __name__ == "__main__":
-    run_example()
+    try:
+        run_example(sys.argv[1] if len(sys.argv) > 1 else "BAYES_input.txt")
+    except (InputError, ValueError) as exc:
+        sys.exit(f"Input error: {exc}")

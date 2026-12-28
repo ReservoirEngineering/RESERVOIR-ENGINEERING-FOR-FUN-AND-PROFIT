@@ -1,0 +1,5 @@
+# Optional Spearman rank correlations for OIPCALC.py. To use, set
+#   correlations = OIPCALC_correlations_example.txt
+# in OIPCALC_input.txt. Use only relationships your data support.
+var1  var2  rho
+phi   So    0.5

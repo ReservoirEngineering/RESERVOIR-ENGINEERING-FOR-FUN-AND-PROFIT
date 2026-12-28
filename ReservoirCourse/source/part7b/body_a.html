@@ -104,6 +104,16 @@
   <div class="supp"><span class="tag s">From the field</span>Add your own story here: a report that quoted a confidence interval as if it were a P90 to P10 range, or a forecast that was given as a single number.</div>
   <div class="lab" id="lab2"></div>
   <div data-worked="wRange"></div>
+  <div class="runit"><span class="tag c">Run it yourself</span><b><code>DICE_CODE.py</code>: two dice by Monte Carlo</b>
+    <p>The code rolls two dice many times and compares the frequency of each sum with the exact probabilities ⟦1/36, 2/36, \ldots, 6/36, \ldots, 1/36⟧, as a first Monte Carlo example. Run it with 100, 3,000 and 100,000 rolls to see the histogram settle; the error shrinks roughly as ⟦1/\sqrt N⟧.</p>
+    <pre>python DICE_CODE.py   # reads DICE_CODE_input.txt; saves DICE_CODE.png</pre>
+    <details><summary>Input file</summary><pre># DICE_CODE_input.txt
+n_rolls   = 3000      # try 100, 3000 and 100000
+seed      =           # blank = new draw each run
+plot_file = DICE_CODE.png</pre></details>
+    <p><b>Results.</b> With 3,000 rolls the largest difference from the exact probabilities is usually about 0.01; with 200,000 rolls it is below 0.004.</p>
+    <p class="runit-link"><a href="https://github.com/ReservoirEngineering/RESERVOIR-ENGINEERING-FOR-FUN-AND-PROFIT/tree/main/economics-and-decision-analysis" target="_blank" rel="noopener">Code and input files on GitHub</a> (folder <code>economics-and-decision-analysis</code>). Run it from that folder with Python 3.10 or newer, NumPy, SciPy and Matplotlib.</p>
+  </div>
   <div data-check="m2q1 m2q2 m2n1 m2n2 m2q3 m2q4 m2s" class="checks"></div>
   <div data-review="m2"></div>
 </section>
@@ -139,6 +149,20 @@
   <div class="supp"><span class="tag s">From the field</span>Add your own story here: a Monte Carlo result that changed a decision, or one whose range turned out far too narrow.</div>
   <div class="lab" id="lab3"></div>
   <div data-worked="wOIP"></div>
+  <div class="runit"><span class="tag c">Run it yourself</span><b><code>OIPCALC.py</code>: Monte Carlo oil in place</b>
+    <p>The code samples the five distributions of this module, computes ⟦N⟧ for every draw, and reports the mean, P90, P50 and P10 with a convergence check and a variance-based ranking of the inputs. It uses Sobol sampling, a stratified method like Latin hypercube sampling, so it needs fewer draws than plain random sampling for steady percentiles. The book prints this code as <code>OIP.py</code> (Sec. 22.13.1).</p>
+    <pre>python OIPCALC.py   # reads OIPCALC_input.txt and OIPCALC_distributions.txt
+                    # writes oip_results/, including report.html</pre>
+    <details><summary>Distribution table</summary><pre># OIPCALC_distributions.txt
+name  kind        parameters
+A     uniform     800 1200
+h     triangular  10 15 25
+phi   normal      0.21 0.025
+So    normal      0.75 0.05
+Bo    triangular  1.1 1.2 1.3</pre></details>
+    <p><b>Results.</b> Mean 17.0, P90 11.7, P50 16.5 and P10 23.1 million STB. The mean is above the P50 and above the 15.3 million STB of the single-value calculation, because the product is skewed to the right. An input can also be <code>empirical</code> data from a file, and an optional table of rank correlations links inputs (module 4).</p>
+    <p class="runit-link"><a href="https://github.com/ReservoirEngineering/RESERVOIR-ENGINEERING-FOR-FUN-AND-PROFIT/tree/main/economics-and-decision-analysis" target="_blank" rel="noopener">Code and input files on GitHub</a> (folder <code>economics-and-decision-analysis</code>). Run it from that folder with Python 3.10 or newer, NumPy, SciPy and Matplotlib.</p>
+  </div>
   <div data-check="m3q1 m3n1 m3n2 m3q2 m3q3 m3s" class="checks"></div>
   <div data-review="m3"></div>
 </section>
@@ -162,6 +186,21 @@
   </div>
   <div class="supp"><span class="tag s">From the field</span>Add your own story here: a simulation that ignored dependence between two inputs, and what happened to the range.</div>
   <div class="lab" id="lab4"></div>
+  <div class="runit"><span class="tag c">Run it yourself</span><b><code>correlated.py</code> and <code>correlated_with_oip.py</code>: a Gaussian copula</b>
+    <p><code>correlated.py</code> carries out the three copula steps above for a lognormal porosity and a beta oil saturation with ⟦\rho=0.6⟧ and plots the pairs; it reproduces the book's example (Sec. 22.13.3, Fig. 22.11). <code>correlated_realistic.py</code> runs the same code with the means and standard deviations of module 3. <code>correlated_with_oip.py</code> then puts the correlated pair into the oil-in-place calculation, once with ⟦\rho=0.6⟧ and once with ⟦\rho=0⟧ for comparison, using the same random numbers so the correlation is the only difference.</p>
+    <pre>python correlated.py            # correlated_input.txt (the book's inputs)
+python correlated_realistic.py  # correlated_realistic_input.txt
+python correlated_with_oip.py   # correlated_with_oip_input.txt</pre>
+    <details><summary>Input file (correlated_realistic_input.txt)</summary><pre>n         = 10000
+rho       = 0.6
+seed      =             # blank = new draw each run
+phi_mean  = 0.21        # or phi_s and phi_scale
+phi_sd    = 0.025
+So_mean   = 0.75        # or So_a and So_b
+So_sd     = 0.05</pre></details>
+    <p><b>Results.</b> The rank correlation of the output is 0.58, close to ⟦(6/\pi)\arcsin(\rho/2)=0.58⟧. In the oil-in-place run the P50 stays at 16.5 million STB, while P90 falls from 11.7 to 11.4 and P10 rises from 23.1 to 23.7: the ratio P10/P90 grows from 1.98 to 2.08. The book's inputs in <code>correlated_input.txt</code> are illustrative, and about half of their porosity values are above 1.</p>
+    <p class="runit-link"><a href="https://github.com/ReservoirEngineering/RESERVOIR-ENGINEERING-FOR-FUN-AND-PROFIT/tree/main/economics-and-decision-analysis" target="_blank" rel="noopener">Code and input files on GitHub</a> (folder <code>economics-and-decision-analysis</code>). Run it from that folder with Python 3.10 or newer, NumPy, SciPy and Matplotlib.</p>
+  </div>
   <div data-check="m4q1 m4n1 m4q2 m4n2 m4q3 m4s" class="checks"></div>
   <div data-review="m4"></div>
 </section>

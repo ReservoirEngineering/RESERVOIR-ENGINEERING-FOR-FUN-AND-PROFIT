@@ -115,19 +115,19 @@ All inputs are plain-text files (`name = value` lines, or tables with a header r
 - `actual.csv`, `calculated.csv`, `dataset_1_well_3.xlsx` - EAGLE well data (SPE Data Repository, Data Set 1). `DCAHW.xlsx` - decline-curve homework.
 
 ### economics-and-decision-analysis
-- `EMV.py` - decision tree with expected monetary value and exponential utility (certainty equivalent).
-- `emvlog.py` - Monte Carlo project NPV using lognormal inputs and exponential utility. P90 is the low case and P10 the high case, for the inputs and the results.
-- `BAYES.py` - Bayesian update after a test, value of the test (gross and net) and value of perfect information. Unit tests are in `tests/` (`python -m unittest discover tests`).
-- `DICE_CODE.py` - two-dice simulation compared with the exact probabilities, as a first Monte Carlo example.
-- `correlated.py` - correlated random variables from a Gaussian copula with lognormal and beta marginals.
-- `correlated_realistic.py` - the same method with realistic porosity and oil-saturation inputs.
-- `correlated_with_oip.py` - correlated inputs carried into an oil-in-place calculation.
-- `farmout.py` - expected value of a farmout with a carry, for the farmor, the farminee and the no-farmout case, in a small window with input checks. Needs tkinter.
-- `OIPCALC.py` - Monte Carlo oil-in-place volumetrics from distributions for area, thickness, porosity, saturation and Bo, with Sobol or Latin hypercube sampling and convergence and sensitivity checks. Writes `oip_results/` (including `report.html`). Needs SciPy 1.15 or newer.
-- `real_option_deferral.py` - binomial-tree value of the option to defer a development.
+- `EMV.py` - appraise-or-not decision tree with expected monetary value and exponential utility (certainty equivalent). Reads `EMV_input.txt`.
+- `emvlog.py` - Monte Carlo project NPV using lognormal inputs and exponential utility. P90 is the low case and P10 the high case, for the inputs and the results. Reads `emvlog_input.txt`.
+- `BAYES.py` - Bayesian update after a test, value of the test (gross and net) and value of perfect information. Reads `BAYES_input.txt`.
+- `DICE_CODE.py` - two-dice simulation compared with the exact probabilities, as a first Monte Carlo example. Reads `DICE_CODE_input.txt`.
+- `correlated.py` - correlated random variables from a Gaussian copula with lognormal and beta marginals (the book's example). Reads `correlated_input.txt`.
+- `correlated_realistic.py` - the same code with realistic porosity and oil-saturation inputs (`correlated_realistic_input.txt`).
+- `correlated_with_oip.py` - correlated inputs carried into an oil-in-place calculation. Reads `correlated_with_oip_input.txt`.
+- `farmout.py` - expected value of a farmout with a carry, for the farmor, the farminee and the no-farmout case, in a small window with input checks (inputs are typed into the window). Needs tkinter.
+- `OIPCALC.py` - Monte Carlo oil-in-place volumetrics from distributions for area, thickness, porosity, saturation and Bo, with Sobol or Latin hypercube sampling and convergence and sensitivity checks. Reads `OIPCALC_input.txt` and the distribution table `OIPCALC_distributions.txt`; writes `oip_results/` (including `report.html`). Needs SciPy 1.15 or newer.
+- `real_option_deferral.py` - binomial-tree value of the option to defer a development. Reads `real_option_deferral_input.txt`.
 - `payout.xlsx` - decline-curve payout economics: rate, revenue after taxes and royalty, costs, cumulative cash flow and payout.
 - `rate_accel.xlsx` - gas spacing and rate-acceleration economics, with cumulative gas for 40 to 640 acre spacing and monthly cash flow. Large file (about 19 MB).
-- `econexample.py` - single-well economics example: monthly cash flow, NPV, IRR and payout. Inputs are at the top of the script; writes three `economic_forecast_*.csv` files. Needs `numpy-financial`.
+- `econexample.py` - single-well economics example: monthly cash flow, NPV, IRR and payout. Reads `econexample_input.txt`; writes three `economic_forecast_*.csv` files and a rate plot.
 - `12thman.xlsm` - facilities-optimization model for the 12th Man Field (contains macros).
 - `econexample.xlsx` - spreadsheet version of the single-well economics example.
 - `ECON.xlsm` - single-well economics in Excel, with cash flow, summary and input sheets.

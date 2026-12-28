@@ -1,29 +1,72 @@
-# %%
-import pandas as pd
-import numpy as np
-import matplotlib.pyplot as plt
-from scipy.optimize import fsolve
-import numpy_financial as npf
+"""Single-well economics: hyperbolic-to-exponential decline, monthly cash flow, NPV, IRR, payout.
 
-# EXACT Excel parameters (matching illustration npv.xlsx)
-oil_price = 55.0  # $/BBL (Excel B3)
-gas_price = 2.9  # $/MMBTU (Excel B4)
-btu_content = 1045  # BTU/MCF (Excel B5)
-discount_rate = 0.1  # annual (Excel B6)
-drilling_cost = 9200000  # $ (Excel B7)
-facilities_costs = 875000  # $ (Excel B8)
-opex_per_bbl = 2.75  # $/BBL (Excel B9)
-opex_per_month = 8600  # $/month (Excel B10)
-opex_per_mcf = 0.1  # $/MCF (Excel B11)
-royalty = 0.1667  # fraction (Excel B12)
-oil_sev_tax = 0.046  # fraction (Excel B13)
-gas_sev = 0.071  # fraction (Excel B14)
-gor = 450  # scf/STB (Excel B15)
-initial_oil_rate = 900  # BOPD (Excel B16)
-di = 1.45  # 1/yr (Excel B18)
-b = 0.62  # dimensionless (Excel B19)
-max_life = 480  # months (Excel B20)
-min_exp_decline_rate = 0.08  # 1/year (Excel B21)
+Run: python econexample.py [input file]      (default econexample_input.txt)
+
+Matches the spreadsheet econexample.xlsx cell for cell (the Excel cell of each input is
+noted in the input file). Writes economic_forecast_cashflow.csv, _summary.csv, _inputs.csv
+and the rate plot economic_forecast_rate.png.
+"""
+import sys
+from pathlib import Path
+
+import matplotlib
+matplotlib.use("Agg")
+import matplotlib.pyplot as plt  # noqa: E402
+import numpy as np  # noqa: E402
+import pandas as pd  # noqa: E402
+from scipy.optimize import fsolve  # noqa: E402
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "utilities"))
+from textinput import InputError, Param, read_parameters  # noqa: E402
+
+SPEC = {
+    "oil_price": Param("oil price, $/bbl (Excel B3)", min=0),
+    "gas_price": Param("gas price, $/MMBtu (Excel B4)", min=0),
+    "btu_content": Param("gas heating value, Btu/scf (Excel B5)", min=0),
+    "discount_rate": Param("annual discount rate, fraction (Excel B6)", min=0),
+    "drilling_cost": Param("drilling cost, $ (Excel B7)", min=0),
+    "facilities_costs": Param("facilities cost, $ (Excel B8)", 0.0, min=0),
+    "opex_per_bbl": Param("operating cost per barrel, $/bbl (Excel B9)", 0.0, min=0),
+    "opex_per_month": Param("fixed operating cost, $/month (Excel B10)", 0.0, min=0),
+    "opex_per_mcf": Param("operating cost per Mcf, $/Mcf (Excel B11)", 0.0, min=0),
+    "royalty": Param("royalty, fraction (Excel B12)", min=0, max=1),
+    "oil_sev_tax": Param("oil severance tax, fraction (Excel B13)", 0.0, min=0, max=1),
+    "gas_sev": Param("gas severance tax, fraction (Excel B14)", 0.0, min=0, max=1),
+    "gor": Param("producing gas-oil ratio, scf/STB (Excel B15)", 0.0, min=0),
+    "initial_oil_rate": Param("initial oil rate qi, BOPD (Excel B16)", min=0),
+    "di": Param("initial nominal decline Di, 1/yr (Excel B18)", min=1e-9),
+    "b": Param("hyperbolic exponent b (Excel B19)", min=1e-6, max=0.999999),
+    "max_life": Param("forecast length, months (Excel B20)", kind=int, min=1),
+    "min_exp_decline_rate": Param("terminal effective decline, fraction/yr (Excel B21)", min=1e-9, max=0.999999),
+    "npv_rates": Param("extra discount rates for the NPV table, comma separated", "0, 0.05, 0.2, 0.3, 0.4, 0.5", kind=str),
+}
+
+_path = Path(sys.argv[1]) if len(sys.argv) > 1 else Path("econexample_input.txt")
+try:
+    _in = read_parameters(_path, SPEC)
+    _npv_rates = [float(x) for x in _in.pop("npv_rates").replace(",", " ").split()]
+except (InputError, ValueError) as exc:
+    sys.exit(f"Input error: {exc}")
+oil_price = _in["oil_price"]
+gas_price = _in["gas_price"]
+btu_content = _in["btu_content"]
+discount_rate = _in["discount_rate"]
+drilling_cost = _in["drilling_cost"]
+facilities_costs = _in["facilities_costs"]
+opex_per_bbl = _in["opex_per_bbl"]
+opex_per_month = _in["opex_per_month"]
+opex_per_mcf = _in["opex_per_mcf"]
+royalty = _in["royalty"]
+oil_sev_tax = _in["oil_sev_tax"]
+gas_sev = _in["gas_sev"]
+gor = _in["gor"]
+initial_oil_rate = _in["initial_oil_rate"]
+di = _in["di"]
+b = _in["b"]
+max_life = _in["max_life"]
+min_exp_decline_rate = _in["min_exp_decline_rate"]
+if -np.log(1 - min_exp_decline_rate) >= di:
+    sys.exit("Input error: the terminal decline must be below Di, or the decline never switches")
 
 # Switch from hyperbolic to exponential decline, calculated from the inputs above
 # (same formulas as the spreadsheet, so changing an input updates the switch point)
@@ -37,7 +80,7 @@ t_switch = switch_time_years
 t_switch_months = switch_time_months
 rate_at_switch = initial_oil_rate / (1 + b * di * t_switch)**(1/b)
 
-print(f"Using exact Excel parameters:")
+print(f"Inputs from {_path.name} (defaults match the Excel workbook):")
 print(f"Switch time: {t_switch:.10f} years")
 print(f"Switch time: {t_switch_months} months")
 print(f"Rate at switch: {rate_at_switch:.6f} BOPD")
@@ -187,7 +230,7 @@ def excel_npv_func(annual_rate, cash_flows):
 
 # Calculate NPV for different discount rates using Excel methodology
 cash_flows = np.array(df['Net Revenue'].tolist())
-additional_rates = [0, 0.05, 0.2, 0.3, 0.4, 0.5]
+additional_rates = list(_npv_rates)
 if discount_rate not in additional_rates:
     additional_rates.append(discount_rate)
 discount_rates = sorted(additional_rates)
@@ -203,8 +246,9 @@ try:
         return excel_npv_func(rate, cash_flows)
     # Method 1: Using scipy optimization (preferred for Excel matching)
     annual_irr = fsolve(npv_zero, 0.4)[0]  # Start with 40% guess
-    # Method 2: Using numpy_financial as backup
+    # Method 2: numpy_financial as a backup, if it is installed
     if annual_irr is None or np.isnan(annual_irr):
+        import numpy_financial as npf
         monthly_irr = npf.irr(cash_flows)
         annual_irr = (1 + monthly_irr) ** 12 - 1 if monthly_irr is not None and not np.isnan(monthly_irr) else None
 except Exception as e:
@@ -256,7 +300,9 @@ plt.xlabel('Time (months)')
 plt.ylabel('Oil Rate (BOPD)')
 plt.title('Oil Rate vs Time')
 plt.grid(True)
-plt.show()
+plt.savefig('economic_forecast_rate.png', dpi=120)
+plt.close()
+print("Saved economic_forecast_rate.png")
 
 # ============ SAVE RESULTS TO CSV FILES ============
 print("\n" + "="*60)
@@ -431,4 +477,4 @@ print("="*60)
 print(f"\nModel now matches Excel with perfect precision!")
 print(f"All files ready for import into Excel or other tools.")
 
-# %%
+# %%
