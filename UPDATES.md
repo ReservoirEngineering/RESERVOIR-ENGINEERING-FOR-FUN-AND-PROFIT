@@ -116,6 +116,14 @@ Every material-balance code now reads plain-text input files: parameter files wi
 | `isochronal-gas-well-test/trueisochronal.py`, `isochron.dat`, `trueisochron.dat` | Removed: merged into `isochron.py`. `trueisochronal.py` fitted n from only the first and fourth points and clipped it to 0.5-1; `isochron.py` regresses all isochronal points (n = 0.99646 instead of 0.99551 for the same pressures; AOF 33,501 instead of 33,385 Mscf/day). | Regression through the old code's own points gives 0.99646. |
 | `pvt-and-fluid-properties/muz.dat` | Header row `p_psia z mu_cp`. | The course data generated from it is unchanged. |
 
+## December 2026, production data analysis with plain-text inputs
+
+| File | What changed | How it was checked |
+|---|---|---|
+| `production-data-analysis/dcahw.py`, `dcahw_input.txt`, `dcahw_data.txt` (new) | The production data, economic limit, minimum decline and reserves date move from the script to an input file and a data table. | Same fits, reserves and producing life. The hyperbolic reserves agree with a numerical integral of the fitted decline. |
+| `production-data-analysis/compare.py`, `compare_input.txt`, `compare_data.txt` (new) | The production data, the smallest rate used and the forecast end date move to an input file and a data table; the two plots are saved (`compare_production.png`, `compare_forecast.png`) instead of opening windows. | Identical fits and summary table. |
+| `production-data-analysis/basicplots.py`, `blasingame.py`, `basicplots_input.txt`, `blasingame_input.txt` (new) | Settings move from command-line options to input files; `blasingame_input.txt` gives the initial pressure from the SPE workbook (5,000 psi). | Identical Blasingame tables. New `production-data-analysis/tests/`: 4 checks pass. |
+
 ## How to run
 
 Python 3.10 or newer. Install the packages once with `pip install -r requirements.txt`, then run each code from inside its folder, as described in `README.md`.

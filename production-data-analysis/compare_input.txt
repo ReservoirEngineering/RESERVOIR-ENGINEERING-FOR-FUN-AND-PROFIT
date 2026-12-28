@@ -1,0 +1,4 @@
+# Inputs for compare.py (seven decline-curve models)
+data_file    = compare_data.txt   # monthly rates: month (Mon-YY), rate_bopd
+min_rate     = 1.0                # rates at or below this are left out of the fits, BOPD
+forecast_end = 2029-12-31         # forecast to this date

@@ -1,10 +1,17 @@
 
 #!/usr/bin/env python3
-import argparse
+import sys
+from pathlib import Path
+from types import SimpleNamespace
 import os
 import numpy as np
 import pandas as pd
+import matplotlib
+matplotlib.use('Agg')
 import matplotlib.pyplot as plt
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "utilities"))
+from textinput import InputError, Param, read_parameters  # noqa: E402
 
 def read_table(path):
     # Auto-detect delimiter, handle spaces/tabs/commas, keep two-row headers (units row will be dropped later)
@@ -69,24 +76,34 @@ def semilogy_safe(ax, x, y, **kwargs):
     ax.set_yscale('log')
     ax.set_ylim(bottom=1.0)
 
+SPEC = {
+    'actual_file': Param('measured data table (tab-separated, units row)', 'actual.csv', kind=str),
+    'calculated_file': Param('calculated data table (blank = none)', 'calculated.csv', kind=str),
+    'outdir': Param('folder for the figures', 'figs', kind=str),
+    'time_col': Param('time column name', 'Time (Days)', kind=str),
+    'oil_col': Param('oil volume column name', 'Oil Volume', kind=str),
+    'gas_col': Param('gas volume column name', 'Gas Volume', kind=str),
+    'water_col': Param('water volume column name', 'Water Volume', kind=str),
+    'ftp_col': Param('tubing pressure column name', 'Tubing Pressure', kind=str),
+    'pwf_col': Param('sandface pressure column name', 'Calculated Sandface Pressure', kind=str),
+    'cum_oil_col': Param('cumulative oil column name', 'Oil Production', kind=str),
+    'cum_gas_col': Param('cumulative gas column name', 'Gas Production', kind=str),
+    'gas_rate_unit': Param('Mcf/d or MMscf/d', 'Mcf/d', kind=str),
+}
+
+
 def main():
-    p = argparse.ArgumentParser(description="Introductory production figures (rates, cumulative, pressures).")
-    p.add_argument('--actual', required=True, help='Path to actual.csv')
-    p.add_argument('--calculated', required=False, default=None, help='Path to calculated.csv (optional)')
-    p.add_argument('--outdir', default='figs', help='Output directory for figures')
-    # Column names (defaults match your files)
-    p.add_argument('--time-col', default='Time (Days)')
-    p.add_argument('--oil-col', default='Oil Volume')
-    p.add_argument('--gas-col', default='Gas Volume')
-    p.add_argument('--water-col', default='Water Volume')
-    p.add_argument('--ftp-col', default='Tubing Pressure')
-    p.add_argument('--pwf-col', default='Calculated Sandface Pressure')
-    p.add_argument('--cum-oil-col', default='Oil Production')
-    p.add_argument('--cum-gas-col', default='Gas Production')
-    # Gas rate unit for plots
-    p.add_argument('--gas-rate-unit', dest='gas_rate_unit', choices=['Mcf/d', 'MMscf/d'], default='Mcf/d',
-                   help='Unit for gas rate plots (default: Mcf/d). Scales MMscf/d by 1000 when Mcf/d.')
-    args = p.parse_args()
+    path = Path(sys.argv[1]) if len(sys.argv) > 1 else Path('basicplots_input.txt')
+    try:
+        d = read_parameters(path, SPEC)
+    except InputError as e:
+        sys.exit(f"Input error: {e}")
+    if d['gas_rate_unit'] not in ('Mcf/d', 'MMscf/d'):
+        sys.exit(f"Input error: {path.name}: gas_rate_unit must be Mcf/d or MMscf/d")
+    folder = path.parent
+    args = SimpleNamespace(**d)
+    args.actual = str(folder / d['actual_file'])
+    args.calculated = str(folder / d['calculated_file']) if d['calculated_file'] else None
 
     os.makedirs(args.outdir, exist_ok=True)
 

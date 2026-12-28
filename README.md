@@ -108,16 +108,11 @@ All inputs are plain-text files (`name = value` lines, or tables with a header r
 - `waterflood.in` - input for `waterflood.py`, one `name = value` per line.
 
 ### production-data-analysis
-- `compare.py` - fits seven decline-curve models (exponential, harmonic, hyperbolic, power-law exponential, stretched exponential, Duong, logistic growth) to monthly production data. The data are in the script.
-- `dcahw.py` - decline-curve analysis workflow (hyperbolic and hybrid declines, producing life). The data are in the script.
-- `DCAHW.xlsx` - decline-curve-analysis homework and solution.
-- `basicplots.py` - plots of the EAGLE production data: rates, cumulatives and pressures versus time. Run `python basicplots.py --actual actual.csv --calculated calculated.csv`; writes figures to `figs/`.
-- `blasingame.py` - Blasingame rate-transient diagnostic plots. Run `python blasingame.py --actual actual.csv --calculated calculated.csv --p-res <initial reservoir pressure, psia>`; writes `blasingame_output/`.
-- `actual.csv` - EAGLE well daily production and pressure data (tab-separated, with a units row).
-- `calculated.csv` - EAGLE well rates, calculated sandface pressures and cumulatives (tab-separated, with a units row).
-- `dataset_1_well_3.xlsx` - the original SPE workbook (well data, deviation survey, production and calculated data) that `actual.csv` and `calculated.csv` were taken from.
-
-The EAGLE data are from the SPE Data Repository, which asks that they be referenced as: SPE Data Repository: Data Set: 1, Well Number: 3. From URL: https://www.spe.org/en/industry/berg/
+- `dcahw.py` - decline-curve analysis workflow (hyperbolic and hybrid declines, reserves, producing life). Reads `dcahw_input.txt` and `dcahw_data.txt`.
+- `compare.py` - fits seven decline-curve models and forecasts each. Reads `compare_input.txt` and `compare_data.txt`.
+- `basicplots.py` - EAGLE well rates, cumulatives and pressures. Reads `basicplots_input.txt`; writes `figs/`.
+- `blasingame.py` - Blasingame rate-transient plots of the EAGLE well. Reads `blasingame_input.txt`; writes `blasingame_output/`.
+- `actual.csv`, `calculated.csv`, `dataset_1_well_3.xlsx` - EAGLE well data (SPE Data Repository, Data Set 1). `DCAHW.xlsx` - decline-curve homework.
 
 ### economics-and-decision-analysis
 - `EMV.py` - decision tree with expected monetary value and exponential utility (certainty equivalent).

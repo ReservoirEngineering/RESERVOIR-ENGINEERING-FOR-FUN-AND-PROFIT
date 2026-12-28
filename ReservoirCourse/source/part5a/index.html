@@ -174,6 +174,14 @@ textarea.exp{width:100%;min-height:260px;font:12px/1.5 var(--f-mono);background:
 .fig.sm{max-width:340px}
 .fig figcaption{font-size:13px;color:var(--ink2);margin-top:6px}
 .sheetwrap{display:flex;flex-wrap:wrap;gap:14px;align-items:flex-start}
+.runit{border:1px solid var(--line);border-left:3px solid var(--ok);background:var(--surface);padding:12px 16px;border-radius:0 6px 6px 0;margin:16px 0;max-width:68ch}
+.runit>p{margin:8px 0}
+.runit pre{font:12.5px/1.45 var(--f-mono);background:var(--tint);color:var(--ink);padding:10px 12px;border-radius:6px;overflow-x:auto;margin:8px 0;white-space:pre}
+.runit code{font-family:var(--f-mono);font-size:.92em}
+.runit details{margin:6px 0}.runit summary{cursor:pointer;color:var(--accent)}
+.runit-link{font-size:.92em;color:var(--ink2)}
+.runit math{font-size:1.08em}
+.tag.c{background:var(--ok);color:var(--bg)}
 .tag.i{background:var(--oil);color:var(--bg)}
 .kv{display:grid;grid-template-columns:auto 1fr;gap:2px 14px;font:13px var(--f-mono);margin:6px 0}
 .kv b{color:var(--ink2);font-weight:500}
@@ -362,6 +370,17 @@ blockquote.epi cite::before{content:"— "}
   <div class="supp"><span class="tag s">From the field</span>Add your own story here: the minimum decline your company uses, and the reserves it removed from a late-life tail.</div>
   <div class="lab" id="lab3"></div>
   <div data-worked="wTerm"></div>
+  <div class="runit"><span class="tag c">Run it yourself</span><b><code>dcahw.py</code>: hyperbolic decline with a terminal decline</b>
+    <p>The code fits a hyperbolic decline to 19 months of oil production, both freely and forced through the last point, forecasts to the economic limit, and switches to exponential decline when the decline rate falls to a minimum (10% per year), as in this module. It reports reserves at a chosen date and the producing life for both forecasts.</p>
+    <pre>python dcahw.py   # reads dcahw_input.txt and dcahw_data.txt</pre>
+    <details><summary>Input file</summary><pre># dcahw_input.txt
+data_file     = dcahw_data.txt   # month (Mon-YY), oil_bbl
+qel           = 5.0              # economic limit, BOPD
+min_decline   = 0.10             # minimum effective decline, per year
+reserves_date = 2018-01-01</pre></details>
+    <p><b>Results.</b> Free fit <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mi>q</mi><mi>i</mi></msub><mo>=</mo><mn>1,583</mn></mrow></math></span> BOPD, <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mi>D</mi><mi>i</mi></msub><mo>=</mo><mn>1.84</mn></mrow></math></span>/yr, <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>b</mi><mo>=</mo><mn>0.67</mn></mrow></math></span>. Reserves from 1 January 2018: 389,600 bbl with the hyperbolic forecast alone, 358,800 bbl with the 10% terminal decline, which takes over after 13.4 years. The producing life drops from 37.6 to 27.5 years, which shows how much of a hyperbolic forecast's oil lies in its long tail.</p>
+    <p class="runit-link"><a href="https://github.com/ReservoirEngineering/RESERVOIR-ENGINEERING-FOR-FUN-AND-PROFIT/tree/main/production-data-analysis" target="_blank" rel="noopener">Code and input files on GitHub</a> (folder <code>production-data-analysis</code>). Run it from that folder with Python 3.10 or newer, NumPy, SciPy and Matplotlib.</p>
+  </div>
   <div data-check="m2q1 m2n1 m2n2 m2q2 m2n3 m2q3 m2s" class="checks"></div>
   <div data-review="m2"></div>
 </section>
@@ -419,6 +438,12 @@ blockquote.epi cite::before{content:"— "}
   <div class="lab" id="lab5"></div>
   <div class="lab" id="lab6"></div>
   <div data-worked="wPars"></div>
+  <div class="runit"><span class="tag c">Run it yourself</span><b><code>compare.py</code>: seven decline models on the same well</b>
+    <p>The code fits exponential, harmonic and hyperbolic declines and four models built for tight wells (power-law exponential, stretched exponential, Duong and logistic growth) to 67 months of noisy production, and forecasts each to 2029.</p>
+    <pre>python compare.py   # reads compare_input.txt and compare_data.txt</pre>
+    <p><b>Results.</b> <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msup><mi>R</mi><mn>2</mn></msup></mrow></math></span> ranges only from 0.853 (exponential) to 0.915 (Duong), but the rate forecast for the end of 2029 ranges from zero (exponential) to 14 BOPD (harmonic). A good match to history does not pick the forecast.</p>
+    <p class="runit-link"><a href="https://github.com/ReservoirEngineering/RESERVOIR-ENGINEERING-FOR-FUN-AND-PROFIT/tree/main/production-data-analysis" target="_blank" rel="noopener">Code and input files on GitHub</a> (folder <code>production-data-analysis</code>). Run it from that folder with Python 3.10 or newer, NumPy, SciPy and Matplotlib.</p>
+  </div>
   <div data-check="m4q1 m4n1 m4n2 m4q2 m4n3 m4q3 m4n4 m4s" class="checks"></div>
   <div data-review="m4"></div>
 </section>

@@ -122,6 +122,18 @@ rate_mscfd
   <div class="supp"><span class="tag s">From the field</span>Add your own story here: a shale or tight-gas well whose rate decline changed behaviour after a few months.</div>
   <div class="lab" id="lab15"></div>
   <div data-worked="wRTA"></div>
+  <div class="runit"><span class="tag c">Run it yourself</span><b><code>blasingame.py</code> and <code>basicplots.py</code>: the EAGLE well</b>
+    <p><code>basicplots.py</code> draws the rates, cumulatives and pressures of a real Eagle Ford well from the SPE Data Repository (Data Set 1). <code>blasingame.py</code> turns the same daily history into material-balance time and pressure-normalized rate, with the integral and derivative functions, for liquid or gas.</p>
+    <pre>python basicplots.py    # reads basicplots_input.txt
+python blasingame.py    # reads blasingame_input.txt</pre>
+    <details><summary>Input file (part of blasingame_input.txt)</summary><pre>actual_file     = actual.csv
+calculated_file = calculated.csv
+p_res           = 5000     # initial pressure, psia (workbook estimate)
+phase           = liquid   # liquid or gas
+use_total_liquid = no      # oil only</pre></details>
+    <p><b>Result.</b> About 1,480 days of data become a Blasingame plot of oil rate per psi of drawdown against material-balance time. The days with very low rates stretch material-balance time to millions of days, which is why the derivative functions, not the raw points, carry the diagnosis.</p>
+    <p class="runit-link"><a href="https://github.com/ReservoirEngineering/RESERVOIR-ENGINEERING-FOR-FUN-AND-PROFIT/tree/main/production-data-analysis" target="_blank" rel="noopener">Code and input files on GitHub</a> (folder <code>production-data-analysis</code>). Run it from that folder with Python 3.10 or newer, NumPy, SciPy and Matplotlib.</p>
+  </div>
   <div data-check="m12q1 m12n1 m12q2 m12n2 m12q3 m12n3 m12s" class="checks"></div>
   <div data-review="m12"></div>
 </section>

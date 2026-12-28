@@ -15,3 +15,5 @@ kit/ holds the reference implementation used to build new modules: shared framew
 Adding a module to Part N: save the built page as partN-M-name.html in this folder, then add one list item to the Part N card in index.html and one to the list on the Part N landing page. Part numbers follow the book's LaTeX Parts (see kit/STYLE.md).
 
 index.html is edited directly. build_site.js is the older generator used for the first version of the hub; do not re-run it, because it would overwrite the reference pages.
+
+"Run it yourself" boxes (class `runit`) link modules to the Python codes in the repository. Part 6.1, which is edited directly, has them in module 7 (`production-data-analysis/compare.py`) and module 8 (`production-data-analysis/blasingame.py`).

@@ -1,0 +1,14 @@
+# Inputs for basicplots.py (EAGLE well production plots)
+actual_file     = actual.csv       # daily production and pressures (SPE Data Set 1)
+calculated_file = calculated.csv   # rates, sandface pressures and cumulatives (blank = none)
+outdir          = figs             # folder for the figures
+gas_rate_unit   = Mcf/d            # Mcf/d or MMscf/d
+# Column names, if your files differ (these match the supplied files):
+# time_col = Time (Days)
+# oil_col = Oil Volume
+# gas_col = Gas Volume
+# water_col = Water Volume
+# ftp_col = Tubing Pressure
+# pwf_col = Calculated Sandface Pressure
+# cum_oil_col = Oil Production
+# cum_gas_col = Gas Production

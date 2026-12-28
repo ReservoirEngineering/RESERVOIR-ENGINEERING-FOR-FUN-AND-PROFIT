@@ -110,6 +110,17 @@
   <div class="supp"><span class="tag s">From the field</span>Add your own story here: the minimum decline your company uses, and the reserves it removed from a late-life tail.</div>
   <div class="lab" id="lab3"></div>
   <div data-worked="wTerm"></div>
+  <div class="runit"><span class="tag c">Run it yourself</span><b><code>dcahw.py</code>: hyperbolic decline with a terminal decline</b>
+    <p>The code fits a hyperbolic decline to 19 months of oil production, both freely and forced through the last point, forecasts to the economic limit, and switches to exponential decline when the decline rate falls to a minimum (10% per year), as in this module. It reports reserves at a chosen date and the producing life for both forecasts.</p>
+    <pre>python dcahw.py   # reads dcahw_input.txt and dcahw_data.txt</pre>
+    <details><summary>Input file</summary><pre># dcahw_input.txt
+data_file     = dcahw_data.txt   # month (Mon-YY), oil_bbl
+qel           = 5.0              # economic limit, BOPD
+min_decline   = 0.10             # minimum effective decline, per year
+reserves_date = 2018-01-01</pre></details>
+    <p><b>Results.</b> Free fit ⟦q_i=1{,}583⟧ BOPD, ⟦D_i=1.84⟧/yr, ⟦b=0.67⟧. Reserves from 1 January 2018: 389,600 bbl with the hyperbolic forecast alone, 358,800 bbl with the 10% terminal decline, which takes over after 13.4 years. The producing life drops from 37.6 to 27.5 years, which shows how much of a hyperbolic forecast's oil lies in its long tail.</p>
+    <p class="runit-link"><a href="https://github.com/ReservoirEngineering/RESERVOIR-ENGINEERING-FOR-FUN-AND-PROFIT/tree/main/production-data-analysis" target="_blank" rel="noopener">Code and input files on GitHub</a> (folder <code>production-data-analysis</code>). Run it from that folder with Python 3.10 or newer, NumPy, SciPy and Matplotlib.</p>
+  </div>
   <div data-check="m2q1 m2n1 m2n2 m2q2 m2n3 m2q3 m2s" class="checks"></div>
   <div data-review="m2"></div>
 </section>

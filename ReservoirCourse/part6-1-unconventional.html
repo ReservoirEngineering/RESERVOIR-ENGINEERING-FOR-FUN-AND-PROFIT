@@ -73,6 +73,14 @@ table.t th{font:600 12px var(--f-mono);letter-spacing:.04em;text-transform:upper
 .callout p{margin:0 0 8px}.callout p:last-child{margin:0}
 .supp{border:1px dashed var(--gas);border-radius:8px;padding:12px 16px;margin:18px 0;max-width:68ch;background:transparent}
 .tag{display:inline-block;font:500 11px var(--f-mono);letter-spacing:.06em;text-transform:uppercase;border-radius:4px;padding:2px 7px;margin-right:8px;vertical-align:middle}
+.runit{border:1px solid var(--line);border-left:3px solid var(--ok);background:var(--surface);padding:12px 16px;border-radius:0 6px 6px 0;margin:16px 0;max-width:68ch}
+.runit>p{margin:8px 0}
+.runit pre{font:12.5px/1.45 var(--f-mono);background:var(--tint);color:var(--ink);padding:10px 12px;border-radius:6px;overflow-x:auto;margin:8px 0;white-space:pre}
+.runit code{font-family:var(--f-mono);font-size:.92em}
+.runit details{margin:6px 0}.runit summary{cursor:pointer;color:var(--accent)}
+.runit-link{font-size:.92em;color:var(--ink2)}
+.runit math{font-size:1.08em}
+.tag.c{background:var(--ok);color:var(--bg)}
 .tag.s{background:var(--gas);color:var(--bg)}
 .tag.p{background:var(--accent);color:var(--accent-ink)}
 /* ---- hook ---- */
@@ -448,7 +456,13 @@ body.stepping .stp-bar{display:flex;gap:14px;align-items:center;position:sticky;
   <div class="prose">
     <p><b>Segmented and SRV-bounded DCA.</b> Real decline often proceeds in segments as operations, dynamics and interference change, and segmented power-law or hyperbolic fits can track that evolution. SRV-bounded formulations represent linear flow followed by a post-SRV transition, giving a robust initial model for analytic or numerical simulation. In every case a range of EUR estimates is more honest than one number. Empirical decline laws are not tied to the governing flow equations, so treat DCA as a pragmatic workflow with stated limits.</p>
   </div>
-  <div data-check="m7q1 m7q2 m7q3 m7q4 m7s" class="checks"></div>
+  <div class="runit"><span class="tag c">Run it yourself</span><b><code>compare.py</code>: seven decline models, one well</b>
+<p>The code fits exponential, harmonic and hyperbolic declines and the power-law exponential, stretched exponential, Duong and logistic growth models to 67 months of noisy production, and forecasts each to 2029, the exercise of this module with a fixed data set.</p>
+<pre>python compare.py   # reads compare_input.txt and compare_data.txt</pre>
+<p><b>Results.</b> The fits are close (R² from 0.853 for exponential to 0.915 for Duong), but the rate forecast for the end of 2029 runs from zero for the exponential, power-law and stretched exponential models to 8 BOPD for Duong and 14 BOPD for harmonic.</p>
+<p class="runit-link"><a href="https://github.com/ReservoirEngineering/RESERVOIR-ENGINEERING-FOR-FUN-AND-PROFIT/tree/main/production-data-analysis" target="_blank" rel="noopener">Code and input files on GitHub</a> (folder <code>production-data-analysis</code>). Run it from that folder with Python 3.10 or newer, NumPy, SciPy, pandas and Matplotlib.</p>
+</div>
+<div data-check="m7q1 m7q2 m7q3 m7q4 m7s" class="checks"></div>
   <div data-review="m7"></div>
 </section>
 
@@ -486,7 +500,14 @@ body.stepping .stp-bar{display:flex;gap:14px;align-items:center;position:sticky;
   <div class="supp"><span class="tag s">Model note</span>The lab simulates a synthetic well with the same kind of operational event, so the answers are known. The real Eagle Ford data are in the <a href="https://www.spe.org/datasets/dataset_1/spreadsheets/" target="_blank" rel="noopener">SPE data repository</a>.</div>
   <div data-check="m8p"></div>
   <div class="lab" id="lab8"></div>
-  <div data-check="m8q1 m8q2 m8q3 m8s" class="checks"></div>
+  <div class="runit"><span class="tag c">Run it yourself</span><b><code>blasingame.py</code>: Blasingame plots of a real well</b>
+<p>The code computes material-balance time, pressure-normalized rate and the Blasingame integral and derivative functions from a daily rate and pressure history, here a real Eagle Ford well from the SPE Data Repository (Data Set 1), for oil, total liquid or gas. <code>basicplots.py</code> draws the same well's rates, cumulatives and pressures first.</p>
+<pre>python basicplots.py    # reads basicplots_input.txt
+python blasingame.py    # reads blasingame_input.txt (p_res = 5000 psia)</pre>
+<p><b>Result.</b> About 1,480 days of data on one diagnostic plot. Days with very low rates stretch material-balance time enormously, so read the derivative functions rather than the scattered raw points.</p>
+<p class="runit-link"><a href="https://github.com/ReservoirEngineering/RESERVOIR-ENGINEERING-FOR-FUN-AND-PROFIT/tree/main/production-data-analysis" target="_blank" rel="noopener">Code and input files on GitHub</a> (folder <code>production-data-analysis</code>). Run it from that folder with Python 3.10 or newer, NumPy, SciPy, pandas and Matplotlib.</p>
+</div>
+<div data-check="m8q1 m8q2 m8q3 m8s" class="checks"></div>
   <div data-review="m8"></div>
 </section>
 
