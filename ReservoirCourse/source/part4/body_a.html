@@ -139,6 +139,14 @@
   <div class="supp"><span class="tag s">Supplementary</span>A storage coefficient that changes during a test, as when gas separates in the tubing or a liquid level falls, produces a hump that does not fit a constant-⟦C⟧ curve.</div>
   <div class="lab" id="lab4"></div>
   <div data-worked="wStor"></div>
+  <div class="runit"><span class="tag c">Run it yourself</span><b><code>STEHFEST.py</code>: the Chapter 13 solutions by Laplace inversion</b>
+    <p>The code writes the dimensionless solutions of Chapter 13 in Laplace space, for a finite-radius or line-source well with skin and wellbore storage, an infinite, closed or constant-pressure outer boundary, and dual porosity, and inverts them numerically with the Stehfest algorithm. It reproduces the book's type curves, including the storage-and-skin curves of Fig. 13.4 and the Bourdet curves, and checks itself against exact results.</p>
+    <pre>python STEHFEST.py              # writes the type-curve figures and a CSV
+python STEHFEST.py --validate   # 21 checks against Chapter 13 results
+python STEHFEST.py -N 16        # more Stehfest terms</pre>
+    <p><b>Result.</b> All 21 checks pass with 12 Stehfest terms: simple transforms such as ⟦1/u⟧ to 1 within ⟦10^{-8}⟧, and the line-source and finite-radius solutions against their exact forms. Its <code>RadialModel</code> class is the engine behind <code>ddbu_generate.py</code> in module 8.</p>
+    <p class="runit-link"><a href="https://github.com/ReservoirEngineering/RESERVOIR-ENGINEERING-FOR-FUN-AND-PROFIT/tree/main/well-testing" target="_blank" rel="noopener">Code and input files on GitHub</a> (folder <code>well-testing</code>). Run it from that folder with Python 3.10 or newer, NumPy, SciPy and Matplotlib.</p>
+  </div>
   <div data-check="m4q1 m4n1 m4q2 m4n2 m4q3 m4n3 m4s" class="checks"></div>
   <div data-review="m4"></div>
 </section>

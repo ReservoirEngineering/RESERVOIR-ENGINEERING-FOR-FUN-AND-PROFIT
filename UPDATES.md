@@ -100,6 +100,14 @@ Every material-balance code now reads plain-text input files: parameter files wi
 | `waterflooding/waterflood.py`, `waterflood.in` | `waterflood.in` holds one `name = value` per line instead of bare numbers read by position; read with the shared reader. The plots are saved without opening windows. The two unused values at the end of the old file (0.9 and 0.45, for another program) are noted in a comment. | Identical `waterflood.out`. Front saturation and breakthrough pore volume agree with an exact Welge calculation to 4 decimals, also at a mobility ratio of 10. |
 | `waterflooding/dykstra.py`, `PERMS.txt` | `PERMS.txt` has a header row (`k_md`) and is read with the shared reader. Also reports V from a log-normal fit and the Lorenz coefficient; plot saved as `dykstra.png`. | Same V = 0.407; V_fit = 0.502 and Lorenz 0.330 equal the course's Lab 6. The course data generated from `PERMS.txt` is unchanged. New `waterflooding/tests/`: 4 checks pass. |
 
+## December 2026, well testing with plain-text inputs
+
+| File | What changed | How it was checked |
+|---|---|---|
+| `well-testing/bourdet-example.py`, `bourdet-example_input.txt` (new), `TP1.txt` | The initial pressure (4,500 psia) and smoothing window (0.2) are read from `bourdet-example_input.txt` instead of being typed into the code; a blank `p_i` takes the pressure at t = 0. `TP1.txt` has a header row (`Time_hr`, `Pwf_psi`). The plot is saved without opening a window. | Identical `TP1.CSV`. The course data generated from `TP1.txt` is unchanged. |
+| `well-testing/ddbu_generate.py` | Uses the shared reader, so a misspelled or missing name is reported with the file and line; checks `boundary` and that `N` is even. | Identical drawdown and buildup files. The Horner fit recovers k = 74.1 md and S = 2.36 (inputs 74.2 and 2.4). |
+| `well-testing/STEHFEST.py` | Unchanged: it has no case inputs (it reproduces the book's figures, with command-line options). | New `well-testing/tests/`: 4 checks pass, including its 21 Chapter 13 checks. |
+
 ## How to run
 
 Python 3.10 or newer. Install the packages once with `pip install -r requirements.txt`, then run each code from inside its folder, as described in `README.md`.

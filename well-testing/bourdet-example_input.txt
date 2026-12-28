@@ -1,0 +1,4 @@
+# Inputs for bourdet-example.py (Bourdet pressure derivative of a drawdown)
+data_file = TP1.txt   # table with columns Time_hr and Pwf_psi
+p_i       =           # initial pressure, psia (blank = the pressure at t = 0 in the table)
+L         = 0.2       # smoothing window, in natural-log time units
