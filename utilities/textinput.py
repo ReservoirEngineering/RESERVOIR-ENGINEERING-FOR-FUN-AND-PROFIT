@@ -176,6 +176,22 @@ def read_table(path, required, optional=()) -> dict[str, np.ndarray]:
     return out
 
 
+def read_table_all(path) -> tuple[list[str], dict[str, np.ndarray]]:
+    """Read every column of a table. Returns (column names in file order, {name: array})."""
+    path = Path(path)
+    if not path.exists():
+        raise InputError(f"{path}: file not found")
+    header = None
+    for raw in path.read_text(encoding='utf-8-sig').splitlines():
+        line = _strip_comment(raw)
+        if line:
+            header = [s for s in re.split(r'[,\s]+', line) if s]
+            break
+    if header is None:
+        raise InputError(f"{path.name}: no header row found")
+    return header, read_table(path, header)
+
+
 def write_table(path, columns: dict, fmt: dict | None = None, comment: str | None = None) -> None:
     """Write {name: values} as an aligned table that read_table can read back."""
     fmt = fmt or {}

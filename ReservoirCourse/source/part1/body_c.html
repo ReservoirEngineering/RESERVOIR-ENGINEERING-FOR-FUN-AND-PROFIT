@@ -18,7 +18,7 @@
     <h3>Gas specific gravity and pseudocritical properties</h3>
     <p>The gas specific gravity is ⟦\gamma_g=\bar M/28.97⟧. Gas z-factors follow the <b>law of corresponding states</b>: gases at the same reduced pressure and temperature, ⟦p_r=p/p_{pc}⟧ and ⟦T_r=T/T_{pc}⟧, have the same z. So all you need is the pseudocritical pressure and temperature of the mixture. There are three routes:</p>
     <ol>
-      <li><b>From gas gravity</b> (least accurate): Standing, ⟦p_{pc}=706-51.7\gamma_g-11.1\gamma_g^2⟧ psia and ⟦T_{pc}=187+330\gamma_g-71.5\gamma_g^2⟧ °R; Sutton and Elsharkawy are widely used alternatives.</li>
+      <li><b>From gas gravity</b> (least accurate): Standing gives ⟦p_{pc}=706-51.7\gamma_g-11.1\gamma_g^2⟧ psia and ⟦T_{pc}=187+330\gamma_g-71.5\gamma_g^2⟧ °R for gas-condensate fluids, and ⟦p_{pc}=677+15\gamma_g-37.5\gamma_g^2⟧ psia and ⟦T_{pc}=168+325\gamma_g-12.5\gamma_g^2⟧ °R for natural gas; Sutton and Elsharkawy are widely used alternatives.</li>
       <li><b>From composition with a mixing rule</b>. Kay's rule is a mole-fraction average: ⟦T_{pc}=\sum y_iT_{ci}⟧, ⟦p_{pc}=\sum y_ip_{ci}⟧. The Stewart–Burkhardt–Voo (SBV) rule is more accurate for gases with heavier or dissimilar components. With ⟦J=\tfrac13\sum y_i(T_c/p_c)_i+\tfrac23\left[\sum y_i(T_c/p_c)_i^{1/2}\right]^2⟧ and ⟦K=\sum y_iT_{ci}/p_{ci}^{1/2}⟧, you obtain ⟦T_{pc}=K^2/J⟧ and ⟦p_{pc}=T_{pc}/J⟧.</li>
       <li><b>Adjustments</b> for acid gases and nitrogen: Wichert–Aziz shifts the pseudocriticals for CO₂ and H₂S by ⟦\epsilon=120(A^{0.9}-A^{1.6})+15(B^{0.5}-B^4)⟧, where ⟦A=y_{CO_2}+y_{H_2S}⟧ and ⟦B=y_{H_2S}⟧. Carr–Kobayashi–Burrows uses linear corrections: ⟦\Delta T_{pc}=-80y_{CO_2}+130y_{H_2S}-250y_{N_2}⟧ and ⟦\Delta p_{pc}=+440y_{CO_2}+600y_{H_2S}-170y_{N_2}⟧.</li>
     </ol>
@@ -221,7 +221,7 @@ phi       = 0.125
 h         = 35        # ft
 A         = 1765      # acres
 Swi       = 0.32</pre></details>
-    <p><b>Results.</b> Example 12.1: Standing ⟦p_b=2{,}450⟧ psia, ⟦B_{ob}=1.2789⟧ and ⟦B_{oi}=1.2717⟧ RB/STB, ⟦c_o=1.30\times10^{-5}⟧ psi⁻¹ at 2,854 psia, oil viscosity 0.702 cp at the bubble point, ⟦z_i=0.862⟧, and 32.0 MMSTB in place. <code>bors.py</code> with the module's medium crude (32 °API, 237 °F, ⟦R_{si}=355⟧ scf/STB, gas gravity 0.898) gives ⟦p_b=1{,}678⟧ psia and ⟦B_{ob}=1.265⟧ RB/STB. <code>valko.py</code> gives 2,155 psia for a 38 °API oil at 180 °F with 465 scf/STB.</p>
+    <p><b>Results.</b> Example 12.1: Standing ⟦p_b=2{,}450⟧ psia, ⟦B_{ob}=1.2789⟧ and ⟦B_{oi}=1.2717⟧ RB/STB, ⟦c_o=1.30\times10^{-5}⟧ psi⁻¹ at 2,854 psia, oil viscosity 0.702 cp at the bubble point, ⟦z_i=0.862⟧, and 32.0 MMSTB in place. <code>bors.py</code> with the module's medium crude (32 °API, 237 °F, ⟦R_{si}=355⟧ scf/STB, gas gravity 0.895) gives ⟦p_b=1{,}682⟧ psia and ⟦B_{ob}=1.265⟧ RB/STB. <code>valko.py</code> gives 2,155 psia for a 38 °API oil at 180 °F with 465 scf/STB.</p>
     <p class="runit-link"><a href="https://github.com/ReservoirEngineering/RESERVOIR-ENGINEERING-FOR-FUN-AND-PROFIT/tree/main/pvt-and-fluid-properties" target="_blank" rel="noopener">Code and input files on GitHub</a> (folder <code>pvt-and-fluid-properties</code>). Run it from that folder with Python 3.10 or newer, NumPy, SciPy and Matplotlib.</p>
   </div>
   <div data-check="m11q1 m11n1 m11q2 m11n2 m11q3 m11n3 m11q4 m11q5 m11s" class="checks"></div>

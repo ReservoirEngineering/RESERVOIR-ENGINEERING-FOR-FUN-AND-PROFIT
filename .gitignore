@@ -53,6 +53,8 @@ pvt-and-fluid-properties/mofp_hermite_fit.png
 pvt-and-fluid-properties/mofp_hermite_equations.txt
 pvt-and-fluid-properties/mofp_excel_formula.txt
 rock-properties/klinkenberg_plot_bw.png
+rock-properties/klinkenberg_results.txt
+rock-properties/newmanhall.png
 well-testing/bourdet_plot.png
 waterflooding/waterflood.out
 waterflooding/0[1-9]_*.png
