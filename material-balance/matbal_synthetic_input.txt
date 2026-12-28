@@ -1,0 +1,34 @@
+# Inputs for matbal_synthetic.py: an undersaturated oil reservoir, N = 90 MMSTB,
+# that falls below its bubble point after about five years.
+# One 'name = value' per line; '#' starts a comment. Unlisted names keep defaults.
+
+# Reservoir
+N        = 90e6       # true oil in place, STB
+m        = 0          # true gas cap ratio (0 = none)
+p_i      = 3107.2     # initial pressure, psia
+Swi      = 0.20       # connate water saturation
+cw       = 3.0e-6     # water compressibility, 1/psi
+cf       = 4.0e-6     # formation compressibility, 1/psi
+
+# Fluid
+API      = 35.5       # degAPI
+gamma_g  = 0.66       # gas gravity, air = 1
+T_F      = 155        # degF
+Pb       = 2422.394   # bubble point, psia
+
+# Production (Arps hyperbolic decline)
+qi       = 1100       # initial oil rate, STB/d
+Di       = 0.25       # initial decline, 1/year
+b        = 0.6        # Arps exponent
+wor_i    = 0.001      # initial water-oil ratio
+wor_growth = 0.35     # growth of the water-oil ratio, 1/year
+years    = 10
+
+# Sampling and measurement noise
+survey_days   = 182.6   # about six months between surveys
+survey_jitter = 24      # +/- days
+sigma_p  = 7.0          # pressure, psi
+sigma_qo = 0.04         # oil rate, fraction
+sigma_qg = 0.05         # gas rate, fraction
+sigma_qw = 0.10         # water rate, fraction
+seed     = 11

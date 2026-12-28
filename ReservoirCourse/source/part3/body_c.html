@@ -97,13 +97,32 @@
     <div class="eq" data-sheet="Tarner step"><span class="cap">Oil produced in a step (no influx, no gas cap)</span>⟪\Delta N_p=\dfrac{N\,E_o-N_{p,\mathrm{prev}}(B_o-R_sB_g)-G_{p,\mathrm{prev}}B_g}{(B_o-R_sB_g)+\bar R\,B_g},\quad \bar R=\tfrac12(R_{\mathrm{prev}}+R)⟫</div>
     <p>Because ⟦R⟧ depends on ⟦S_g⟧ and ⟦S_g⟧ on ⟦N_p⟧, each step is solved by iteration: guess ⟦R⟧, compute ⟦\Delta N_p⟧, update ⟦S_g⟧, recompute ⟦R⟧, and repeat until it settles. Gas produced in the step is ⟦\bar R\,\Delta N_p⟧.</p>
     <h3>The Reveille forecast</h3>
-    <p>The lab runs this on a solution-gas-drive reservoir with 1,765 acres, 35 ft, ⟦\phi=0.125⟧, ⟦S_{wi}=0.32⟧, initial pressure 3,000 psia and bubble point 2,422 psia. This gives ⟦N=32.07⟧ MMSTB and ⟦B_{oi}=1.2703⟧ RB/STB. Pressure is stepped from 3,000 to 200 psia. At the end, recovery is about 29.9%, 9.59 MMSTB of oil and 16.2 Bscf of gas. The fluid properties are generated from correlations and the oil viscosity is a placeholder, so the data are <b>synthetic</b> and the gas–oil ratios are illustrative. The shape of the curves is the lesson: gas–oil ratio is flat until the critical gas saturation is exceeded and then rises steeply, and recovery grows quickly down to about 1,000 psia and slowly after.</p>
+    <p>The lab runs this on a solution-gas-drive reservoir with 1,765 acres, 35 ft, ⟦\phi=0.125⟧, ⟦S_{wi}=0.32⟧, initial pressure 3,000 psia and bubble point 2,422 psia. This gives ⟦N=32.07⟧ MMSTB and ⟦B_{oi}=1.2703⟧ RB/STB. Pressure is stepped from 3,000 to 200 psia. At the end, recovery is about 29.9%, 9.59 MMSTB of oil and 16.2 Bscf of gas. The fluid properties come from correlations (Standing, Dranchuk–Abou-Kassem, Beggs–Robinson), so the data are <b>synthetic</b> and the gas–oil ratios are illustrative. The shape of the curves is the lesson: gas–oil ratio is flat until the critical gas saturation is exceeded and then rises steeply, and recovery grows quickly down to about 1,000 psia and slowly after.</p>
     <h3>Limits</h3>
     <p>Tarner assumes uniform saturation in the tank, no gravity segregation and no gas-cap or influx. Gravity drainage and segregation can improve recovery by letting gas move up instead of toward the wells. Real forecasts add those effects with numerical models, but the tank forecast is the first sanity check.</p>
   </div>
   <div class="supp"><span class="tag s">Supplementary</span>Muskat and Tracy are two other classic solution-gas-drive methods that you will meet in the literature. This module teaches only the Tarner method.</div>
   <div class="lab" id="lab12"></div>
   <div data-worked="wTar"></div>
+  <div class="runit"><span class="tag c">Run it yourself</span><b><code>forc.py</code>: the Tarner forecast in this module</b>
+    <p>The code steps pressure from the initial pressure to abandonment and reports ⟦N_p⟧, ⟦G_p⟧, the producing gas–oil ratio and the gas saturation, with a volume-conservation check at every step. <code>make_pvt.py</code> builds the PVT table from correlations. A table of laboratory PVT data with the same column names can replace it.</p>
+    <pre>python make_pvt.py
+python forc.py</pre>
+    <details><summary>Input file (part of RESDAT.txt)</summary><pre>P_i    = 3000          # initial pressure, psia
+P_b    = 2422.394208   # bubble point, psia
+P_ab   = 200           # abandonment pressure, psia
+A      = 1765          # area, acres
+h      = 35            # net thickness, ft
+phi    = 0.125         # porosity
+Swi    = 0.32          # connate water saturation
+c_w    = 0             # water compressibility, 1/psi (0 = neglect)
+c_f    = 0             # formation compressibility, 1/psi (0 = neglect)
+Sgc    = 0.05          # critical gas saturation
+n_og   = 2.5           # Corey exponents
+n_g    = 2.5</pre></details>
+    <p><b>Results.</b> ⟦N=32.07⟧ MMSTB; at 200 psia ⟦N_p=9.59⟧ MMSTB and ⟦G_p=16.2⟧ Bscf, the numbers in the lab. The book's case neglects rock and water expansion. Setting ⟦c_f=4\times10^{-6}⟧ and ⟦c_w=3\times10^{-6}⟧ 1/psi raises the oil produced down to the bubble point from 277,000 to 411,000 STB, but changes ⟦N_p⟧ at abandonment by less than 0.2%, because below the bubble point gas expansion dominates.</p>
+    <p class="runit-link"><a href="https://github.com/ReservoirEngineering/RESERVOIR-ENGINEERING-FOR-FUN-AND-PROFIT/tree/main/material-balance" target="_blank" rel="noopener">Code and input files on GitHub</a> (folder <code>material-balance</code>). Run it from that folder with Python 3.10 or newer, NumPy, SciPy and Matplotlib.</p>
+  </div>
   <div data-check="m12q1 m12n1 m12q2 m12n2 m12q3 m12n3 m12s" class="checks"></div>
   <div data-review="m12"></div>
 </section>

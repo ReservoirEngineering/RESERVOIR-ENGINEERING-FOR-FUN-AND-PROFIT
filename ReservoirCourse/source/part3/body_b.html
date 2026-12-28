@@ -51,6 +51,30 @@
   <div class="supp"><span class="tag s">Supplementary</span>Plot D needs the aquifer geometry through ⟦r_D⟧ and ⟦t_D⟧ (Module 9). Changing ⟦r_D⟧ until the data straighten is the same as fitting the aquifer, so the aquifer size is a result of the match, not an input.</div>
   <div class="lab" id="lab6"></div>
   <div data-worked="wHO"></div>
+  <div class="runit"><span class="tag c">Run it yourself</span><b><code>matbal.py</code>: the Havlena–Odeh analysis on a full history</b>
+    <p>The code reads a pressure history and a production history and chooses the plot from the initial state: plot A with rock and connate-water expansion added when the reservoir starts undersaturated (it then stays valid below the bubble point), and plot C or B when there is a gas cap. It also draws the Campbell plot, ⟦F/E_t⟧ versus ⟦N_p⟧, which is flat for a closed tank and rises with water influx. <code>matbal_synthetic.py</code> makes practice histories with a known answer: surveys about six months apart, pressure noise of about 7 psi and rate noise of 4–10%.</p>
+    <pre>python matbal.py                         # undersaturated example
+python matbal.py examples/matbal_gascap  # gas cap example</pre>
+    <details><summary>Input files</summary><pre># matbal_pvt.txt: one 'name = value' per line
+API     = 35.5      # oil gravity, degAPI
+gamma_g = 0.66      # gas specific gravity, air = 1
+T_F     = 155.0     # reservoir temperature, degF
+Pb      = 2422.394  # bubble point pressure, psia
+Rsi     = 561       # solution GOR at Pb, scf/STB
+co      = -999      # -999 = Vasquez-Beggs
+cw      = 3.0e-06   # water compressibility, 1/psi
+cf      = 4.0e-06   # formation compressibility, 1/psi
+Swi     = 0.2       # connate water saturation
+m       = -999      # gas cap ratio, -999 = estimate it
+
+# matbal_pressure.txt (first rows)      # matbal_production.txt (first rows)
+t_days  p_psia                          t_days  qo_stbd  qg_scfd  qw_bwpd
+0       3096.6                          0       0        0        0
+165     3003.1                          165     1086.8   571153   0.98
+348     2891.9                          348     883.5    521984   1.26</pre></details>
+    <p><b>Results.</b> Undersaturated example (true ⟦N=90⟧ MMSTB): ⟦N=91.3⟧ MMSTB from all points, 90.2 from the points above the bubble point. Gas cap example (true ⟦N=90⟧ MMSTB, ⟦m=0.5⟧): with ⟦m=0.5⟧ entered, ⟦N=89.2⟧ MMSTB. With ⟦m⟧ left to the fit, the code reports that ⟦N⟧ and ⟦m⟧ cannot be separated, because ⟦E_g/E_o⟧ changes by only 10% over ten years, and prints ⟦N⟧ for a range of ⟦m⟧ instead (217 MMSTB at ⟦m=0⟧, 56 at ⟦m=1⟧, all with ⟦R^2≈0.99⟧). That is plot B's practical weakness: ⟦m⟧ usually has to come from logs and maps.</p>
+    <p class="runit-link"><a href="https://github.com/ReservoirEngineering/RESERVOIR-ENGINEERING-FOR-FUN-AND-PROFIT/tree/main/material-balance" target="_blank" rel="noopener">Code and input files on GitHub</a> (folder <code>material-balance</code>). Run it from that folder with Python 3.10 or newer, NumPy, SciPy and Matplotlib.</p>
+  </div>
   <div data-check="m6q1 m6n1 m6q2 m6n2 m6q3 m6n3 m6s" class="checks"></div>
   <div data-review="m6"></div>
 </section>
@@ -80,6 +104,22 @@
   <div class="supp"><span class="tag s">From the field</span>Gas pressures must be measured at one datum and shut in long enough to stabilize. In low-permeability reservoirs an early shut-in gives a pressure below the average and makes the p/z plot look as though the reservoir is smaller than it is.</div>
   <div class="lab" id="lab7"></div>
   <div data-worked="wGas"></div>
+  <div class="runit"><span class="tag c">Run it yourself</span><b><code>gaspz.py</code>: gas in place from p/z</b>
+    <p>The code fits the p/z line to a pressure and cumulative-production history and reports ⟦G⟧ as the ⟦G_p⟧ intercept. The z-factors come from the history table or, if it has none, from the Dranchuk–Abou-Kassem correlation at the gas gravity and temperature you give.</p>
+    <pre>python gaspz.py</pre>
+    <details><summary>Input files</summary><pre># gaspz_input.txt
+history_file = gaspz_history.txt   # columns p_psia, Gp_MMscf, optional z
+gamma_g      = 0.65                # gas specific gravity
+T_F          = 200                 # reservoir temperature, degF
+
+# gaspz_history.txt (first rows)
+p_psia   Gp_MMscf
+4200.0   0
+3912.3   3100
+3545.3   7400</pre></details>
+    <p><b>Result.</b> For a <b>synthetic</b> history made with ⟦G=60⟧ Bscf and ±10 psi pressure noise, the fit gives ⟦G=60.1⟧ Bscf with ⟦R^2=0.9999⟧. The fitted intercept, 4,388 psia, is close to the measured initial ⟦p_i/z_i⟧ of 4,392 psia, which is the check to make before trusting the extrapolation.</p>
+    <p class="runit-link"><a href="https://github.com/ReservoirEngineering/RESERVOIR-ENGINEERING-FOR-FUN-AND-PROFIT/tree/main/material-balance" target="_blank" rel="noopener">Code and input files on GitHub</a> (folder <code>material-balance</code>). Run it from that folder with Python 3.10 or newer, NumPy, SciPy and Matplotlib.</p>
+  </div>
   <div data-check="m7q1 m7n1 m7q2 m7n2 m7q3 m7n3 m7s" class="checks"></div>
   <div data-review="m7"></div>
 </section>
@@ -102,6 +142,24 @@
   </div>
   <div class="lab" id="lab8"></div>
   <div data-worked="wPot"></div>
+  <div class="runit"><span class="tag c">Run it yourself</span><b><code>pot.py</code>: pot-aquifer influx</b>
+    <p>The code computes the aquifer pore volume and the cumulative influx for a boundary pressure history, either a linear decline or a table of measured pressures. The example inputs are the aquifer in this module.</p>
+    <pre>python pot.py</pre>
+    <details><summary>Input file</summary><pre># pot_input.txt
+p_i    = 3192.0    # initial boundary pressure, psia
+phi    = 0.192     # aquifer porosity
+r_R    = 3600.0    # reservoir radius, ft
+r_e    = 18000.0   # aquifer outer radius, ft
+h_aq   = 35.0      # aquifer thickness, ft
+theta  = 360.0     # encroachment angle, degrees
+c_f    = 4.30e-6   # rock compressibility, 1/psi
+c_w    = 3.10e-6   # water compressibility, 1/psi
+dp_dt  = 2.0       # pressure decline, psi/day
+t_end  = 200.0     # days
+# pressure_file = pot_pressure.txt   # remove '#' to use measured pressures</pre></details>
+    <p><b>Result.</b> Aquifer pore volume 1.17 billion RB, so 8,650 RB of water for each psi of decline. A 2 psi/day decline for 200 days (400 psi) brings in ⟦W_e=3.46⟧ million RB.</p>
+    <p class="runit-link"><a href="https://github.com/ReservoirEngineering/RESERVOIR-ENGINEERING-FOR-FUN-AND-PROFIT/tree/main/material-balance" target="_blank" rel="noopener">Code and input files on GitHub</a> (folder <code>material-balance</code>). Run it from that folder with Python 3.10 or newer, NumPy, SciPy and Matplotlib.</p>
+  </div>
   <div data-check="m8q1 m8n1 m8q2 m8n2 m8q3 m8n3 m8s" class="checks"></div>
   <div data-review="m8"></div>
 </section>

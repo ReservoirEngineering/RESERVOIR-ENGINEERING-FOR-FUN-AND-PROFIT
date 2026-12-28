@@ -174,6 +174,14 @@ textarea.exp{width:100%;min-height:260px;font:12px/1.5 var(--f-mono);background:
 .fig.sm{max-width:340px}
 .fig figcaption{font-size:13px;color:var(--ink2);margin-top:6px}
 .sheetwrap{display:flex;flex-wrap:wrap;gap:14px;align-items:flex-start}
+.runit{border:1px solid var(--line);border-left:3px solid var(--ok);background:var(--surface);padding:12px 16px;border-radius:0 6px 6px 0;margin:16px 0;max-width:68ch}
+.runit>p{margin:8px 0}
+.runit pre{font:12.5px/1.45 var(--f-mono);background:var(--tint);color:var(--ink);padding:10px 12px;border-radius:6px;overflow-x:auto;margin:8px 0;white-space:pre}
+.runit code{font-family:var(--f-mono);font-size:.92em}
+.runit details{margin:6px 0}.runit summary{cursor:pointer;color:var(--accent)}
+.runit-link{font-size:.92em;color:var(--ink2)}
+.runit math{font-size:1.08em}
+.tag.c{background:var(--ok);color:var(--bg)}
 .tag.i{background:var(--oil);color:var(--bg)}
 .kv{display:grid;grid-template-columns:auto 1fr;gap:2px 14px;font:13px var(--f-mono);margin:6px 0}
 .kv b{color:var(--ink2);font-weight:500}
@@ -454,6 +462,30 @@ blockquote.epi cite::before{content:"— "}
   <div class="supp"><span class="tag s">Supplementary</span>Plot D needs the aquifer geometry through <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mi>r</mi><mi>D</mi></msub></mrow></math></span> and <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mi>t</mi><mi>D</mi></msub></mrow></math></span> (Module 9). Changing <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mi>r</mi><mi>D</mi></msub></mrow></math></span> until the data straighten is the same as fitting the aquifer, so the aquifer size is a result of the match, not an input.</div>
   <div class="lab" id="lab6"></div>
   <div data-worked="wHO"></div>
+  <div class="runit"><span class="tag c">Run it yourself</span><b><code>matbal.py</code>: the Havlena–Odeh analysis on a full history</b>
+    <p>The code reads a pressure history and a production history and chooses the plot from the initial state: plot A with rock and connate-water expansion added when the reservoir starts undersaturated (it then stays valid below the bubble point), and plot C or B when there is a gas cap. It also draws the Campbell plot, <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>F</mi><mi mathvariant="normal">/</mi><msub><mi>E</mi><mi>t</mi></msub></mrow></math></span> versus <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mi>N</mi><mi>p</mi></msub></mrow></math></span>, which is flat for a closed tank and rises with water influx. <code>matbal_synthetic.py</code> makes practice histories with a known answer: surveys about six months apart, pressure noise of about 7 psi and rate noise of 4–10%.</p>
+    <pre>python matbal.py                         # undersaturated example
+python matbal.py examples/matbal_gascap  # gas cap example</pre>
+    <details><summary>Input files</summary><pre># matbal_pvt.txt: one 'name = value' per line
+API     = 35.5      # oil gravity, degAPI
+gamma_g = 0.66      # gas specific gravity, air = 1
+T_F     = 155.0     # reservoir temperature, degF
+Pb      = 2422.394  # bubble point pressure, psia
+Rsi     = 561       # solution GOR at Pb, scf/STB
+co      = -999      # -999 = Vasquez-Beggs
+cw      = 3.0e-06   # water compressibility, 1/psi
+cf      = 4.0e-06   # formation compressibility, 1/psi
+Swi     = 0.2       # connate water saturation
+m       = -999      # gas cap ratio, -999 = estimate it
+
+# matbal_pressure.txt (first rows)      # matbal_production.txt (first rows)
+t_days  p_psia                          t_days  qo_stbd  qg_scfd  qw_bwpd
+0       3096.6                          0       0        0        0
+165     3003.1                          165     1086.8   571153   0.98
+348     2891.9                          348     883.5    521984   1.26</pre></details>
+    <p><b>Results.</b> Undersaturated example (true <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>N</mi><mo>=</mo><mn>90</mn></mrow></math></span> MMSTB): <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>N</mi><mo>=</mo><mn>91.3</mn></mrow></math></span> MMSTB from all points, 90.2 from the points above the bubble point. Gas cap example (true <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>N</mi><mo>=</mo><mn>90</mn></mrow></math></span> MMSTB, <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>m</mi><mo>=</mo><mn>0.5</mn></mrow></math></span>): with <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>m</mi><mo>=</mo><mn>0.5</mn></mrow></math></span> entered, <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>N</mi><mo>=</mo><mn>89.2</mn></mrow></math></span> MMSTB. With <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>m</mi></mrow></math></span> left to the fit, the code reports that <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>N</mi></mrow></math></span> and <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>m</mi></mrow></math></span> cannot be separated, because <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mi>E</mi><mi>g</mi></msub><mi mathvariant="normal">/</mi><msub><mi>E</mi><mi>o</mi></msub></mrow></math></span> changes by only 10% over ten years, and prints <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>N</mi></mrow></math></span> for a range of <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>m</mi></mrow></math></span> instead (217 MMSTB at <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>m</mi><mo>=</mo><mn>0</mn></mrow></math></span>, 56 at <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>m</mi><mo>=</mo><mn>1</mn></mrow></math></span>, all with <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msup><mi>R</mi><mn>2</mn></msup><mo>≈</mo><mn>0.99</mn></mrow></math></span>). That is plot B's practical weakness: <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>m</mi></mrow></math></span> usually has to come from logs and maps.</p>
+    <p class="runit-link"><a href="https://github.com/ReservoirEngineering/RESERVOIR-ENGINEERING-FOR-FUN-AND-PROFIT/tree/main/material-balance" target="_blank" rel="noopener">Code and input files on GitHub</a> (folder <code>material-balance</code>). Run it from that folder with Python 3.10 or newer, NumPy, SciPy and Matplotlib.</p>
+  </div>
   <div data-check="m6q1 m6n1 m6q2 m6n2 m6q3 m6n3 m6s" class="checks"></div>
   <div data-review="m6"></div>
 </section>
@@ -483,6 +515,22 @@ blockquote.epi cite::before{content:"— "}
   <div class="supp"><span class="tag s">From the field</span>Gas pressures must be measured at one datum and shut in long enough to stabilize. In low-permeability reservoirs an early shut-in gives a pressure below the average and makes the p/z plot look as though the reservoir is smaller than it is.</div>
   <div class="lab" id="lab7"></div>
   <div data-worked="wGas"></div>
+  <div class="runit"><span class="tag c">Run it yourself</span><b><code>gaspz.py</code>: gas in place from p/z</b>
+    <p>The code fits the p/z line to a pressure and cumulative-production history and reports <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>G</mi></mrow></math></span> as the <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mi>G</mi><mi>p</mi></msub></mrow></math></span> intercept. The z-factors come from the history table or, if it has none, from the Dranchuk–Abou-Kassem correlation at the gas gravity and temperature you give.</p>
+    <pre>python gaspz.py</pre>
+    <details><summary>Input files</summary><pre># gaspz_input.txt
+history_file = gaspz_history.txt   # columns p_psia, Gp_MMscf, optional z
+gamma_g      = 0.65                # gas specific gravity
+T_F          = 200                 # reservoir temperature, degF
+
+# gaspz_history.txt (first rows)
+p_psia   Gp_MMscf
+4200.0   0
+3912.3   3100
+3545.3   7400</pre></details>
+    <p><b>Result.</b> For a <b>synthetic</b> history made with <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>G</mi><mo>=</mo><mn>60</mn></mrow></math></span> Bscf and ±10 psi pressure noise, the fit gives <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>G</mi><mo>=</mo><mn>60.1</mn></mrow></math></span> Bscf with <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msup><mi>R</mi><mn>2</mn></msup><mo>=</mo><mn>0.9999</mn></mrow></math></span>. The fitted intercept, 4,388 psia, is close to the measured initial <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mi>p</mi><mi>i</mi></msub><mi mathvariant="normal">/</mi><msub><mi>z</mi><mi>i</mi></msub></mrow></math></span> of 4,392 psia, which is the check to make before trusting the extrapolation.</p>
+    <p class="runit-link"><a href="https://github.com/ReservoirEngineering/RESERVOIR-ENGINEERING-FOR-FUN-AND-PROFIT/tree/main/material-balance" target="_blank" rel="noopener">Code and input files on GitHub</a> (folder <code>material-balance</code>). Run it from that folder with Python 3.10 or newer, NumPy, SciPy and Matplotlib.</p>
+  </div>
   <div data-check="m7q1 m7n1 m7q2 m7n2 m7q3 m7n3 m7s" class="checks"></div>
   <div data-review="m7"></div>
 </section>
@@ -505,6 +553,24 @@ blockquote.epi cite::before{content:"— "}
   </div>
   <div class="lab" id="lab8"></div>
   <div data-worked="wPot"></div>
+  <div class="runit"><span class="tag c">Run it yourself</span><b><code>pot.py</code>: pot-aquifer influx</b>
+    <p>The code computes the aquifer pore volume and the cumulative influx for a boundary pressure history, either a linear decline or a table of measured pressures. The example inputs are the aquifer in this module.</p>
+    <pre>python pot.py</pre>
+    <details><summary>Input file</summary><pre># pot_input.txt
+p_i    = 3192.0    # initial boundary pressure, psia
+phi    = 0.192     # aquifer porosity
+r_R    = 3600.0    # reservoir radius, ft
+r_e    = 18000.0   # aquifer outer radius, ft
+h_aq   = 35.0      # aquifer thickness, ft
+theta  = 360.0     # encroachment angle, degrees
+c_f    = 4.30e-6   # rock compressibility, 1/psi
+c_w    = 3.10e-6   # water compressibility, 1/psi
+dp_dt  = 2.0       # pressure decline, psi/day
+t_end  = 200.0     # days
+# pressure_file = pot_pressure.txt   # remove '#' to use measured pressures</pre></details>
+    <p><b>Result.</b> Aquifer pore volume 1.17 billion RB, so 8,650 RB of water for each psi of decline. A 2 psi/day decline for 200 days (400 psi) brings in <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mi>W</mi><mi>e</mi></msub><mo>=</mo><mn>3.46</mn></mrow></math></span> million RB.</p>
+    <p class="runit-link"><a href="https://github.com/ReservoirEngineering/RESERVOIR-ENGINEERING-FOR-FUN-AND-PROFIT/tree/main/material-balance" target="_blank" rel="noopener">Code and input files on GitHub</a> (folder <code>material-balance</code>). Run it from that folder with Python 3.10 or newer, NumPy, SciPy and Matplotlib.</p>
+  </div>
   <div data-check="m8q1 m8n1 m8q2 m8n2 m8q3 m8n3 m8s" class="checks"></div>
   <div data-review="m8"></div>
 </section>
@@ -608,13 +674,32 @@ blockquote.epi cite::before{content:"— "}
     <div class="eq" data-sheet="Tarner step"><span class="cap">Oil produced in a step (no influx, no gas cap)</span><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi mathvariant="normal">Δ</mi><msub><mi>N</mi><mi>p</mi></msub><mo>=</mo><mstyle scriptlevel="0" displaystyle="true"><mfrac><mrow><mi>N</mi><mtext> </mtext><msub><mi>E</mi><mi>o</mi></msub><mo>−</mo><msub><mi>N</mi><mrow><mi>p</mi><mo separator="true">,</mo><mrow><mi mathvariant="normal">p</mi><mi mathvariant="normal">r</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">v</mi></mrow></mrow></msub><mo stretchy="false">(</mo><msub><mi>B</mi><mi>o</mi></msub><mo>−</mo><msub><mi>R</mi><mi>s</mi></msub><msub><mi>B</mi><mi>g</mi></msub><mo stretchy="false">)</mo><mo>−</mo><msub><mi>G</mi><mrow><mi>p</mi><mo separator="true">,</mo><mrow><mi mathvariant="normal">p</mi><mi mathvariant="normal">r</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">v</mi></mrow></mrow></msub><msub><mi>B</mi><mi>g</mi></msub></mrow><mrow><mo stretchy="false">(</mo><msub><mi>B</mi><mi>o</mi></msub><mo>−</mo><msub><mi>R</mi><mi>s</mi></msub><msub><mi>B</mi><mi>g</mi></msub><mo stretchy="false">)</mo><mo>+</mo><mover accent="true"><mi>R</mi><mo>ˉ</mo></mover><mtext> </mtext><msub><mi>B</mi><mi>g</mi></msub></mrow></mfrac></mstyle><mo separator="true">,</mo><mspace width="1em"/><mover accent="true"><mi>R</mi><mo>ˉ</mo></mover><mo>=</mo><mstyle scriptlevel="0" displaystyle="false"><mfrac><mn>1</mn><mn>2</mn></mfrac></mstyle><mo stretchy="false">(</mo><msub><mi>R</mi><mrow><mi mathvariant="normal">p</mi><mi mathvariant="normal">r</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">v</mi></mrow></msub><mo>+</mo><mi>R</mi><mo stretchy="false">)</mo></mrow></math></span></div>
     <p>Because <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>R</mi></mrow></math></span> depends on <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mi>S</mi><mi>g</mi></msub></mrow></math></span> and <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mi>S</mi><mi>g</mi></msub></mrow></math></span> on <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mi>N</mi><mi>p</mi></msub></mrow></math></span>, each step is solved by iteration: guess <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>R</mi></mrow></math></span>, compute <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi mathvariant="normal">Δ</mi><msub><mi>N</mi><mi>p</mi></msub></mrow></math></span>, update <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mi>S</mi><mi>g</mi></msub></mrow></math></span>, recompute <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>R</mi></mrow></math></span>, and repeat until it settles. Gas produced in the step is <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mover accent="true"><mi>R</mi><mo>ˉ</mo></mover><mtext> </mtext><mi mathvariant="normal">Δ</mi><msub><mi>N</mi><mi>p</mi></msub></mrow></math></span>.</p>
     <h3>The Reveille forecast</h3>
-    <p>The lab runs this on a solution-gas-drive reservoir with 1,765 acres, 35 ft, <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>ϕ</mi><mo>=</mo><mn>0.125</mn></mrow></math></span>, <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mi>S</mi><mrow><mi>w</mi><mi>i</mi></mrow></msub><mo>=</mo><mn>0.32</mn></mrow></math></span>, initial pressure 3,000 psia and bubble point 2,422 psia. This gives <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>N</mi><mo>=</mo><mn>32.07</mn></mrow></math></span> MMSTB and <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mi>B</mi><mrow><mi>o</mi><mi>i</mi></mrow></msub><mo>=</mo><mn>1.2703</mn></mrow></math></span> RB/STB. Pressure is stepped from 3,000 to 200 psia. At the end, recovery is about 29.9%, 9.59 MMSTB of oil and 16.2 Bscf of gas. The fluid properties are generated from correlations and the oil viscosity is a placeholder, so the data are <b>synthetic</b> and the gas–oil ratios are illustrative. The shape of the curves is the lesson: gas–oil ratio is flat until the critical gas saturation is exceeded and then rises steeply, and recovery grows quickly down to about 1,000 psia and slowly after.</p>
+    <p>The lab runs this on a solution-gas-drive reservoir with 1,765 acres, 35 ft, <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>ϕ</mi><mo>=</mo><mn>0.125</mn></mrow></math></span>, <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mi>S</mi><mrow><mi>w</mi><mi>i</mi></mrow></msub><mo>=</mo><mn>0.32</mn></mrow></math></span>, initial pressure 3,000 psia and bubble point 2,422 psia. This gives <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>N</mi><mo>=</mo><mn>32.07</mn></mrow></math></span> MMSTB and <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mi>B</mi><mrow><mi>o</mi><mi>i</mi></mrow></msub><mo>=</mo><mn>1.2703</mn></mrow></math></span> RB/STB. Pressure is stepped from 3,000 to 200 psia. At the end, recovery is about 29.9%, 9.59 MMSTB of oil and 16.2 Bscf of gas. The fluid properties come from correlations (Standing, Dranchuk–Abou-Kassem, Beggs–Robinson), so the data are <b>synthetic</b> and the gas–oil ratios are illustrative. The shape of the curves is the lesson: gas–oil ratio is flat until the critical gas saturation is exceeded and then rises steeply, and recovery grows quickly down to about 1,000 psia and slowly after.</p>
     <h3>Limits</h3>
     <p>Tarner assumes uniform saturation in the tank, no gravity segregation and no gas-cap or influx. Gravity drainage and segregation can improve recovery by letting gas move up instead of toward the wells. Real forecasts add those effects with numerical models, but the tank forecast is the first sanity check.</p>
   </div>
   <div class="supp"><span class="tag s">Supplementary</span>Muskat and Tracy are two other classic solution-gas-drive methods that you will meet in the literature. This module teaches only the Tarner method.</div>
   <div class="lab" id="lab12"></div>
   <div data-worked="wTar"></div>
+  <div class="runit"><span class="tag c">Run it yourself</span><b><code>forc.py</code>: the Tarner forecast in this module</b>
+    <p>The code steps pressure from the initial pressure to abandonment and reports <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mi>N</mi><mi>p</mi></msub></mrow></math></span>, <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mi>G</mi><mi>p</mi></msub></mrow></math></span>, the producing gas–oil ratio and the gas saturation, with a volume-conservation check at every step. <code>make_pvt.py</code> builds the PVT table from correlations. A table of laboratory PVT data with the same column names can replace it.</p>
+    <pre>python make_pvt.py
+python forc.py</pre>
+    <details><summary>Input file (part of RESDAT.txt)</summary><pre>P_i    = 3000          # initial pressure, psia
+P_b    = 2422.394208   # bubble point, psia
+P_ab   = 200           # abandonment pressure, psia
+A      = 1765          # area, acres
+h      = 35            # net thickness, ft
+phi    = 0.125         # porosity
+Swi    = 0.32          # connate water saturation
+c_w    = 0             # water compressibility, 1/psi (0 = neglect)
+c_f    = 0             # formation compressibility, 1/psi (0 = neglect)
+Sgc    = 0.05          # critical gas saturation
+n_og   = 2.5           # Corey exponents
+n_g    = 2.5</pre></details>
+    <p><b>Results.</b> <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>N</mi><mo>=</mo><mn>32.07</mn></mrow></math></span> MMSTB; at 200 psia <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mi>N</mi><mi>p</mi></msub><mo>=</mo><mn>9.59</mn></mrow></math></span> MMSTB and <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mi>G</mi><mi>p</mi></msub><mo>=</mo><mn>16.2</mn></mrow></math></span> Bscf, the numbers in the lab. The book's case neglects rock and water expansion. Setting <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mi>c</mi><mi>f</mi></msub><mo>=</mo><mn>4</mn><mo>×</mo><msup><mn>10</mn><mrow><mo>−</mo><mn>6</mn></mrow></msup></mrow></math></span> and <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mi>c</mi><mi>w</mi></msub><mo>=</mo><mn>3</mn><mo>×</mo><msup><mn>10</mn><mrow><mo>−</mo><mn>6</mn></mrow></msup></mrow></math></span> 1/psi raises the oil produced down to the bubble point from 277,000 to 411,000 STB, but changes <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mi>N</mi><mi>p</mi></msub></mrow></math></span> at abandonment by less than 0.2%, because below the bubble point gas expansion dominates.</p>
+    <p class="runit-link"><a href="https://github.com/ReservoirEngineering/RESERVOIR-ENGINEERING-FOR-FUN-AND-PROFIT/tree/main/material-balance" target="_blank" rel="noopener">Code and input files on GitHub</a> (folder <code>material-balance</code>). Run it from that folder with Python 3.10 or newer, NumPy, SciPy and Matplotlib.</p>
+  </div>
   <div data-check="m12q1 m12n1 m12q2 m12n2 m12q3 m12n3 m12s" class="checks"></div>
   <div data-review="m12"></div>
 </section>
@@ -757,7 +842,7 @@ function potWe(P,dp){return(P.cw+P.cf)*P.PV*dp}
 const potPV=(P)=>Math.PI*(P.re**2-P.rR**2)*P.h*P.phi*(P.theta/360)/5.615;
 
 /* ---------- tarner forecast (solution-gas drive) ---------- */
-const FPVT={P:[200.0,300.0,400.0,500.0,600.0,700.0,800.0,900.0,1000.0,1100.0,1200.0,1300.0,1400.0,1500.0,1600.0,1700.0,1800.0,1900.0,2000.0,2100.0,2200.0,2300.0,2400.0,2422.39,2500.0,2600.0,2700.0,2800.0,2900.0,3000.0],Rs:[31.705,49.339,68.136,87.868,108.388,129.594,151.409,173.773,196.638,219.966,243.722,267.879,292.412,317.301,342.526,368.071,393.922,420.064,446.486,473.176,500.125,527.324,554.763,561.0,561.0,561.0,561.0,561.0,561.0,561.0],Bo:[1.05427,1.06092,1.0681,1.07574,1.08379,1.09222,1.101,1.1101,1.11952,1.12923,1.13923,1.1495,1.16004,1.17083,1.18188,1.19316,1.20468,1.21643,1.2284,1.24059,1.253,1.26561,1.27843,1.28136,1.27987,1.27795,1.27603,1.27412,1.27221,1.2703],muo:[3.1263,2.4512,2.0626,1.8041,1.6172,1.4743,1.3608,1.2679,1.1903,1.1241,1.0669,1.0169,0.9727,0.9332,0.8978,0.8657,0.8365,0.8098,0.7853,0.7626,0.7416,0.7221,0.7039,0.7,0.7011,0.7026,0.704,0.7055,0.7069,0.7083],Z:[0.97956,0.9696,0.95985,0.95033,0.94107,0.93211,0.92346,0.91516,0.90726,0.89976,0.89272,0.88616,0.88012,0.87461,0.86966,0.86529,0.86152,0.85836,0.85581,0.85387,0.85254,0.85181,0.85165,0.8517,0.85207,0.85303,0.85452,0.85651,0.85898,0.8619],Bg:[0.015173,0.0100125,0.0074339,0.0058881,0.004859,0.0041251,0.003576,0.0031501,0.0028106,0.002534,0.0023047,0.0021118,0.0019475,0.0018063,0.0016838,0.0015768,0.0014827,0.0013996,0.0013256,0.0012596,0.0012005,0.0011473,0.0010993,0.0010892,0.0010559,0.0010164,0.0009805,0.0009477,0.0009176,0.00089],mug:[0.01255,0.01267,0.01281,0.01296,0.01312,0.0133,0.01349,0.0137,0.01391,0.01415,0.01439,0.01465,0.01492,0.01521,0.0155,0.01581,0.01613,0.01646,0.01681,0.01716,0.01751,0.01788,0.01825,0.01834,0.01863,0.01902,0.01941,0.0198,0.0202,0.02059]};
+const FPVT={P:[200.0,300.0,400.0,500.0,600.0,700.0,800.0,900.0,1000.0,1100.0,1200.0,1300.0,1400.0,1500.0,1600.0,1700.0,1800.0,1900.0,2000.0,2100.0,2200.0,2300.0,2400.0,2422.39,2500.0,2600.0,2700.0,2800.0,2900.0,3000.0],Rs:[31.708,49.345,68.143,87.877,108.400,129.608,151.425,173.792,196.659,219.989,243.748,267.908,292.444,317.335,342.563,368.111,393.964,420.109,446.534,473.228,500.179,527.381,554.822,561.000,561.000,561.000,561.000,561.000,561.000,561.000],Bo:[1.05428,1.06092,1.06811,1.07575,1.08380,1.09223,1.10100,1.11011,1.11953,1.12924,1.13924,1.14951,1.16005,1.17085,1.18189,1.19318,1.20470,1.21645,1.22842,1.24062,1.25302,1.26564,1.27846,1.28136,1.27987,1.27795,1.27603,1.27412,1.27221,1.27030],muo:[2.3109,2.1016,1.9216,1.7673,1.6346,1.5199,1.4200,1.3325,1.2553,1.1867,1.1256,1.0707,1.0211,0.9762,0.9354,0.8980,0.8638,0.8322,0.8031,0.7761,0.7510,0.7277,0.7059,0.7012,0.7062,0.7128,0.7198,0.7270,0.7345,0.7423],Z:[0.97956,0.96960,0.95985,0.95033,0.94107,0.93211,0.92346,0.91516,0.90726,0.89976,0.89272,0.88616,0.88012,0.87461,0.86966,0.86529,0.86152,0.85836,0.85581,0.85387,0.85254,0.85181,0.85165,0.85170,0.85207,0.85303,0.85452,0.85651,0.85898,0.86190],Bg:[0.0151730,0.0100125,0.0074339,0.0058881,0.0048590,0.0041251,0.0035760,0.0031501,0.0028106,0.0025340,0.0023047,0.0021118,0.0019475,0.0018063,0.0016838,0.0015768,0.0014827,0.0013996,0.0013256,0.0012596,0.0012005,0.0011473,0.0010993,0.0010892,0.0010559,0.0010164,0.0009805,0.0009477,0.0009176,0.0008900],mug:[0.01255,0.01267,0.01281,0.01296,0.01312,0.01330,0.01349,0.01370,0.01391,0.01415,0.01439,0.01465,0.01492,0.01521,0.01550,0.01581,0.01613,0.01646,0.01681,0.01716,0.01751,0.01788,0.01825,0.01834,0.01863,0.01902,0.01941,0.01980,0.02020,0.02059]};
 const FRES={Pi:3000,Pb:2422.394208,Pab:200,A:1765,h:35,phi:0.125,Swi:0.32,Sgc:0.05,Sorg:0.05,nog:2.5,ng:2.5,kroE:0.8,krgE:0.601,GSG:0.66,D:6328,T:155,API:35.5};
 function corey(Swi,Sgc,nog,ng,kroE,krgE,Sorg){const dn=Math.max(1-Swi-Sorg-Sgc,1e-12);
   return{kro:Sg=>kroE*Math.pow(clamp((1-Swi-Sg-Sorg)/dn,0,1),nog),krg:Sg=>krgE*Math.pow(clamp((Sg-Sgc)/dn,0,1),ng)}}

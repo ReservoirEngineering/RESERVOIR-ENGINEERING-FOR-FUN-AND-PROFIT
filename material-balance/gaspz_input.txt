@@ -1,0 +1,4 @@
+# Inputs for gaspz.py (dry gas p/z analysis)
+history_file = gaspz_history.txt   # columns p_psia, Gp_MMscf, optional z
+gamma_g      = 0.65                # gas specific gravity (used when z is not in the table)
+T_F          = 200                 # reservoir temperature, degF (used when z is not in the table)
