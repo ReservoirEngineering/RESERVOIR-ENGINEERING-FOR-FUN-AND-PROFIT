@@ -43,14 +43,14 @@ Codes not in this table have no chapter reference in their source yet. Add a row
 ### pvt-and-fluid-properties
 - `OGPVT.py` - oil and gas PVT properties versus pressure (DAK z-factor, Bg, Bo, Rs, gas and oil viscosity, compressibility). Reads its inputs from `OGPVT.inp` and writes `OGPVT_output.csv` and `OGPVT_plots.png`.
 - `OGPVT.inp` - inputs for `OGPVT.py`; the default values are those of Table 12.1.
-- `z-factor.py` - gas z-factor from the Dranchuk-Abou-Kassem (DAK) correlation, with Sutton pseudocriticals for the hydrocarbons, Kay's rule for N2, CO2 and H2S, and the Wichert-Aziz sour-gas correction. Asks for pressure, temperature, gas gravity and composition when run; `python z-factor.py --check` prints benchmark values.
+- `z-factor.py` - gas z-factor from the Dranchuk-Abou-Kassem (DAK) correlation, with Sutton pseudocriticals for the hydrocarbons, Kay's rule for N2, CO2 and H2S, and the Wichert-Aziz sour-gas correction. Reads its inputs from `z-factor_input.txt` (one pressure or a range); `python z-factor.py --check` prints benchmark values.
 - `HY.ipynb` - gas z-factor using Sutton pseudocriticals, the Wichert-Aziz sour-gas correction and the Hall-Yarborough correlation, as a Jupyter/Colab notebook. Run all cells; it writes `HYout.png` and `HYout.csv`.
 - `muz.dat` - table of pressure, z-factor and gas viscosity. Read by `isochronal-gas-well-test/isochron.py`.
 - `VDW.xlsx` - ideal-gas pressure compared with van der Waals pressure at different volumes.
 - `phase-envelope-single-component.pdf` - pressure-temperature phase diagram for a single component.
-- `bors.py` - solution gas-oil ratio (Rs) and oil formation volume factor (Bo) versus pressure from Standing's correlations, with the bubble point solved from Rsi. Inputs are at the top of the script; writes `Standing_rs_bo_vs_pressure.csv`.
-- `valko.py` - bubble-point pressure from the Valkó-McCain correlation. Inputs are in the last lines of the script.
-- `tpcppc.py` - pseudocritical temperature and pressure versus gas gravity, comparing correlations.
+- `bors.py` - solution gas-oil ratio (Rs) and oil formation volume factor (Bo) versus pressure from Standing's correlations, with the bubble point solved from Rsi. Reads `bors_input.txt`; writes `Standing_rs_bo_vs_pressure.csv`.
+- `valko.py` - bubble-point pressure from the Valkó-McCain correlation. Reads `valko_input.txt`.
+- `tpcppc.py` - pseudocritical temperature and pressure versus gas gravity, comparing correlations. Writes `tpcppc.png`.
 - `hermite.py` - PCHIP (Hermite) interpolation of real-gas pseudopressure m(p). Reads `mofp.dat` and writes the fitted equations, an Excel formula and a plot.
 - `spline.txt` - Excel VBA function for spline interpolation.
 - `mofp.dat` - pressure (psia) and real-gas pseudopressure m(p), input for `hermite.py`.

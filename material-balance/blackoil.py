@@ -88,7 +88,7 @@ def z_dak(p, t_r, gamma_g):
 def mu_gas_lge(p, t_r, z, gamma_g):
     """Lee-Gonzalez-Eakin gas viscosity, cp."""
     m = 28.97 * gamma_g
-    rho = m * p / (z * 10.73 * t_r) / 62.4279606     # g/cc
+    rho = m * p / (z * 10.7316 * t_r) / 62.4279606   # g/cc
     k = (9.379 + 0.01607 * m) * t_r ** 1.5 / (209.2 + 19.26 * m + t_r)
     x = 3.448 + 986.4 / t_r + 0.01009 * m
     y = 2.447 - 0.2224 * x
@@ -97,7 +97,7 @@ def mu_gas_lge(p, t_r, z, gamma_g):
 
 def mu_oil_beggs_robinson(rs, api, t_f):
     """Beggs-Robinson saturated (live) oil viscosity, cp."""
-    x = t_f ** -1.163 * math.exp(6.9824 - 0.04658 * api)
+    x = 10.0 ** (3.0324 - 0.02023 * api) * t_f ** -1.163
     mu_od = 10 ** x - 1
     a = 10.715 * (rs + 100) ** -0.515
     b = 5.44 * (rs + 150) ** -0.338

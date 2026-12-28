@@ -10,7 +10,8 @@ the source. There are two kinds of file.
        phi   = 0.192      # porosity, fraction
 
    ``#`` starts a comment, anywhere on a line. Blank lines are ignored. A value
-   is a number, or text such as a file name. Names are case-sensitive.
+   is a number, or text such as a file name. Names are case-sensitive. An
+   optional value can be left blank (``Pb_meas =``), which means "not given".
 
 2. Table file: the first line that is not a comment holds the column names,
    and each following line is one row. Columns are separated by spaces, tabs
@@ -90,7 +91,7 @@ def read_parameters(path, spec: dict[str, Param]) -> dict:
         if '=' not in line:
             raise InputError(f"{path.name}, line {n}: expected 'name = value', found '{raw.strip()}'")
         name, value = (s.strip() for s in line.split('=', 1))
-        if not name or not value:
+        if not name:
             raise InputError(f"{path.name}, line {n}: expected 'name = value', found '{raw.strip()}'")
         if name not in spec:
             raise InputError(f"{path.name}, line {n}: unknown name '{name}'.{_suggest(name, spec)}"
@@ -101,6 +102,10 @@ def read_parameters(path, spec: dict[str, Param]) -> dict:
 
     out = {}
     for name, p in spec.items():
+        if name in found and found[name][0] == '':
+            if p.default is REQUIRED:
+                raise InputError(f"{path.name}, line {found[name][1]}: '{name}' needs a value ({p.desc})")
+            del found[name]
         if name not in found:
             if p.default is REQUIRED:
                 raise InputError(f"{path.name}: missing '{name}' ({p.desc})")

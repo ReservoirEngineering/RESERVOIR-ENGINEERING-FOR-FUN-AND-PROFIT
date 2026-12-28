@@ -43,6 +43,24 @@
     <p>The gas gradient and density example of Module 6 used the same machinery. Here is the pair of calculations for one gas condition:</p>
   </div>
   <div class="lab" id="lab12"></div>
+  <div class="runit"><span class="tag c">Run it yourself</span><b><code>z-factor.py</code>, <code>HY.ipynb</code> and <code>tpcppc.py</code>: gas z-factors</b>
+    <p><code>z-factor.py</code> computes z from the Dranchuk–Abou-Kassem equation, with Sutton pseudocriticals for the hydrocarbon part, Kay's rule for N₂, CO₂ and H₂S, and the Wichert–Aziz correction. It reports z at one pressure, a table over a pressure range, or both. <code>HY.ipynb</code> is the same calculation with Hall–Yarborough, as a Jupyter or Colab notebook (inputs in its first cell). <code>tpcppc.py</code> draws the comparison of pseudocritical correlations versus gas gravity.</p>
+    <pre>python z-factor.py           # reads z-factor_input.txt
+python z-factor.py --check   # benchmark values
+python tpcppc.py             # writes tpcppc.png</pre>
+    <details><summary>Input file</summary><pre># z-factor_input.txt
+T_F      = 200      # temperature, degF
+gamma_g  = 0.65     # gas specific gravity, air = 1
+yH2S     = 0.0      # mole fraction H2S
+yCO2     = 0.0      # mole fraction CO2
+yN2      = 0.0      # mole fraction N2
+p        = 2000     # one pressure, psia
+p_min    = 100      # and/or a table (leave blank to skip)
+p_max    = 6000
+n_points = 60</pre></details>
+    <p><b>Results.</b> At 2,000 psia and 200 °F a 0.65-gravity sweet gas has ⟦T_{pr}=1.807⟧, ⟦p_{pr}=2.985⟧ and ⟦z=0.8974⟧ (DAK); the notebook gives 0.8977 with Hall–Yarborough. For 20% H₂S and 10% CO₂ the Wichert–Aziz shift is ⟦\epsilon=29.8⟧ °R.</p>
+    <p class="runit-link"><a href="https://github.com/ReservoirEngineering/RESERVOIR-ENGINEERING-FOR-FUN-AND-PROFIT/tree/main/pvt-and-fluid-properties" target="_blank" rel="noopener">Code and input files on GitHub</a> (folder <code>pvt-and-fluid-properties</code>). Run it from that folder with Python 3.10 or newer, NumPy, SciPy and Matplotlib.</p>
+  </div>
   <div data-check="m9q1 m9n1 m9q2 m9n2 m9q3 m9q4 m9n3 m9s" class="checks"></div>
   <div data-review="m9"></div>
   <div class="supp"><span class="tag s">Supplementary</span>The labs use the Hall–Yarborough z-factor with Sutton pseudocriticals for the gas-gravity route, and the published Standing, Elsharkawy, Wichert–Aziz and Carr–Kobayashi–Burrows forms exactly as written above.</div>
@@ -185,6 +203,27 @@
     <p>It sets how much fluid is expelled per psi of pressure drop, so it controls well-test diffusivity ⟦\eta=k/(\phi\mu c_t)⟧ and material-balance drive. With free gas present ⟦S_gc_g⟧ usually dominates by an order of magnitude. When the gas is dissolved (oil above ⟦p_b⟧), ⟦c_t⟧ is a few ⟦10^{-5}⟧ psi⁻¹ and the rock and water are of similar importance to the oil. Below ⟦p_b⟧, "oil compressibility" must include the gas coming out of solution, as in the Martin–Ramey form, which is why a naive ⟦c_o⟧ understates ⟦c_t⟧ in the two-phase region.</p>
   </div>
   <div class="lab" id="lab15"></div>
+  <div class="runit"><span class="tag c">Run it yourself</span><b><code>OGPVT.py</code>, <code>bors.py</code> and <code>valko.py</code>: oil and gas properties versus pressure</b>
+    <p><code>OGPVT.py</code> builds the full black-oil table of the book's Example 12.1 (Reveille field): Standing bubble point, ⟦R_s⟧ and ⟦B_o⟧, Vasquez–Beggs ⟦c_o⟧ and undersaturated ⟦B_o⟧, Beggs–Robinson and Vasquez–Beggs oil viscosity, DAK z-factor, ⟦B_g⟧, Lee–Gonzalez–Eakin gas viscosity, and the volumetric oil in place. <code>bors.py</code> is a short Standing ⟦R_s⟧ and ⟦B_o⟧ calculation for any crude. <code>valko.py</code> gives the Valkó–McCain bubble point.</p>
+    <pre>python OGPVT.py    # reads OGPVT.inp (Table 12.1)
+python bors.py     # reads bors_input.txt
+python valko.py    # reads valko_input.txt</pre>
+    <details><summary>Input file (part of OGPVT.inp)</summary><pre>Pi        = 2854      # initial reservoir pressure, psia
+Pab       = 200       # low end of the table, psia
+dP        = 25        # pressure step, psi
+Pb_meas   =           # measured bubble point (optional; blank = none)
+T         = 155       # reservoir temperature, deg F
+API       = 35.5      # stock-tank oil gravity, deg API
+gamma_g   = 0.65      # solution gas gravity, air = 1
+Rsi       = 560       # initial solution GOR, scf/STB
+co_fixed  =           # blank = Vasquez-Beggs
+phi       = 0.125
+h         = 35        # ft
+A         = 1765      # acres
+Swi       = 0.32</pre></details>
+    <p><b>Results.</b> Example 12.1: Standing ⟦p_b=2{,}450⟧ psia, ⟦B_{ob}=1.2789⟧ and ⟦B_{oi}=1.2717⟧ RB/STB, ⟦c_o=1.30\times10^{-5}⟧ psi⁻¹ at 2,854 psia, oil viscosity 0.702 cp at the bubble point, ⟦z_i=0.862⟧, and 32.0 MMSTB in place. <code>bors.py</code> with the module's medium crude (32 °API, 237 °F, ⟦R_{si}=355⟧ scf/STB, gas gravity 0.898) gives ⟦p_b=1{,}678⟧ psia and ⟦B_{ob}=1.265⟧ RB/STB. <code>valko.py</code> gives 2,155 psia for a 38 °API oil at 180 °F with 465 scf/STB.</p>
+    <p class="runit-link"><a href="https://github.com/ReservoirEngineering/RESERVOIR-ENGINEERING-FOR-FUN-AND-PROFIT/tree/main/pvt-and-fluid-properties" target="_blank" rel="noopener">Code and input files on GitHub</a> (folder <code>pvt-and-fluid-properties</code>). Run it from that folder with Python 3.10 or newer, NumPy, SciPy and Matplotlib.</p>
+  </div>
   <div data-check="m11q1 m11n1 m11q2 m11n2 m11q3 m11n3 m11q4 m11q5 m11s" class="checks"></div>
   <div data-review="m11"></div>
 </section>

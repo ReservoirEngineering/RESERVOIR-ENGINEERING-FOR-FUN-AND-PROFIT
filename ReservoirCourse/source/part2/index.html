@@ -174,6 +174,14 @@ textarea.exp{width:100%;min-height:260px;font:12px/1.5 var(--f-mono);background:
 .fig.sm{max-width:340px}
 .fig figcaption{font-size:13px;color:var(--ink2);margin-top:6px}
 .sheetwrap{display:flex;flex-wrap:wrap;gap:14px;align-items:flex-start}
+.runit{border:1px solid var(--line);border-left:3px solid var(--ok);background:var(--surface);padding:12px 16px;border-radius:0 6px 6px 0;margin:16px 0;max-width:68ch}
+.runit>p{margin:8px 0}
+.runit pre{font:12.5px/1.45 var(--f-mono);background:var(--tint);color:var(--ink);padding:10px 12px;border-radius:6px;overflow-x:auto;margin:8px 0;white-space:pre}
+.runit code{font-family:var(--f-mono);font-size:.92em}
+.runit details{margin:6px 0}.runit summary{cursor:pointer;color:var(--accent)}
+.runit-link{font-size:.92em;color:var(--ink2)}
+.runit math{font-size:1.08em}
+.tag.c{background:var(--ok);color:var(--bg)}
 .tag.i{background:var(--oil);color:var(--bg)}
 .kv{display:grid;grid-template-columns:auto 1fr;gap:2px 14px;font:13px var(--f-mono);margin:6px 0}
 .kv b{color:var(--ink2);font-weight:500}
@@ -654,6 +662,18 @@ blockquote.epi cite::before{content:"— "}
   </div>
   <div class="lab" id="lab10"></div>
   <div data-worked="wGas"></div>
+  <div class="runit"><span class="tag c">Run it yourself</span><b><code>hermite.py</code>: an equation for m(p)</b>
+    <p>Pseudopressure is usually a table. <code>hermite.py</code> fits it with three cubic Hermite (PCHIP) pieces, so m(p) becomes a smooth formula with continuous slope. It writes the three polynomials and a single Excel formula that can be pasted into a worksheet. <code>REALGAS.xlsm</code> in the same folder builds the m(p) table itself from z and viscosity.</p>
+    <pre>python hermite.py   # reads mofp.dat</pre>
+    <details><summary>Input file</summary><pre># mofp.dat (first rows)
+p_psia  m_psia2_cp
+14.7    0.00E+00
+100     7.57E+05
+200     3.09E+06
+300     6.98E+06</pre></details>
+    <p><b>Result.</b> For the 14.7–7,000 psia table, knots at 2,333 and 4,667 psia give a fit within 1.2% of the largest m(p) value everywhere, good enough for the <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi mathvariant="normal">Δ</mi><mi>m</mi></mrow></math></span> differences that gas well calculations use.</p>
+    <p class="runit-link"><a href="https://github.com/ReservoirEngineering/RESERVOIR-ENGINEERING-FOR-FUN-AND-PROFIT/tree/main/pvt-and-fluid-properties" target="_blank" rel="noopener">Code and input files on GitHub</a> (folder <code>pvt-and-fluid-properties</code>). Run it from that folder with Python 3.10 or newer, NumPy, SciPy and Matplotlib.</p>
+  </div>
   <div data-check="m10n1 m10n2 m10q1 m10n3 m10q2 m10q3 m10n4 m10s" class="checks"></div>
   <div data-review="m10"></div>
 </section>

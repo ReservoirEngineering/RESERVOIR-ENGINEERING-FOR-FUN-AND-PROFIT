@@ -1,0 +1,9 @@
+# Inputs for bors.py (Standing Rs and Bo versus pressure)
+API      = 32        # oil gravity, degAPI
+gamma_g  = 0.898     # solution gas specific gravity, air = 1
+T_F      = 237       # reservoir temperature, degF
+Rsi      = 355       # initial solution GOR, scf/STB
+co       = 2.20e-5   # oil compressibility above the bubble point, 1/psi
+p_min    = 100       # lowest pressure in the table, psia
+p_max    = 4000      # highest pressure in the table, psia
+n_points = 100       # number of pressures

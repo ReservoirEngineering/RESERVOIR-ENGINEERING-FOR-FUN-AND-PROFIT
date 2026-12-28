@@ -1,8 +1,21 @@
 #!/usr/bin/env python3
-import re
+"""Three-piece cubic Hermite (PCHIP) fit of real-gas pseudopressure m(p).
+
+Usage (from this folder):  python hermite.py [mofp.dat]
+The input table has columns p_psia and m_psia2_cp. Writes the fitted equations
+(mofp_hermite_equations.txt), a single Excel formula (mofp_excel_formula.txt)
+and a plot (mofp_hermite_fit.png).
+"""
 import sys
+from pathlib import Path
+
 import numpy as np
+import matplotlib
+matplotlib.use("Agg")
 import matplotlib.pyplot as plt
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "utilities"))
+from textinput import read_table  # noqa: E402
 
 try:
     from scipy.interpolate import PchipInterpolator
@@ -11,24 +24,11 @@ except Exception:
     SCIPY_OK = False
 
 def load_mofp(filename="mofp.dat"):
-    P = []
-    M = []
-    with open(filename, "r") as f:
-        for line in f:
-            # Replace commas with spaces, strip pipes and other table chars
-            s = line.replace(",", " ").replace("|", " ")
-            # Find all numeric tokens (handles 1.23E+05)
-            nums = re.findall(r'[-+]?\d*\.?\d+(?:[eE][-+]?\d+)?', s)
-            if len(nums) >= 2:
-                try:
-                    p = float(nums[0])
-                    m = float(nums[1])
-                    P.append(p)
-                    M.append(m)
-                except ValueError:
-                    continue
+    """Read pressure (p_psia) and pseudopressure (m_psia2_cp) from a table file."""
+    tab = read_table(filename, ["p_psia", "m_psia2_cp"])
+    P, M = list(tab["p_psia"]), list(tab["m_psia2_cp"])
     if len(P) < 4:
-        raise ValueError("Need at least 4 numeric (P, m) rows in mofp.dat")
+        raise ValueError(f"Need at least 4 rows of p_psia and m_psia2_cp in {filename}")
     P = np.array(P, dtype=float)
     M = np.array(M, dtype=float)
 
@@ -152,7 +152,7 @@ def excel_formula(pieces, cell="A2"):
     return f"=IF({cell}<={k1:.12g}, {f1}, IF({cell}<={k2:.12g}, {f2}, {f3}))"
 
 def main():
-    P, M = load_mofp("mofp.dat")
+    P, M = load_mofp(sys.argv[1] if len(sys.argv) > 1 else "mofp.dat")
     # Build 3-piece Hermite fit
     knots, pieces = build_three_piece_hermite(P, M)
     # Evaluate fit on the data for error report
@@ -194,11 +194,12 @@ def main():
     plt.legend()
     plt.tight_layout()
     plt.savefig("mofp_hermite_fit.png", dpi=160)
-    plt.show()
+    print("\nWrote mofp_hermite_equations.txt, mofp_excel_formula.txt and mofp_hermite_fit.png")
 
 if __name__ == "__main__":
     try:
         main()
     except Exception as e:
         print(f"Error: {e}", file=sys.stderr)
+        sys.exit(1)
         sys.exit(1)

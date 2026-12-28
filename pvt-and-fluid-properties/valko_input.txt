@@ -1,0 +1,5 @@
+# Inputs for valko.py (Valko-McCain bubble point)
+API      = 38       # stock-tank oil gravity, degAPI
+T_F      = 180      # reservoir temperature, degF
+gamma_g  = 0.7      # separator gas specific gravity, air = 1
+Rsb      = 465      # solution GOR at the bubble point, scf/STB

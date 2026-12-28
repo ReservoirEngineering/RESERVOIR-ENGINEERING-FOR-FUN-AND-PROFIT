@@ -1,3 +1,6 @@
+# Real-gas pseudopressure m(p) versus pressure, input for hermite.py
+# p_psia: pressure, psia;  m_psia2_cp: m(p), psia^2/cp
+p_psia	m_psia2_cp
 14.7	0.00E+00
 100	7.57E+05
 200	3.09E+06
