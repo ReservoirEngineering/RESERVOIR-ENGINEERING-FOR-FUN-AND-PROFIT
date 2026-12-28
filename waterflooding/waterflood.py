@@ -1,27 +1,50 @@
-import numpy as np
+"""Buckley-Leverett waterflood of a linear system: Corey fractional flow, Welge
+tangent, breakthrough, and oil recovery, water-oil ratio and rates after it.
+
+Usage (from this folder):  python waterflood.py [waterflood.in]
+waterflood.in has one 'name = value' per line (see the file for the names).
+Writes waterflood.out and eight plots (01_fw_curve.png ... 07_saturations.png).
+"""
+import sys
+from pathlib import Path
+
+import matplotlib
+matplotlib.use('Agg')
 import matplotlib.pyplot as plt
+import numpy as np
 from scipy.optimize import fsolve, brentq
-from scipy.interpolate import interp1d
-# ============================================================================
-# INPUT PARSING - MUST BE FIRST
-# ============================================================================
-with open('waterflood.in') as f:
-    tokens = [line.strip() for line in f if line.strip()]
-Swi = float(tokens[0])
-Sor = float(tokens[1])
-no = float(tokens[2])
-nw = float(tokens[3])
-L = float(tokens[4])
-phi = float(tokens[5])
-A = float(tokens[6])
-qt = float(tokens[7])
-API = float(tokens[8])
-T = float(tokens[9])
-Bo = float(tokens[10])
-Bw = float(tokens[11])
-mu_o = float(tokens[12])
-mu_w = float(tokens[13])
-h = float(tokens[14])
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "utilities"))
+from textinput import InputError, Param, read_parameters  # noqa: E402
+
+SPEC = {
+    'Swi': Param('initial water saturation, fraction', min=0, max=1),
+    'Sor': Param('residual oil saturation, fraction', min=0, max=1),
+    'no': Param('Corey exponent for oil', min=0),
+    'nw': Param('Corey exponent for water', min=0),
+    'L': Param('length, ft', min=0),
+    'phi': Param('porosity, fraction', min=0, max=1),
+    'A': Param('cross-sectional area, ft2', min=0),
+    'h': Param('thickness, ft (summary only)', 0.0),
+    'API': Param('oil gravity, degAPI (summary only)', 0.0),
+    'T': Param('temperature, degF (summary only)', 0.0),
+    'Bo': Param('oil formation volume factor, RB/STB', min=0),
+    'Bw': Param('water formation volume factor, RB/STB', min=0),
+    'mu_o': Param('oil viscosity, cp', min=0),
+    'mu_w': Param('water viscosity, cp', min=0),
+    'qt': Param('water injection rate, STB/day', min=0),
+}
+try:
+    _in = read_parameters(Path(sys.argv[1]) if len(sys.argv) > 1 else Path('waterflood.in'), SPEC)
+    if _in['Swi'] + _in['Sor'] >= 1:
+        raise InputError("waterflood.in: Swi + Sor must be less than 1")
+except InputError as e:
+    sys.exit(f"Input error: {e}")
+Swi, Sor, no, nw = _in['Swi'], _in['Sor'], _in['no'], _in['nw']
+L, phi, A, h = _in['L'], _in['phi'], _in['A'], _in['h']
+API, T, Bo, Bw = _in['API'], _in['T'], _in['Bo'], _in['Bw']
+mu_o, mu_w, qt = _in['mu_o'], _in['mu_w'], _in['qt']
+
 print("=" * 100)
 print("BUCKLEY-LEVERETT WATERFLOOD ANALYSIS")
 print("=" * 100)
@@ -510,4 +533,4 @@ print("  05_WOR.png")
 print("  06_flow_rates.png")
 print("  07_saturations.png")
 print("=" * 100)
-plt.show()
+

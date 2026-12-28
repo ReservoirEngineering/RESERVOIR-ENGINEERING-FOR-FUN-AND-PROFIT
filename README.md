@@ -106,10 +106,10 @@ All inputs are plain-text files (`name = value` lines, or tables with a header r
 - `drainage-shape-factors.pdf` - table of shape factors C_A for common drainage areas and the flow-rate equation that uses them.
 
 ### waterflooding
-- `waterflood.py` - Buckley-Leverett fractional flow, Welge tangent construction, breakthrough and oil recovery. Reads `waterflood.in` and writes `waterflood.out` and five plots.
-- `dykstra.py` - Dykstra-Parsons permeability-variation coefficient and plot. Reads `PERMS.txt`.
-- `PERMS.txt` - core permeabilities (md), one per line, input for `dykstra.py`.
-- `waterflood.in` - input for `waterflood.py`, one value per line in the order the script reads them. The last two values are inputs for another program that uses the same file; `waterflood.py` ignores them.
+- `waterflood.py` - Buckley-Leverett fractional flow, Welge tangent construction, breakthrough and oil recovery. Reads `waterflood.in` and writes `waterflood.out` and eight plots.
+- `dykstra.py` - Dykstra-Parsons permeability-variation coefficient (also from a log-normal fit) and Lorenz coefficient, with plots. Reads `PERMS.txt`.
+- `PERMS.txt` - core permeabilities (md), one per line under the header `k_md`, input for `dykstra.py`.
+- `waterflood.in` - input for `waterflood.py`, one `name = value` per line.
 
 ### production-data-analysis
 - `compare.py` - fits seven decline-curve models (exponential, harmonic, hyperbolic, power-law exponential, stretched exponential, Duong, logistic growth) to monthly production data. The data are in the script.
