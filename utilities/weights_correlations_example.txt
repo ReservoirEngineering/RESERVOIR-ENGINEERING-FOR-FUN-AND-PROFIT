@@ -1,0 +1,6 @@
+# Correlation matrix for weights.py: rows and columns in the order of the projects table.
+# To use it, set  correlations = weights_correlations_example.txt  in weights_input.txt.
+project  A    B    C
+A        1.0  0.5  0.0
+B        0.5  1.0  0.0
+C        0.0  0.0  1.0
