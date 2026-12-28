@@ -25,6 +25,16 @@
   <div class="lab" id="lab5"></div>
   <div class="lab" id="lab6"></div>
   <div data-worked="wType"></div>
+  <div class="runit"><span class="tag c">Run it yourself</span><b><code>bourdet-example.py</code>: the derivative from raw data</b>
+    <p>The code computes the smoothed Bourdet derivative of a drawdown, using the points at least ⟦L⟧ away in ⟦\ln t⟧ on each side, and writes the derivative table and a log–log plot. The data are the drawdown in Lab 6.</p>
+    <pre>python bourdet-example.py   # reads bourdet-example_input.txt and TP1.txt</pre>
+    <details><summary>Input file</summary><pre># bourdet-example_input.txt
+data_file = TP1.txt   # columns Time_hr and Pwf_psi
+p_i       =           # blank = the pressure at t = 0 (4,500 psia)
+L         = 0.2       # smoothing window, ln-time units</pre></details>
+    <p><b>Result.</b> The derivative settles at about 45.4 psi over the last ten points, the radial-flow plateau. Lab 6 uses ⟦L=0.1⟧; try both values in the input file to see how the window trades noise against resolution. <code>type_curve_match.xlsx</code> in the same folder shows the matching of Lab 5 in a spreadsheet.</p>
+    <p class="runit-link"><a href="https://github.com/ReservoirEngineering/RESERVOIR-ENGINEERING-FOR-FUN-AND-PROFIT/tree/main/well-testing" target="_blank" rel="noopener">Code and input files on GitHub</a> (folder <code>well-testing</code>). Run it from that folder with Python 3.10 or newer, NumPy, SciPy and Matplotlib.</p>
+  </div>
   <div data-check="m5q1 m5n1 m5q2 m5n2 m5q3 m5n3 m5s" class="checks"></div>
   <div data-review="m5"></div>
 </section>
@@ -135,6 +145,27 @@
   <div class="supp"><span class="tag s">Supplementary</span>The test data in Lab 9 are synthetic. They come from a radial model with wellbore storage, skin and a closed boundary, shut in after 500 hr of constant rate. Real tests add noise, changing storage and rate history before the test.</div>
   <div class="lab" id="lab9"></div>
   <div data-worked="wHorn"></div>
+  <div class="runit"><span class="tag c">Run it yourself</span><b><code>ddbu_generate.py</code>: make a drawdown and buildup test</b>
+    <p>The code generates a synthetic drawdown followed by a buildup from the Laplace-space radial model, with wellbore storage, skin and an infinite, closed or constant-pressure reservoir, and draws the semilog, log–log and Horner plots. It then fits the Horner line, so the analysis can be checked against the inputs. The buildup in Lab 9 is its output for the supplied inputs.</p>
+    <pre>python ddbu_generate.py ddbu_input.txt</pre>
+    <details><summary>Input file (part of ddbu_input.txt)</summary><pre>p_i    = 4250      # initial pressure, psia
+phi    = 0.19
+k      = 74.2      # md
+skin   = 2.4
+re     = 1275      # ft (999999 = infinite)
+rw     = 0.3       # ft
+h      = 50        # ft
+ct     = 3.2e-5    # 1/psi
+Bo     = 1.35      # RB/STB
+mu     = 1.9       # cp
+C      = 0.0034    # wellbore storage, bbl/psi
+q      = 409       # STB/D
+t_prod = 500       # hr
+t_shut = 120       # hr
+noise_psi = 0      # add gauge noise for practice</pre></details>
+    <p><b>Result.</b> The Horner line over 1.6–25 hr has a slope of 46.0 psi/cycle and gives ⟦k=74.1⟧ md and ⟦S=2.36⟧ against inputs of 74.2 md and 2.4, with ⟦p^*=4{,}241⟧ psia. Change the inputs or add noise to make new exercises with known answers.</p>
+    <p class="runit-link"><a href="https://github.com/ReservoirEngineering/RESERVOIR-ENGINEERING-FOR-FUN-AND-PROFIT/tree/main/well-testing" target="_blank" rel="noopener">Code and input files on GitHub</a> (folder <code>well-testing</code>). Run it from that folder with Python 3.10 or newer, NumPy, SciPy and Matplotlib.</p>
+  </div>
   <div data-check="m8q1 m8q4 m8n1 m8n4 m8q2 m8n2 m8q3 m8n3 m8s" class="checks"></div>
   <div data-review="m8"></div>
 </section>

@@ -30,27 +30,46 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from STEHFEST import RadialModel
 
 INF_RE = 999999.0
-DEFAULTS = dict(boundary="closed", npts=150, t_first=0.001, L=0.1, N=12, noise_psi=0.0, seed=1, C=0.0, title="Synthetic drawdown and buildup")
-REQUIRED = ["p_i", "phi", "k", "skin", "re", "rw", "h", "ct", "Bo", "mu", "q", "t_prod", "t_shut"]
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "utilities"))
+from textinput import InputError, Param, read_parameters  # noqa: E402
+
+SPEC = {
+    "title": Param("plot title", "Synthetic drawdown and buildup", kind=str),
+    "p_i": Param("initial pressure, psia", min=0),
+    "phi": Param("porosity, fraction", min=0, max=1),
+    "k": Param("permeability, md", min=0),
+    "skin": Param("skin factor"),
+    "re": Param("drainage radius, ft (999999 = infinite reservoir)", min=0),
+    "rw": Param("wellbore radius, ft", min=0),
+    "h": Param("net pay, ft", min=0),
+    "ct": Param("total compressibility, 1/psi", min=0),
+    "Bo": Param("formation volume factor, RB/STB", min=0),
+    "mu": Param("viscosity, cp", min=0),
+    "C": Param("wellbore storage, bbl/psi (0 = none)", 0.0, min=0),
+    "q": Param("constant rate, STB/D", min=0),
+    "t_prod": Param("production (drawdown) time, hr", min=0),
+    "t_shut": Param("shut-in time, hr", min=0),
+    "boundary": Param("closed or constant_pressure (ignored when re = 999999)", "closed", kind=str),
+    "npts": Param("output points per period", 150, kind=int, min=10),
+    "t_first": Param("first time, hr", 0.001, min=0),
+    "L": Param("Bourdet smoothing window, ln-time units", 0.1, min=0),
+    "N": Param("Stehfest terms (even)", 12, kind=int, min=2),
+    "noise_psi": Param("gauge noise, psi (Gaussian)", 0.0, min=0),
+    "seed": Param("random seed for the noise", 1, kind=int),
+}
 
 
 def read_input(path):
-    d = dict(DEFAULTS)
-    for ln in Path(path).read_text().splitlines():
-        ln = ln.split("#", 1)[0].strip()
-        if not ln:
-            continue
-        key, _, val = ln.partition("=")
-        key, val = key.strip(), val.strip()
-        if key in ("title", "boundary"):
-            d[key] = val
-        else:
-            d[key] = float(val)
-    miss = [k for k in REQUIRED if k not in d]
-    if miss:
-        raise SystemExit("missing input: " + ", ".join(miss))
-    for k in ("npts", "N", "seed"):
-        d[k] = int(d[k])
+    """Read 'name = value' lines (see utilities/textinput.py)."""
+    try:
+        d = read_parameters(path, SPEC)
+        if d["boundary"] not in ("closed", "constant_pressure"):
+            raise InputError(f"{Path(path).name}: boundary must be closed or constant_pressure")
+        if d["N"] % 2:
+            raise InputError(f"{Path(path).name}: N (Stehfest terms) must be even")
+    except InputError as e:
+        raise SystemExit(f"Input error: {e}")
     return d
 
 
