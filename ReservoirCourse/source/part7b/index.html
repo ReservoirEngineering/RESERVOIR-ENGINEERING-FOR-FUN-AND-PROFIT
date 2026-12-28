@@ -327,7 +327,6 @@ blockquote.epi cite::before{content:"— "}
     <h3>Sensitivity and scenarios</h3>
     <p>Before assigning distributions it is common to vary one input at a time between a low and a high value and rank the effects in a <b>tornado diagram</b>, the longest bar first. This shows which inputs deserve effort. Scenarios change several inputs together into a coherent story, such as a low price with a high cost. Both are guides to where the uncertainty lives, and neither gives a probability. Module 3 builds one.</p>
   </div>
-  <div class="supp"><span class="tag s">From the field</span>Add your own story here: a well drilled at odds that a team believed were 40 percent, or a program where the dry holes were more expensive than the plan assumed.</div>
   <div class="lab" id="lab1"></div>
   <div data-worked="wEMV"></div>
   <div data-check="m1q1 m1n1 m1n2 m1q2 m1q3 m1s" class="checks"></div>
@@ -361,7 +360,6 @@ blockquote.epi cite::before{content:"— "}
     <p>Mixing them up is a common error. Saying "the average well makes 85 to 115" is a statement about the mean. A manager who reads it as the range for the next well will be badly surprised. Saying "P90 is 49" is a statement about the population, and it does not get closer to a different number when more wells are drilled; it only becomes better known.</p>
     <div class="supp"><span class="tag s">Supplementary</span>The confidence interval above assumes the sample mean is nearly normal, which holds for moderately large samples. For small samples of a skewed variable, such as production rates, intervals are often computed on the logarithm of the data. The percentile range of a lognormal population is <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mi>P</mi><mn>50</mn></msub><mtext> </mtext><msup><mi>e</mi><mrow><mo>±</mo><mn>1.2816</mn><mtext> </mtext><mi>σ</mi></mrow></msup></mrow></math></span>, where <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>σ</mi></mrow></math></span> is the standard deviation of the natural logarithm.</div>
   </div>
-  <div class="supp"><span class="tag s">From the field</span>Add your own story here: a report that quoted a confidence interval as if it were a P90 to P10 range, or a forecast that was given as a single number.</div>
   <div class="lab" id="lab2"></div>
   <div data-worked="wRange"></div>
   <div class="runit"><span class="tag c">Run it yourself</span><b><code>DICE_CODE.py</code>: two dice by Monte Carlo</b>
@@ -406,7 +404,6 @@ plot_file = DICE_CODE.png</pre></details>
     <p>A sample of 200 trials is easy to run and gives rough percentiles; 5,000 is steady to about one decimal in million STB for these inputs. The lab's sample number changes the random draws, so you can see how much a percentile wanders at a small number of trials.</p>
     <div class="supp"><span class="tag s">Supplementary</span>A Monte Carlo model reflects the quality of its distributions. A narrow range that comes from a single analogue gives a result that looks precise and is not. Ranges should be as wide as the evidence supports, and a range set after the result is known is a pretend range.</div>
   </div>
-  <div class="supp"><span class="tag s">From the field</span>Add your own story here: a Monte Carlo result that changed a decision, or one whose range turned out far too narrow.</div>
   <div class="lab" id="lab3"></div>
   <div data-worked="wOIP"></div>
   <div class="runit"><span class="tag c">Run it yourself</span><b><code>OIPCALC.py</code>: Monte Carlo oil in place</b>
@@ -444,7 +441,6 @@ Bo    triangular  1.1 1.2 1.3</pre></details>
     <p>Other tools exist. <b>Rank correlation</b> methods such as Iman and Conover impose a target correlation on already drawn samples without changing the marginals. <b>Latin hypercube sampling</b> stratifies each input before applying the dependence. For many inputs a correlation matrix must be consistent: not every set of pairwise correlations can occur together.</p>
     <div class="supp"><span class="tag s">Supplementary</span>A Gaussian copula has no extra dependence in the tails: very high values of both inputs are not more likely together than the correlation implies. If extremes cluster, as in a financial crisis or a field with a bad fault, other copulas such as the Student t are used. The size of <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>ρ</mi></mrow></math></span> needs evidence from data or analogues, and <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>ρ</mi><mo>=</mo><mn>0</mn></mrow></math></span> is also an assumption.</div>
   </div>
-  <div class="supp"><span class="tag s">From the field</span>Add your own story here: a simulation that ignored dependence between two inputs, and what happened to the range.</div>
   <div class="lab" id="lab4"></div>
   <div class="runit"><span class="tag c">Run it yourself</span><b><code>correlated.py</code> and <code>correlated_with_oip.py</code>: a Gaussian copula</b>
     <p><code>correlated.py</code> carries out the three copula steps above for a lognormal porosity and a beta oil saturation with <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>ρ</mi><mo>=</mo><mn>0.6</mn></mrow></math></span> and plots the pairs; it reproduces the book's example (Sec. 22.13.3, Fig. 22.11). <code>correlated_realistic.py</code> runs the same code with the means and standard deviations of module 3. <code>correlated_with_oip.py</code> then puts the correlated pair into the oil-in-place calculation, once with <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>ρ</mi><mo>=</mo><mn>0.6</mn></mrow></math></span> and once with <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>ρ</mi><mo>=</mo><mn>0</mn></mrow></math></span> for comparison, using the same random numbers so the correlation is the only difference.</p>
@@ -484,7 +480,6 @@ So_sd     = 0.05</pre></details>
     <p>In the appraisal example with a risk tolerance of $667 million (<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>a</mi><mo>=</mo><mn>1.5</mn><mo>×</mo><msup><mn>10</mn><mrow><mo>−</mo><mn>9</mn></mrow></msup><mtext> per dollar</mtext></mrow></math></span>), the certain equivalents are 124.7 for appraising and 83.3 for not appraising. Both measures favour appraising. When the two measures disagree, the difference is a sign of how much the decision depends on the company's ability to carry the downside.</p>
     <div class="supp"><span class="tag s">Supplementary</span>Large companies often act close to expected value on many projects, because the risk of any one is small against the whole firm. A small company drilling its only prospect cannot, and its risk tolerance may be only a fraction of one well. A risk tolerance is a feature of the firm and of the moment, not of the geology.</div>
   </div>
-  <div class="supp"><span class="tag s">From the field</span>Add your own story here: a project that expected value supported but the company could not afford to lose, or the other way round.</div>
   <div class="lab" id="lab5"></div>
   <div data-worked="wTree"></div>
   <div data-worked="wCE"></div>
@@ -524,7 +519,6 @@ risk_aversion  = 1.5e-9   # a, 1 per dollar</pre></details>
     <p>The <b>value of perfect information</b> sets the most any test could be worth: <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>E</mi><mi>V</mi><mi>P</mi><mi>I</mi><mo>=</mo><mn>0.30</mn><mo>×</mo><mn>260</mn><mo>+</mo><mn>0.70</mn><mo>×</mo><mn>0</mn><mo>−</mo><mn>43</mn><mo>=</mo><mn>35</mn></mrow></math></span> million. A real test captures only part of it, here 10.65 of 35. A test is worth the most when the decision is close to even and the test is reliable, and little when the answer is already clear or the test says yes to everything.</p>
     <div class="supp"><span class="tag s">Supplementary</span>When a quantity such as a mean porosity is itself uncertain and measured with normal error, the update has a closed form. With a prior mean <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mi>μ</mi><mn>0</mn></msub></mrow></math></span> and standard deviation <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mi>σ</mi><mn>0</mn></msub></mrow></math></span>, and a measurement <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>y</mi></mrow></math></span> with error standard deviation <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mi>σ</mi><mi>y</mi></msub></mrow></math></span>, the posterior is normal with <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mi>μ</mi><mn>1</mn></msub><mo>=</mo><mstyle scriptlevel="0" displaystyle="true"><mfrac><mrow><msub><mi>μ</mi><mn>0</mn></msub><mi mathvariant="normal">/</mi><msubsup><mi>σ</mi><mn>0</mn><mn>2</mn></msubsup><mo>+</mo><mi>y</mi><mi mathvariant="normal">/</mi><msubsup><mi>σ</mi><mi>y</mi><mn>2</mn></msubsup></mrow><mrow><mn>1</mn><mi mathvariant="normal">/</mi><msubsup><mi>σ</mi><mn>0</mn><mn>2</mn></msubsup><mo>+</mo><mn>1</mn><mi mathvariant="normal">/</mi><msubsup><mi>σ</mi><mi>y</mi><mn>2</mn></msubsup></mrow></mfrac></mstyle></mrow></math></span> and <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mn>1</mn><mi mathvariant="normal">/</mi><msubsup><mi>σ</mi><mn>1</mn><mn>2</mn></msubsup><mo>=</mo><mn>1</mn><mi mathvariant="normal">/</mi><msubsup><mi>σ</mi><mn>0</mn><mn>2</mn></msubsup><mo>+</mo><mn>1</mn><mi mathvariant="normal">/</mi><msubsup><mi>σ</mi><mi>y</mi><mn>2</mn></msubsup></mrow></math></span>: a precision-weighted average, always narrower than either source.</div>
   </div>
-  <div class="supp"><span class="tag s">From the field</span>Add your own story here: a test that was bought and changed the decision, or one that was bought and could not have.</div>
   <div class="lab" id="lab6"></div>
   <div data-worked="wBayes"></div>
   <div data-worked="wEVSI"></div>
@@ -566,7 +560,6 @@ test_cost           = 8.0</pre></details>
     <p>Is that a good trade? It depends on what the company can afford to lose, which links back to module 5. Technical mitigation works the same way: a program of ten wells over five years that spends $30 million on a better method lowers the chance of a $200 million loss from 0.30 to 0.10. The expected loss falls by <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mn>0.20</mn><mo>×</mo><mn>200</mn><mo>=</mo><mn>40</mn></mrow></math></span> million against a cost of 30, so it pays for itself with 10 to spare. The expected value and the largest possible loss should both appear in the comparison.</p>
     <div class="supp"><span class="tag s">Supplementary</span>Other ways to cut risk include insurance, price hedges, staged commitments that let a project stop, and joint ventures. Each costs expected value and buys a smaller spread, and the right amount depends on the firm's tolerance for loss.</div>
   </div>
-  <div class="supp"><span class="tag s">From the field</span>Add your own story here: a farm-out that paid off for the partner, or a lease held as an option that expired worthless or valuable.</div>
   <div class="lab" id="lab7"></div>
   <div data-worked="wPort"></div>
   <div data-worked="wFarm"></div>
@@ -625,7 +618,6 @@ dt    = 1.0</pre></details>
     <p>The mean exceeds the median here. A report that gives only the P50 understates the expected value, and one that gives only the mean hides the chance of a loss. Each number answers a question, and the report should show the ones the decision needs. Keep the order of the percentiles fixed from report to report, because a reader will assume it.</p>
     <div class="supp"><span class="tag s">Supplementary</span>In a real study the price and volume are tied to other inputs: a high-price case may come with higher costs, and the profile of the field depends on the volume. The dependence slider in the lab shows how correlating price and volume changes the spread. A distribution that is quoted without its sources is a number with no way to check it.</div>
   </div>
-  <div class="supp"><span class="tag s">From the field</span>Add your own story here: a report where the P50 and the mean told different stories, or a chance of loss that surprised the committee.</div>
   <div class="lab" id="lab8"></div>
   <div data-worked="wRisk"></div>
   <div data-check="m8q1 m8n1 m8q2 m8n2 m8q3 m8s" class="checks"></div>

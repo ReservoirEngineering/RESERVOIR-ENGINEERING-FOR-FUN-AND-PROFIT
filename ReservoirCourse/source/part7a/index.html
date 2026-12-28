@@ -326,7 +326,6 @@ blockquote.epi cite::before{content:"— "}
     <p>Only the costs that stop when the well stops belong in the economic limit. A pumper's salary shared by thirty wells does not go away when one is shut in, so charging a share of it to one well raises its limit wrongly. Future costs, not past ones, apply.</p>
     <p>The end of life brings its own cost. Plugging and abandonment, and any decommissioning, are paid at the end, so they have little effect on present value, but they can change a decision. A well with a small positive cash flow each month may have a negative total value once plugging costs are counted, and salvage value can offset them. Producing a marginal well past the simple limit accepts small monthly losses but postpones the abandonment payment, which can be worth it when the liability is large or the discount rate is high.</p>
   </div>
-  <div class="supp"><span class="tag s">From the field</span>Add your own story here: a well whose payout was quoted from a different starting point than the investment, or a limit that moved when shared costs were reallocated.</div>
   <div class="lab" id="lab1"></div>
   <div data-worked="wPay"></div>
   <div data-check="m1q1 m1n1 m1n2 m1q2 m1n3 m1q3 m1s" class="checks"></div>
@@ -362,7 +361,6 @@ blockquote.epi cite::before{content:"— "}
     <p class="note"><b>Quick example.</b> Check the first value by hand: <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mn>300</mn><mo>×</mo><mstyle scriptlevel="0" displaystyle="true"><mfrac><mrow><mn>1</mn><mo>−</mo><msup><mn>1.1</mn><mrow><mo>−</mo><mn>5</mn></mrow></msup></mrow><mn>0.1</mn></mfrac></mstyle><mo>=</mo><mn>1,137.24</mn></mrow></math></span> and then <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mn>1,137.24</mn><mo>−</mo><mn>1,000</mn><mo>=</mo><mn>137.24</mn></mrow></math></span>.</p>
     <p>Differences between conventions are small at low rates and become large at high ones, and they can reorder projects whose cash flows come early, so a comparison must use one convention for all the cases.</p>
   </div>
-  <div class="supp"><span class="tag s">From the field</span>Add your own story here: a reserves report or an acquisition model where a discounting convention changed the value by more than the price change did.</div>
   <div class="lab" id="lab2"></div>
   <div data-worked="wDisc"></div>
   <div data-check="m2q1 m2n1 m2n2 m2q2 m2n3 m2q3 m2s" class="checks"></div>
@@ -391,7 +389,6 @@ blockquote.epi cite::before{content:"— "}
     <p>A corporate investment decision will use the company's price deck and its own discount rate. The constant-price and regulatory cases are references that isolate what the project itself adds.</p>
     <div class="supp"><span class="tag s">Supplementary</span>Gas is priced per million British thermal units (MMBtu), while volumes are in Mscf. A gas of 1,040 Btu per scf has 1.04 MMBtu per Mscf, so the revenue per Mscf is the price times 1.04.</div>
   </div>
-  <div class="supp"><span class="tag s">From the field</span>Add your own story here: a price deck that was cut, and what it did to the projects in the portfolio.</div>
   <div class="lab" id="lab3"></div>
   <div data-worked="wPrice"></div>
   <div data-check="m3q1 m3n1 m3n2 m3q2 m3n3 m3s" class="checks"></div>
@@ -441,7 +438,6 @@ blockquote.epi cite::before{content:"— "}
     <p class="note"><b>Quick example.</b> A services company expected to earn $150 million in year 10 and grow 2.5 percent a year, at a cost of capital of 8 percent, has <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>T</mi><msub><mi>V</mi><mn>10</mn></msub><mo>=</mo><mstyle scriptlevel="0" displaystyle="true"><mfrac><mrow><mn>150</mn><mo>×</mo><mn>1.025</mn></mrow><mrow><mn>0.08</mn><mo>−</mo><mn>0.025</mn></mrow></mfrac></mstyle><mo>=</mo><mn>2,795</mn></mrow></math></span> million, and with a year-10 discount factor of 0.463 its present value is about $1,294 million.</p>
     <p>The terminal value is often the largest part of the answer, and it is very sensitive to <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>g</mi></mrow></math></span> as it approaches <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>r</mi></mrow></math></span>. For an individual well the approach is not used: the forecast is extended until later cash flows are negligible. For companies, compare the result with exit multiples, liquidation values and finite-life models.</p>
   </div>
-  <div class="supp"><span class="tag s">From the field</span>Add your own story here: a project ranking that changed when the company's discount rate changed.</div>
   <div class="lab" id="lab4"></div>
   <div data-worked="wNPV"></div>
   <div data-worked="wGRR"></div>
@@ -486,7 +482,6 @@ blockquote.epi cite::before{content:"— "}
     <p>The NPV profile falls from $8.8 million at zero discount rate to about zero at 48.6 percent, which is where the profile crosses zero. About 61 percent of all the positive cash flow arrives in the first two years. Cash flow after year 10, when the rate is about 22 STB/D, adds only $0.28 million to NPV10, about 5 percent of it.</p>
     <p>Details that decide the answer: the revenue is net of both royalty and severance tax, the operating cost is a full cost to the operator, and the decline switch month is a rounded integer. A commercial package that handles any of these differently will give a close but not identical result. Test it on this example.</p>
   </div>
-  <div class="supp"><span class="tag s">From the field</span>Add your own story here: a well whose actual first-year cash flow differed from the forecast because of a facilities delay or a gas price differential.</div>
   <div class="lab" id="lab5"></div>
   <div data-worked="wWell"></div>
   <div class="runit"><span class="tag c">Run it yourself</span><b><code>econexample.py</code>: the single-well cash flow of this module</b>
@@ -582,7 +577,6 @@ npv_rates            = 0, 0.05, 0.2, 0.3, 0.4, 0.5</pre></details>
     </ul>
     <p>With unlimited capital the NPV decides, and the chosen size is the NPV optimum. With limited capital the smaller, more efficient plant frees money for other projects. The optimum moves toward a larger plant with a higher gas price, a lower discount rate or more gas in place, and toward a smaller one in the opposite cases. A plant sized by the best estimate of gas in place will be too large if the gas in place turns out to be 25 percent less.</p>
   </div>
-  <div class="supp"><span class="tag s">From the field</span>Add your own story here: a facility that was built too large or too small, and what it cost when the reservoir turned out different from the forecast.</div>
   <div class="lab" id="lab7"></div>
   <div data-worked="wFac"></div>
   <div data-check="m7q1 m7n1 m7n2 m7q2 m7n3 m7q3 m7s" class="checks"></div>
@@ -627,7 +621,6 @@ npv_rates            = 0, 0.05, 0.2, 0.3, 0.4, 0.5</pre></details>
     <p>The cost of debt is the yield to maturity (YTM): the rate that makes the present value of the coupons and principal equal the issue price. A five-year bond with a face value of $100, a 4 percent coupon and an issue price of $96 has a $4 original issue discount, and a YTM of 4.92 percent, not 4 percent. After a 25 percent tax rate the cost is 3.69 percent. The tax shield is realised only if there is taxable income to shield. Ring-fencing, PSCs in which government take replaces income tax, loss-carry-forward limits and resource-rent taxes can delay or reduce it, which is what the factor <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>φ</mi><mo>&lt;</mo><mn>1</mn></mrow></math></span> represents. If it is very uncertain, adjusted present value (APV) is cleaner: discount the unlevered cash flow at the asset cost of capital, and add the value of the tax shields separately.</p>
     <p>Keep currencies and inflation consistent (Module 3), and do not count country risk twice, once in the cash flows (for example probability-weighted interruptions) and again in the discount rate. A single corporate WACC should not be used for projects with very different risk. Midstream pipelines with regulated tariffs, deepwater developments in an emerging market and an integrated major have different discount rates, which Lab 8 shows with four presets: 10.05, 11.58, 6.64 and 8.20 percent.</p>
   </div>
-  <div class="supp"><span class="tag s">From the field</span>Add your own story here: a hurdle rate that differed by country or by asset type, and how the company chose it.</div>
   <div class="lab" id="lab8"></div>
   <div data-worked="wWacc"></div>
   <div data-worked="wPSC"></div>

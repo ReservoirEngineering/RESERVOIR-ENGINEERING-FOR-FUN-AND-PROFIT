@@ -17,3 +17,8 @@ Adding a module to Part N: save the built page as partN-M-name.html in this fold
 index.html is edited directly. build_site.js is the older generator used for the first version of the hub; do not re-run it, because it would overwrite the reference pages.
 
 "Run it yourself" boxes (class `runit`) link modules to the Python codes in the repository. Part 6.1, which is edited directly, has them in module 7 (`production-data-analysis/compare.py`) and module 8 (`production-data-analysis/blasingame.py`).
+
+"From the field" stories: in Parts 4, 5A, 5B, 7A, 7B and 7C, a "From the field" box that still says
+"Add your own story here" is left out when the page is built (see build.js in each source folder).
+To publish a story, replace that placeholder text in the source body file with the story, run
+`node build.js` in that folder and copy index.html over the live page; the box then appears.
