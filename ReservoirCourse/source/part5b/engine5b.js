@@ -113,3 +113,28 @@ function sim1d(P,N,tDend,opt){
   return{S:Array.from(S),x:Array.from({length:N},(_,i)=>(i+0.5)*dx),steps,Nout}
 }
 function dfwMax(P){let m=0;for(let i=0;i<=400;i++){const s=P.Swi+(1-P.Swi-P.Sor)*i/400;m=Math.max(m,dfw(s,P))}return m}
+/* ---- Streamline engine (book Eq. 13.144), used by Lab 5S ---- */
+function slWells(C){ /* C: {inj:[[x,y,q]], prod:[[x,y,q]], walls:'none'|'vertical'|'horizontal'|'corner', h, phi} */
+  const W=[],refl=(x,y)=>{const o=[[x,y]];if(C.walls==='vertical'||C.walls==='corner')o.push([-x,y]);if(C.walls==='horizontal'||C.walls==='corner')o.push([x,-y]);if(C.walls==='corner')o.push([-x,-y]);return o};
+  const k=5.615/(2*Math.PI*C.h*C.phi);
+  C.inj.forEach(w=>refl(w[0],w[1]).forEach(p=>W.push([p[0],p[1],k*w[2]])));
+  C.prod.forEach(w=>refl(w[0],w[1]).forEach(p=>W.push([p[0],p[1],-k*w[2]])));
+  return W;
+}
+function slVel(W,x,y){let u=0,v=0,dmin=1e30;for(const w of W){const dx=x-w[0],dy=y-w[1],r2=dx*dx+dy*dy;u+=w[2]*dx/r2;v+=w[2]*dy/r2;if(r2<dmin)dmin=r2}return[u,v,Math.sqrt(dmin)]}
+function slTrace(C){ /* returns {paths:[[[t,x,y],...]], cap:[time or null]} for particles on a ring around each injector */
+  const W=slWells(C),n=C.n,out=[],cap=[],tmax=C.tmax,r0=C.r0||1,rc=C.rc||2;
+  C.inj.forEach(w=>{for(let j=0;j<n;j++){const a=2*Math.PI*j/n+Math.PI/2;let x=w[0]+r0*Math.cos(a),y=w[1]+r0*Math.sin(a),t=0;const P=[[0,x,y]];let tc=null,last=0;
+    while(t<tmax){const f=(px,py)=>slVel(W,px,py);const k1=f(x,y),sp=Math.hypot(k1[0],k1[1]);
+      let hh=Math.min(C.dtmax||1,0.01*k1[2]/Math.max(sp,1e-12),tmax-t);
+      const k2=f(x+.5*hh*k1[0],y+.5*hh*k1[1]),k3=f(x+.5*hh*k2[0],y+.5*hh*k2[1]),k4=f(x+hh*k3[0],y+hh*k3[1]);
+      const nx=x+hh/6*(k1[0]+2*k2[0]+2*k3[0]+k4[0]),ny=y+hh/6*(k1[1]+2*k2[1]+2*k3[1]+k4[1]);
+      let hit=null;for(const p of C.prod){const d0=Math.hypot(x-p[0],y-p[1]),d1=Math.hypot(nx-p[0],ny-p[1]);if(d1<=rc){const fr=d0>rc?(d0-rc)/(d0-d1):0;hit=t+fr*hh;break}}
+      if(hit!==null){tc=hit;P.push([hit,nx,ny]);break}
+      x=nx;y=ny;t+=hh;if(t-last>=(C.rec||2)){P.push([t,x,y]);last=t}}
+    if(tc===null)P.push([t,x,y]);out.push(P);cap.push(tc)}});
+  return{paths:out,cap};
+}
+function slAt(P,t){ /* position on a recorded path at time t (null after capture) */
+  if(t>=P[P.length-1][0])return null;let i=1;while(i<P.length&&P[i][0]<t)i++;const a=P[i-1],b=P[i],f=(t-a[0])/((b[0]-a[0])||1);return[a[1]+f*(b[1]-a[1]),a[2]+f*(b[2]-a[2])];
+}

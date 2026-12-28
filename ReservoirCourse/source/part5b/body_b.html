@@ -10,6 +10,13 @@
       <li><b>Five-spot.</b> Square drilling with one injector for every producer. It is flexible: the same wells can be converted to line drive or nine-spot later.</li>
       <li><b>Seven-spot and nine-spot.</b> Different injector-to-producer ratios, normal or inverted, to match injectivity and productivity.</li>
     </ul>
+    <h3>Streamlines between two wells</h3>
+    <p>For single-phase incompressible flow in a uniform reservoir each well acts as a line source (injector) or sink (producer), and the velocity anywhere is the sum of the radial velocities of all the wells (Eq. 13.144). A straight no-flow boundary is made by placing an image well of the same sign on the other side, as in well testing. Following particles released around the injector traces the streamlines and the shape of the injected fluid's front. The book's Example 13.0 puts one injector and one producer, 484 ft apart, near the corner of two sealing faults.</p>
+    <div class="eq" data-sheet="Streamline velocity"><span class="cap">Velocity at position r from wells and images at r<sub>i</sub> (+ injector, − producer); q in bbl/day</span>⟪\vec v=\sum_i \pm\frac{5.615\,q_i}{2\pi h\phi}\,\frac{\vec r-\vec r_i}{|\vec r-\vec r_i|^2}⟫</div>
+    <p>The first particle arrives along the short path in a matter of months, but the particles that swing out toward the walls take years. That spread of arrival times is the areal sweep problem in its simplest form, before mobility ratio is added.</p>
+  </div>
+  <div class="lab" id="lab5s"></div>
+  <div class="prose">
     <h3>Mobility ratio sets the sweep at breakthrough</h3>
     <p>For a given pattern the areal sweep at breakthrough, ⟦E_{A,bt}⟧, falls as the mobility ratio ⟦M⟧ rises. At ⟦M=1⟧ a developed five-spot reaches about 0.7 at breakthrough. Published correlations give ⟦E_{A,bt}⟧ against ⟦M⟧ for each pattern. In a developed pattern ⟦E_A\le1⟧. A single isolated pattern can show an apparent ⟦E_A>1⟧ because it pulls oil in from outside its own boundary.</p>
     <h3>Sweep after breakthrough</h3>
@@ -23,6 +30,25 @@
   <div class="supp"><span class="tag s">From the field</span>Add your own story here: a pattern that was converted from five-spot to line drive, or an infill injector that changed the water cut.</div>
   <div class="lab" id="lab5"></div>
   <div data-worked="wAreal"></div>
+  <div class="runit"><span class="tag c">Run it yourself</span><b><code>stream.py</code>: streamlines for any well layout</b>
+    <p>The Python code traces the same streamlines and fronts for any number of injectors and producers, each with its own rate, with no walls, one wall or a corner. It reports breakthrough, the arrival time of every particle and which producer caught it, and compares the fronts with and without the walls. It can also save an animation.</p>
+    <pre>python stream.py   # reads stream_input.txt and stream_wells.txt</pre>
+    <details><summary>Input files</summary><pre># stream_input.txt (part)
+thickness_ft  = 25
+porosity      = 0.20
+boundary      = corner      # none, vertical, horizontal or corner
+particles_per_injector = 36
+stop_mode      = capture
+target_percent = 83.3333333333   # 30 of 36 particles
+animate       = no          # yes = also save stream_animation.gif
+
+# stream_wells.txt
+name  type  x_ft   y_ft   rate_bpd
+I1    I     467    125    1000
+P1    P     125    467    1000</pre></details>
+    <p><b>Result.</b> Example 13.0: breakthrough at 180.9 days and 30 of 36 particles captured at 1,589.3 days. Without walls, and with 72 particles so that one starts on the line between the wells, breakthrough comes at 218.1 days, within 0.01% of the exact value for an isolated pair, ⟦t_{bt}=\pi\phi h d^2/(3\times5.615\,q)⟧. Add rows to the wells table for a pattern.</p>
+    <p class="runit-link"><a href="https://github.com/ReservoirEngineering/RESERVOIR-ENGINEERING-FOR-FUN-AND-PROFIT/tree/main/streamlines" target="_blank" rel="noopener">Code and input files on GitHub</a> (folder <code>streamlines</code>). Run it from that folder with Python 3.10 or newer, NumPy, SciPy and Matplotlib.</p>
+  </div>
   <div data-check="m5q1 m5n1 m5q2 m5n2 m5q3 m5n3 m5s" class="checks"></div>
   <div data-review="m5"></div>
 </section>

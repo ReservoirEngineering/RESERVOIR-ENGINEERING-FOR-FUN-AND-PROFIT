@@ -9,3 +9,5 @@ Files: `body_a.html`, `body_b.html`, `body_c.html` (12 modules, cumulative revie
 Data: the drawdown and buildup test (`DDBUdata.txt`), the type-curve test, the TP1 derivative example and the gas property table come from the repository data files. These test data sets are synthetic and labelled so. The isochronal test is regenerated live by a JavaScript port of `trueisochronal.py` (matches the Python to 1e-13).
 
 Checks (run from this folder against the built `index.html`): `node tools/quiz_audit.js`, `node tools/qa_p1.js`, `node tools/qa_steps.js`. `tools/dump_checks.js` loads the Part 4 files.
+
+"Run it yourself" boxes (class `runit`) describe the matching Python codes in the repository (module 7: `streamlines/stream.py`, image wells for no-flow walls).

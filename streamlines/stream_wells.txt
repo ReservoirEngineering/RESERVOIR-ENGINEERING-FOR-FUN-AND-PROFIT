@@ -1,0 +1,5 @@
+# Wells for stream.py: one row per well.
+# type I = injector, P = producer; coordinates in ft; rate in bbl/day.
+name  type  x_ft   y_ft   rate_bpd
+I1    I     467    125    1000
+P1    P     125    467    1000
