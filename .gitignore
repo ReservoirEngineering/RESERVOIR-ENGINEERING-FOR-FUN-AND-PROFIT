@@ -55,6 +55,7 @@ rock-properties/klinkenberg_plot_bw.png
 rock-properties/klinkenberg_results.txt
 rock-properties/newmanhall.png
 well-testing/bourdet_plot.png
+waterflooding/dykstra.png
 waterflooding/waterflood.out
 waterflooding/0[1-9]_*.png
 economics-and-decision-analysis/economic_forecast_*.csv

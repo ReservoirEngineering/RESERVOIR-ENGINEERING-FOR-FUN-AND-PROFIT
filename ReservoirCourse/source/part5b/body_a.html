@@ -128,6 +128,24 @@
   <div class="supp"><span class="tag s">From the field</span>Add your own story here: a core flood whose measured breakthrough matched or missed the tangent construction.</div>
   <div class="lab" id="lab3"></div>
   <div data-worked="wWelge"></div>
+  <div class="runit"><span class="tag c">Run it yourself</span><b><code>waterflood.py</code>: the Welge tangent and the recovery forecast</b>
+    <p>The code builds the Corey fractional-flow curve, finds the Welge tangent and the front saturation, and then forecasts the oil rate, water rate, water–oil ratio and cumulative oil for a linear flood, before and after breakthrough. It writes a report and eight plots. The supplied case is the table case of the labs in this part: end points 1 and 1, Corey exponents 1.5, oil viscosity 2.01 cp.</p>
+    <pre>python waterflood.py   # reads waterflood.in</pre>
+    <details><summary>Input file (part of waterflood.in)</summary><pre>Swi  = 0.2      # initial water saturation
+Sor  = 0.2      # residual oil saturation
+no   = 1.5      # Corey exponent for oil
+nw   = 1.5      # Corey exponent for water
+L    = 600      # length, ft
+A    = 26400    # cross-sectional area, ft2
+phi  = 0.22
+Bo   = 1.25     # RB/STB
+Bw   = 1.02     # RB/STB
+mu_o = 2.01     # cp
+mu_w = 1.0      # cp
+qt   = 900      # water injection rate, STB/day</pre></details>
+    <p><b>Results.</b> Front saturation ⟦S_{wf}=0.499⟧ with ⟦f_{wf}=0.666⟧; breakthrough after 0.449 pore volumes, or 303.7 days at 900 STB/day; average saturation behind the front 0.649, so 56% of the oil in place is recovered at breakthrough. The tangent agrees with an exact calculation to four decimals.</p>
+    <p class="runit-link"><a href="https://github.com/ReservoirEngineering/RESERVOIR-ENGINEERING-FOR-FUN-AND-PROFIT/tree/main/waterflooding" target="_blank" rel="noopener">Code and input files on GitHub</a> (folder <code>waterflooding</code>). Run it from that folder with Python 3.10 or newer, NumPy, SciPy and Matplotlib.</p>
+  </div>
   <div data-check="m3q1 m3n1 m3q2 m3n2 m3q3 m3n3 m3s" class="checks"></div>
   <div data-review="m3"></div>
 </section>

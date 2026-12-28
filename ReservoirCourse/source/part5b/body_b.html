@@ -83,6 +83,12 @@ P1    P     125    467    1000</pre></details>
   <div class="lab" id="lab7"></div>
   <div data-worked="wDP"></div>
   <div data-worked="wStiles"></div>
+  <div class="runit"><span class="tag c">Run it yourself</span><b><code>dykstra.py</code>: heterogeneity from core data</b>
+    <p>The code sorts the core permeabilities, reads ⟦k_{50}⟧ and ⟦k_{84.1}⟧ and reports the Dykstra–Parsons coefficient, the coefficient from a log-normal fit to all samples, and the Lorenz coefficient. The data are the 284 samples used in Lab 6.</p>
+    <pre>python dykstra.py   # reads PERMS.txt (one column, k_md)</pre>
+    <p><b>Results.</b> ⟦k_{50}=3.00⟧ md and ⟦k_{84.1}=1.78⟧ md give ⟦V_{DP}=0.407⟧; the log-normal fit gives 0.502, and the Lorenz coefficient with every sample as one layer is 0.330, the same values as the lab.</p>
+    <p class="runit-link"><a href="https://github.com/ReservoirEngineering/RESERVOIR-ENGINEERING-FOR-FUN-AND-PROFIT/tree/main/waterflooding" target="_blank" rel="noopener">Code and input files on GitHub</a> (folder <code>waterflooding</code>). Run it from that folder with Python 3.10 or newer, NumPy, SciPy and Matplotlib.</p>
+  </div>
   <div data-check="m6q1 m6n1 m6q2 m6n2 m6q3 m6n3 m6s" class="checks"></div>
   <div data-review="m6"></div>
 </section>

@@ -1,17 +1,28 @@
-0.2
-0.2
-1.5
-1.5
-600
-.22
-26400
-900
-38
-200
-1.25
-1.02
-2.01
-1
-20
-0.9
-.45
+# Inputs for waterflood.py (Buckley-Leverett waterflood, Welge tangent)
+# One 'name = value' per line; '#' starts a comment.
+
+# Saturations and Corey relative permeability (end points 1 and 1)
+Swi  = 0.2      # initial (connate) water saturation, fraction
+Sor  = 0.2      # residual oil saturation, fraction
+no   = 1.5      # Corey exponent for oil
+nw   = 1.5      # Corey exponent for water
+
+# Reservoir (linear system)
+L    = 600      # length, ft
+phi  = 0.22     # porosity, fraction
+A    = 26400    # cross-sectional area, ft2
+h    = 20       # thickness, ft (shown in the summary only)
+
+# Fluids
+API  = 38       # oil gravity, degAPI (shown in the summary only)
+T    = 200      # reservoir temperature, degF (shown in the summary only)
+Bo   = 1.25     # oil formation volume factor, RB/STB
+Bw   = 1.02     # water formation volume factor, RB/STB
+mu_o = 2.01     # oil viscosity, cp
+mu_w = 1.0      # water viscosity, cp
+
+# Operation
+qt   = 900      # water injection rate, STB/day
+
+# The old positional version of this file ended with 0.9 and 0.45, read by
+# another program and ignored by waterflood.py.

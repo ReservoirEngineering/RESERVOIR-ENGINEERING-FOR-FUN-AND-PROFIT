@@ -10,4 +10,4 @@ Data: the 284 core permeabilities come from `waterflooding/PERMS.txt`. The table
 
 Checks (run from this folder against the built `index.html`): `node tools/quiz_audit.js`, `node tools/qa_p1.js`, `node tools/qa_steps.js`, `node tools/overlap.js`, `node tools/shots.js`. `tools/dump_checks.js` loads the Part 5B files.
 
-"Run it yourself" boxes (class `runit`) describe the matching Python codes in the repository (module 5: `streamlines/stream.py`). Lab 5S reproduces stream.py's Example 13.0 results to within 0.1%.
+"Run it yourself" boxes (class `runit`) describe the matching Python codes in the repository (module 3: `waterflooding/waterflood.py`; module 5: `streamlines/stream.py`; module 6: `waterflooding/dykstra.py`). Lab 5S reproduces stream.py's Example 13.0 results to within 0.1%.

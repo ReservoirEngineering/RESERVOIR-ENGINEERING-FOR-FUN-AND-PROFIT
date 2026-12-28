@@ -93,6 +93,13 @@ Every material-balance code now reads plain-text input files: parameter files wi
 | `streamlines/streamline.py` | Removed: merged into `stream.py`. It stopped at a fixed 1,000 days, before the 30-of-36 target of Example 13.0 is reached, and used fixed steps near the wells. | Breakthrough agreed with `stream.py` (180.66 vs 180.91 days). |
 | `utilities/textinput.py` | Tables may have text columns (such as well names). | All test suites pass. |
 
+## December 2026, waterflooding with plain-text inputs
+
+| File | What changed | How it was checked |
+|---|---|---|
+| `waterflooding/waterflood.py`, `waterflood.in` | `waterflood.in` holds one `name = value` per line instead of bare numbers read by position; read with the shared reader. The plots are saved without opening windows. The two unused values at the end of the old file (0.9 and 0.45, for another program) are noted in a comment. | Identical `waterflood.out`. Front saturation and breakthrough pore volume agree with an exact Welge calculation to 4 decimals, also at a mobility ratio of 10. |
+| `waterflooding/dykstra.py`, `PERMS.txt` | `PERMS.txt` has a header row (`k_md`) and is read with the shared reader. Also reports V from a log-normal fit and the Lorenz coefficient; plot saved as `dykstra.png`. | Same V = 0.407; V_fit = 0.502 and Lorenz 0.330 equal the course's Lab 6. The course data generated from `PERMS.txt` is unchanged. New `waterflooding/tests/`: 4 checks pass. |
+
 ## How to run
 
 Python 3.10 or newer. Install the packages once with `pip install -r requirements.txt`, then run each code from inside its folder, as described in `README.md`.
