@@ -1,0 +1,5 @@
+True values used by matbal_synthetic.py (matbal_synthetic_input.txt, seed 23)
+N = 90.00 MMSTB
+m = 0.5
+Noise: pressure 7.0 psi; rates oil 4%, gas 5%, water 10% (1 sd)
+True pressure at the end: 2071.3 psia; Np = 11.875 MMSTB (13.2% of N)

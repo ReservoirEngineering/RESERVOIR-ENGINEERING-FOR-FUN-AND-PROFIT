@@ -1,3 +1,17 @@
+"""Material-balance production forecast: Np, Gp and producing GOR versus pressure.
+
+Closed oil reservoir, solution-gas drive (no gas cap, aquifer or injection).
+Above the bubble point:  Np*Bo = N*(Bo - Boi + Efw).
+Below it, a Tarner-type step: the producing GOR R = Rs + (krg/kro)(mu_o/mu_g)(Bo/Bg)
+comes from Corey relative permeabilities at the average gas saturation.
+OOIP N is volumetric: 7758*A*h*phi*(1 - Swi)/Boi.
+
+Usage (from this folder):  python forc.py [RESDAT.txt] [PVT.txt]
+  RESDAT.txt  reservoir and fluid inputs, one 'name = value' per line
+  PVT.txt     table with columns P Rs Bo mu_o Z Bg mu_g (Bg in RB/scf);
+              python make_pvt.py builds it from correlations, or use lab data
+Writes FORC.txt, NP_GP_vs_P.png and RP_vs_P.png.
+"""
 import numpy as np
 import pandas as pd
 import matplotlib.pyplot as plt
@@ -6,69 +20,49 @@ import sys
 from textwrap import indent
 
 # ----------------------------
-# Parsing helpers
+# Inputs (plain text; see utilities/textinput.py)
 # ----------------------------
-def read_resdat_markdown_table(path):
-    """
-    Read RESDAT.txt as a simple key value file.
-    Supports formats:
-    - key value (space-separated)
-    - key|value (pipe-separated)
-    - key = value (equals-separated)
-    Returns dict with float conversion where possible.
-    """
-    cfg = {}
-    with open(path, 'r') as f:
-        for line in f:
-            s = line.strip()
-            if not s or s.startswith('#'):
-                continue
-            
-            # Try pipe separator first
-            if '|' in s:
-                parts = [p.strip() for p in s.split('|')]
-                if len(parts) >= 2:
-                    key, val = parts[0], parts[1]
-                else:
-                    continue
-            # Try equals separator
-            elif '=' in s:
-                parts = [p.strip() for p in s.split('=')]
-                if len(parts) >= 2:
-                    key, val = parts[0], parts[1]
-                else:
-                    continue
-            # Try space separator (your current format)
-            else:
-                parts = s.split()
-                if len(parts) >= 2:
-                    key, val = parts[0], parts[1]
-                else:
-                    continue
-            
-            # convert to float if possible
-            try:
-                v = float(val)
-            except ValueError:
-                v = val
-            cfg[key] = v
-            print(f"  Parsed: {key} = {v}")
-    
-    return cfg
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "utilities"))
+from textinput import Param, read_parameters, read_table, InputError  # noqa: E402
+
+RESDAT_SPEC = {
+    'P_i': Param('initial reservoir pressure, psia', min=0),
+    'P_b': Param('bubble point pressure, psia', min=0),
+    'P_ab': Param('abandonment pressure, psia', min=0),
+    'GSG': Param('gas specific gravity (air = 1), used by make_pvt.py', min=0),
+    'T': Param('reservoir temperature, degF, used by make_pvt.py'),
+    'API': Param('oil gravity, degAPI, used by make_pvt.py', min=0),
+    'R_si': Param('initial solution GOR, scf/STB', min=0),
+    'c_o': Param('undersaturated oil compressibility, 1/psi, used by make_pvt.py', 1.5e-5, min=0),
+    'A': Param('drainage area, acres', min=0),
+    'h': Param('net oil thickness, ft', min=0),
+    'phi': Param('porosity, fraction', min=0, max=1),
+    'Swi': Param('connate water saturation, fraction', min=0, max=1),
+    'c_w': Param('water compressibility, 1/psi (0 = neglect)', 0.0, min=0),
+    'c_f': Param('formation (pore) compressibility, 1/psi (0 = neglect)', 0.0, min=0),
+    'Sgc': Param('critical gas saturation, fraction', 0.05, min=0, max=1),
+    'Sorg': Param('residual oil saturation to gas, fraction', 0.0, min=0, max=1),
+    'n_og': Param('Corey exponent for oil (oil-gas system)', 2.0, min=0),
+    'n_g': Param('Corey exponent for gas', 2.0, min=0),
+    'KROMAX': Param('oil relative permeability end point', 1.0, min=0, max=1),
+    'KRGMAX': Param('gas relative permeability end point', 0.8, min=0, max=1),
+    'D': Param('depth, ft (not used by forc.py)', 0.0),
+    'H_g': Param('gas cap thickness, ft (not used by forc.py)', 0.0),
+    'Swor': Param('residual oil saturation to water (not used by forc.py)', 0.0),
+}
+PVT_COLUMNS = ['P', 'Rs', 'Bo', 'mu_o', 'Z', 'Bg', 'mu_g']
+
+
+def read_resdat(path):
+    """Reservoir and fluid inputs: one 'name = value' per line."""
+    return read_parameters(path, RESDAT_SPEC)
+
 
 def read_pvt(path):
-    """
-    PVT.txt must contain columns (header names case-sensitive):
-    P, Rs, Bo, mu_o, Z, Bg, mu_g
-    """
-    df = pd.read_csv(path, sep=None, engine='python', comment='#')
-    required = ['P', 'Rs', 'Bo', 'mu_o', 'Z', 'Bg', 'mu_g']
-    for c in required:
-        if c not in df.columns:
-            print(f"Available columns: {list(df.columns)}")
-            raise ValueError(f"PVT.txt missing column: {c}")
-    df = df.sort_values('P').reset_index(drop=True)
-    return df
+    """PVT table with columns P, Rs, Bo, mu_o, Z, Bg, mu_g (Bg in RB/scf)."""
+    cols = read_table(path, PVT_COLUMNS)
+    df = pd.DataFrame({c: cols[c] for c in PVT_COLUMNS})
+    return df.sort_values('P').reset_index(drop=True)
 
 def interp_fn(x, y):
     x = np.asarray(x, dtype=float)
@@ -124,38 +118,15 @@ def build_pressure_grid(PVT_P, Pi, Pb, Pab):
     return Pgrid
 
 def forecast(resdat, pvt_df, alpha=0.6, tol=1e-7, itmax=200):
-    # Extract key inputs with better error messages
-    try:
-        Pi = float(resdat.get('P_i'))
-        Pb = float(resdat.get('P_b'))
-        Pab = float(resdat.get('P_ab'))
-        A = float(resdat.get('A'))
-        h = float(resdat.get('h'))
-        phi = float(resdat.get('phi'))
-        Swi = float(resdat.get('Swi'))
-    except TypeError as e:
-        print("\nMissing required parameters in RESDAT.txt:")
-        print(f"  P_i: {resdat.get('P_i')}")
-        print(f"  P_b: {resdat.get('P_b')}")
-        print(f"  P_ab: {resdat.get('P_ab')}")
-        print(f"  A: {resdat.get('A')}")
-        print(f"  h: {resdat.get('h')}")
-        print(f"  phi: {resdat.get('phi')}")
-        print(f"  Swi: {resdat.get('Swi')}")
-        raise
-    
-    Rsi_from_res = float(resdat.get('R_si')) if 'R_si' in resdat else None
-    
-    # Relperm params
-    Sgc = float(resdat.get('Sgc', 0.05))
-    Sorg = float(resdat.get('Sorg', 0.0))
-    n_og = float(resdat.get('n_og', 2.0))
-    n_g = float(resdat.get('n_g', 2.0))
-    # Endpoints: oil endpoint (kro_end) default 1.0 if not provided
-    kro_end = float(resdat.get('KROMAX', 1.0))
-    # Gas endpoint: prefer KRGMAX, else kRGMAX, default 0.8
-    krg_end = float(resdat.get('KRGMAX', resdat.get('kRGMAX', 0.8)))
-    
+    Pi, Pb, Pab = resdat['P_i'], resdat['P_b'], resdat['P_ab']
+    A, h, phi, Swi = resdat['A'], resdat['h'], resdat['phi'], resdat['Swi']
+    Rsi_from_res = resdat['R_si']
+    Sgc, Sorg = resdat['Sgc'], resdat['Sorg']
+    n_og, n_g = resdat['n_og'], resdat['n_g']
+    kro_end, krg_end = resdat['KROMAX'], resdat['KRGMAX']
+    # rock and connate-water expansion: Efw = Boi*(cw*Swi + cf)/(1 - Swi)*(Pi - p)
+    ce = (resdat['c_w'] * Swi + resdat['c_f']) / (1.0 - Swi)
+
     # Interpolators for PVT
     fBo = interp_fn(pvt_df['P'], pvt_df['Bo'])
     fRs = interp_fn(pvt_df['P'], pvt_df['Rs'])
@@ -169,14 +140,16 @@ def forecast(resdat, pvt_df, alpha=0.6, tol=1e-7, itmax=200):
     
     # Consistency note if Rsi provided
     rsi_note = None
-    if Rsi_from_res is not None and abs(Rsi_from_res - Rsi) > 1e-6:
+    if abs(Rsi_from_res - Rsi) > 1e-6:
         rsi_note = f"Note: R_si from RESDAT={Rsi_from_res:.6g} differs from PVT Rs(Pi)={Rsi:.6g}. Using PVT value."
     
     # OIP (STB)
     N = 7758.0 * A * h * phi * (1.0 - Swi) / max(Boi, 1e-12)
     
-    # Hydrocarbon pore volume (constant; no compressibility)
+    # Initial hydrocarbon pore volume. It shrinks by N*Efw as pressure falls
+    # when c_w or c_f is given (both default to zero).
     Hp = N * Boi  # RB
+    max_resid = 0.0
     
     # Relperms
     kro_fn, krg_fn = build_relperm_corey(Swi=Swi, Sgc=Sgc, n_og=n_og, n_g=n_g, kro_end=kro_end, krg_end=krg_end, Sorg=Sorg)
@@ -197,25 +170,26 @@ def forecast(resdat, pvt_df, alpha=0.6, tol=1e-7, itmax=200):
         Bg = float(fBg(p))
         muo = float(fMuo(p))
         mug = float(fMug(p))
-        
+        Efw = Boi * ce * (Pi - p)
+
         # Above bubblepoint (or at/above within small tol)
         if Pi >= Pb and p >= Pb - 1e-9:
             # Constant GOR (Rp = Rsi), Sg = 0
             Rp = Rsi
-            # Material balance above bubblepoint (no free gas, rock and water
-            # expansion neglected): Np*Bo = N*(Bo - Boi)
-            Np = (N * (Bo - Boi)) / max(Bo, 1e-12)
+            # Material balance above the bubble point (no free gas):
+            # Np*Bo = N*(Bo - Boi + Efw)
+            Np = (N * (Bo - Boi + Efw)) / max(Bo, 1e-12)
             Gp = Rp * Np
             Sg_avg = 0.0
         else:
             # Below the bubble point: Tarner-type step from the previous pressure.
             # Gas produced in the step is the average instantaneous GOR times the oil
             # produced in the step:  Gp = Gp_prev + 0.5*(R_prev + R)*(Np - Np_prev).
-            # MBE (no gas cap, no influx):  Np*(Bo - Rs*Bg) + Gp*Bg = N*Eo,
+            # MBE (no gas cap, no influx):  Np*(Bo - Rs*Bg) + Gp*Bg = N*(Eo + Efw),
             #   Eo = (Bo - Boi) + (Rsi - Rs)*Bg.
             # The instantaneous GOR R = Rs + (krg/kro)(muo/mug)(Bo/Bg) depends on Sg,
             # and Sg on Np, so R is found by relaxed iteration.
-            Eo = (Bo - Boi) + (Rsi - Rs) * Bg
+            Eo = (Bo - Boi) + (Rsi - Rs) * Bg + Efw
 
             def step(R_end):
                 R_avg = 0.5 * (R_prev + R_end)
@@ -244,6 +218,15 @@ def forecast(resdat, pvt_df, alpha=0.6, tol=1e-7, itmax=200):
         Np = max(Np, Np_prev)
         Gp = max(Gp, Gp_prev)
         
+        # Conservation check: remaining oil plus free gas must fill the
+        # hydrocarbon pore volume, N*Boi - N*Efw.
+        free_gas = N * Rsi - Gp - (N - Np) * Rs
+        resid = (N - Np) * Bo + free_gas * Bg - (Hp - N * Efw)
+        max_resid = max(max_resid, abs(resid))
+        if abs(resid) > 1e-6 * Hp or free_gas < -1e-6 * N * Rsi:
+            raise RuntimeError(f"Material balance not conserved at {p:.1f} psia "
+                               f"(volume error {resid:.3g} RB, free gas {free_gas:.3g} scf)")
+
         # Increments
         dNp = Np - Np_prev
         dGp = Gp - Gp_prev
@@ -287,7 +270,8 @@ def forecast(resdat, pvt_df, alpha=0.6, tol=1e-7, itmax=200):
         'krg_end': krg_end,
         'n_og': n_og,
         'n_g': n_g,
-        'Sgc': Sgc
+        'Sgc': Sgc,
+        'max_resid_RB': max_resid
     }
     
     return result_df, info
@@ -310,6 +294,7 @@ def write_forc(resdat, pvt_df, result_df, info, path='FORC.txt'):
         f.write(f"  Boi (RB/STB)          : {info['Boi_RB_per_STB']:.6f}\n")
         f.write(f"  Rsi (scf/STB)         : {info['Rsi_scf_per_STB']:.6f}\n")
         f.write(f"  Hydrocarbon PV Hp (RB): {info['Hp_RB']:.6e}\n")
+        f.write(f"  Largest volume error  : {info['max_resid_RB']:.3e} RB (conservation check)\n")
         if info.get('rsi_note'):
             f.write(f"  {info['rsi_note']}\n")
         f.write(f"\nRelperm parameters used:\n")
@@ -373,36 +358,25 @@ def make_plots(result_df):
 # Main
 # ----------------------------
 def main():
-    resdat_path = Path('RESDAT.txt')
-    pvt_path = Path('PVT.txt')
-    
-    if not resdat_path.exists():
-        raise FileNotFoundError("RESDAT.txt not found.")
-    if not pvt_path.exists():
-        raise FileNotFoundError("PVT.txt not found.")
-    
-    print("Reading RESDAT.txt...")
-    resdat = read_resdat_markdown_table(resdat_path)
-    
-    print("\nReading PVT.txt...")
-    pvt_df = read_pvt(pvt_path)
-    
-    print("\nRunning forecast...")
-    result_df, info = forecast(resdat, pvt_df)
-    
-    print("\nWriting results...")
-    write_forc(resdat, pvt_df, result_df, info, path='FORC.txt')
-    
-    print("\nGenerating plots...")
-    make_plots(result_df)
-    
-    print("\n✓ All complete!")
-
-if __name__ == '__main__':
+    """Usage: python forc.py [RESDAT.txt] [PVT.txt]"""
+    resdat_path = Path(sys.argv[1]) if len(sys.argv) > 1 else Path('RESDAT.txt')
+    pvt_path = Path(sys.argv[2]) if len(sys.argv) > 2 else Path('PVT.txt')
     try:
-        main()
-    except Exception as e:
-        print(f"Error: {e}", file=sys.stderr)
-        import traceback
-        traceback.print_exc()
-        sys.exit(1)
+        print(f"Reading {resdat_path} and {pvt_path}...")
+        resdat = read_resdat(resdat_path)
+        pvt_df = read_pvt(pvt_path)
+    except InputError as e:
+        sys.exit(f"Input error: {e}")
+
+    print("Running forecast...")
+    result_df, info = forecast(resdat, pvt_df)
+    write_forc(resdat, pvt_df, result_df, info, path='FORC.txt')
+    make_plots(result_df)
+    print(f"OOIP N = {info['N_STB'] / 1e6:.3f} MMSTB; Np at {info['Pab_psia']:g} psia = "
+          f"{result_df['Np_STB'].iloc[-1] / 1e6:.3f} MMSTB")
+
+
+if __name__ == "__main__":
+    import matplotlib
+    matplotlib.use("Agg")
+    main()

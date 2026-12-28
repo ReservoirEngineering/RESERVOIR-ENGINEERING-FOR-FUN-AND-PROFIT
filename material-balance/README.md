@@ -1,72 +1,69 @@
-# PETE 323 — Material Balance (MBE)
+# Material balance
 
-A small, reusable Python package for **material-balance analysis only**. This is the standalone MBE calculation module prepared for sharing and potential future integration into a larger reservoir-engineering toolkit.
+Python codes for material balance: oil and gas in place from production history, gas cap size, aquifer influx, and a production forecast versus pressure. Equations, assumptions and units are in [`ENGINEERING_SCOPE.md`](ENGINEERING_SCOPE.md).
 
-**No desktop GUI or unfinished engineering modules are included.** This is an academic computation tool, not a field-certified reservoir simulator.
+Run every code from this folder (`cd material-balance`). Each one reads plain-text input files that are already here with a worked example, so `python forc.py` (for example) runs straight away. To try your own case, copy and edit the input files, or name your own file on the command line. No code needs editing.
 
-## Supported workflows
+## The codes
 
-| Mode | JSON case | Output | Main assumptions |
+| Code | What it does | Inputs | Writes |
 |---|---|---|---|
-| `oil_forward` | `examples/mbe/oil_forward.json` | Stepwise cumulative oil, gas, and producing GOR as reservoir pressure declines | Closed-tank solution-gas drive; no gas cap, aquifer, or injection; oil viscosity is a placeholder |
-| `oil_simple` | `examples/mbe/oil_simple.json` | Original oil in place from `F` versus `Eo` history | No gas cap, influx, or injection; user supplies measured PVT history |
-| `gas_volumetric` | `examples/mbe/gas_volumetric.json` | OGIP from `p/z` versus cumulative gas production | Closed volumetric dry gas; user supplies z-factor observations |
+| `matbal.py` | Oil in place N (and gas cap ratio m) from a pressure and production history, Havlena-Odeh method. Undersaturated, saturated, with or without a gas cap. Campbell plot to check for water influx. | `matbal_pvt.txt`, `matbal_pressure.txt`, `matbal_production.txt` | `matbal_results.txt`, `matbal_table.txt`, `matbal_*.png` |
+| `matbal_synthetic.py` | Makes a realistic, noisy history for a reservoir with a known N and m, to practise with `matbal.py`. | `matbal_synthetic_input.txt` | the three `matbal.py` input files and `matbal_truth.txt` |
+| `forc.py` | Production forecast for a solution-gas-drive reservoir: Np, Gp and producing GOR versus pressure down to abandonment. | `RESDAT.txt`, `PVT.txt` | `FORC.txt`, `NP_GP_vs_P.png`, `RP_vs_P.png` |
+| `make_pvt.py` | Builds `PVT.txt` for `forc.py` from black-oil correlations. | `RESDAT.txt` | `PVT.txt` |
+| `gaspz.py` | Gas in place from a dry-gas p/z plot. | `gaspz_input.txt`, `gaspz_history.txt` | `gaspz_results.txt`, `gaspz_table.txt`, `gaspz_plot.png` |
+| `pot.py` | Pot-aquifer water influx for a boundary pressure history. | `pot_input.txt` (and optionally `pot_pressure.txt`) | `pot_output.txt`, `pot_aquifer.png` |
+| `blackoil.py` | Shared fluid properties (Standing Rs, Pb and Bo, Vasquez-Beggs co, DAK z-factor, Bg in RB/scf, Beggs-Robinson oil and Lee-Gonzalez-Eakin gas viscosity). Used by the codes above; not run on its own. | - | - |
 
-The program validates units and key physical constraints, provides engineering notes, and exports `summary.json` and `calculations.csv` (plus `diagnostic.png` when `matplotlib` is available).
+`examples/matbal_gascap/` holds a second `matbal.py` case: a saturated reservoir with a gas cap. Run it with `python matbal.py examples/matbal_gascap`.
 
-## Quick start — Windows PowerShell
+## Input files
 
-Run these from this folder (`material-balance/`).
+All inputs are plain text, in two kinds of file (the reader is `../utilities/textinput.py`).
 
-```powershell
-py -3 -m venv .venv
-.\.venv\Scripts\Activate.ps1
-python -m pip install -e '.[plots]'
-python -m unittest discover -s tests -v
-python -m reservoir_toolkit.cli mbe run --case examples/mbe/oil_forward.json --out outputs/oil_forward
-python -m reservoir_toolkit.cli mbe run --case examples/mbe/oil_simple.json --out outputs/oil_history
-python -m reservoir_toolkit.cli mbe run --case examples/mbe/gas_volumetric.json --out outputs/gas
-```
-
-On macOS/Linux, activate `.venv/bin/activate` instead. You can omit the `plots` extra and use `--no-plots` if you do not need the figure.
-
-**To test a different case:** copy one of the three example JSON files, edit the documented quantities and units, and pass its path to `--case`. No source edits are needed.
-
-## Validation and reproducibility
-
-- The version used for this standalone package had **13 passing unit tests** before extraction; run the tests locally for confirmation.
-- Reference forward case: OOIP ~32.068 MMSTB; bubble point ~2,422.613 psia; at the 50-psi pressure step, `Np` ~9.0698 MMSTB and `Gp` ~14.2478 Bscf at 400 psia.
-- Material-balance volume residuals are checked at every pressure step; conservation checks do not independently establish physical forecast accuracy.
-- Forward depletion results depend on pressure-step size. Oil viscosity in the forward model is explicitly a placeholder; producing-GOR estimates are illustrative.
-- DAK z-factor and Standing correlations are in `src/reservoir_toolkit/mbe/pvt.py`; see `ENGINEERING_SCOPE.md` for engineering assumptions and unit conventions.
-
-## Project files
+**Parameter files** have one `name = value` per line. `#` starts a comment, so units and notes sit next to each value:
 
 ```text
-src/reservoir_toolkit/cli.py           # Command-line entry point
-src/reservoir_toolkit/mbe/analysis.py  # Gas and oil history MBE
-src/reservoir_toolkit/mbe/forward.py   # Oil forward depletion
-src/reservoir_toolkit/mbe/pvt.py       # PVT correlations for forward model
-src/reservoir_toolkit/mbe/output.py    # CSV, JSON, optional PNG exports
-examples/mbe/                       # Three editable example cases
-tests/                              # Regression and validation tests
-ENGINEERING_SCOPE.md                # Equations, assumptions, limits
+# Pot aquifer inputs
+p_i   = 3192.0     # initial pressure, psia
+phi   = 0.192      # porosity, fraction
+c_f   = 4.30e-6    # rock compressibility, 1/psi
 ```
 
-## Relation to the original `MBE.py`
+**Table files** have a row of column names and then one row per line. Columns are separated by spaces, tabs or commas, so a block copied from Excel works. Columns are found by name, so their order does not matter:
 
-This package replaces the book's original `MBE.py`, which remains in the GitHub history. The `oil_forward` example is the same reservoir case. Above the bubble point both give the same `Np` and `Gp`. Below it they differ, because the original used `Bg = 0.0282793 zT/p` (ft³/scf) alongside `Bo` in RB/STB, while this package uses `Bg = 0.00504 zT/p` (RB/scf). See `ENGINEERING_SCOPE.md`.
+```text
+# Average reservoir pressure surveys
+t_days   p_psia
+0        3096.6
+165      3003.1
+```
 
-## Material-balance forecast script
+A missing value, a misspelled name or a value that is not a number stops the run with a message that names the file and line, for example `matbal_pvt.txt, line 4: unknown name 'Rs_i'. Did you mean 'Rsi'?`. Names are case-sensitive.
 
-Separate from the package, this folder also holds the forecast script used in the book:
+## Examples
 
-- `forc.py` - material-balance production forecast (Np, Gp and producing GOR versus pressure). Run it with `python forc.py`.
-- `RESDAT.txt` - reservoir and fluid inputs for `forc.py`, one name and value per line.
-- `PVT.txt` - PVT table for `forc.py` (columns P, Rs, Bo, mu_o, Z, Bg, mu_g), built by `python make_pvt.py` from the package's PVT correlations.
-- `make_pvt.py` - rebuilds `PVT.txt` from the fluid data in `RESDAT.txt`.
-- `FORC.txt` - output of `forc.py` for these inputs. Running it also writes `NP_GP_vs_P.png` and `RP_vs_P.png`.
+**Oil in place from history.** `python matbal.py` analyses the synthetic history in this folder: an undersaturated reservoir (true N = 90 MMSTB) that falls below its bubble point after about five years, with surveys about every six months and realistic measurement noise (pressure ±7 psi, rates ±4-10%). Result: N = 91.3 MMSTB (90.2 from the points above the bubble point only).
 
-## Aquifer script
+**Gas cap.** `python matbal.py examples/matbal_gascap` is a saturated reservoir with N = 90 MMSTB and m = 0.5. With `m = 0.5` entered in `matbal_pvt.txt` it finds N = 89.2 MMSTB. With `m = -999` (estimate m) it reports that N and m cannot be separated, because Eg/Eo changes by only 10% over the history, and prints N for a range of m instead. That is the usual situation in practice: m has to come from geology and logs.
 
-- `pot.py` - pot-aquifer water influx for a linear pressure decline. Inputs are at the top of the script.
+**Make your own history.** `python matbal_synthetic.py` rebuilds the example files from `matbal_synthetic_input.txt`. Change N, m, the rates, the survey spacing or the noise, then rerun `matbal.py` and see how well it recovers the true values (in `matbal_truth.txt`).
+
+**Forecast.** `python make_pvt.py` then `python forc.py` reproduces the book's forecast: OOIP 32.07 MMSTB, and Np = 9.59 MMSTB at the 200 psia abandonment pressure. Set `c_w` and `c_f` in `RESDAT.txt` to include rock and water expansion (the book's case neglects them). `PVT.txt` can be replaced by laboratory data with the same column names.
+
+**Gas in place.** `python gaspz.py` fits p/z versus Gp for a synthetic dry-gas history and finds G = 60.1 Bscf (true value 60).
+
+**Aquifer.** `python pot.py` gives the influx for a 2 psi/day decline over 200 days: We = 3.46 MMRB. Remove the `#` in front of `pressure_file` in `pot_input.txt` to use the measured pressures in `pot_pressure.txt` instead.
+
+## Checks
+
+```text
+python -m unittest discover -s tests -v
+```
+
+runs 14 checks: the input reader's error messages, DAK z-factor benchmarks, the book forecast and its volume-conservation check, `matbal.py` recovering N exactly from noise-free synthetic data (with and without a gas cap) and within 5% from the noisy example, `gaspz.py` recovering G, and the pot aquifer against a hand calculation.
+
+## History
+
+The JSON-based package that was here before (`reservoir_toolkit`, with the cases `oil_forward`, `oil_simple` and `gas_volumetric`) was replaced in December 2026: `forc.py` does the forecast (the two agreed within 2%), `matbal.py` does the history analysis with a gas cap, rock and water compressibility, and `gaspz.py` does the p/z analysis. The package and the original `MBE.py` remain in the GitHub history. See `../UPDATES.md`.

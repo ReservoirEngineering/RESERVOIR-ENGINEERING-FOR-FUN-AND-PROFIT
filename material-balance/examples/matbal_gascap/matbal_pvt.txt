@@ -1,0 +1,11 @@
+# Fluid and rock inputs for matbal.py
+API     = 35.5         # oil gravity, degAPI
+gamma_g = 0.66        # gas specific gravity, air = 1
+T_F     = 155.0       # reservoir temperature, degF
+Pb      = 2422.394   # bubble point pressure, psia
+Rsi     = 561         # solution GOR at Pb, scf/STB (-999 = Standing)
+co      = -999        # oil compressibility, 1/psi (-999 = Vasquez-Beggs)
+cw      = 3.0e-06      # water compressibility, 1/psi
+cf      = 4.0e-06      # formation compressibility, 1/psi
+Swi     = 0.2         # connate water saturation
+m       = -999        # gas cap ratio (-999 = estimate it if saturated)

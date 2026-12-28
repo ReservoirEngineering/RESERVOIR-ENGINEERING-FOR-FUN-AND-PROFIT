@@ -12,9 +12,16 @@ well-testing/pd_vs_td_bounded.csv
 well-testing/fig[1-5]_*.png
 well-testing/my_ramey.png
 
-# material-balance
-material-balance/outputs/
-material-balance/src/*.egg-info/
+# material-balance (FORC.txt is kept as the book's example output)
+material-balance/*.png
+material-balance/examples/*/*.png
+material-balance/matbal_results.txt
+material-balance/matbal_table.txt
+material-balance/examples/*/matbal_results.txt
+material-balance/examples/*/matbal_table.txt
+material-balance/pot_output.txt
+material-balance/gaspz_results.txt
+material-balance/gaspz_table.txt
 
 # streamlines
 streamlines/stream_generalized_output/
@@ -43,8 +50,6 @@ pvt-and-fluid-properties/mofp_hermite_fit.png
 pvt-and-fluid-properties/mofp_hermite_equations.txt
 pvt-and-fluid-properties/mofp_excel_formula.txt
 rock-properties/klinkenberg_plot_bw.png
-material-balance/NP_GP_vs_P.png
-material-balance/RP_vs_P.png
 well-testing/bourdet_plot.png
 waterflooding/waterflood.out
 waterflooding/0[1-9]_*.png

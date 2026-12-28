@@ -12,7 +12,7 @@ Several codes were replaced with improved versions in December 2026. `UPDATES.md
 | [`introduction/`](introduction) | Historical illustrations used in the introduction |
 | [`pvt-and-fluid-properties/`](pvt-and-fluid-properties) | Oil and gas fluid properties, gas z-factor, equation-of-state comparison |
 | [`rock-properties/`](rock-properties) | Rock compressibility correlations and sphere-packing illustrations |
-| [`material-balance/`](material-balance) | Material balance: oil forecast, and oil or gas in place from production history |
+| [`material-balance/`](material-balance) | Material balance: oil and gas in place and gas cap size from production history, aquifer influx, oil forecast |
 | [`well-testing/`](well-testing) | Pressure-transient solutions and test data |
 | [`isochronal-gas-well-test/`](isochronal-gas-well-test) | Isochronal gas well test analysis, with its input, output and plots |
 | [`streamlines/`](streamlines) | Streamline plots for an injector and producer pair |
@@ -67,11 +67,15 @@ Codes not in this table have no chapter reference in their source yet. Add a row
 - `pore_example_3_spheres.xlsx` - porosity calculation for the three-sphere packing example.
 
 ### material-balance
-- A small Python package (replaces `MBE.py`) with three cases, each a JSON file in `examples/mbe/`: `oil_forward` (cumulative oil, gas and producing GOR versus pressure; the old `MBE.py` case), `oil_simple` (oil in place from F versus Eo history) and `gas_volumetric` (gas in place from p/z versus Gp). From this folder, run `pip install -e .` once, then for example `python -m reservoir_toolkit.cli mbe run --case examples/mbe/oil_forward.json --out outputs/oil_forward`. Each run writes `summary.json`, `calculations.csv` and `diagnostic.png`. `python -m unittest discover -s tests` runs 13 tests. Equations and assumptions are in `ENGINEERING_SCOPE.md`.
-- `forc.py` - material-balance production forecast (Np, Gp and producing GOR versus pressure). Reads `RESDAT.txt` (reservoir and fluid inputs) and `PVT.txt` (PVT table), and writes `FORC.txt` and two plots. Run it from this folder with `python forc.py`.
+All inputs are plain-text files (`name = value` lines, or tables with a header row) already set up with a worked example. Run each code from this folder. Equations are in `ENGINEERING_SCOPE.md`; `python -m unittest discover -s tests` runs 14 checks.
+- `matbal.py` - oil in place N and gas cap ratio m from a pressure and production history (Havlena-Odeh), above and below the bubble point, with rock and water compressibility and a Campbell plot for water influx. Reads `matbal_pvt.txt`, `matbal_pressure.txt` and `matbal_production.txt`; `python matbal.py examples/matbal_gascap` runs the gas cap case.
+- `matbal_synthetic.py` - makes a noisy pressure and production history for a reservoir with known N and m (inputs in `matbal_synthetic_input.txt`), to practise with `matbal.py`. `matbal_truth.txt` holds the true values.
+- `forc.py` - material-balance production forecast (Np, Gp and producing GOR versus pressure). Reads `RESDAT.txt` (reservoir and fluid inputs) and `PVT.txt` (PVT table), and writes `FORC.txt` and two plots.
 - `RESDAT.txt`, `PVT.txt` - inputs for `forc.py`. `FORC.txt` is the output for these inputs.
-- `make_pvt.py` - rebuilds `PVT.txt` from `RESDAT.txt` with the material-balance package's PVT correlations (`python make_pvt.py`).
-- `pot.py` - pot-aquifer water influx for a linear pressure decline. Inputs are at the top of the script.
+- `make_pvt.py` - rebuilds `PVT.txt` from `RESDAT.txt` with the correlations in `blackoil.py`.
+- `gaspz.py` - gas in place from a dry-gas p/z plot. Reads `gaspz_input.txt` and `gaspz_history.txt`.
+- `pot.py` - pot-aquifer water influx for a linear pressure decline or a measured pressure history. Reads `pot_input.txt` (and `pot_pressure.txt` if named there).
+- `blackoil.py` - fluid properties shared by these codes: Standing Rs, Pb and Bo, Vasquez-Beggs co, DAK z-factor, Bg in RB/scf, Beggs-Robinson and Lee-Gonzalez-Eakin viscosities.
 
 ### well-testing
 - `STEHFEST.py` - Stehfest numerical inversion of the Chapter 13 Laplace-space solutions: finite-radius or line-source well, skin, wellbore storage, infinite, closed or constant-pressure outer boundary, dual porosity and the Bourdet derivative. Writes `pd_vs_td_bounded.csv` and five figures, including Figs. 13.4 and 13.6. `python STEHFEST.py --validate` runs 21 checks against Chapter 13 results.
@@ -140,6 +144,7 @@ The EAGLE data are from the SPE Data Repository, which asks that they be referen
 - `COMPARE-A-B-C-D.xlsx` - cash flows for Projects A to D, with NPV, IRR and payout compared.
 
 ### utilities
+- `textinput.py` - reads the plain-text input files (`name = value` parameter files and tables with a header row) used by the codes, with clear messages for missing or misspelled names.
 - `weights.py` - mean-variance portfolio weights from expected values, standard deviations and a correlation matrix, for several risk-aversion levels. The weights sum to 1 and are not negative.
 
 ## Old file names
@@ -164,7 +169,7 @@ The files used to sit together in the top folder. Where each one went:
 | `HY.py` | `pvt-and-fluid-properties/HY.ipynb` (updated version, as a notebook) |
 | `zfactHALLYARB.py` | removed (did not run; `HY.ipynb` has the corrected Hall-Yarborough code) |
 | `newmanhall.py` | `rock-properties/` (same name) |
-| `MBE.py` | replaced by the package in `material-balance/` (code in `src/reservoir_toolkit/mbe/`) |
+| `MBE.py` | replaced by `material-balance/forc.py` (forecast) and `material-balance/matbal.py` (history analysis) |
 | `STEHFEST.py`, `ptadata1.txt` | `well-testing/` (same name) |
 | `isochron.py`, `isochron.dat` | `isochronal-gas-well-test/` (same name) |
 | `isochronal_output.dat`, `isochron.png`, `isochronAOF.png` | replaced by `isochronal-gas-well-test/results/` (output of the updated code) |

@@ -1,0 +1,11 @@
+# Dry gas history for gaspz.py (synthetic: G = 60 Bscf, pressure noise +/- 10 psi)
+# p_psia: average reservoir pressure; Gp_MMscf: cumulative gas production
+p_psia   Gp_MMscf
+ 4200.0         0
+ 3912.3      3100
+ 3545.3      7400
+ 3193.4     12050
+ 2896.5     16200
+ 2543.9     21400
+ 2236.1     25900
+ 1914.9     30800

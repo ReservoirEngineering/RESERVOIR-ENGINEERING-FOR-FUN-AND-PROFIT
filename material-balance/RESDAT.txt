@@ -1,20 +1,35 @@
-P_i	3000
-P_b	2422.394208
-P_ab	200
-GSG	0.66
-D	6328
-T	155
-API	35.5
-phi	0.125
-h	35
-H_g	35
-A	1765
-Swi	0.32
-R_si	561
-Swor	0.295
-Sorg	0.05
-Sgc	0.05
-n_og	2.5
-n_g	2.5
-KRGMAX	0.601
-KROMAX	0.8
+# Reservoir and fluid inputs for forc.py and make_pvt.py
+# One 'name = value' per line; '#' starts a comment.
+
+# Pressures
+P_i    = 3000          # initial reservoir pressure, psia
+P_b    = 2422.394208   # bubble point pressure, psia
+P_ab   = 200           # abandonment pressure, psia
+
+# Fluid (make_pvt.py uses these to build PVT.txt)
+API    = 35.5          # oil gravity, degAPI
+GSG    = 0.66          # gas specific gravity, air = 1
+T      = 155           # reservoir temperature, degF
+R_si   = 561           # initial solution GOR, scf/STB
+c_o    = 1.5e-5        # undersaturated oil compressibility, 1/psi
+
+# Rock and volume
+A      = 1765          # drainage area, acres
+h      = 35            # net oil thickness, ft
+phi    = 0.125         # porosity, fraction
+Swi    = 0.32          # connate water saturation, fraction
+c_w    = 0             # water compressibility, 1/psi (0 = neglect, as in the book)
+c_f    = 0             # formation compressibility, 1/psi (0 = neglect, as in the book)
+
+# Oil-gas relative permeability (Corey)
+Sgc    = 0.05          # critical gas saturation
+Sorg   = 0.05          # residual oil saturation to gas
+n_og   = 2.5           # oil exponent
+n_g    = 2.5           # gas exponent
+KROMAX = 0.8           # oil end point
+KRGMAX = 0.601         # gas end point
+
+# Not used by forc.py (kept for reference)
+D      = 6328          # depth, ft
+H_g    = 35            # gas cap thickness, ft
+Swor   = 0.295         # residual oil saturation to water

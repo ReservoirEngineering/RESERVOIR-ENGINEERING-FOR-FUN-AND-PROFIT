@@ -1,0 +1,10 @@
+# Example boundary pressure history for pot.py (used when pot_input.txt
+# names it with pressure_file = pot_pressure.txt)
+t_days  p_psia
+0       3192
+30      3150
+60      3112
+90      3080
+120     3052
+150     3029
+180     3010
