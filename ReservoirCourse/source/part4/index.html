@@ -320,7 +320,6 @@ blockquote.epi cite::before{content:"— "}
     <p>While the disturbance is still moving outward, the well sits in what looks like an infinite reservoir. A growing volume of rock expands to supply the same rate, so the pressure drop at the well grows with time. This is <b>transient</b> or <b>infinite-acting</b> flow. It ends when the disturbance meets a boundary, and Module 6 covers what follows.</p>
     <p>The pressure drop at a distance has a different shape in time from the drop at the well. At first nothing happens, then the drop rises, and eventually it follows the same slope as the well pressure. Lab 1 shows both views.</p>
   </div>
-  <div class="supp"><span class="tag s">From the field</span>Add your own story here: a time when a test ran longer than planned, or an interference test where an observation well first responded.</div>
   <div class="lab" id="lab1"></div>
   <div data-worked="wDiff"></div>
   <div data-check="m1q1 m1n1 m1q2 m1n2 m1q3 m1n3 m1s" class="checks"></div>
@@ -372,7 +371,6 @@ blockquote.epi cite::before{content:"— "}
     <h3>Choosing the window</h3>
     <p>The line is only as good as its window. Points at the start are bent by wellbore storage and the slope is too large, so <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>k</mi></mrow></math></span> comes out too low. Points at the end may feel a boundary, and a bent line gives the wrong <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>k</mi></mrow></math></span> as well. The derivative flattens over the right window, which is why this part uses it next to the semilog plot.</p>
   </div>
-  <div class="supp"><span class="tag s">From the field</span>Add your own story here: a test where a poor window changed the answer.</div>
   <div class="lab" id="lab3"></div>
   <div data-worked="wSemi"></div>
   <div data-check="m3q1 m3n1 m3q2 m3n2 m3q3 m3n3 m3s" class="checks"></div>
@@ -435,7 +433,6 @@ python STEHFEST.py -N 16        # more Stehfest terms</pre>
     <p>Matching the derivative together with the pressure makes the answer far less ambiguous. Lab 5 lets you slide the data yourself. Lab 6 shows how the derivative is computed and why a smoothing window is needed.</p>
     <div class="callout"><p><b>Watch a match.</b> A screencast of the type-curve-matching procedure, from the book: <a href="https://youtu.be/_HuxedBiotI" target="_blank" rel="noopener">watch on YouTube</a> (opens in a new tab). It uses the drawdown data in <code>well-testing/TYPE_CURVE_EXAMPLE_DD.txt</code> and the spreadsheet <code>type_curve_match.xlsx</code>; Lab 5 lets you try the same steps.</p></div>
   </div>
-  <div class="supp"><span class="tag s">From the field</span>Add your own story here: a time when the derivative showed a feature the pressure plot hid.</div>
   <div class="lab" id="lab5"></div>
   <div class="lab" id="lab6"></div>
   <div data-worked="wType"></div>
@@ -490,7 +487,6 @@ L         = 0.2       # smoothing window, ln-time units</pre></details>
     <p>A sealing fault stops flow across it. The same pressure pattern results if an identical well, the <b>image</b>, produces on the other side at the same distance. The image is at <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mn>2</mn><mi>L</mi></mrow></math></span> from the real well, so its effect reaches the well when <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mi>r</mi><mrow><mi>i</mi><mi>n</mi><mi>v</mi></mrow></msub><mo>≈</mo><mn>2</mn><mi>L</mi></mrow></math></span>, and the semilog slope then doubles. A constant-pressure boundary is an image of opposite sign. Two intersecting faults give more images.</p>
     <div class="eq" data-sheet="Time at which a fault is felt"><span class="cap">Distance L from well to fault</span><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mi>t</mi><mrow><mi>f</mi><mi>a</mi><mi>u</mi><mi>l</mi><mi>t</mi></mrow></msub><mo>≈</mo><mstyle scriptlevel="0" displaystyle="true"><mfrac><mrow><mn>948</mn><mtext> </mtext><mi>ϕ</mi><mi>μ</mi><msub><mi>c</mi><mi>t</mi></msub><mtext> </mtext><mo stretchy="false">(</mo><mn>2</mn><mi>L</mi><msup><mo stretchy="false">)</mo><mn>2</mn></msup></mrow><mi>k</mi></mfrac></mstyle></mrow></math></span></div>
   </div>
-  <div class="supp"><span class="tag s">From the field</span>Add your own story here: a fault found from a test and later confirmed by seismic.</div>
   <div class="lab" id="lab8"></div>
   <div data-worked="wSup"></div>
   <div class="runit"><span class="tag c">Run it yourself</span><b><code>stream.py</code>: image wells for no-flow walls</b>
@@ -629,7 +625,6 @@ noise_psi = 0      # add gauge noise for practice</pre></details>
     <p>Using <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>m</mi><mo stretchy="false">(</mo><mi>p</mi><mo stretchy="false">)</mo></mrow></math></span> in place of <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>p</mi></mrow></math></span> makes the equation linear, and all liquid methods apply. Where <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>μ</mi><mi>z</mi></mrow></math></span> is nearly constant, at low pressure, <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>m</mi><mo>∝</mo><msup><mi>p</mi><mn>2</mn></msup></mrow></math></span> and the p² form is enough. Where <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>μ</mi><mi>z</mi><mi mathvariant="normal">/</mi><mi>p</mi></mrow></math></span> is nearly constant, at high pressure, <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>m</mi><mo>∝</mo><mi>p</mi></mrow></math></span> and pressure itself is enough. Between these, use <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>m</mi><mo stretchy="false">(</mo><mi>p</mi><mo stretchy="false">)</mo></mrow></math></span>.</p>
   </div>
   <div data-deriv="dPseudo"></div>
-  <div class="supp"><span class="tag s">From the field</span>Add your own story here: a naturally fractured field where an early test missed the dip.</div>
   <div class="lab" id="lab11"></div>
   <div class="lab" id="lab12"></div>
   <div data-worked="wDual"></div>
@@ -705,7 +700,6 @@ rate_mscfd
     <p>Real wells do not hold a constant rate. Two tools convert the history to an equivalent constant-rate response. <b>Rate-normalised pressure</b> <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mo stretchy="false">(</mo><msub><mi>p</mi><mi>i</mi></msub><mo>−</mo><msub><mi>p</mi><mrow><mi>w</mi><mi>f</mi></mrow></msub><mo stretchy="false">)</mo><mi mathvariant="normal">/</mi><mi>q</mi></mrow></math></span> removes the rate from the pressure drop. <b>Material-balance time</b> <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mi>t</mi><mrow><mi>m</mi><mi>b</mi></mrow></msub><mo>=</mo><msub><mi>N</mi><mi>p</mi></msub><mi mathvariant="normal">/</mi><mi>q</mi></mrow></math></span> accounts for the depletion that occurred, so boundary-dominated data fall on a straight line against <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mi>t</mi><mrow><mi>m</mi><mi>b</mi></mrow></msub></mrow></math></span>. For gas, pseudopressure and pseudotime handle the change of <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>μ</mi><msub><mi>c</mi><mi>t</mi></msub></mrow></math></span> with pressure.</p>
   </div>
   <div data-deriv="dFet"></div>
-  <div class="supp"><span class="tag s">From the field</span>Add your own story here: a shale or tight-gas well whose rate decline changed behaviour after a few months.</div>
   <div class="lab" id="lab15"></div>
   <div data-worked="wRTA"></div>
   <div class="runit"><span class="tag c">Run it yourself</span><b><code>blasingame.py</code> and <code>basicplots.py</code>: the EAGLE well</b>

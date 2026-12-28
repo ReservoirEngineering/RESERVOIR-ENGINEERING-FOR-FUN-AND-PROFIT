@@ -153,6 +153,13 @@ Every material-balance code now reads plain-text input files: parameter files wi
 | `economics-and-decision-analysis/BAYES_input_030.txt` (new) | The course's example (prior 0.30), next to `BAYES_input.txt` (prior 0.35). The test is worth buying at 0.30 (net +2.65) and not at 0.35 (net −1.8); the Part 7B module 6 box shows both. | New test checks both files. |
 | `economics-and-decision-analysis/weights.py`, `weights_input.txt`, `weights_projects.txt`, `weights_correlations_example.txt` | Moved from `utilities/`, since it is a portfolio-economics code. New "Run it yourself" box in Part 7B module 7. | Identical weights; they match the Part 7B lab with independent projects. Its tests moved to `tests/test_economics.py` (22 checks pass); `utilities/tests/` keeps 2 checks of `textinput.py`. |
 
+## December 2026, all course parts marked Available
+
+| File | What changed | How it was checked |
+|---|---|---|
+| `ReservoirCourse/index.html` | Parts 5A to 7C relabeled from "Draft" to "Available", like Parts 1 to 4. | |
+| `ReservoirCourse/source/part4`, `part5a`, `part5b`, `part7a`, `part7b`, `part7c` (`build.js`) and the six live pages | The 45 "From the field" boxes that still said "Add your own story here" are left out of the built pages. Writing a story in place of the placeholder and rebuilding brings the box back. Boxes that already hold stories (for example Carthage Field in Part 7A) are unchanged. | No placeholder text remains on any live page; page QA on the six rebuilt parts shows no errors and all checkpoints working. |
+
 ## How to run
 
 Python 3.10 or newer. Install the packages once with `pip install -r requirements.txt`, then run each code from inside its folder, as described in `README.md`.

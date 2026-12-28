@@ -23,7 +23,9 @@ function conv(t,src,js){
 }
 const parts=process.argv.slice(2);
 const css=rd('css.html');
-const body=['body_a.html','body_b.html'].map(f=>conv(rd(f),f)).join('\n');
+const body=['body_a.html','body_b.html'].map(f=>conv(rd(f),f)).join('\n')
+  // "From the field" boxes still holding the placeholder are left out; write the story and they appear
+  .replace(/^[ \t]*<div class="supp"><span class="tag s">From the field<\/span>Add your own story here.*<\/div>[ \t]*\n?/gm,'');
 let js=['engine7a.js','data7.js','infra.js','wn.js','ui_engine.js','derivs.js','labs_a.js','labs_b.js','quiz_a.js','quiz_b.js','worked.js','worked_rules.js','stepper.js','wire.js'].filter(f=>fs.existsSync(f)).map(f=>'/* ---- '+f+' ---- */\n'+conv(rd(f),f,true)).join('\n');
 const head=rd('head.html');
 let html=head.replace('{{CSS}}',css)+'\n'+body.replace(/\{\{IMG:(\w+)\}\}/g,(m,n)=>'data:image/png;base64,'+imgs[n])+'\n<script>\n'+js+'\n</script>\n';
