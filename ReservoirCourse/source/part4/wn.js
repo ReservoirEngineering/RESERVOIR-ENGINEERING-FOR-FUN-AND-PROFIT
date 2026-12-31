@@ -34,7 +34,7 @@ const WN={
   `At the defaults the closed circle (${f0(re)} ft, ${f1(Math.PI*re*re/43560)} acres) follows the late data and holds ${f2(PV/1e6)} MMbbl of pore volume.`,
   `Choose "None (infinite)". The late pressure stays above the data, because no boundary pulls it down.`,
   `Choose the constant-pressure circle. The model's derivative falls instead of rising, and the late pressure flattens.`],
-  eq:`dp/dt = −0.23395 q B / (c<sub>t</sub> V<sub>p</sub>);  V<sub>p</sub> = π r<sub>e</sub>² h φ / 5.615.`}},
+  eq:`dp/dt = −0.04167 q B / (c<sub>t</sub> V<sub>p</sub>);  V<sub>p</sub> = π r<sub>e</sub>² h φ / 5.615.`}},
  get lab8(){const tf=948*RT.phi*RT.mu*RT.ct*(1000)**2/74;return{notice:[
   `With three rates and no fault, the pressure at 300 hr is ${f1(spP(300,0))} psia.`,
   `Put a fault at 500 ft. The effect appears near ${f0(tf)} hr and the pressure at 300 hr falls to ${f1(spP(300,500))} psia.`,
@@ -54,7 +54,7 @@ const WN={
   `At ω = 0.05 and λ = 10⁻⁶ the derivative dips to ${f2(mn(0.05,-6))} between two plateaus at 0.5.`,
   `Lower ω to 0.005. The dip falls to ${f2(mn(0.005,-6))} and the two semilog lines move farther apart.`,
   `Raise λ. The dip moves to earlier time and its depth stays the same.`],
-  eq:`Δp<sub>D</sub> between lines = ½ ln(1/ω);  dip centred near t<sub>D</sub> ≈ 1/λ.`}},
+  eq:`Δp<sub>D</sub> between lines = ½ ln(1/ω);  minimum near t<sub>D</sub> ≈ (ω/λ) ln(1/ω).`}},
  get lab12(){const e=(pr,w)=>{const pb=(pr+w)/2,mz=muOf(pb)*zOf(pb),ex=mOfP(pr)-mOfP(w);return[((pr*pr-w*w)/mz/ex-1)*100,(2*pr*(pr-w)/(muOf(pr)*zOf(pr))/ex-1)*100]};const a=e(2400,800),b=e(1200,400);return{notice:[
   `At 2,400 psia and a drawdown to 800 psia the p² form is off by ${f1(a[0])}% and the pressure form by ${f1(a[1])}%.`,
   `Lower the reservoir pressure to 1,200 psia. For a drawdown to 400 psia the p² form is off by ${f1(b[0])}% and the pressure form by ${f1(b[1])}%.`,

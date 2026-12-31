@@ -57,11 +57,11 @@ function renderCode(box){
 }
 function lab6(root){
   const{ctl,plots}=shell(root,'Lab 6','Match each situation to the Code (situations invented for teaching)',{nopin:true});
-  const S={sit:0,pick:0,right:0,tried:0,seen:{}};const out=h('div',{class:'out'});
-  const W=codeWords(),T=W.reduce((a,b)=>a+b,0);
-  const pA=new Plot(plots,{title:'Where the Code spends its words (the 14 items)',xmin:0.5,xmax:14.5,ymin:0,ymax:90,xticks:[1,2,3,4,5,6,7,8,9,10,11,12,13,14],xl:'Code item number',yl:'words in the item text'});
-  function draw(){pA.reset();barItems(pA,W,(i)=>(i===S.pick-1&&S.pick?'accent':'oil'),0.4);
-    pA.text(0.7,84,`item ${S.pick||'–'}: ${S.pick?W[S.pick-1]:'–'} words, ${S.pick?pc1(W[S.pick-1]/T):'–'} of ${T}`,{c:'ink2',size:11}).draw()}
+  const S={sit:0,pick:0,right:0,tried:0,seen:{},res:{}};const out=h('div',{class:'out'});
+  const W=SITS.map(()=>1),N=SITS.length;
+  const pA=new Plot(plots,{title:'Situations tried (green: matched first time, red: missed first time)',noy:1,xmin:0.5,xmax:N+0.5,ymin:0,ymax:1.4,xticks:SITS.map((s,i)=>i+1),xl:'Situation number',yl:'',h:170,b:44});
+  function draw(){pA.reset();barItems(pA,W,(i)=>(S.res[i]===1?'ok':S.res[i]===0?'warn':'line'),0.4);
+    pA.text(0.7,1.28,`Matched first time: ${S.right} of ${S.tried} tried`,{c:'ink2',size:11}).draw()}
   function show(res){
     const sit=SITS[S.sit];
     out.innerHTML=(res?res:'Choose the item that fits best, then press Check match.')+`<p class="note" style="margin:8px 0 0">Items matched on the first try: <b>${S.right}</b> of <b>${S.tried}</b> tried.</p>`;
@@ -72,7 +72,7 @@ function lab6(root){
   S.pick=1;
   const btn=h('button',{class:'btn pri',type:'button',onclick:()=>{
     const s=SITS[S.sit],ok=S.pick===s[1],key=S.sit;
-    if(!S.seen[key]){S.seen[key]=true;S.tried++;if(ok)S.right++}
+    if(!S.seen[key]){S.seen[key]=true;S.tried++;S.res[key]=ok?1:0;if(ok)S.right++}
     show(ok?`<b>Yes, item ${s[1]}: ${CODE[s[1]-1][0]}.</b> ${s[2]}`:`<b>Not the best fit.</b> Item ${S.pick} is about ${CODE[S.pick-1][0].toLowerCase()}. Reread the situation and look at which duty it breaches. The text of item ${S.pick} is: “${CODE[S.pick-1][1]}”`);draw()}},'Check match');
   ctl.append(h('div',{class:'row'},btn));
   ctl.append(out);draw();show('');root._u=draw;root._S=S;

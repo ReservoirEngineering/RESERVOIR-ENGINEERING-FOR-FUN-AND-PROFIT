@@ -1,3 +1,7 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Waterflooding, EOR and Simulation Lab</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Condensed:wght@500;600;700&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
@@ -262,6 +266,7 @@ blockquote.epi cite::before{content:"— "}
 <aside class="rail" aria-label="Module navigation">
   <p class="brand">Waterflooding, EOR and Simulation Lab</p>
   <p class="brand-sub">Part 5B · independent study · field units</p>
+  <p class="brand-sub"><a href="https://reservoirengineering.github.io/RESERVOIR-ENGINEERING-FOR-FUN-AND-PROFIT/ReservoirCourse/index.html">Course home</a> · <a href="https://reservoirengineering.github.io/RESERVOIR-ENGINEERING-FOR-FUN-AND-PROFIT/ReservoirCourse/part6-1-unconventional.html">Next: Part 6 →</a></p>
   <div class="bar" role="progressbar" aria-label="Checkpoint progress" aria-valuemin="0" aria-valuemax="100"><i id="pbar"></i></div>
   <div class="bar-lbl"><span id="plabel">0 / 0 checkpoints</span><span id="ppct">0%</span></div>
   <ul class="nav" id="nav"></ul>
@@ -278,7 +283,7 @@ blockquote.epi cite::before{content:"— "}
   <p class="lede">How injected fluids push oil toward producers, and how far they succeed. This part builds the displacement picture from a single saturation front, adds the geometry of patterns and layers that decides how much of the reservoir the front reaches, and then asks what enhanced oil recovery changes: the pore-scale forces, the mobility of the injected fluid, or the viscosity of the oil. It ends with the numerical models that put all of this together.</p>
   <blockquote class="epi">A good reservoir engineer should be able to predict not the automobile, but the traffic jam.<cite>Adapted from Frederik Pohl</cite></blockquote>
   <p class="note">A waterflood is a forecast about where water goes. Each module adds one reason the real answer differs from a piston pushing oil out of a pipe.</p>
-  <div class="chips"><span class="chip">12 modules · about 12 h self-paced</span><span class="chip" id="nChecks">checkpoints</span><span class="chip">14 live labs</span><span class="chip">16 worked examples</span><span class="chip">field units</span></div>
+  <div class="chips"><span class="chip">12 modules · about 12 h self-paced</span><span class="chip" id="nChecks">checkpoints</span><span class="chip">15 live labs</span><span class="chip">16 worked examples</span><span class="chip">field units</span></div>
   <div class="callout"><p><b>How to work through a module.</b> Read, then run the lab and change <i>one</i> thing at a time. Predict what will happen before you move a slider. Then answer the checkpoints. Wrong answers explain themselves. Boxes tagged <span class="tag s">Supplementary</span> go beyond the core material. Where a lab uses made-up numbers, it says <b>synthetic</b> or <b>illustrative</b>.</p></div>
   <p>This part uses relative permeability from Part 2, material balance from Part 3, and the permeability and skin that well tests give (Part 4). The decline-curve and gas-deliverability material that belongs with forecasting is in Part 5A.</p>
   <h3>What you will be able to do</h3>
@@ -655,7 +660,7 @@ P1    P     125    467    1000</pre></details>
   <p class="goal">Use property ranges to screen methods in minutes, then rank the survivors by cost per incremental barrel and by expected value under risk.</p>
   <div class="prose">
     <h3>Technical screening</h3>
-    <p>Screening guidelines reduce a long list of methods to a few using ranges for oil gravity, viscosity, temperature, permeability and depth. They are ranges from published field experience, so use them to exclude, not to approve. For polymer flooding, approximate guideline ranges are oil gravity between about 10 and 25 °API, oil viscosity below about 150 cp and reservoir temperature below about 85 °C (185 °F). For CO₂ flooding, the reservoir pressure should exceed the MMP, the porosity should exceed about 10 percent and the permeability about 10 md. Steam suits heavy oil, as Module 10 showed.</p>
+    <p>Screening guidelines reduce a long list of methods to a few using ranges for oil gravity, viscosity, temperature, permeability and depth. They are ranges from published field experience, so use them to exclude, not to approve. For polymer flooding, approximate guideline ranges are oil gravity above about 15 °API (light oils are not excluded), oil viscosity below about 150 cp and reservoir temperature below about 200 °F (93 °C). For CO₂ flooding, the reservoir pressure should exceed the MMP, the porosity should exceed about 10 percent and the permeability about 10 md. Steam suits heavy oil, as Module 10 showed.</p>
     <h3>Economics</h3>
     <p>Whether a screened project is worth doing depends on the oil price, the cost of the injectant, capital and operating cost, and the incremental recovery. The net present value discounts each year's net cash:</p>
     <div class="eq" data-sheet="Net present value"><span class="cap">R<sub>t</sub> revenue, C<sub>t</sub> cost in year t, r discount rate</span><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>N</mi><mi>P</mi><mi>V</mi><mo>=</mo><munderover><mo>∑</mo><mrow><mi>t</mi><mo>=</mo><mn>0</mn></mrow><mi>n</mi></munderover><mstyle scriptlevel="0" displaystyle="true"><mfrac><mrow><msub><mi>R</mi><mi>t</mi></msub><mo>−</mo><msub><mi>C</mi><mi>t</mi></msub></mrow><mrow><mo stretchy="false">(</mo><mn>1</mn><mo>+</mo><mi>r</mi><msup><mo stretchy="false">)</mo><mi>t</mi></msup></mrow></mfrac></mstyle></mrow></math></span></div>
@@ -1593,7 +1598,7 @@ function lab5s(root){
   }
   addPresets(ctl,[{name:'Book Example 13.0',o:{walls:'corner',q:1000,t:182,n:36}},{name:'Same wells, no walls',o:{walls:'none',q:1000,t:220,n:36}},{name:'Double the rate',o:{walls:'corner',q:2000,t:91,n:36}}],p=>{Object.assign(S,p.o);sel.value=S.walls;Object.entries(hs).forEach(([k,c])=>c.set(S[k]));upd()});
   const hs={};
-  const sel=addSelect(ctl,'lab5s-walls','No-flow walls (made with image wells)',[['corner','x = 0 and y = 0 (book)'],['vertical','vertical wall x = 0'],['horizontal','horizontal wall y = 0'],['none','none']],S.walls,v=>{S.walls=v;upd()});
+  const sel=addSelect(ctl,'lab5s-walls','No-flow walls (made with image wells)',[['corner','x = 0 and y = 0 (corner)'],['vertical','vertical wall x = 0'],['horizontal','horizontal wall y = 0'],['none','none']],S.walls,v=>{S.walls=v;upd()});
   hs.t=addSlider(ctl,S,'t',{label:'Time shown, days',min:0,max:2000,step:1,fmt:v=>f0(v)},upd);
   hs.q=addSlider(ctl,S,'q',{label:'Injection = production rate, bbl/day',min:250,max:4000,step:50,fmt:v=>f0(v)},upd);
   hs.n=addSlider(ctl,S,'n',{label:'Particles around the injector',min:12,max:72,step:4,fmt:v=>f0(v)},upd);
@@ -2204,12 +2209,12 @@ CK.m11q1=Q('m11',`A candidate reservoir has oil of 400 cp at reservoir temperatu
  [[`It lies inside the polymer range, because polymer works best in the most viscous oils`,`The polymer guideline is a viscosity below about 150 cp. 400 cp is outside it.`],
   [`It qualifies for CO₂ miscible flooding, because the CO₂ guidelines are set by oil viscosity alone`,`The CO₂ guidelines concern pressure above the MMP, porosity and permeability.`],
   [`It needs no screening, since only the oil price decides whether a method is chosen`,`Screening comes first. It removes methods that physics rules out.`]],2,
- `Polymer guideline ranges: about 10 to 25 °API, viscosity below about 150 cp and temperature below about 85 °C.`);
+ `Polymer guideline ranges: gravity above about 15 °API, viscosity below about 150 cp and temperature below about 200 °F (93 °C).`);
 CK.m11n1=LAB(NUM('m11',`In Lab 13 with the default inputs, what is the cost per incremental barrel?`,`$/bbl`,cpb,0.01,
  `Read it from the lab text.`,
  `<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mi>c</mi><mrow><mi>i</mi><mi>n</mi><mi>c</mi></mrow></msub><mo>=</mo><mn>6</mn><mi mathvariant="normal">/</mi><mn>0.8</mn><mo>+</mo><mn>15</mn><mo>=</mo><mn>${f2(cpb)}</mn></mrow></math></span> dollars per barrel.`));
 CK.m11q2=LAB(Q('m11',`In Lab 13 lower the probability of technical success from 0.60 to 0.20, keeping the other defaults. What happens?`,
- `EMV falls to about ${f1(eorEMV({...S0,p:0.2},70).emv)} million dollars and the break-even oil price rises`,
+ `EMV falls to about zero (${f2(eorEMV({...S0,p:0.2},70).emv)} million dollars) and the break-even oil price rises`,
  [[`EMV rises, because the failure case costs less than the success case earns`,`A lower success probability gives more weight to the failure case, so EMV falls.`],
   [`EMV does not change, because the success and failure NPVs are the same`,`The two NPVs differ. Only their weights change, and EMV follows the weights.`],
   [`EMV stays positive and the break-even price falls, because failure ends the spending`,`Failure still loses the capital. The break-even price rises as failure becomes likelier.`]],3,

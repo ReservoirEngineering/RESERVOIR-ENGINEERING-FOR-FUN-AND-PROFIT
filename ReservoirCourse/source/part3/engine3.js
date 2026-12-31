@@ -51,7 +51,6 @@ function zHY(Tpr,ppr){ // Hall-Yarborough
     const df=(1+4*Y+4*Y*Y-4*Y**3+Y**4)/(1-Y)**4-2*B*Y+C*D*Math.pow(Y,D-1);
     const dY=f/df;Y-=dY;if(Y<=0)Y=1e-6;if(Y>=1)Y=0.99;if(Math.abs(dY)<1e-12)break}
   return A*ppr/Y}
-const BG_FT3=(z,p,TR)=>0.02827*z*TR/p; /* ft3/scf with psc 14.65 and Tsc 519.67: Bg=(14.65/p)(z T/519.67) */
 const bgFt3=(z,p,T)=>(14.65/p)*z*(T+459.67)/519.67;
 const bgRB=(z,p,T)=>bgFt3(z,p,T)/5.615;
 const GAS_HIST=[[0,7644,1.2061],[2924.5,6794,1.1343],[5872.0,6026,1.0715],[8501.0,5412,1.0237],[10018.0,5086,0.9995]];

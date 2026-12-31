@@ -6,7 +6,7 @@ wLS:`⟦m=\\dfrac{162.6qB\\mu}{kh}⟧;  ⟦\\Delta p_{wf}=m\\left[\\log t+\\log\
 wSemi:`⟦k=\\dfrac{162.6qB\\mu}{mh}⟧;  ⟦S=1.151\\left[\\dfrac{\\Delta p_{1hr}}{m}-\\log\\dfrac{k}{\\phi\\mu c_tr_w^2}+3.2275\\right]⟧.`,
 wStor:`⟦C_D=\\dfrac{0.8936\\,C}{\\phi c_thr_w^2}⟧;  end of storage ⟦t_D/C_D\\approx60+3.5S⟧;  ⟦t=t_D\\dfrac{\\phi\\mu c_tr_w^2}{0.0002637k}⟧.`,
 wType:`⟦k=\\dfrac{141.2qB\\mu}{h}\\left(\\dfrac{p_D}{\\Delta p}\\right)⟧;  ⟦C_D=\\dfrac{0.0002637k}{\\phi\\mu c_tr_w^2\\,(t_D/C_D)/t}⟧;  ⟦S=\\tfrac12\\ln\\dfrac{C_De^{2S}}{C_D}⟧.`,
-wBound:`⟦A=\\dfrac{\\pi r_e^2}{43560}⟧;  ⟦V_p=\\dfrac{\\pi r_e^2h\\phi}{5.615}⟧;  ⟦\\dfrac{dp}{dt}=-\\dfrac{0.23395\\,qB}{c_tV_p}⟧.`,
+wBound:`⟦A=\\dfrac{\\pi r_e^2}{43560}⟧;  ⟦V_p=\\dfrac{\\pi r_e^2h\\phi}{5.615}⟧;  ⟦\\dfrac{dp}{dt}=-\\dfrac{0.04167\\,qB}{c_tV_p}⟧.`,
 wSup:`⟦r_{inv}=2L⟧ gives ⟦t=\\dfrac{948\\phi\\mu c_t(2L)^2}{k}⟧;  an image well of equal rate doubles the semilog slope.`,
 wHorn:`⟦m=2.303\\,\\Delta p'_{\\text{radial}}⟧;  ⟦k=\\dfrac{162.6qB\\mu}{mh}⟧;  ⟦S=1.151\\left[\\dfrac{p_{1hr}-p_{wf}}{m}-\\log\\dfrac{k}{\\phi\\mu c_tr_w^2}+3.2275\\right]⟧.`,
 wFrac:`⟦S_G=-\\ln\\dfrac{x_f}{2.015r_w}⟧ (infinite conductivity);  ⟦F_{CD}=\\dfrac{k_fw_f}{kx_f}⟧.`,

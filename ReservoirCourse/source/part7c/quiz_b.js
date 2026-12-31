@@ -81,10 +81,9 @@ CK.m6q3=Q('m6',`Who investigates a reported violation of the Code, and what does
   [`The member's employer, which reports its findings to SPE, and SPE then confirms the penalty`,`The Code does not give the employer that role. It excludes complaints against the employer from the Committee's consideration.`],
   [`A court appointed by SPE, which may award damages to a member who was harmed by the violation of the Code`,`The Code describes a committee that can give no penalty, a warning, a suspension or an expulsion. It does not describe damages.`]],3,
  `The Code states who is on the Committee and the range of outcomes in full.`);
-{const w=codeWords(),T=w.reduce((a,b)=>a+b,0),p=100*(w[2]+w[3]+w[4])/T;
-CK.m6n1=LAB(NUM('m6',`In Lab 6 the bar plot shows the words in each item. What percentage of the ${T} words of the 14 items are in items 3, 4 and 5 (the items on public safety, public health and the environment)?`,`%`,p,0.03,
- `Add the words of items 3, 4 and 5 from the plot, then divide by the total of all 14 items.`,
- `⟦\\dfrac{${w[2]}+${w[3]}+${w[4]}}{${T}}=\\dfrac{${w[2]+w[3]+w[4]}}{${T}}=${f3(p/100)}⟧, or ${f1(p)} percent.`));}
+CK.m6n1=LAB(NUM('m6',`In Lab 6 choose situation 9 (a member's spouse owns shares in a company bidding for a contract the member evaluates, and the member says nothing). Which Code item number fits best?`,`item`,SITS[8][1],0.01,
+ `Ask which duty is breached first: a personal interest that others do not know about.`,
+ `Item ${SITS[8][1]}, ${CODE[SITS[8][1]-1][0]}. The interest should be disclosed to the affected parties and the member should step back from the evaluation.`));
 CK.m6s=MS('m6',`Which statements does the Code of Conduct make?`,[
  [`It applies to any activity relating to SPE or its programs, activities, or events`,true,`The introduction to the list of items says so.`],
  [`Violations should be reported to SPE's President, with specific details and the item that applies`,true,`The Code asks for details and a reference to the applicable item.`],

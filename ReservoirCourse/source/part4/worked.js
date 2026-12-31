@@ -31,18 +31,18 @@ WK.wType={mod:'m5',title:`Example 5: Reading a type-curve match`,
  inputs:[IN(`Permeability (md)`,k,0.01),IN(`Dimensionless storage C_D`,CD,0.02)],
  steps:[`⟦k=141.2qB\\mu(p_D/\\Delta p)/h=141.2\\times3200\\times1.35\\times1.9\\times${Pm}/88=${f1(k)}⟧ md.`,`⟦C_D=0.0002637k/[\\phi\\mu c_tr_w^2\\,(t_D/C_D)/t]=${f0(CD)}⟧.`,`Skin: ⟦S=\\tfrac12\\ln(170/${f0(CD)})=${f2(Sk)}⟧.`],
  tip:`Try this in Lab 5: the "Snap to the best match" preset finds the same values.`};}
-{const re=1500,h=35,phi=0.18,PV=Math.PI*re*re*h*phi/5.615,A=Math.PI*re*re/43560,q=250,ct=1.5e-5,m=0.23395*q*1.25/(PV*ct);
+{const re=1500,h=35,phi=0.18,PV=Math.PI*re*re*h*phi/5.615,A=Math.PI*re*re/43560,q=250,ct=1.5e-5,m=(1/24)*q*1.25/(PV*ct);
 WK.wBound={mod:'m6',title:`Example 6: Drainage area and pressure decline rate`,
  given:`<p>A closed circular drainage area has ⟦r_e=${re}⟧ ft, ⟦h=${h}⟧ ft and ⟦\\phi=${phi}⟧. The well produces ⟦q=${q}⟧ STB/D with ⟦B=1.25⟧ and ⟦c_t=1.5\\times10^{-5}⟧ psi⁻¹. Find the area in acres, the pore volume, and how fast the pressure falls in pseudosteady state.</p>`,
  inputs:[IN(`Area (acres)`,A,0.01),IN(`Pore volume (MMbbl)`,PV/1e6,0.01),IN(`Pressure decline (psi/hr)`,m,0.02)],
- steps:[`⟦A=\\pi r_e^2/43{,}560=${f1(A)}⟧ acres.`,`⟦V_p=\\pi r_e^2h\\phi/5.615=${f2(PV/1e6)}⟧ MMbbl.`,`⟦dp/dt=0.23395\\,qB/(c_tV_p)=0.23395\\times250\\times1.25/(1.5\\times10^{-5}\\times${f0(PV)})=${f3(m)}⟧ psi/hr.`],
+ steps:[`⟦A=\\pi r_e^2/43{,}560=${f1(A)}⟧ acres.`,`⟦V_p=\\pi r_e^2h\\phi/5.615=${f2(PV/1e6)}⟧ MMbbl.`,`⟦dp/dt=0.04167\\,qB/(c_tV_p)=0.04167\\times250\\times1.25/(1.5\\times10^{-5}\\times${f0(PV)})=${f3(m)}⟧ psi/hr.`],
  tip:`That is ${f1(m*24)} psi/day, so a 100-hour test would see ${f0(m*100)} psi of boundary-dominated decline.`};}
 {const k=74,L=600,t=948*RT.phi*RT.mu*RT.ct*(2*L)**2/k,p300=spP(300,0),p300f=spP(300,L);
 WK.wSup={mod:'m7',title:`Example 7: When does a sealing fault show up?`,
- given:`<p>A well in a reservoir with ⟦k=${k}⟧ md, ⟦\\phi=${RT.phi}⟧, ⟦\\mu=${RT.mu}⟧ cp and ⟦c_t=3.2\\times10^{-5}⟧ psi⁻¹ lies ⟦L=${L}⟧ ft from a sealing fault. When is the fault felt (⟦r_{inv}=2L⟧)? What slope ratio do you expect after that?</p>`,
+ given:`<p>A well in a reservoir with ⟦k=${k}⟧ md, ⟦\\phi=${RT.phi}⟧, ⟦\\mu=${RT.mu}⟧ cp and ⟦c_t=3.2\\times10^{-5}⟧ psi⁻¹ lies ⟦L=${L}⟧ ft from a sealing fault. When is the fault first felt (⟦r_{inv}=2L⟧)? What slope ratio do you expect once the transition is over?</p>`,
  inputs:[IN(`Time the fault is felt (hr)`,t,0.01),IN(`Ratio of the late slope to the early slope`,2,0.001)],
  steps:[`The image well is ⟦2L=${2*L}⟧ ft away.`,`⟦t=948\\phi\\mu c_t(2L)^2/k=948\\times0.19\\times1.9\\times3.2\\times10^{-5}\\times${(2*L)**2}/74=${f0(t)}⟧ hr.`,`After that two wells act, so the slope doubles: ratio 2.`],
- tip:`Try the fault slider in Lab 8 and compare the time with the readout.`};}
+ tip:`Try the fault slider in Lab 8 and compare the time with the readout. The two semilog lines intersect later, at about 1.8 times this time.`};}
 {const R=buRadial(),g=fitBU(+R.t1.toPrecision(3),+R.t2.toPrecision(3)),lv=+R.level.toFixed(1),m=2.303*lv,k=162.6*RT.q*RT.B*RT.mu/(m*RT.h),p1=+g.p1.toFixed(1),pw=+BUILD.pwf0.toFixed(1),
  S=1.151*((p1-pw)/m-Math.log10(k/(RT.phi*RT.mu*RT.ct*RT.rw**2))+3.2275);
 WK.wHorn={mod:'m8',title:`Example 8: Radial-flow window, Horner slope, permeability and skin`,

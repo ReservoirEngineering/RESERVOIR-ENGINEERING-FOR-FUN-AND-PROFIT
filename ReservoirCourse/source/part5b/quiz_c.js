@@ -79,12 +79,12 @@ CK.m11q1=Q('m11',`A candidate reservoir has oil of 400 cp at reservoir temperatu
  [[`It lies inside the polymer range, because polymer works best in the most viscous oils`,`The polymer guideline is a viscosity below about 150 cp. 400 cp is outside it.`],
   [`It qualifies for CO₂ miscible flooding, because the CO₂ guidelines are set by oil viscosity alone`,`The CO₂ guidelines concern pressure above the MMP, porosity and permeability.`],
   [`It needs no screening, since only the oil price decides whether a method is chosen`,`Screening comes first. It removes methods that physics rules out.`]],2,
- `Polymer guideline ranges: about 10 to 25 °API, viscosity below about 150 cp and temperature below about 85 °C.`);
+ `Polymer guideline ranges: gravity above about 15 °API, viscosity below about 150 cp and temperature below about 200 °F (93 °C).`);
 CK.m11n1=LAB(NUM('m11',`In Lab 13 with the default inputs, what is the cost per incremental barrel?`,`$/bbl`,cpb,0.01,
  `Read it from the lab text.`,
  `⟦c_{inc}=6/0.8+15=${f2(cpb)}⟧ dollars per barrel.`));
 CK.m11q2=LAB(Q('m11',`In Lab 13 lower the probability of technical success from 0.60 to 0.20, keeping the other defaults. What happens?`,
- `EMV falls to about ${f1(eorEMV({...S0,p:0.2},70).emv)} million dollars and the break-even oil price rises`,
+ `EMV falls to about zero (${f2(eorEMV({...S0,p:0.2},70).emv)} million dollars) and the break-even oil price rises`,
  [[`EMV rises, because the failure case costs less than the success case earns`,`A lower success probability gives more weight to the failure case, so EMV falls.`],
   [`EMV does not change, because the success and failure NPVs are the same`,`The two NPVs differ. Only their weights change, and EMV follows the weights.`],
   [`EMV stays positive and the break-even price falls, because failure ends the spending`,`Failure still loses the capital. The break-even price rises as failure becomes likelier.`]],3,
