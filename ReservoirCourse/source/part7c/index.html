@@ -1,3 +1,7 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Professionalism and Ethics Lab</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Condensed:wght@500;600;700&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
@@ -258,6 +262,7 @@ blockquote.epi cite::before{content:"— "}
 <aside class="rail" aria-label="Module navigation">
   <p class="brand">Professionalism and Ethics Lab</p>
   <p class="brand-sub">Part 7C · independent study · field units</p>
+  <p class="brand-sub"><a href="https://reservoirengineering.github.io/RESERVOIR-ENGINEERING-FOR-FUN-AND-PROFIT/ReservoirCourse/index.html">Course home</a></p>
   <div class="bar" role="progressbar" aria-label="Checkpoint progress" aria-valuemin="0" aria-valuemax="100"><i id="pbar"></i></div>
   <div class="bar-lbl"><span id="plabel">0 / 0 checkpoints</span><span id="ppct">0%</span></div>
   <ul class="nav" id="nav"></ul>
@@ -505,7 +510,7 @@ blockquote.epi cite::before{content:"— "}
     </ol>
     <h3>When there is a violation</h3>
     <p>The Code says that violations are reported to SPE's President. Reports should give specific details and name the applicable item. Concerns reported in good faith are kept in confidence and investigated under the Conduct Review Committee procedures. The Committee does not consider member complaints against the member's employer or complaints on economic issues. After due consideration it may impose no penalty, give a warning, suspend the member for a set period, or expel the member permanently. For a holder of SPE Certification, a violation may lead to revocation of the certification. The Code states these procedures in full above.</p>
-    <p class="note"><b>Quick example.</b> The 14 items have 389 words in their text, and items 6 and 14 have 66 and 76 of them. Together that is 36.5 percent of the words in two items. Lab 6 plots the length of every item, and the share of an item is its words divided by the total.</p>
+    <p class="note"><b>Quick example.</b> A member posts that "SPE believes" a proposed regulation is wrong. Item 6, Public Statements, fits best: a member may give personal opinions but may not speak for SPE without consent. Lab 6 gives you fourteen situations like this one to match to the Code.</p>
     <div class="supp"><span class="tag s">Supplementary</span>The Code states that it applies to any activity relating to SPE, its programs, activities or events. Many employers and regulators hold engineers to similar standards in all of their work. The situations in Lab 6 are invented for teaching, and several touch more than one item. The lab asks for the best fit.</div>
   </div>
   <div class="lab" id="lab6"></div>
@@ -905,10 +910,10 @@ def('lab5',()=>({notice:[
  `Choose "Corrected and ready". Every item closes: ${AR({tool:'ent',pasted:false,auth:true,pctv:1,checks:4,indep:true,note:true}).open} open. The tool was never the issue. Verification, review and honest disclosure are.`],
  eq:`Open items = confidentiality (1 if nonpublic data go to an unauthorized public tool) + design checks missing + references (1 if any unconfirmed) + review (1 if sealed without review) + disclosure (1 if needed and no note).`}));
 def('lab6',()=>({notice:[
- `The bars show how many words each item has. Items 6 (public statements) and 14 (civility) are the longest, with ${codeWords()[5]} and ${codeWords()[13]} words, together ${pc0((codeWords()[5]+codeWords()[13])/codeWords().reduce((a,b)=>a+b,0))} of the ${codeWords().reduce((a,b)=>a+b,0)} words.`,
+ `Each bar is one situation. It turns green when you match it to the right item on the first try and red when you miss, so the plot shows which duties you recognise quickly.`,
  `Pick situation 8 and choose item 7 on purpose. The lab says it is not the best fit and shows what item 7 says, so you learn the wording of the wrong item as well as the right one.`,
  `Several situations touch more than one item. Situation 4 is mainly about public safety (item 4) but also asks for honesty (item 2). Pick the duty that is breached first.`],
- eq:`Share of the Code's words in an item = words in the item text ÷ total words in the 14 items. Words are counted in the item text, not in the title.`}));
+ eq:`Best fit = the item whose duty is breached first in the situation. Read the exact wording of that item before you answer.`}));
 })();
 const MODSUM={
  m1:[`A profession is a social contract: society grants trust, and sometimes a limited monopoly on certain work, in exchange for competence, candor and service beyond the next quarterly result.`,`Independence means advice stays anchored to the evidence, even when pay or targets push the other way. It does not mean working alone.`,`Where the work could harm the public, licensure and responsible charge say who is accountable. Confirm the local rules before accepting responsibility for sealed work or public filings.`],
@@ -1265,11 +1270,11 @@ function renderCode(box){
 }
 function lab6(root){
   const{ctl,plots}=shell(root,'Lab 6','Match each situation to the Code (situations invented for teaching)',{nopin:true});
-  const S={sit:0,pick:0,right:0,tried:0,seen:{}};const out=h('div',{class:'out'});
-  const W=codeWords(),T=W.reduce((a,b)=>a+b,0);
-  const pA=new Plot(plots,{title:'Where the Code spends its words (the 14 items)',xmin:0.5,xmax:14.5,ymin:0,ymax:90,xticks:[1,2,3,4,5,6,7,8,9,10,11,12,13,14],xl:'Code item number',yl:'words in the item text'});
-  function draw(){pA.reset();barItems(pA,W,(i)=>(i===S.pick-1&&S.pick?'accent':'oil'),0.4);
-    pA.text(0.7,84,`item ${S.pick||'–'}: ${S.pick?W[S.pick-1]:'–'} words, ${S.pick?pc1(W[S.pick-1]/T):'–'} of ${T}`,{c:'ink2',size:11}).draw()}
+  const S={sit:0,pick:0,right:0,tried:0,seen:{},res:{}};const out=h('div',{class:'out'});
+  const W=SITS.map(()=>1),N=SITS.length;
+  const pA=new Plot(plots,{title:'Situations tried (green: matched first time, red: missed first time)',noy:1,xmin:0.5,xmax:N+0.5,ymin:0,ymax:1.4,xticks:SITS.map((s,i)=>i+1),xl:'Situation number',yl:'',h:170,b:44});
+  function draw(){pA.reset();barItems(pA,W,(i)=>(S.res[i]===1?'ok':S.res[i]===0?'warn':'line'),0.4);
+    pA.text(0.7,1.28,`Matched first time: ${S.right} of ${S.tried} tried`,{c:'ink2',size:11}).draw()}
   function show(res){
     const sit=SITS[S.sit];
     out.innerHTML=(res?res:'Choose the item that fits best, then press Check match.')+`<p class="note" style="margin:8px 0 0">Items matched on the first try: <b>${S.right}</b> of <b>${S.tried}</b> tried.</p>`;
@@ -1280,7 +1285,7 @@ function lab6(root){
   S.pick=1;
   const btn=h('button',{class:'btn pri',type:'button',onclick:()=>{
     const s=SITS[S.sit],ok=S.pick===s[1],key=S.sit;
-    if(!S.seen[key]){S.seen[key]=true;S.tried++;if(ok)S.right++}
+    if(!S.seen[key]){S.seen[key]=true;S.tried++;S.res[key]=ok?1:0;if(ok)S.right++}
     show(ok?`<b>Yes, item ${s[1]}: ${CODE[s[1]-1][0]}.</b> ${s[2]}`:`<b>Not the best fit.</b> Item ${S.pick} is about ${CODE[S.pick-1][0].toLowerCase()}. Reread the situation and look at which duty it breaches. The text of item ${S.pick} is: “${CODE[S.pick-1][1]}”`);draw()}},'Check match');
   ctl.append(h('div',{class:'row'},btn));
   ctl.append(out);draw();show('');root._u=draw;root._S=S;
@@ -1480,10 +1485,9 @@ CK.m6q3=Q('m6',`Who investigates a reported violation of the Code, and what does
   [`The member's employer, which reports its findings to SPE, and SPE then confirms the penalty`,`The Code does not give the employer that role. It excludes complaints against the employer from the Committee's consideration.`],
   [`A court appointed by SPE, which may award damages to a member who was harmed by the violation of the Code`,`The Code describes a committee that can give no penalty, a warning, a suspension or an expulsion. It does not describe damages.`]],3,
  `The Code states who is on the Committee and the range of outcomes in full.`);
-{const w=codeWords(),T=w.reduce((a,b)=>a+b,0),p=100*(w[2]+w[3]+w[4])/T;
-CK.m6n1=LAB(NUM('m6',`In Lab 6 the bar plot shows the words in each item. What percentage of the ${T} words of the 14 items are in items 3, 4 and 5 (the items on public safety, public health and the environment)?`,`%`,p,0.03,
- `Add the words of items 3, 4 and 5 from the plot, then divide by the total of all 14 items.`,
- `<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mstyle scriptlevel="0" displaystyle="true"><mfrac><mrow><mn>${w[2]}</mn><mo>+</mo><mn>${w[3]}</mn><mo>+</mo><mn>${w[4]}</mn></mrow><mn>${T}</mn></mfrac></mstyle><mo>=</mo><mstyle scriptlevel="0" displaystyle="true"><mfrac><mn>${w[2]+w[3]+w[4]}</mn><mn>${T}</mn></mfrac></mstyle><mo>=</mo><mn>${f3(p/100)}</mn></mrow></math></span>, or ${f1(p)} percent.`));}
+CK.m6n1=LAB(NUM('m6',`In Lab 6 choose situation 9 (a member's spouse owns shares in a company bidding for a contract the member evaluates, and the member says nothing). Which Code item number fits best?`,`item`,SITS[8][1],0.01,
+ `Ask which duty is breached first: a personal interest that others do not know about.`,
+ `Item ${SITS[8][1]}, ${CODE[SITS[8][1]-1][0]}. The interest should be disclosed to the affected parties and the member should step back from the evaluation.`));
 CK.m6s=MS('m6',`Which statements does the Code of Conduct make?`,[
  [`It applies to any activity relating to SPE or its programs, activities, or events`,true,`The introduction to the list of items says so.`],
  [`Violations should be reported to SPE's President, with specific details and the item that applies`,true,`The Code asks for details and a reference to the applicable item.`],

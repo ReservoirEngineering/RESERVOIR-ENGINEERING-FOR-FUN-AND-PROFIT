@@ -171,8 +171,8 @@ CK.m5n1=NUM('m5',`A reservoir has ⟦G=1.30\\times10^9⟧ scf in the gas cap, �
  `The ratio of the cap's hydrocarbon volume ⟦GB_{gi}⟧ to the oil zone's ⟦NB_{oi}⟧.`,
  `⟦m=\\dfrac{1.30\\times10^9\\times0.001187}{4.26\\times10^6\\times1.45}=${(1.3e9*0.001187/(4.26e6*1.45)).toFixed(3)}⟧.`);
 {const F=mbeF(0.8e6,1.655,900e6/0.8e6,1040,0.001584,30000,1);
-CK.m5n2=NUM('m5',`A well group has produced ⟦N_p=0.80⟧ MMSTB, ⟦G_p=900⟧ MMscf and ⟦W_p=30{,}000⟧ STB. Use ⟦B_o=1.655⟧, ⟦R_s=1040⟧ scf/STB, ⟦B_g=0.001584⟧ RB/scf and ⟦B_w=1.0⟧. What is ⟦F⟧ in RB?`,`RB`,F,0.005,
- `⟦R_p=G_p/N_p⟧. Then ⟦F=N_p[B_o+(R_p-R_s)B_g]+W_pB_w⟧.`,
+CK.m5n2=NUM('m5',`A well group has produced ⟦N_p=0.80⟧ MMSTB, ⟦G_p=900⟧ MMscf and ⟦W_p=30{,}000⟧ STB. Use the two-phase ⟦B_t=1.655⟧ RB/STB, ⟦R_{si}=1040⟧ scf/STB, ⟦B_g=0.001584⟧ RB/scf and ⟦B_w=1.0⟧. What is ⟦F⟧ in RB?`,`RB`,F,0.005,
+ `⟦R_p=G_p/N_p⟧. Then ⟦F=N_p[B_t+(R_p-R_{si})B_g]+W_pB_w⟧.`,
  `⟦R_p=1125⟧ scf/STB, so ⟦F=0.80\\times10^6\\,[1.655+(1125-1040)\\times0.001584]+30000=${F.toFixed(0)}⟧ RB.`)}
 CK.m5n3=LAB(NUM('m5',`In Lab 5 set the water influx ⟦W_e⟧ to 0 and keep the other defaults. What is ⟦N⟧, in MMSTB?`,`MMSTB`,_gc(1e6,1100e6,50000,0.25,0).N/1e6,0.01,
  `With ⟦W_e=0⟧ the numerator is the whole withdrawal ⟦F=1{,}800{,}040⟧ RB. The denominator is unchanged.`,

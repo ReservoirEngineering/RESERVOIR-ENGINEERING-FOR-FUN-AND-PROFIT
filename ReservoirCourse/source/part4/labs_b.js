@@ -16,8 +16,8 @@ function lab7(root){
       .line(M.map(p=>[p[0],p[1]]),{c:'accent',w:2}).line(M.map(p=>[p[0],p[2]]),{c:'warn',w:2,dash:'5 3'}).legend([{c:'accent',l:'Δp'},{c:'warn',l:'Δp′',dash:'5 3'}]).draw();
     const TL=linspace(60,500,40);pB.reset().dots(DRAW.t.map((t,i)=>[t,RT.pi-DRAW.dp[i]]).filter((p,i)=>i%6===0&&p[0]>=60),{c:'accent',r:2.6}).line(TL.map(t=>[t,RT.pi-mdl(t)[0]]),{c:'warn',w:2.2}).draw();
     let ss=0,n=0;DDT.forEach((t,i)=>{if(t>=0.01){ss+=(mdl(t)[0]-DDP[i])**2;n++}});const rms=Math.sqrt(ss/n);
-    const A=Math.PI*S.re*S.re/43560,PV=Math.PI*S.re*S.re*RT.h*RT.phi/5.615,msl=0.23395*RT.q*RT.B/(PV*RT.ct);
-    out.innerHTML=`Mismatch (RMS pressure) <b>${f2(rms)} psi</b>. ${S.outer==='infinite'?'An infinite reservoir has no boundary, so the late pressure keeps falling on a straight semilog line.':`Drainage radius ${f0(S.re)} ft is <b>${f1(A)} acres</b> and holds ${f2(PV/1e6)} MMRB of pore volume. In pseudosteady state ⟦dp/dt=-0.23395\\,qB/(c_tV_p)=${f3(msl)}⟧ psi/hr.`}`;
+    const A=Math.PI*S.re*S.re/43560,PV=Math.PI*S.re*S.re*RT.h*RT.phi/5.615,msl=(1/24)*RT.q*RT.B/(PV*RT.ct);
+    out.innerHTML=`Mismatch (RMS pressure) <b>${f2(rms)} psi</b>. ${S.outer==='infinite'?'An infinite reservoir has no boundary, so the late pressure keeps falling on a straight semilog line.':`Drainage radius ${f0(S.re)} ft is <b>${f1(A)} acres</b> and holds ${f2(PV/1e6)} MMRB of pore volume. In pseudosteady state ⟦dp/dt=-0.04167\\,qB/(c_tV_p)=${f3(msl)}⟧ psi/hr.`}`;
   }
   ctl.append(h('p',{class:'note',style:'margin:0'},'Model parameters. Start from the default and adjust until both curves follow the data.'));
   addSelect(ctl,'bd-outer','Outer boundary',[['infinite','None (infinite)'],['closed','Closed circle (no flow)'],['cp','Constant-pressure circle']],S.outer,v=>{S.outer=v;upd();fillCalc(root)});

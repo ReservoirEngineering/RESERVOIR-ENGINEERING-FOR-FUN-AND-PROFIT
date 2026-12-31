@@ -51,7 +51,7 @@ function lab5s(root){
   }
   addPresets(ctl,[{name:'Book Example 13.0',o:{walls:'corner',q:1000,t:182,n:36}},{name:'Same wells, no walls',o:{walls:'none',q:1000,t:220,n:36}},{name:'Double the rate',o:{walls:'corner',q:2000,t:91,n:36}}],p=>{Object.assign(S,p.o);sel.value=S.walls;Object.entries(hs).forEach(([k,c])=>c.set(S[k]));upd()});
   const hs={};
-  const sel=addSelect(ctl,'lab5s-walls','No-flow walls (made with image wells)',[['corner','x = 0 and y = 0 (book)'],['vertical','vertical wall x = 0'],['horizontal','horizontal wall y = 0'],['none','none']],S.walls,v=>{S.walls=v;upd()});
+  const sel=addSelect(ctl,'lab5s-walls','No-flow walls (made with image wells)',[['corner','x = 0 and y = 0 (corner)'],['vertical','vertical wall x = 0'],['horizontal','horizontal wall y = 0'],['none','none']],S.walls,v=>{S.walls=v;upd()});
   hs.t=addSlider(ctl,S,'t',{label:'Time shown, days',min:0,max:2000,step:1,fmt:v=>f0(v)},upd);
   hs.q=addSlider(ctl,S,'q',{label:'Injection = production rate, bbl/day',min:250,max:4000,step:50,fmt:v=>f0(v)},upd);
   hs.n=addSlider(ctl,S,'n',{label:'Particles around the injector',min:12,max:72,step:4,fmt:v=>f0(v)},upd);

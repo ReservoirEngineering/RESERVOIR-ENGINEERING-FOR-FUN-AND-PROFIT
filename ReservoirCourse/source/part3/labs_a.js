@@ -133,6 +133,6 @@ function lab5(root){
   addSlider(ctl,S,'Np',{label:'Oil produced N_p',min:0.2,max:2,step:0.01,fmt:v=>v.toFixed(2)+' MMSTB'},upd);
   addSlider(ctl,S,'Gp',{label:'Gas produced G_p',min:200,max:2500,step:10,fmt:v=>v.toFixed(0)+' MMscf'},upd);
   addSlider(ctl,S,'Wp',{label:'Water produced W_p',min:0,max:200,step:1,fmt:v=>v.toFixed(0)+' MSTB'},upd);
-  ctl.append(out,h('p',{class:'note',html:'Fixed fluid properties: ⟦B_o=1.655⟧, ⟦B_{oi}=1.45⟧ RB/STB, ⟦R_s=R_{si}=1040⟧ scf/STB, ⟦B_g=0.001584⟧, ⟦B_{gi}=0.001187⟧ RB/scf.'}));
+  ctl.append(out,h('p',{class:'note',html:'Fixed fluid properties: two-phase ⟦B_t=1.655⟧, ⟦B_{ti}=1.45⟧ RB/STB, ⟦R_{si}=1040⟧ scf/STB, ⟦B_g=0.001584⟧, ⟦B_{gi}=0.001187⟧ RB/scf.'}));
   upd();root._u=upd;
 }

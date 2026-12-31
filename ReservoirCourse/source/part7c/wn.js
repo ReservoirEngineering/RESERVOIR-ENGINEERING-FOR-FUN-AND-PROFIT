@@ -32,10 +32,10 @@ def('lab5',()=>({notice:[
  `Choose "Corrected and ready". Every item closes: ${AR({tool:'ent',pasted:false,auth:true,pctv:1,checks:4,indep:true,note:true}).open} open. The tool was never the issue. Verification, review and honest disclosure are.`],
  eq:`Open items = confidentiality (1 if nonpublic data go to an unauthorized public tool) + design checks missing + references (1 if any unconfirmed) + review (1 if sealed without review) + disclosure (1 if needed and no note).`}));
 def('lab6',()=>({notice:[
- `The bars show how many words each item has. Items 6 (public statements) and 14 (civility) are the longest, with ${codeWords()[5]} and ${codeWords()[13]} words, together ${pc0((codeWords()[5]+codeWords()[13])/codeWords().reduce((a,b)=>a+b,0))} of the ${codeWords().reduce((a,b)=>a+b,0)} words.`,
+ `Each bar is one situation. It turns green when you match it to the right item on the first try and red when you miss, so the plot shows which duties you recognise quickly.`,
  `Pick situation 8 and choose item 7 on purpose. The lab says it is not the best fit and shows what item 7 says, so you learn the wording of the wrong item as well as the right one.`,
  `Several situations touch more than one item. Situation 4 is mainly about public safety (item 4) but also asks for honesty (item 2). Pick the duty that is breached first.`],
- eq:`Share of the Code's words in an item = words in the item text ÷ total words in the 14 items. Words are counted in the item text, not in the title.`}));
+ eq:`Best fit = the item whose duty is breached first in the situation. Read the exact wording of that item before you answer.`}));
 })();
 const MODSUM={
  m1:[`A profession is a social contract: society grants trust, and sometimes a limited monopoly on certain work, in exchange for competence, candor and service beyond the next quarterly result.`,`Independence means advice stays anchored to the evidence, even when pay or targets push the other way. It does not mean working alone.`,`Where the work could harm the public, licensure and responsible charge say who is accountable. Confirm the local rules before accepting responsibility for sealed work or public filings.`],

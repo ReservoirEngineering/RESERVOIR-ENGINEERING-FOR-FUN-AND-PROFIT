@@ -35,7 +35,7 @@
     <h3>Dual porosity</h3>
     <p>A naturally fractured reservoir has two systems: fractures that carry flow, and matrix blocks that hold most of the fluid. Two numbers describe it.</p>
     <div class="eq" data-sheet="Dual-porosity parameters"><span class="cap">ω: share of storage in the fractures. λ: how easily the matrix feeds the fractures</span>⟪\omega=\dfrac{(\phi Vc_t)_f}{(\phi Vc_t)_f+(\phi Vc_t)_m},\qquad \Delta p_D\big|_{between\ lines}=\tfrac12\ln\dfrac1\omega⟫</div>
-    <p>At first the fractures alone respond and the derivative is flat. Then the matrix starts to feed the fractures, the pressure falls more slowly, and the derivative dips. Finally both systems act together and the derivative returns to the same plateau. The dip is centred near ⟦t_D\approx1/\lambda⟧.</p>
+    <p>At first the fractures alone respond and the derivative is flat. Then the matrix starts to feed the fractures, the pressure falls more slowly, and the derivative dips. Finally both systems act together and the derivative returns to the same plateau. The minimum of the dip falls near ⟦t_D\approx(\omega/\lambda)\ln(1/\omega)⟧ for small ω, so the timing scales with 1/λ and shifts earlier as ω falls.</p>
     <p class="note"><b>Quick example.</b> For ⟦\omega=0.02⟧ the semilog lines are separated by ⟦\tfrac12\ln50≈1.96⟧ in ⟦p_D⟧. Smaller ω makes the dip deeper.</p>
     <h3>Gas wells and pseudopressure</h3>
     <p>For gas, the viscosity ⟦\mu⟧ and the z-factor vary with pressure, and the diffusion equation is not linear in ⟦p⟧.</p>
@@ -66,7 +66,7 @@
     <p>A back-pressure test measures rates at several flowing pressures and fits an empirical law.</p>
     <div class="eq" data-sheet="Gas deliverability"><span class="cap">C and n from at least two rates. AOF is the rate at p<sub>wf</sub> = 14.7 psia</span>⟪q=C\left(\bar p^2-p_{wf}^2\right)^n,\qquad \bar p^2-p_{wf}^2=Aq+Bq^2⟫</div>
     <p>The exponent ⟦n⟧ lies between 0.5 (fully non-Darcy flow) and 1 (fully Darcy). The second form (LIT, or Jones's equation in pressure) separates the Darcy term ⟦A⟧ from the non-Darcy term ⟦B⟧. A short test overstates deliverability because the drainage radius is still growing. An <b>isochronal</b> test uses equal-time flow periods to find ⟦n⟧, and one long extended flow to find the stabilised ⟦C⟧.</p>
-    <p class="note"><b>Quick example.</b> With ⟦C=0.0543⟧, ⟦n=0.78⟧ and ⟦\bar p=2204⟧ psia, ⟦p_{wf}=1500⟧ gives ⟦q≈0.0543(2204^2-1500^2)^{0.78}≈3{,}590⟧ Mscf/D (see the check on Carmen 11-1).</p>
+    <p class="note"><b>Quick example.</b> With ⟦C=0.0543⟧, ⟦n=0.78⟧ and ⟦\bar p=2204⟧ psia, ⟦p_{wf}=1500⟧ gives ⟦q≈0.0543(2204^2-1500^2)^{0.78}≈5{,}490⟧ Mscf/D (see the check on Carmen 11-1).</p>
   </div>
   <div class="supp"><span class="tag s">Supplementary</span>Lab 14 generates the isochronal data from a reservoir model. These data are synthetic. Carmen 11-1 and the example data are field-style data sets given with the problems.</div>
   <div class="lab" id="lab13"></div>

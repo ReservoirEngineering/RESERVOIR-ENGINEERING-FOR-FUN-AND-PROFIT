@@ -47,8 +47,8 @@ L         = 0.2       # smoothing window, ln-time units</pre></details>
   <p class="goal">Recognise a closed or constant-pressure boundary in a drawdown, and estimate the drainage area and pore volume it implies.</p>
   <div class="prose">
     <p>A long test lets the disturbance reach the edge of the drainage volume. A <b>closed</b> boundary stops flow, so the pressure falls faster. A <b>constant-pressure</b> boundary, such as an active aquifer or a gas cap, supplies fluid and the pressure steadies.</p>
-    <div class="eq" data-sheet="Pseudosteady-state decline"><span class="cap">Closed volume, constant rate; q in STB/D, V<sub>p</sub> in bbl, rate of fall in psi/hr</span>⟪\dfrac{dp}{dt}=-\dfrac{0.23395\,q\,B}{c_t\,V_p},\qquad V_p=\dfrac{\pi\,r_e^2\,h\,\phi}{5.615}⟫</div>
-    <p class="note"><b>Quick example.</b> For ⟦q=500⟧, ⟦B=1.2⟧, ⟦c_t=10^{-5}⟧ and ⟦V_p=2\times10^6⟧ bbl, the pressure falls at ⟦0.23395\times500\times1.2/(10^{-5}\times2\times10^6)=7.0⟧ psi/hr.</p>
+    <div class="eq" data-sheet="Pseudosteady-state decline"><span class="cap">Closed volume, constant rate; q in STB/D, V<sub>p</sub> in bbl, rate of fall in psi/hr (0.04167 = 1/24, converting days to hours)</span>⟪\dfrac{dp}{dt}=-\dfrac{0.04167\,q\,B}{c_t\,V_p},\qquad V_p=\dfrac{\pi\,r_e^2\,h\,\phi}{5.615}⟫</div>
+    <p class="note"><b>Quick example.</b> For ⟦q=500⟧, ⟦B=1.2⟧, ⟦c_t=10^{-5}⟧ and ⟦V_p=2\times10^6⟧ bbl, the pressure falls at ⟦0.04167\times500\times1.2/(10^{-5}\times2\times10^6)=1.25⟧ psi/hr.</p>
   </div>
   <div data-deriv="dPSS"></div>
   <div class="prose">
@@ -74,8 +74,10 @@ L         = 0.2       # smoothing window, ln-time units</pre></details>
     <div class="eq" data-sheet="Superposition in time"><span class="cap">Rate q<sub>j</sub> starting at t<sub>j</sub>; Δq<sub>j</sub> = q<sub>j</sub> − q<sub>j−1</sub></span>⟪p_{wf}(t)=p_i-\dfrac{141.2\,B\mu}{kh}\sum_j\Delta q_j\left[p_D(t-t_j)+S\right]⟫</div>
     <p class="note"><b>Quick example.</b> A well flows at 400 STB/D and is shut in at 50 hr. The shut-in is a change of ⟦-400⟧, so after 50 hr the pressure is the sum of the 400 STB/D response for the full time and a −400 STB/D response started at 50 hr.</p>
     <h3>Image wells</h3>
-    <p>A sealing fault stops flow across it. The same pressure pattern results if an identical well, the <b>image</b>, produces on the other side at the same distance. The image is at ⟦2L⟧ from the real well, so its effect reaches the well when ⟦r_{inv}\approx2L⟧, and the semilog slope then doubles. A constant-pressure boundary is an image of opposite sign. Two intersecting faults give more images.</p>
-    <div class="eq" data-sheet="Time at which a fault is felt"><span class="cap">Distance L from well to fault</span>⟪t_{fault}\approx\dfrac{948\,\phi\mu c_t\,(2L)^2}{k}⟫</div>
+    <p>A sealing fault stops flow across it. The same pressure pattern results if an identical well, the <b>image</b>, produces on the other side at the same distance. The image is at ⟦2L⟧ from the real well, so its effect first reaches the well when ⟦r_{inv}\approx2L⟧. The semilog slope then rises through a transition toward twice its first value. A constant-pressure boundary is an image of opposite sign. Two intersecting faults give more images.</p>
+    <div class="eq" data-sheet="Time at which a fault is felt"><span class="cap">Distance L from well to fault; time when the fault is first felt</span>⟪t_{fault}\approx\dfrac{948\,\phi\mu c_t\,(2L)^2}{k}⟫</div>
+    <p>To find the distance from a test, extend the early and late semilog straight lines until they meet. The intersection time ⟦t_x⟧ (hours) is later than ⟦t_{fault}⟧, and it gives ⟦L=0.01217\sqrt{k\,t_x/(\phi\mu c_t)}⟧ ft.</p>
+    <p class="note"><b>Quick example.</b> With ⟦k=74⟧ md, ⟦\phi=0.19⟧, ⟦\mu=1.9⟧ cp, ⟦c_t=3.2\times10^{-5}⟧ psi⁻¹ and the two lines meeting at ⟦t_x=40⟧ hr: ⟦L=0.01217\sqrt{74\times40/(0.19\times1.9\times3.2\times10^{-5})}≈195⟧ ft.</p>
   </div>
   <div class="supp"><span class="tag s">From the field</span>Add your own story here: a fault found from a test and later confirmed by seismic.</div>
   <div class="lab" id="lab8"></div>

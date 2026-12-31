@@ -37,11 +37,11 @@ WK.wKyle={mod:'m4',title:`Example 4: Kyle Field, third pressure point`,
  tip:`Oil expansion alone would give ${(F/0.0041/1e6).toFixed(0)} MMSTB, almost double. Rock and connate water supply about half of the expansion.`}}
 {const g=_gc(1e6,1100e6,50000,0.25,411281);
 WK.wGC={mod:'m5',title:`Example 5: Gas-cap reservoir with water influx`,
- given:`<p>⟦N_p=1.0⟧ MMSTB, ⟦G_p=1100⟧ MMscf, ⟦W_p=50{,}000⟧ STB, ⟦m=0.25⟧. ⟦B_o=1.655⟧, ⟦B_{oi}=1.45⟧ RB/STB, ⟦R_s=R_{si}=1040⟧ scf/STB, ⟦B_g=0.001584⟧, ⟦B_{gi}=0.001187⟧ RB/scf, ⟦B_w=1.0⟧, ⟦W_e=411{,}281⟧ RB. Find ⟦E_o⟧, ⟦E_g⟧ and ⟦N⟧.</p>`,
+ given:`<p>⟦N_p=1.0⟧ MMSTB, ⟦G_p=1100⟧ MMscf, ⟦W_p=50{,}000⟧ STB, ⟦m=0.25⟧. the two-phase values ⟦B_t=1.655⟧, ⟦B_{ti}=1.45⟧ RB/STB, with ⟦R_{si}=1040⟧ scf/STB, ⟦B_g=0.001584⟧, ⟦B_{gi}=0.001187⟧ RB/scf, ⟦B_w=1.0⟧, ⟦W_e=411{,}281⟧ RB. Find ⟦E_o⟧, ⟦E_g⟧ and ⟦N⟧.</p>`,
  inputs:[IN(`E_o (RB/STB)`,g.Eo,0.01),IN(`E_g (RB/STB)`,g.Eg,0.01),IN(`Oil in place N (MMSTB)`,g.N/1e6,0.01)],
- steps:[`⟦R_s=R_{si}⟧, so ⟦E_o=B_o-B_{oi}=1.655-1.45=0.205⟧.`,
-  `⟦E_g=1.45\\,(0.001584/0.001187-1)=${g.Eg.toFixed(4)}⟧.`,
-  `⟦F=N_p[B_o+(R_p-R_s)B_g]+W_pB_w=${f0(g.F,0)}⟧ RB with ⟦R_p=1100⟧ scf/STB.`,
+ steps:[`The solution-gas term is already inside the two-phase values, so ⟦E_o=B_t-B_{ti}=1.655-1.45=0.205⟧.`,
+  `⟦E_g=B_{ti}(\\ldots)=1.45\\,(0.001584/0.001187-1)=${g.Eg.toFixed(4)}⟧.`,
+  `⟦F=N_p[B_t+(R_p-R_{si})B_g]+W_pB_w=${f0(g.F,0)}⟧ RB with ⟦R_p=1100⟧ scf/STB.`,
   `⟦N=(F-W_e)/(E_o+mE_g)=(${f0(g.F,0)}-411281)/${(g.Eo+0.25*g.Eg).toFixed(5)}=${f0(g.N,0)}⟧ STB.`],
  tip:`Without the aquifer the same data would give ${(_gc(1e6,1100e6,50000,0.25,0).N/1e6).toFixed(2)} MMSTB. Water influx accounts for about 23% of the withdrawal.`}}
 {const E=[0.02,0.05,0.08],F=[0.5,1.2,2.0],sEF=E.reduce((a,e,i)=>a+e*F[i],0),sEE=E.reduce((a,e)=>a+e*e,0);

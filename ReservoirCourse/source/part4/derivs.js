@@ -18,7 +18,7 @@ DER.dStor={title:`Why storage gives a unit slope`,predict:`what supplies the rat
  [`Storage ends when the formation supplies most of the rate, near ⟦t_D/C_D\\approx60+3.5S⟧.`]]};
 DER.dPSS={title:`Pseudosteady state in a closed circle`,predict:`when every point in the reservoir falls at the same rate, how does the pressure depend on time?`,steps:[
  [`Material balance on the drainage volume: ⟦c_tV_p\\,dp/dt=-qB⟧.`,`This holds once the boundary is felt everywhere.`],
- [`So ⟦dp/dt=-qB/(c_tV_p)⟧, a constant. In field units the constant is ⟦0.23395\\,qB/(c_tV_p)⟧ psi/hr with ⟦q⟧ in STB/D.`],
+ [`So ⟦dp/dt=-qB/(c_tV_p)⟧, a constant. In field units the constant is ⟦0.04167\\,qB/(c_tV_p)⟧ psi/hr with ⟦q⟧ in STB/D.`],
  [`Pressure is linear in time, so on a log–log plot the derivative ⟦t\\,dp/dt⟧ has slope one.`],
  [`The rate in this regime is ⟦q=kh(\\bar p-p_{wf})/\\{141.2\\mu B[\\ln(r_e/r_w)-0.75+S]\\}⟧, which is the form behind the productivity index.`]]};
 DER.dHorner={title:`The Horner plot as superposition`,predict:`what does a buildup look like to the reservoir after a long flow period?`,steps:[

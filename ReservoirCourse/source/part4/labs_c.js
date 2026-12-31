@@ -12,7 +12,7 @@ function lab11(root){
       .legend([{c:'warn',l:'dual porosity'},{c:'ink2',l:'single porosity',dash:'4 3'}]).draw();
     pB.reset().line(T.map((t,i)=>[t,ref[i]]),{c:'ink2',w:1.4,dash:'4 3',noPin:1}).line(T.map((t,i)=>[t,P[i]]),{c:'accent',w:2.6}).draw();
     let mi=0;for(let i=0;i<D.length;i++)if(D[i]<D[mi])mi=i;
-    out.innerHTML=`Smallest derivative <b>${f3(D[mi])}</b> at ⟦t_D\\approx${sci(T[mi],2)}⟧. The two semilog lines are separated by ⟦\\tfrac12\\ln(1/\\omega)=${f2(0.5*Math.log(1/S.w))}⟧ in ⟦p_D⟧. The dip is centred near ⟦t_D\\sim1/\\lambda=${sci(1/lam,2)}⟧ in order of magnitude. A larger λ moves it earlier.`;
+    out.innerHTML=`Smallest derivative <b>${f3(D[mi])}</b> at ⟦t_D\\approx${sci(T[mi],2)}⟧. The two semilog lines are separated by ⟦\\tfrac12\\ln(1/\\omega)=${f2(0.5*Math.log(1/S.w))}⟧ in ⟦p_D⟧. The minimum falls near ⟦t_D\\approx(\\omega/\\lambda)\\ln(1/\\omega)=${sci(S.w/lam*Math.log(1/S.w),2)}⟧ for small ω. A larger λ moves it earlier.`;
   }
   ctl.append(h('p',{class:'note',style:'margin:0'},'Naturally fractured reservoir: fractures carry the flow, the matrix supplies the storage'));
   addSlider(ctl,S,'w',{label:'Storativity ratio ω',min:0.001,max:0.5,log:1,fmt:v=>(+v.toPrecision(2))},upd);

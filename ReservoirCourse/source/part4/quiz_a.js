@@ -206,7 +206,7 @@ CK.m6q2=Q('m6',`What does a late-time straight line of pressure against time (no
  [[`Infinite-acting radial flow, and the slope gives permeability`,`Radial flow is a straight line against log time, not against time.`],
   [`A constant-pressure boundary, and the slope gives the aquifer size and strength`,`A constant-pressure boundary makes the pressure level off, not fall linearly.`],
   [`Wellbore storage, and the slope gives the storage coefficient`,`Storage appears at the start of a test and not at the end.`]],1,
- `⟦dp/dt=-0.23395\\,qB/(c_tV_p)⟧, so the pore volume follows from the measured slope.`);
+ `⟦dp/dt=-0.04167\\,qB/(c_tV_p)⟧, so the pore volume follows from the measured slope.`);
 CK.m6q3=Q('m6',`A drawdown test reaches a boundary. How does the derivative of a closed circle differ from that of a single sealing fault?`,
  `The closed circle climbs toward a unit slope; one fault doubles the plateau`,
  [[`Both give a unit slope, and they arrive at the same time in a test`,`A single fault doubles the plateau and then stays flat. Only a fully closed volume gives a unit slope.`],
@@ -217,10 +217,10 @@ CK.m6q3=Q('m6',`A drawdown test reaches a boundary. How does the derivative of a
 CK.m6n1=NUM('m6',`A well drains a circle of radius ⟦r_e=2000⟧ ft in a reservoir with ⟦h=30⟧ ft and ⟦\\phi=0.15⟧. What is the pore volume in bbl?`,`bbl`,PV,0.01,
  `⟦V_p=\\pi r_e^2h\\phi/5.615⟧.`,
  `⟦V_p=\\pi\\times2000^2\\times30\\times0.15/5.615=${f0(PV)}⟧ bbl, about ${f2(PV/1e6)} MMbbl.`);}
-{const m=0.23395*500*1.2/(1e-5*2e6);
+{const m=(1/24)*500*1.2/(1e-5*2e6);
 CK.m6n2=NUM('m6',`In pseudosteady state with ⟦q=500⟧ STB/D, ⟦B=1.2⟧, ⟦c_t=10^{-5}⟧ psi⁻¹ and a pore volume of ⟦2\\times10^6⟧ bbl, how fast does pressure fall?`,`psi/hr`,m,0.01,
- `⟦dp/dt=0.23395\\,qB/(c_tV_p)⟧ in psi/hr.`,
- `⟦0.23395\\times500\\times1.2/(10^{-5}\\times2\\times10^6)=${f2(m)}⟧ psi/hr.`);}
+ `⟦dp/dt=0.04167\\,qB/(c_tV_p)⟧ in psi/hr.`,
+ `⟦0.04167\\times500\\times1.2/(10^{-5}\\times2\\times10^6)=${f2(m)}⟧ psi/hr.`);}
 {const re=1275,PV=Math.PI*re*re*RT.h*RT.phi/5.615;
 CK.m6n3=LAB(NUM('m6',`In Lab 7 keep the defaults (closed circle, ${f0(re)} ft). What pore volume does the lab report, in MMbbl?`,`MMbbl`,PV/1e6,0.02,
  `It is printed under the plots. It uses ⟦\\pi r_e^2h\\phi/5.615⟧ with h = 50 ft and φ = 0.19.`,

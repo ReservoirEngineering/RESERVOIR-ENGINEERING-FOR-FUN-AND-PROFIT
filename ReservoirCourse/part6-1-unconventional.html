@@ -223,7 +223,8 @@ body.stepping .stp-bar{display:flex;gap:14px;align-items:center;position:sticky;
 <div class="shell">
 <aside class="rail" aria-label="Module navigation">
   <p class="brand">Unconventional Reservoir Lab</p>
-  <p class="brand-sub">independent study · field units</p>
+  <p class="brand-sub">Part 6 · independent study · field units</p>
+  <p class="brand-sub"><a href="https://reservoirengineering.github.io/RESERVOIR-ENGINEERING-FOR-FUN-AND-PROFIT/ReservoirCourse/index.html">Course home</a> · <a href="https://reservoirengineering.github.io/RESERVOIR-ENGINEERING-FOR-FUN-AND-PROFIT/ReservoirCourse/part7-1-project-economics.html">Next: Part 7A →</a></p>
   <div class="bar" role="progressbar" aria-label="Checkpoint progress" aria-valuemin="0" aria-valuemax="100"><i id="pbar"></i></div>
   <div class="bar-lbl"><span id="plabel">0 / 0 checkpoints</span><span id="ppct">0%</span></div>
   <ul class="nav" id="nav"></ul>
@@ -237,7 +238,7 @@ body.stepping .stp-bar{display:flex;gap:14px;align-items:center;position:sticky;
 <main>
 <!-- ================= START ================= -->
 <section class="hero" id="start" data-nav="Start here">
-  <p class="eyebrow">Independent study module</p>
+  <p class="eyebrow">Independent study · Part 6</p>
   <h1>Unconventional Reservoir Lab</h1>
   <p class="lede">Shale gas, tight oil and coalbed methane seen through the reservoir engineer's toolkit: flow, transport, geomechanics, rate-transient analysis and forecasting. Every lab runs its equations live, and every module ends with checkpoints that explain your mistakes and a short review of the key points.</p>
   <div class="chips"><span class="chip">about 4 h self-paced</span><span class="chip">9 modules and a review</span><span class="chip" id="nChecks">checkpoints</span><span class="chip">field units</span><span class="chip">progress saves in this browser</span></div>
@@ -1059,7 +1060,7 @@ const CK={
   'Run Lab 7A to see the computed value, and compare it with the percent you locked in at the top of the page.'),
  m7q1:NUM('m7','With q₁ = 1000 Mscf/d, a = 1.1 and m = 1.2 (t in days), what is the Duong rate at t = 100 days, in Mscf/d?','Mscf/d',L_duong100(),0.02,'q = q₁ t^(−m) exp[a/(1−m) (t^(1−m) − 1)]. Compute the exponent bracket first: 100^(−0.2) = 0.398.','The bracket is −0.602, the prefactor a/(1−m) is −5.5, so the exponential is e^3.31 = 27.4. The power term is 100^−1.2 = 0.00398. The product is about 109 Mscf/d.'),
  m7q2:MCQ('m7','Check','Why is extrapolating an Arps hyperbolic with b > 1 a problem for unconventional wells?',
-  [['It underestimates EUR because the decline rate it implies is too steep','It does the opposite.'],['It has no physical basis for long extrapolation and can overstate EUR','Correct.'],['It works only for oil wells and fails for any gas well','Not the issue.'],['It is the exact analytical solution for linear flow, so there is no problem','Hyperbolic declines are empirical and not an exact linear-flow solution.']],1,
+  [['It underestimates EUR because the decline rate it implies is too steep','It does the opposite.'],['It fits transient flow, so a long extrapolation has no physical basis and can overstate EUR','Correct.'],['It works only for oil wells and fails for any gas well','Not the issue.'],['It is the exact analytical solution for linear flow, so there is no problem','Hyperbolic declines are empirical and not an exact linear-flow solution.']],1,
   'A b above 1 usually reflects transient flow being fitted by a boundary-dominated model.'),
  m7q3:MCQ('m7','Check','Five models fit the history with R² between 0.95 and 0.963, and their 30-year forecasts differ widely. What is the right response?',
   [['Pick the model with the highest R² and report its EUR as the answer','Fit quality in the history window does not constrain extrapolation.'],['Use diagnostics to identify the regime, run several models and report a range','Correct.'],['Average all the models equally and report one mean EUR','Averaging hides the flow-regime question and mixes physically wrong models in.'],['Use whichever model has the most fitted parameters','More parameters are more correlated, not more reliable.']],1,

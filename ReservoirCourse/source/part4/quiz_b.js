@@ -22,13 +22,13 @@ CK.m7q3=Q('m7',`Which condition is needed to add the responses of separate rate 
   [`The well must be in a closed reservoir, so that pressures do not drift`,`Superposition works in an infinite reservoir, and with boundaries when the images are included.`],
   [`The skin must be zero, so that the sandface rate matches the surface rate`,`Skin is simply a constant in each term, and superposition can include it.`]],2,
  `Doubling the rate doubles the pressure drop only when the equation is linear.`);
-CK.m7n1=NUM('m7',`A sealing fault is ⟦L=500⟧ ft from a well in a reservoir with ⟦k=74⟧ md, ⟦\\phi=0.19⟧, ⟦\\mu=1.9⟧ cp, ⟦c_t=3.2\\times10^{-5}⟧ psi⁻¹. About when is the fault felt (⟦r_{inv}=2L⟧)?`,`hr`,948*RT.phi*RT.mu*RT.ct*1e6/74,0.01,
+CK.m7n1=NUM('m7',`A sealing fault is ⟦L=500⟧ ft from a well in a reservoir with ⟦k=74⟧ md, ⟦\\phi=0.19⟧, ⟦\\mu=1.9⟧ cp, ⟦c_t=3.2\\times10^{-5}⟧ psi⁻¹. About when is the fault first felt (⟦r_{inv}=2L⟧)?`,`hr`,948*RT.phi*RT.mu*RT.ct*1e6/74,0.01,
  `The image is at ⟦2L=1{,}000⟧ ft. Solve ⟦r_{inv}=\\sqrt{kt/(948\\phi\\mu c_t)}⟧ for t.`,
  `⟦t=948\\times0.19\\times1.9\\times3.2\\times10^{-5}\\times1000^2/74=${f0(948*RT.phi*RT.mu*RT.ct*1e6/74)}⟧ hr.`);
-{const L=0.5*rI(74,40);
-CK.m7n2=NUM('m7',`A buildup shows the slope doubling at about 40 hr, with ⟦k=74⟧ md and the properties of the lab (⟦\\phi=0.19⟧, ⟦\\mu=1.9⟧, ⟦c_t=3.2\\times10^{-5}⟧). Estimate the fault distance.`,`ft`,L,0.02,
- `The image effect appears when ⟦r_{inv}=2L⟧. Compute ⟦r_{inv}⟧ at 40 hr first.`,
- `⟦r_{inv}=${f0(rI(74,40))}⟧ ft, so ⟦L=r_{inv}/2=${f0(L)}⟧ ft.`);}
+{const L=0.01217*Math.sqrt(74*40/(RT.phi*RT.mu*RT.ct));
+CK.m7n2=NUM('m7',`On a semilog plot the early and late straight lines of a buildup intersect at ⟦t_x=40⟧ hr, with ⟦k=74⟧ md and the properties of the lab (⟦\\phi=0.19⟧, ⟦\\mu=1.9⟧, ⟦c_t=3.2\\times10^{-5}⟧). Estimate the fault distance.`,`ft`,L,0.02,
+ `Use the intersection-time relation ⟦L=0.01217\\sqrt{k\\,t_x/(\\phi\\mu c_t)}⟧ with ⟦t_x⟧ in hours.`,
+ `⟦L=0.01217\\sqrt{74\\times40/(0.19\\times1.9\\times3.2\\times10^{-5})}=${f0(L)}⟧ ft.`);}
 {const v=spP(300,0);
 CK.m7n3=LAB(NUM('m7',`In Lab 8 choose "Three rates" with the defaults (k = 74 md, S = 2, rates 400, 600 and 0 STB/D, changes at 50 and 100 hr, no fault). What is the pressure at 300 hr?`,`psia`,v,0.003,
  `The readout under the plots gives the value at 300 hr.`,
@@ -139,7 +139,7 @@ CK.m10q2=Q('m10',`Which parameter controls when the dip appears in a dual-porosi
  [[`The storativity ratio ⟦\\omega⟧, since it gives the time at which exchange starts`,`ω sets the depth. λ sets the timing.`],
   [`The wellbore storage ⟦C_D⟧, since the dip is a storage effect in the well`,`Storage can hide the dip but does not cause it.`],
   [`The skin factor, since the skin sets the time of the plateau in the test`,`Skin does not control the timing of the dip.`]],1,
- `The dip is centred near ⟦t_D\\approx1/\\lambda⟧ in scale.`);
+ `The minimum falls near ⟦t_D\\approx(\\omega/\\lambda)\\ln(1/\\omega)⟧ for small ω, so the time scales with 1/λ.`);
 CK.m10q3=Q('m10',`For gas at about 2,400 psia, why is the pressure itself a poor variable in the diffusion equation?`,
  `The product ⟦\\mu z⟧ changes with pressure, so the equation is not linear in p`,
  [[`Gas has zero compressibility, so a pressure change does not diffuse in it`,`Gas is highly compressible, and its compressibility changes with pressure.`],
