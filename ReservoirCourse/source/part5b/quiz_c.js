@@ -79,7 +79,7 @@ CK.m11q1=Q('m11',`A candidate reservoir has oil of 400 cp at reservoir temperatu
  [[`It lies inside the polymer range, because polymer works best in the most viscous oils`,`The polymer guideline is a viscosity below about 150 cp. 400 cp is outside it.`],
   [`It qualifies for CO₂ miscible flooding, because the CO₂ guidelines are set by oil viscosity alone`,`The CO₂ guidelines concern pressure above the MMP, porosity and permeability.`],
   [`It needs no screening, since only the oil price decides whether a method is chosen`,`Screening comes first. It removes methods that physics rules out.`]],2,
- `Polymer guideline ranges: gravity above about 15 °API, viscosity below about 150 cp and temperature below about 90 °C.`);
+ `Polymer guideline ranges: gravity above about 15 °API, viscosity below about 150 cp and temperature below about 200 °F (93 °C).`);
 CK.m11n1=LAB(NUM('m11',`In Lab 13 with the default inputs, what is the cost per incremental barrel?`,`$/bbl`,cpb,0.01,
  `Read it from the lab text.`,
  `⟦c_{inc}=6/0.8+15=${f2(cpb)}⟧ dollars per barrel.`));
